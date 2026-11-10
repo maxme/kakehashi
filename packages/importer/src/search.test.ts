@@ -1,0 +1,98 @@
+import { readFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import { createDb, type Db, searchEntries } from "@kakehashi/db";
+import { migrate } from "drizzle-orm/postgres-js/migrator";
+import postgres from "postgres";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { parseJmdict } from "./jmdict";
+import { loadJmdict } from "./load-jmdict";
+
+// End-to-end: import the JMdict fixture into a scratch database, then search it.
+const ADMIN_URL =
+  process.env.DATABASE_URL ?? "postgres://kakehashi:kakehashi@localhost:5432/kakehashi";
+const TEST_DB = "kakehashi_test";
+const MIGRATIONS = fileURLToPath(new URL("../../db/drizzle", import.meta.url));
+const FIXTURE = new URL("../fixtures/jmdict-sample.xml", import.meta.url);
+
+let db: Db;
+
+beforeAll(async () => {
+  const admin = postgres(ADMIN_URL, { max: 1, onnotice: () => {} });
+  await admin.unsafe(`DROP DATABASE IF EXISTS ${TEST_DB} WITH (FORCE)`);
+  await admin.unsafe(`CREATE DATABASE ${TEST_DB}`);
+  await admin.end();
+
+  const url = new URL(ADMIN_URL);
+  url.pathname = `/${TEST_DB}`;
+  db = createDb(url.toString());
+  await migrate(db, { migrationsFolder: MIGRATIONS });
+
+  async function* xml() {
+    yield await readFile(FIXTURE, "utf8");
+  }
+  await loadJmdict(db, parseJmdict(xml()));
+});
+
+afterAll(async () => {
+  await db?.$client.end();
+});
+
+async function top(query: string, lang: "en" | "fr" = "en") {
+  const { results } = await searchEntries(db, query, { lang });
+  return results;
+}
+
+describe("searchEntries", () => {
+  it.each([
+    ["neko", "en"],
+    ["ねこ", "en"],
+    ["ネコ", "en"],
+    ["猫", "en"],
+    ["cat", "en"],
+    ["chat", "fr"],
+  ] as const)("%s (%s) → 猫 first", async (query, lang) => {
+    expect((await top(query, lang))[0]?.kanji[0]).toBe("猫");
+  });
+
+  it("finds compounds by prefix after the exact match", async () => {
+    expect((await top("neko")).map((r) => r.kanji[0])).toEqual(["猫", "猫舌"]);
+  });
+
+  it("deinflects verbs and reports the removed inflections", async () => {
+    const [first] = await top("食べなかった");
+    expect(first?.kanji[0]).toBe("食べる");
+    expect(first?.match).toEqual({
+      kind: "deinflected",
+      form: "食べる",
+      reasons: ["past", "negative"],
+    });
+  });
+
+  it("finds する nouns from conjugated forms", async () => {
+    expect((await top("勉強しました"))[0]?.kanji[0]).toBe("勉強");
+  });
+
+  it("does not deinflect into the wrong verb class", async () => {
+    // 書いた → 書く (godan), never 書いる.
+    expect((await top("かいた"))[0]?.kanji[0]).toBe("書く");
+  });
+
+  it("returns French senses when available and falls back to English", async () => {
+    const [neko] = await top("猫", "fr");
+    expect(neko).toMatchObject({ glossLang: "fr", senses: [{ glosses: ["chat", "chatte"] }] });
+    const [nekojita] = await top("猫舌", "fr");
+    expect(nekojita?.glossLang).toBe("en");
+  });
+
+  it("English 'chat' finds おしゃべり, not 猫", async () => {
+    expect((await top("chat", "en"))[0]?.readings[0]).toBe("おしゃべり");
+  });
+
+  it("re-importing does not duplicate rows", async () => {
+    async function* xml() {
+      yield await readFile(FIXTURE, "utf8");
+    }
+    await loadJmdict(db, parseJmdict(xml()));
+    expect(await top("猫")).toHaveLength(2);
+  });
+});
