@@ -29,21 +29,26 @@ The database URL defaults to the Docker instance (`postgres://kakehashi:kakehash
 
 ## Run the app
 
-The web and mobile apps are not built yet (phases 3 and 6 of the plan). For now, try the dictionary from the command line once the data is imported:
+Once the data is imported, start the web app:
 
 ```bash
-pnpm lookup neko
+pnpm dev
+```
+
+Then open http://localhost:3000. Search with romaji, kana, kanji, English or French; switch the meaning language with the EN/FR toggle. Press `/` or ⌘K to jump to the search box.
+
+The same data is served as a tRPC API at `/api/trpc` (`search`, `entry`, `kanji`), for the mobile app to come:
+
+```bash
+curl 'http://localhost:3000/api/trpc/search?input={"q":"neko"}'
+```
+
+You can also search from the terminal:
+
+```bash
 pnpm lookup 食べなかった
 pnpm lookup chien --fr
 ```
-
-```
-食べる、喰べる 【たべる】  (食べる: past + negative)
-  1. to eat
-  2. to live on (e.g. a salary); to live off; to subsist on
-```
-
-`--fr` shows French meanings and searches French words; the default is English.
 
 ## Testing
 
@@ -65,9 +70,11 @@ pnpm --filter @kakehashi/core test
 
 | Path | Contents |
 |---|---|
+| `apps/web` | Next.js web app (search, word and kanji pages) and the HTTP API |
+| `packages/api` | tRPC router shared by the web and mobile apps |
 | `packages/core` | Script detection, romaji ⇄ kana, query normalisation, deinflection |
 | `packages/db` | Drizzle schema, migrations, search queries |
-| `packages/importer` | JMdict download, parser and loader |
+| `packages/importer` | Download, parse and load JMdict, KANJIDIC2, KanjiVG and Tatoeba |
 | `docker/` | docker-compose for PostgreSQL |
 
 ## Data licences

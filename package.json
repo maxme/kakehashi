@@ -19,7 +19,8 @@
     "import:jmdict": "pnpm --filter @kakehashi/importer load jmdict",
     "import:kanji": "pnpm --filter @kakehashi/importer load kanji",
     "import:sentences": "pnpm --filter @kakehashi/importer load sentences",
-    "import:all": "pnpm --filter @kakehashi/importer load all"
+    "import:all": "pnpm --filter @kakehashi/importer load all",
+    "dev": "pnpm --filter @kakehashi/web dev"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.2.0",
@@ -28,7 +29,9 @@
   },
   "pnpm": {
     "onlyBuiltDependencies": [
-      "esbuild"
+      "@tailwindcss/oxide",
+      "esbuild",
+      "sharp"
     ]
   },
   "volta": {
