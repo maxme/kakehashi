@@ -39,30 +39,31 @@ export interface SearchResult {
 /**
  * Lower is better. An exact gloss match comes first: a Latin query that is a word in the
  * user's language ("chien") is more likely meant as that word than as romaji (ちえん).
- * Exact and fuzzy spellings share a tier, ordered by `fuzzyRank` (see below).
+ * Fuzzy matches only exist when nothing ranks better (see searchEntries).
  */
 function priority(match: Match): number {
   switch (match.kind) {
     case "gloss":
-      return match.exact ? 0 : 3;
+      return match.exact ? 0 : 4;
     case "exact":
-    case "fuzzy":
       return 1;
     case "deinflected":
       return 2;
+    case "fuzzy":
+      return 3;
     case "prefix":
-      return 4;
+      return 5;
   }
 }
+const isStrong = (match: Match) => priority(match) < priority({ kind: "fuzzy", reading: "" });
 
 /**
- * Commonness adjusted for misspelling: a fuzzy match pays a penalty, larger when its
- * length differs more from the query. A common word with a near spelling (gakko → 学校)
- * then beats a rare exact one (がっこ), but not a common exact one.
+ * Among fuzzy matches, a reading whose length differs more from the query pays a larger
+ * penalty on top of its commonness: dozo → どうぞ (one character off) before 銅像 どうぞう.
  */
 const FUZZY_PENALTY = 40;
 const fuzzyRank = (rank: number, distance: number | undefined) =>
-  distance === undefined ? rank : rank + FUZZY_PENALTY * (1 + distance);
+  distance === undefined ? rank : rank + FUZZY_PENALTY * distance;
 
 export async function searchEntries(
   db: Db,
@@ -80,17 +81,17 @@ export async function searchEntries(
   if (query.japanese.length > 0) {
     for (const [id, match] of await findJapanese(db, query.japanese)) keep(id, match);
   }
-  const kanaForms = query.japanese.filter((f) => !hasKanji(f));
-  if (kanaForms.length > 0) {
-    for (const [id, { reading, distance }] of await findFuzzy(db, kanaForms)) {
-      if (matches.has(id)) continue;
-      keep(id, { kind: "fuzzy", reading });
-      fuzzyDistance.set(id, distance);
-    }
-  }
   if (query.gloss) {
     for (const { id, exact } of await findByGloss(db, query.gloss, lang, limit)) {
       keep(id, { kind: "gloss", exact });
+    }
+  }
+  // Spelling mistakes are only considered when nothing matches as typed.
+  const kanaForms = query.japanese.filter((f) => !hasKanji(f));
+  if (kanaForms.length > 0 && ![...matches.values()].some(isStrong)) {
+    for (const [id, { reading, distance }] of await findFuzzy(db, kanaForms)) {
+      keep(id, { kind: "fuzzy", reading });
+      fuzzyDistance.set(id, distance);
     }
   }
   if (query.japanese.length > 0 && matches.size < limit) {
