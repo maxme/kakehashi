@@ -79,6 +79,13 @@ interface ProgressProvider { id: string; validateToken(t): Promise<UserInfo>; fe
 - Mobile : mêmes écrans via expo-router, tokens partagés depuis `packages/ui-tokens`.
 
 ## Phases de livraison
+
+Avancement (2026-11-10) : phase 1 terminée ; phase 2 en cours. Faits : déinflexion, import JMdict
+(219 044 entrées en ~1 min), recherche (exacte, déinflexion, gloses EN/FR, préfixe). Restent :
+KANJIDIC2, KRADFILE, KanjiVG, Tatoeba, API tRPC.
+Limite connue : le classement par fréquence vient seulement des tags de priorité JMdict
+(ex. « to eat » → 喫する avant 食べる) ; ajouter une liste de fréquence des mots.
+
 1. **Socle** : monorepo, Docker Compose (Postgres 16), Drizzle, CI (lint, typecheck, tests Vitest).
 2. **Données + recherche** : importer JMdict/KANJIDIC2/KRADFILE/KanjiVG/Tatoeba, `core/search` + déinflexion, API tRPC `search`, `entry`, `kanji`.
 3. **Web** : accueil, résultats, fiche mot, fiche kanji, design system. Recherche anonyme utilisable sans compte.

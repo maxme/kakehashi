@@ -54,8 +54,29 @@ describe("searchEntries", () => {
     expect((await top(query, lang))[0]?.kanji[0]).toBe("猫");
   });
 
+  it("prefers a first-sense gloss of a common word over a later sense or a rare word", async () => {
+    // 取る is more common but "to eat" is only its second sense; キャット is glossed exactly "cat".
+    expect((await top("to eat"))[0]?.kanji[0]).toBe("食べる");
+    expect((await top("cat")).map((r) => r.kanji[0] ?? r.readings[0])).toEqual([
+      "猫",
+      "キャット",
+      "猫舌",
+    ]);
+  });
+
+  it("ranks a word in the user's language above the same letters read as romaji", async () => {
+    // "chien" is French for dog, and also romaji for ちえん (遅延).
+    expect((await top("chien", "fr")).map((r) => r.kanji[0])).toEqual(["犬", "遅延"]);
+    expect((await top("chien", "en"))[0]?.kanji[0]).toBe("遅延");
+  });
+
   it("finds compounds by prefix after the exact match", async () => {
     expect((await top("neko")).map((r) => r.kanji[0])).toEqual(["猫", "猫舌"]);
+  });
+
+  it("flags exact gloss matches", async () => {
+    const [neko] = await top("cat");
+    expect(neko?.match).toEqual({ kind: "gloss", exact: true });
   });
 
   it("deinflects verbs and reports the removed inflections", async () => {

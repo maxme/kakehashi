@@ -4,6 +4,7 @@
 <!ENTITY n "noun (common) (futsuumeishi)">
 <!ENTITY v1 "Ichidan verb">
 <!ENTITY v5k "Godan verb with 'ku' ending">
+<!ENTITY v5r "Godan verb with 'ru' ending">
 <!ENTITY vs "noun or participle which takes the aux. verb suru">
 <!ENTITY vt "transitive verb">
 <!ENTITY uk "word usually written using kana alone">
@@ -53,5 +54,31 @@
 <k_ele><keb>猫舌</keb></k_ele>
 <r_ele><reb>ねこじた</reb></r_ele>
 <sense><pos>&n;</pos><gloss>being sensitive to hot food</gloss><gloss>cat tongue</gloss></sense>
+</entry>
+<entry>
+<ent_seq>1326980</ent_seq>
+<k_ele><keb>取る</keb><ke_pri>ichi1</ke_pri><ke_pri>news1</ke_pri><ke_pri>nf01</ke_pri></k_ele>
+<r_ele><reb>とる</reb></r_ele>
+<sense><pos>&v5r;</pos><pos>&vt;</pos><gloss>to take</gloss><gloss>to pick up</gloss></sense>
+<sense><gloss>to eat</gloss><gloss>to have (a meal)</gloss></sense>
+</entry>
+<entry>
+<ent_seq>1077130</ent_seq>
+<r_ele><reb>キャット</reb></r_ele>
+<sense><pos>&n;</pos><gloss>cat</gloss></sense>
+</entry>
+<entry>
+<ent_seq>1501110</ent_seq>
+<k_ele><keb>犬</keb><ke_pri>ichi1</ke_pri><ke_pri>news1</ke_pri><ke_pri>nf13</ke_pri></k_ele>
+<r_ele><reb>いぬ</reb></r_ele>
+<sense><pos>&n;</pos><gloss>dog</gloss></sense>
+<sense><gloss xml:lang="fre">chien</gloss></sense>
+</entry>
+<entry>
+<ent_seq>1423000</ent_seq>
+<k_ele><keb>遅延</keb><ke_pri>ichi1</ke_pri><ke_pri>news1</ke_pri><ke_pri>nf08</ke_pri></k_ele>
+<r_ele><reb>ちえん</reb></r_ele>
+<sense><pos>&n;</pos><pos>&vs;</pos><gloss>delay</gloss></sense>
+<sense><gloss xml:lang="fre">retard</gloss></sense>
 </entry>
 </JMdict>

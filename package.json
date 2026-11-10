@@ -3,7 +3,7 @@
   "private": true,
   "packageManager": "pnpm@10.13.1",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.12"
   },
   "scripts": {
     "build": "turbo run build",
@@ -13,7 +13,9 @@
     "format": "biome format --write .",
     "db:up": "docker compose -f docker/docker-compose.yml up -d postgres",
     "db:generate": "pnpm --filter @kakehashi/db generate",
-    "db:migrate": "pnpm --filter @kakehashi/db migrate"
+    "db:migrate": "pnpm --filter @kakehashi/db migrate",
+    "import:download": "pnpm --filter @kakehashi/importer download",
+    "import:jmdict": "pnpm --filter @kakehashi/importer import:jmdict"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.2.0",
@@ -24,5 +26,8 @@
     "onlyBuiltDependencies": [
       "esbuild"
     ]
+  },
+  "volta": {
+    "node": "24.12.0"
   }
 }
