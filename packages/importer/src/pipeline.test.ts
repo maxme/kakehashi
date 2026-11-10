@@ -107,10 +107,14 @@ describe("searchEntries", () => {
     expect(first?.readings[0]).toBe(reading);
   });
 
-  it("ranks a common near-spelling above a rare exact match or a farther spelling", async () => {
-    // がっこ (rare, exact) vs 学校 がっこう (very common, one character longer).
-    expect((await top("gakko")).map((r) => r.readings[0])).toEqual(["がっこう", "がっこ"]);
-    // どうぞ (1 character off) before 銅像 どうぞう (2 off), although 銅像 ranks higher.
+  it("only suggests other spellings when nothing matches as typed", async () => {
+    // がっこ exists, so no spelling suggestion; 学校 がっこう still shows as a longer word.
+    const gakko = await top("gakko");
+    expect(gakko.map((r) => [r.readings[0], r.match.kind])).toEqual([
+      ["がっこ", "exact"],
+      ["がっこう", "prefix"],
+    ]);
+    // Nothing is spelled どぞ: suggest the closest spellings first (どうぞ before どうぞう).
     expect((await top("dozo")).map((r) => r.readings[0])).toEqual(["どうぞ", "どうぞう"]);
   });
 
