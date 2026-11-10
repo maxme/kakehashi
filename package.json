@@ -1,0 +1,28 @@
+{
+  "name": "kakehashi",
+  "private": true,
+  "packageManager": "pnpm@10.13.1",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "db:up": "docker compose -f docker/docker-compose.yml up -d postgres",
+    "db:generate": "pnpm --filter @kakehashi/db generate",
+    "db:migrate": "pnpm --filter @kakehashi/db migrate"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.2.0",
+    "turbo": "^2.5.0",
+    "typescript": "^5.9.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}
