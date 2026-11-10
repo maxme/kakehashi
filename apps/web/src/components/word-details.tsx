@@ -1,28 +1,18 @@
 import type { EntryDetails, GlossLang, Sense } from "@kakehashi/db";
 import Link from "next/link";
+import { StrokeOrder } from "@/components/stroke-order";
 import { Badge, Highlight, SectionTitle } from "@/components/ui";
 import { isCommon, tagLabel } from "@/lib/labels";
 
-/**
- * Everything about a word: headword, meanings, kanji and examples. Used by the word page
- * and, in `compact` form, by the detail pane next to search results.
- */
-export function WordDetails({
-  entry: e,
-  lang,
-  compact = false,
-}: {
-  entry: EntryDetails;
-  lang: GlossLang;
-  compact?: boolean;
-}) {
+/** Everything about a word: headword, meanings, kanji (with stroke order) and examples. */
+export function WordDetails({ entry: e, lang }: { entry: EntryDetails; lang: GlossLang }) {
   const senses = e.senses[lang].length > 0 ? e.senses[lang] : e.senses.en;
   const fellBack = lang === "fr" && e.senses.fr.length === 0;
   const forms = [...e.kanji.map((k) => k.text), ...e.readings.map((r) => r.text)];
 
   return (
-    <article className={compact ? "space-y-10" : "space-y-12"}>
-      <Headword entry={e} compact={compact} />
+    <article className="space-y-10">
+      <Headword entry={e} />
 
       <section>
         <SectionTitle aside={fellBack ? "No French translation yet — showing English" : undefined}>
@@ -45,23 +35,32 @@ export function WordDetails({
           <ul className="grid gap-3 sm:grid-cols-2">
             {e.kanjiInfo.map((k) => (
               <li key={k.literal}>
-                <Link
-                  href={`/kanji/${encodeURIComponent(k.literal)}`}
-                  className="group flex gap-4 rounded-2xl border border-line bg-surface p-4 transition hover:border-accent/40"
-                >
-                  <span
-                    lang="ja"
-                    className="font-serif-jp text-5xl leading-none group-hover:text-accent"
-                  >
-                    {k.literal}
-                  </span>
-                  <span className="min-w-0 text-sm">
-                    <span className="block font-medium">{k.meanings.slice(0, 4).join(", ")}</span>
-                    <span lang="ja" className="mt-1 block text-muted">
+                <div className="flex gap-4 rounded-2xl border border-line bg-paper/50 p-3">
+                  <div className="w-24 shrink-0">
+                    {k.strokes.length > 0 ? (
+                      <StrokeOrder strokes={k.strokes} label={k.literal} compact />
+                    ) : (
+                      <div
+                        lang="ja"
+                        className="flex aspect-square items-center justify-center rounded-2xl border border-line bg-surface font-serif-jp text-5xl"
+                      >
+                        {k.literal}
+                      </div>
+                    )}
+                  </div>
+                  <div className="min-w-0 text-sm">
+                    <p className="font-medium">{k.meanings.slice(0, 4).join(", ")}</p>
+                    <p lang="ja" className="mt-1 text-muted">
                       {[...k.onReadings, ...k.kunReadings].slice(0, 5).join("、")}
-                    </span>
-                  </span>
-                </Link>
+                    </p>
+                    <Link
+                      href={`/kanji/${encodeURIComponent(k.literal)}`}
+                      className="mt-2 inline-block text-accent hover:underline"
+                    >
+                      <span lang="ja">{k.literal}</span> details →
+                    </Link>
+                  </div>
+                </div>
               </li>
             ))}
           </ul>
@@ -95,7 +94,7 @@ export function WordDetails({
   );
 }
 
-function Headword({ entry: e, compact }: { entry: EntryDetails; compact: boolean }) {
+function Headword({ entry: e }: { entry: EntryDetails }) {
   const main = e.kanji[0]?.text;
   const reading = e.readings.find(
     (r) => r.restrictTo.length === 0 || (main && r.restrictTo.includes(main)),
@@ -105,10 +104,7 @@ function Headword({ entry: e, compact }: { entry: EntryDetails; compact: boolean
 
   return (
     <header>
-      <h1
-        lang="ja"
-        className={`font-serif-jp font-bold leading-tight ${compact ? "text-5xl" : "text-6xl sm:text-7xl"}`}
-      >
+      <h1 lang="ja" className="font-serif-jp text-5xl font-bold leading-tight">
         {main ? (
           <ruby>
             {main}

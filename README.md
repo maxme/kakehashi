@@ -70,7 +70,7 @@ pnpm --filter @kakehashi/core test
 
 | Path | Contents |
 |---|---|
-| `apps/web` | Next.js web app (search, word and kanji pages) and the HTTP API |
+| `apps/web` | Next.js web app (search with word details beside the results, kanji pages) and the HTTP API |
 | `packages/api` | tRPC router shared by the web and mobile apps |
 | `packages/core` | Script detection, romaji ⇄ kana, query normalisation, deinflection |
 | `packages/db` | Drizzle schema, migrations, search queries |

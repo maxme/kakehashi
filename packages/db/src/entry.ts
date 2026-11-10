@@ -29,7 +29,14 @@ export interface EntryDetails {
   /** Senses per language; an entry may have no French senses. */
   senses: Record<GlossLang, Sense[]>;
   /** Kanji used in the written forms, in order of first appearance. */
-  kanjiInfo: { literal: string; meanings: string[]; onReadings: string[]; kunReadings: string[] }[];
+  kanjiInfo: {
+    literal: string;
+    meanings: string[];
+    onReadings: string[];
+    kunReadings: string[];
+    /** Stroke paths in drawing order (empty when KanjiVG has no data for it). */
+    strokes: string[];
+  }[];
   sentences: { id: number; ja: string; en: string | null; fr: string | null }[];
 }
 
@@ -113,6 +120,7 @@ export async function getEntry(
             meaningsFr: kanji.meaningsFr,
             onReadings: kanji.onReadings,
             kunReadings: kanji.kunReadings,
+            strokeSvg: kanji.strokeSvg,
           })
           .from(kanji)
           .where(inArray(kanji.literal, literals));
@@ -120,7 +128,15 @@ export async function getEntry(
     const k = kanjiRowsInfo.find((r) => r.literal === literal);
     if (!k) return [];
     const meanings = lang === "fr" && k.meaningsFr.length > 0 ? k.meaningsFr : k.meaningsEn;
-    return [{ literal, meanings, onReadings: k.onReadings, kunReadings: k.kunReadings }];
+    return [
+      {
+        literal,
+        meanings,
+        onReadings: k.onReadings,
+        kunReadings: k.kunReadings,
+        strokes: strokePaths(k.strokeSvg),
+      },
+    ];
   });
 
   return {
@@ -193,4 +209,9 @@ export async function getKanji(db: Db, literal: string): Promise<KanjiDetails | 
     linkedComponents: linked.map((r) => r.literal),
     words: words.map((w) => ({ id: w.id, text: w.text, reading: w.reading })),
   };
+}
+
+/** The `d` of each stroke path in a KanjiVG stroke-order SVG, in drawing order. */
+export function strokePaths(svg: string | null): string[] {
+  return svg ? [...svg.matchAll(/ d="([^"]+)"/g)].map((m) => m[1] as string) : [];
 }

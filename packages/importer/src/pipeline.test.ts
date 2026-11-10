@@ -246,6 +246,7 @@ describe("getEntry", () => {
       },
       kanjiInfo: [{ literal: "猫", meanings: ["chat"], kunReadings: ["ねこ"] }],
     });
+    expect(neko?.kanjiInfo[0]?.strokes).toHaveLength(11);
     // Verified example first.
     expect(neko?.sentences.map((s) => s.id)).toEqual([100, 101]);
   });

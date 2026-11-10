@@ -14,7 +14,7 @@ export const metadata: Metadata = { title: "Search" };
 
 /**
  * Results list with the selected word beside it on wide screens (?id=…, the first result
- * by default). On small screens the list stands alone and results open the word page.
+ * by default). On small screens the list and the selected word are shown one at a time.
  */
 export default function SearchPage({ searchParams }: PageProps<"/search">) {
   return (
@@ -69,6 +69,7 @@ async function Results({ searchParams }: Pick<PageProps<"/search">, "searchParam
   return (
     <SplitView
       detailKey={selected.id}
+      detailOnMobile={selected.id === requested}
       list={
         <>
           {summary}
@@ -76,9 +77,8 @@ async function Results({ searchParams }: Pick<PageProps<"/search">, "searchParam
             {results.map((r) => (
               <li key={r.id}>
                 <ResultLink
-                  result={r}
                   selected={r.id === selected.id}
-                  selectHref={`/search?q=${encodeURIComponent(input)}&id=${r.id}`}
+                  href={`/search?q=${encodeURIComponent(input)}&id=${r.id}`}
                 >
                   <ResultCard result={r} query={query.raw} lang={lang} />
                 </ResultLink>
@@ -89,66 +89,65 @@ async function Results({ searchParams }: Pick<PageProps<"/search">, "searchParam
       }
       detail={
         <Suspense fallback={<div className="h-64 animate-pulse rounded-2xl bg-paper" />}>
-          <SelectedWord id={selected.id} lang={lang} />
+          <SelectedWord
+            id={selected.id}
+            lang={lang}
+            listHref={`/search?q=${encodeURIComponent(input)}`}
+          />
         </Suspense>
       }
     />
   );
 }
 
-async function SelectedWord({ id, lang }: { id: number; lang: GlossLang }) {
+async function SelectedWord({
+  id,
+  lang,
+  listHref,
+}: {
+  id: number;
+  lang: GlossLang;
+  listHref: string;
+}) {
   const e = await entry(id, lang);
   if (!e) return null;
   return (
     <>
-      <WordDetails entry={e} lang={lang} compact />
-      <p className="mt-10 text-right text-sm">
-        <Link href={`/word/${id}`} className="text-accent hover:underline">
-          Open the full page →
-        </Link>
-      </p>
+      <Link
+        href={listHref}
+        className="mb-6 inline-block text-sm text-accent hover:underline lg:hidden"
+      >
+        ← All results
+      </Link>
+      <WordDetails entry={e} lang={lang} />
     </>
   );
 }
 
-/**
- * Wide screens: selects the result in place. Small screens: opens the word page.
- * Only one of the two links is displayed (and exposed to assistive tech) at a time.
- */
+/** Selects a result: shown beside the list on wide screens, instead of it on phones. */
 function ResultLink({
-  result,
   selected,
-  selectHref,
+  href,
   children,
 }: {
-  result: SearchResult;
   selected: boolean;
-  selectHref: string;
+  href: string;
   children: ReactNode;
 }) {
-  const base = "group block rounded-2xl border p-4 transition";
   return (
-    <>
-      <Link
-        href={`/word/${result.id}`}
-        className={`${base} border-line bg-surface hover:border-accent/40 lg:hidden`}
-      >
-        {children}
-      </Link>
-      <Link
-        href={selectHref}
-        scroll={false}
-        replace
-        aria-current={selected ? "true" : undefined}
-        className={`${base} hidden lg:block ${
-          selected
-            ? "border-accent/60 bg-accent-soft/40 ring-1 ring-accent/30"
-            : "border-line bg-surface hover:border-accent/40"
-        }`}
-      >
-        {children}
-      </Link>
-    </>
+    <Link
+      href={href}
+      scroll={false}
+      replace
+      aria-current={selected ? "true" : undefined}
+      className={`group block rounded-2xl border p-4 transition ${
+        selected
+          ? "border-line bg-surface hover:border-accent/40 lg:border-accent/60 lg:bg-accent-soft/40 lg:ring-1 lg:ring-accent/30"
+          : "border-line bg-surface hover:border-accent/40"
+      }`}
+    >
+      {children}
+    </Link>
   );
 }
 
