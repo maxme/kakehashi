@@ -1,0 +1,96 @@
+# Kakehashi — dictionnaire japonais ⇄ anglais / français
+
+## Contexte
+Dépôt vide (`/Users/max/work/kakehashi`, aucun commit). Objectif : un dictionnaire japonais–anglais et japonais–français beau et agréable à utiliser, avec :
+- recherche tolérante : romaji, hiragana, katakana, kanji, et anglais/français → japonais ;
+- décomposition des kanji (composants, radicaux, ordre des traits) ;
+- phrases d'exemple ;
+- comptes utilisateurs, mots sauvegardés (listes), historique des recherches ;
+- synchro **en lecture seule** avec WaniKani et Bunpro (afficher niveau / état SRS des mots, kanji et points de grammaire), architecture ouverte à d'autres apps.
+
+Choix validés : **web + app mobile native**, **TypeScript / Next.js + PostgreSQL**, **synchro lecture seule**, **Docker auto-hébergé**.
+
+## Architecture
+
+Monorepo **pnpm + Turborepo** :
+
+```
+apps/
+  web/        Next.js 15 (App Router), Tailwind, shadcn/ui — sert aussi l'API
+  mobile/     Expo (React Native, expo-router), consomme la même API
+packages/
+  core/       logique pure partagée : normalisation de requête, kana/romaji (wanakana),
+              déinflexion des verbes/adjectifs, types du domaine
+  db/         schéma Drizzle + migrations + requêtes
+  api/        routeur tRPC (search, entry, kanji, lists, history, integrations)
+  auth/       config Better Auth (fonctionne web + Expo, contrairement à Auth.js)
+  integrations/ connecteurs WaniKani, Bunpro (interface `ProgressProvider`)
+  importer/   scripts CLI d'import des dictionnaires dans Postgres
+  ui-tokens/  couleurs, typo, espacements partagés web/mobile
+docker/       docker-compose.yml (web, postgres, worker de synchro)
+```
+
+- **API** : tRPC monté dans `apps/web/app/api/trpc/[trpc]/route.ts`, client tRPC dans web et mobile (types partagés de bout en bout).
+- **Auth** : Better Auth (email + mot de passe, OAuth Google/Apple optionnels), sessions par cookie sur web et token stocké dans `expo-secure-store` côté mobile.
+- **Worker** : petit process Node (même image Docker) qui rafraîchit périodiquement la progression WaniKani/Bunpro des utilisateurs connectés (job queue via `pg-boss`, sans Redis).
+
+## Données (sources libres)
+
+| Besoin | Source | Licence |
+|---|---|---|
+| Mots JA→EN (+ glosses FR partielles) | JMdict (XML EDRDG) | CC BY-SA 4.0 |
+| Mots JA→FR complémentaires | Jibiki / dictionnaire JMdict-fr | CC BY-SA |
+| Kanji : sens EN/FR, lectures, JLPT, fréquence | KANJIDIC2 (contient des sens FR) | CC BY-SA 4.0 |
+| Décomposition en composants | KRADFILE / RADKFILE + arbre de composants KanjiVG | CC BY-SA |
+| Ordre des traits (SVG animable) | KanjiVG | CC BY-SA 3.0 |
+| Phrases d'exemple JA/EN/FR | Tatoeba (paires jpn-eng, jpn-fra) | CC BY 2.0 FR |
+| Noms propres (optionnel) | JMnedict | CC BY-SA 4.0 |
+
+`packages/importer` : télécharge, parse en streaming (sax), et charge en base de façon idempotente (`pnpm import:all`). Une page « À propos / Licences » affiche les attributions obligatoires.
+
+### Schéma principal (Drizzle)
+- `entries` (id JMdict), `entry_kanji` (forme, priorité), `entry_readings` (kana, romaji précalculé), `senses` (pos, tags), `glosses` (lang `en|fr`, texte).
+- `kanji` (caractère, traits, grade, JLPT, fréquence, lectures on/kun, sens EN/FR, SVG KanjiVG), `kanji_components` (kanji → composant, ordre, arbre).
+- `sentences` (ja, en, fr, lecture furigana), `entry_sentences` (liaison mot ↔ phrase, via l'index B de Tatoeba).
+- Utilisateurs : `users`, `sessions`, `accounts` (Better Auth), `lists`, `list_items` (entry ou kanji, note perso), `search_history` (requête, lang, entrée cliquée, date), `integration_accounts` (provider, token chiffré AES-GCM), `external_progress` (provider, type `vocab|kanji|grammar`, clé, niveau, stage SRS, maj).
+
+### Recherche
+`packages/core/search.ts` détecte le script de la requête :
+1. **Romaji** → converti en kana via wanakana (on cherche aussi l'interprétation anglais/français si c'est un mot latin valide : résultats « JA » et « EN/FR » présentés en deux sections).
+2. **Kana / kanji** → déinflexion (règles type Yomitan : 食べなかった → 食べる) puis correspondance exacte, préfixe, puis floue.
+3. **Anglais / français** → recherche plein texte sur `glosses` (tsvector `english` / `french`) avec classement par priorité JMdict (news1, ichi1…).
+Index : B-tree sur formes et lectures, `pg_trgm` pour le flou, GIN tsvector pour les glosses. Recherche de kanji par composants (sélecteur de radicaux type RADKFILE).
+
+## Intégrations (lecture seule)
+Interface commune dans `packages/integrations/provider.ts` :
+```ts
+interface ProgressProvider { id: string; validateToken(t): Promise<UserInfo>; fetchProgress(t, since?): AsyncIterable<ProgressItem> }
+```
+- **WaniKani** : API v2 avec jeton personnel (`/user`, `/subjects`, `/assignments?updated_after=`). Map subjects → kanji / vocabulaire par caractères. Sync incrémentale.
+- **Bunpro** : jeton API utilisateur ; mapping grammaire + vocabulaire. ⚠️ L'API publique de Bunpro est limitée et a changé dans le passé : vérifier l'état actuel en début de phase 4 ; si indisponible, prévoir un import CSV de la progression comme repli.
+- Affichage : badges discrets sur les fiches (« WK niv. 12 · Guru », « Bunpro N4 · appris ») et filtres « connu / pas encore vu » dans les listes.
+
+## UI / UX
+- Page d'accueil = grande barre de recherche centrée, recherche instantanée (debounce ~150 ms), raccourci `/` et `⌘K`.
+- **Fiche mot** : forme principale avec furigana, toutes les lectures, sens groupés par catégorie grammaticale, onglets EN / FR (préférence mémorisée), phrases d'exemple avec furigana activables, kanji cliquables, badges JLPT/fréquence/WK/Bunpro, bouton « Sauvegarder » (choix de liste).
+- **Fiche kanji** : animation d'ordre des traits (KanjiVG), arbre de décomposition cliquable, lectures on/kun, mots courants contenant le kanji.
+- Historique : panneau latéral (web) / onglet (mobile), effaçable, désactivable.
+- Typo : Noto Sans JP / Noto Serif JP pour le japonais, Inter pour le latin ; thème clair/sombre ; accessible (contraste AA, navigation clavier).
+- Mobile : mêmes écrans via expo-router, tokens partagés depuis `packages/ui-tokens`.
+
+## Phases de livraison
+1. **Socle** : monorepo, Docker Compose (Postgres 16), Drizzle, CI (lint, typecheck, tests Vitest).
+2. **Données + recherche** : importer JMdict/KANJIDIC2/KRADFILE/KanjiVG/Tatoeba, `core/search` + déinflexion, API tRPC `search`, `entry`, `kanji`.
+3. **Web** : accueil, résultats, fiche mot, fiche kanji, design system. Recherche anonyme utilisable sans compte.
+4. **Comptes** : Better Auth, listes, historique (sync des recherches anonymes à la connexion).
+5. **Intégrations** : WaniKani puis Bunpro, worker pg-boss, badges et filtres.
+6. **Mobile** : app Expo réutilisant `core`, `api` (client), `ui-tokens`.
+7. **Finitions** : PWA, export CSV/Anki des listes, page licences, perf.
+
+## Vérification
+- Tests unitaires Vitest sur `packages/core` : conversion romaji (`taberu`, `kyou`, `n'ya`), détection de script, déinflexion (≈100 cas), classement.
+- Tests d'intégration sur une base Postgres de test chargée avec un échantillon JMdict : `search("neko")`, `search("ねこ")`, `search("猫")`, `search("cat")`, `search("chat")` renvoient 猫 en tête.
+- Connecteurs WaniKani/Bunpro testés avec réponses HTTP enregistrées (msw), plus un test manuel avec un vrai jeton.
+- E2E Playwright sur le web : recherche → fiche → inscription → sauvegarde → historique.
+- `docker compose up` sur une machine propre puis `pnpm import:all` : l'app répond sur `localhost:3000`.
+- Mobile : lancement Expo sur simulateur iOS/Android, parcours recherche → fiche → sauvegarde.
