@@ -56,6 +56,7 @@ beforeAll(async () => {
     eng: lines("tatoeba/eng_sentences.tsv"),
     fra: lines("tatoeba/fra_sentences.tsv"),
     jpnFraLinks: lines("tatoeba/jpn-fra_links.tsv"),
+    engFraLinks: lines("tatoeba/eng-fra_links.tsv"),
   });
 });
 
@@ -226,6 +227,15 @@ describe("loadSentences", () => {
     expect((await sentencesFor(1002840)).map((s) => s.ja)).toEqual(["おしゃべりが好き。"]); // no kanji form
     // "ねこ" written in kana is not linked to 猫, which is normally written in kanji.
     expect((await sentencesFor(1467640)).map((s) => s.ja)).not.toContain("ねこが好き。");
+  });
+
+  it("takes French from the English translation when there is no direct one", async () => {
+    // 102 has no jpn-fra link; its English translation 202 is linked to French 302.
+    const [studying] = await sentencesFor(1374550);
+    expect(studying).toMatchObject({ en: "I am studying.", fr: "J'étudie." });
+    // A direct translation wins over one through English (101 → 301, and 201 → 303).
+    const [, dogs] = await sentencesFor(1467640);
+    expect(dogs?.fr).toBe("Les chiens détestent les chats.");
   });
 
   it("skips index lines whose sentence is missing", async () => {

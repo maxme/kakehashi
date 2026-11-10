@@ -27,6 +27,10 @@ export const SOURCES = {
     file: "fra_sentences.tsv.bz2",
     url: "https://downloads.tatoeba.org/exports/per_language/fra/fra_sentences.tsv.bz2",
   },
+  tatoebaEngFraLinks: {
+    file: "eng-fra_links.tsv.bz2",
+    url: "https://downloads.tatoeba.org/exports/per_language/eng/eng-fra_links.tsv.bz2",
+  },
   tatoebaJpnFraLinks: {
     file: "jpn-fra_links.tsv.bz2",
     url: "https://downloads.tatoeba.org/exports/per_language/jpn/jpn-fra_links.tsv.bz2",
