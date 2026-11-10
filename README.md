@@ -18,7 +18,7 @@ pnpm db:up          # start PostgreSQL 16 in Docker
 pnpm db:migrate     # create the tables
 ```
 
-Load the dictionary (downloads JMdict, ~22 MB, from edrdg.org; the import takes about a minute):
+Load the data (downloads ~70 MB from edrdg.org, GitHub and tatoeba.org; the import takes about two minutes):
 
 ```bash
 pnpm import:download
@@ -72,4 +72,6 @@ pnpm --filter @kakehashi/core test
 
 ## Data licences
 
-Dictionary data comes from [JMdict](https://www.edrdg.org/jmdict/j_jmdict.html) by the Electronic Dictionary Research and Development Group, used under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- [JMdict](https://www.edrdg.org/jmdict/j_jmdict.html) and [KANJIDIC2](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project) by the Electronic Dictionary Research and Development Group, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- [KanjiVG](https://kanjivg.tagaini.net) by Ulrich Apel, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- Example sentences from [Tatoeba](https://tatoeba.org), [CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/)

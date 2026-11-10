@@ -14,10 +14,14 @@
     "@kakehashi/db": "workspace:*",
     "drizzle-orm": "^0.44.0",
     "postgres": "^3.4.5",
-    "saxes": "^6.0.0"
+    "saxes": "^6.0.0",
+    "tar-stream": "^3.2.2",
+    "unbzip2-stream": "^1.4.3"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
+    "@types/tar-stream": "^3.1.5",
+    "@types/unbzip2-stream": "^1.4.3",
     "tsx": "^4.20.0",
     "vitest": "^3.2.0"
   }
