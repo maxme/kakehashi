@@ -22,7 +22,7 @@ Load the dictionary (downloads JMdict, ~22 MB, from edrdg.org; the import takes 
 
 ```bash
 pnpm import:download
-pnpm import:jmdict
+pnpm import:all
 ```
 
 The database URL defaults to the Docker instance (`postgres://kakehashi:kakehashi@localhost:5432/kakehashi`). Set `DATABASE_URL` to use another one.

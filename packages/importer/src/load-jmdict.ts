@@ -1,18 +1,10 @@
 import { kanaToRomaji, katakanaToHiragana } from "@kakehashi/core";
 import { type Db, schema } from "@kakehashi/db";
 import { sql } from "drizzle-orm";
+import { chunks } from "./chunks";
 import { type JmdictEntry, rankFromPriorities } from "./jmdict";
 
 const BATCH_SIZE = 500;
-/** Postgres allows at most 65535 bind parameters per statement; tables here have ≤ 8 columns. */
-const MAX_ROWS_PER_INSERT = 5000;
-
-function* chunks<T>(rows: T[]): Generator<T[]> {
-  for (let i = 0; i < rows.length; i += MAX_ROWS_PER_INSERT) {
-    yield rows.slice(i, i + MAX_ROWS_PER_INSERT);
-  }
-}
-
 /**
  * Loads JMdict entries into the dictionary tables. Re-runnable: detail tables are emptied
  * and `entries` is upserted, so rows referenced by user lists are never deleted.

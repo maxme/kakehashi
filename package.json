@@ -16,7 +16,9 @@
     "db:migrate": "pnpm --filter @kakehashi/db migrate",
     "lookup": "pnpm --silent --filter @kakehashi/db lookup",
     "import:download": "pnpm --filter @kakehashi/importer download",
-    "import:jmdict": "pnpm --filter @kakehashi/importer import:jmdict"
+    "import:jmdict": "pnpm --filter @kakehashi/importer load jmdict",
+    "import:kanji": "pnpm --filter @kakehashi/importer load kanji",
+    "import:all": "pnpm --filter @kakehashi/importer load all"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.2.0",
