@@ -1,24 +1,66 @@
 import { createReadStream } from "node:fs";
 import { join } from "node:path";
+import { PassThrough, type Readable } from "node:stream";
 import { createGunzip } from "node:zlib";
 import { createDb, type Db } from "@kakehashi/db";
+import tar from "tar-stream";
+import bunzip2 from "unbzip2-stream";
 import { parseJmdict } from "./jmdict";
 import { parseKanjidic } from "./kanjidic";
 import { parseKanjiVg } from "./kanjivg";
 import { loadJmdict } from "./load-jmdict";
 import { loadKanji } from "./load-kanji";
+import { loadSentences } from "./load-sentences";
 import { RAW_DIR, SOURCES } from "./paths";
 
-/** Decoded text of a downloaded source, gunzipped when needed. */
-function read(source: keyof typeof SOURCES): AsyncIterable<string> {
+type Source = keyof typeof SOURCES;
+
+/** Decompressed bytes of a downloaded source (.gz or .bz2). */
+function open(source: Source): Readable {
   const file = join(RAW_DIR, SOURCES[source].file);
   const stream = createReadStream(file);
-  return (file.endsWith(".gz") ? stream.pipe(createGunzip()) : stream).setEncoding("utf8");
+  if (file.endsWith(".gz")) return stream.pipe(createGunzip());
+  // unbzip2-stream is an old-style stream (no setEncoding); wrap it in a modern one.
+  if (file.endsWith(".bz2")) return stream.pipe(bunzip2()).pipe(new PassThrough());
+  return stream;
+}
+
+/** Decoded text chunks of a source. */
+const read = (source: Source): AsyncIterable<string> => open(source).setEncoding("utf8");
+
+/** Lines of a source; for a tar archive, lines of every file it contains. */
+async function* lines(source: Source): AsyncGenerator<string> {
+  if (!SOURCES[source].file.includes(".tar")) {
+    yield* splitLines(open(source).setEncoding("utf8"));
+    return;
+  }
+  const extract = tar.extract();
+  open(source).pipe(extract);
+  for await (const entry of extract) yield* splitLines(entry.setEncoding("utf8"));
+}
+
+// node:readline's async iterator can throw ERR_USE_AFTER_CLOSE on piped streams.
+async function* splitLines(chunks: AsyncIterable<string>): AsyncGenerator<string> {
+  let rest = "";
+  for await (const chunk of chunks) {
+    const parts = (rest + chunk).split(/\r?\n/);
+    rest = parts.pop() ?? "";
+    yield* parts;
+  }
+  if (rest) yield rest;
 }
 
 const COMMANDS: Record<string, (db: Db) => Promise<number>> = {
   jmdict: (db) => loadJmdict(db, parseJmdict(read("jmdict"))),
   kanji: (db) => loadKanji(db, parseKanjidic(read("kanjidic")), parseKanjiVg(read("kanjivg"))),
+  sentences: (db) =>
+    loadSentences(db, {
+      index: lines("tatoebaIndex"),
+      jpn: lines("tatoebaJpn"),
+      eng: lines("tatoebaEng"),
+      fra: lines("tatoebaFra"),
+      jpnFraLinks: lines("tatoebaJpnFraLinks"),
+    }),
 };
 
 const [command] = process.argv.slice(2);

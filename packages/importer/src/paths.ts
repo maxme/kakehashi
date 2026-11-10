@@ -10,4 +10,25 @@ export const SOURCES = {
     file: "kanjivg.xml.gz",
     url: "https://github.com/KanjiVG/kanjivg/releases/download/r20260714/kanjivg-20260714.xml.gz",
   },
+  // Tatoeba example sentences (CC BY 2.0 FR).
+  tatoebaIndex: {
+    file: "jpn_indices.tar.bz2",
+    url: "https://downloads.tatoeba.org/exports/jpn_indices.tar.bz2",
+  },
+  tatoebaJpn: {
+    file: "jpn_sentences.tsv.bz2",
+    url: "https://downloads.tatoeba.org/exports/per_language/jpn/jpn_sentences.tsv.bz2",
+  },
+  tatoebaEng: {
+    file: "eng_sentences.tsv.bz2",
+    url: "https://downloads.tatoeba.org/exports/per_language/eng/eng_sentences.tsv.bz2",
+  },
+  tatoebaFra: {
+    file: "fra_sentences.tsv.bz2",
+    url: "https://downloads.tatoeba.org/exports/per_language/fra/fra_sentences.tsv.bz2",
+  },
+  tatoebaJpnFraLinks: {
+    file: "jpn-fra_links.tsv.bz2",
+    url: "https://downloads.tatoeba.org/exports/per_language/jpn/jpn-fra_links.tsv.bz2",
+  },
 } as const;

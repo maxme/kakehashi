@@ -18,6 +18,7 @@
     "import:download": "pnpm --filter @kakehashi/importer download",
     "import:jmdict": "pnpm --filter @kakehashi/importer load jmdict",
     "import:kanji": "pnpm --filter @kakehashi/importer load kanji",
+    "import:sentences": "pnpm --filter @kakehashi/importer load sentences",
     "import:all": "pnpm --filter @kakehashi/importer load all"
   },
   "devDependencies": {

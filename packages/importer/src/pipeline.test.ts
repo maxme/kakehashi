@@ -1,18 +1,32 @@
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
-import { createDb, type Db, searchEntries } from "@kakehashi/db";
+import { createDb, type Db, schema, searchEntries } from "@kakehashi/db";
+import { asc, eq } from "drizzle-orm";
 import { migrate } from "drizzle-orm/postgres-js/migrator";
 import postgres from "postgres";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { parseJmdict } from "./jmdict";
+import { parseKanjidic } from "./kanjidic";
+import { parseKanjiVg } from "./kanjivg";
 import { loadJmdict } from "./load-jmdict";
+import { loadKanji } from "./load-kanji";
+import { loadSentences } from "./load-sentences";
 
-// End-to-end: import the JMdict fixture into a scratch database, then search it.
+// End-to-end: import every fixture into one scratch database, then query it.
+// (A single file, because test files run in parallel and would share the database.)
 const ADMIN_URL =
   process.env.DATABASE_URL ?? "postgres://kakehashi:kakehashi@localhost:5432/kakehashi";
 const TEST_DB = "kakehashi_test";
 const MIGRATIONS = fileURLToPath(new URL("../../db/drizzle", import.meta.url));
 const FIXTURE = new URL("../fixtures/jmdict-sample.xml", import.meta.url);
+const fixture = (name: string) => new URL(`../fixtures/${name}`, import.meta.url);
+
+async function* text(name: string) {
+  yield await readFile(fixture(name), "utf8");
+}
+async function* lines(name: string) {
+  yield* (await readFile(fixture(name), "utf8")).split("\n").filter(Boolean);
+}
 
 let db: Db;
 
@@ -31,6 +45,18 @@ beforeAll(async () => {
     yield await readFile(FIXTURE, "utf8");
   }
   await loadJmdict(db, parseJmdict(xml()));
+  await loadKanji(
+    db,
+    parseKanjidic(text("kanjidic2-sample.xml")),
+    parseKanjiVg(text("kanjivg-sample.xml")),
+  );
+  await loadSentences(db, {
+    index: lines("tatoeba/jpn_indices.csv"),
+    jpn: lines("tatoeba/jpn_sentences.tsv"),
+    eng: lines("tatoeba/eng_sentences.tsv"),
+    fra: lines("tatoeba/fra_sentences.tsv"),
+    jpnFraLinks: lines("tatoeba/jpn-fra_links.tsv"),
+  });
 });
 
 afterAll(async () => {
@@ -115,5 +141,68 @@ describe("searchEntries", () => {
     }
     await loadJmdict(db, parseJmdict(xml()));
     expect(await top("猫")).toHaveLength(2);
+  });
+});
+
+describe("loadKanji", () => {
+  it("stores readings, meanings, stroke order and components", async () => {
+    const [neko] = await db.select().from(schema.kanji).where(eq(schema.kanji.literal, "猫"));
+    expect(neko).toMatchObject({ strokeCount: 11, kunReadings: ["ねこ"], meaningsFr: ["chat"] });
+    expect(neko?.strokeSvg?.match(/<path /g)).toHaveLength(11);
+    const components = await db
+      .select({ c: schema.kanjiComponents.component })
+      .from(schema.kanjiComponents)
+      .where(eq(schema.kanjiComponents.kanji, "猫"));
+    expect(components.map((r) => r.c)).toContain("田");
+  });
+
+  it("keeps kanji without KanjiVG data", async () => {
+    const [rare] = await db.select().from(schema.kanji).where(eq(schema.kanji.literal, "丂"));
+    expect(rare?.strokeSvg).toBeNull();
+  });
+});
+
+describe("loadSentences", () => {
+  async function sentencesFor(entryId: number) {
+    return db
+      .select({
+        ja: schema.sentences.ja,
+        en: schema.sentences.en,
+        fr: schema.sentences.fr,
+        verified: schema.entrySentences.verified,
+      })
+      .from(schema.entrySentences)
+      .innerJoin(schema.sentences, eq(schema.sentences.id, schema.entrySentences.sentenceId))
+      .where(eq(schema.entrySentences.entryId, entryId))
+      .orderBy(asc(schema.sentences.id));
+  }
+
+  it("links sentences to entries with their EN and FR translations", async () => {
+    expect(await sentencesFor(1467640)).toEqual([
+      {
+        ja: "猫が魚を食べた。",
+        en: "The cat ate the fish.",
+        fr: "Le chat a mangé le poisson.",
+        verified: true,
+      },
+      {
+        ja: "犬は猫が嫌い。",
+        en: "Dogs hate cats.",
+        fr: "Les chiens détestent les chats.",
+        verified: false,
+      },
+    ]);
+  });
+
+  it("matches kanji headwords with readings, and kana headwords only to kana words", async () => {
+    expect((await sentencesFor(1374550)).map((s) => s.ja)).toEqual(["勉強している。"]); // 勉強(べんきょう)
+    expect((await sentencesFor(1002840)).map((s) => s.ja)).toEqual(["おしゃべりが好き。"]); // no kanji form
+    // "ねこ" written in kana is not linked to 猫, which is normally written in kanji.
+    expect((await sentencesFor(1467640)).map((s) => s.ja)).not.toContain("ねこが好き。");
+  });
+
+  it("skips index lines whose sentence is missing", async () => {
+    const all = await db.select({ id: schema.sentences.id }).from(schema.sentences);
+    expect(all.map((r) => r.id).sort()).toEqual([100, 101, 102, 103, 104]);
   });
 });
