@@ -36,7 +36,9 @@ async function* lines(source: Source): AsyncGenerator<string> {
   }
   const extract = tar.extract();
   open(source).pipe(extract);
-  for await (const entry of extract) yield* splitLines(entry.setEncoding("utf8"));
+  for await (const entry of extract) {
+    yield* splitLines(entry.pipe(new PassThrough()).setEncoding("utf8"));
+  }
 }
 
 // node:readline's async iterator can throw ERR_USE_AFTER_CLOSE on piped streams.
