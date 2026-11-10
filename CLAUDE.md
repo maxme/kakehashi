@@ -40,6 +40,7 @@ pnpm lint           # biome check
 pnpm --filter @kakehashi/core test   # single package
 pnpm import:download # fetch JMdict into data/raw/
 pnpm import:jmdict   # load it into Postgres (~1 min, re-runnable)
+pnpm lookup <query> [--fr]   # search from the CLI (not `pnpm search`: that is a pnpm built-in)
 ```
 `DATABASE_URL` defaults to the Docker Postgres (`DEFAULT_DATABASE_URL` in `packages/db`); set it elsewhere.
 Integration tests (`packages/importer`) need that Postgres running; they use a scratch `kakehashi_test` database.

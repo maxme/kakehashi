@@ -27,6 +27,24 @@ pnpm import:jmdict
 
 The database URL defaults to the Docker instance (`postgres://kakehashi:kakehashi@localhost:5432/kakehashi`). Set `DATABASE_URL` to use another one.
 
+## Run the app
+
+The web and mobile apps are not built yet (phases 3 and 6 of the plan). For now, try the dictionary from the command line once the data is imported:
+
+```bash
+pnpm lookup neko
+pnpm lookup 食べなかった
+pnpm lookup chien --fr
+```
+
+```
+食べる、喰べる 【たべる】  (食べる: past + negative)
+  1. to eat
+  2. to live on (e.g. a salary); to live off; to subsist on
+```
+
+`--fr` shows French meanings and searches French words; the default is English.
+
 ## Testing
 
 ```bash
