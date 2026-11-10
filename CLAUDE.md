@@ -2,7 +2,7 @@
 
 Japanese ⇄ English / French dictionary: search by romaji, hiragana, katakana, kanji or EN/FR words; kanji decomposition; example sentences; user accounts with saved word lists and search history; read-only progress sync from WaniKani and Bunpro.
 
-Full design plan: `/Users/max/.claude/plans/peppy-brewing-key.md`.
+Full design plan: [docs/PLAN.md](docs/PLAN.md) (keep it updated as phases land).
 
 ## Stack
 
