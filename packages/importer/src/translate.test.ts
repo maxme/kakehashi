@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { type Candidate, estimateCost, MODEL, parseResponse, requestParams } from "./translate";
+import { type Candidate, chatRequest, parseResponse } from "./translate";
 
 const entries: Candidate[] = [
   {
@@ -21,21 +21,14 @@ const entries: Candidate[] = [
   },
 ];
 
-describe("requestParams", () => {
+describe("chatRequest", () => {
   it("sends the word, its reading and the English senses, with a JSON output schema", () => {
-    const params = requestParams(entries);
-    expect(params.model).toBe(MODEL);
-    expect(params.output_config?.format?.type).toBe("json_schema");
-    expect(JSON.parse(params.messages[0]?.content as string)).toEqual([
-      { id: 1, word: "土手 (どて)", senses: [{ pos: ["n"], glosses: ["bank", "embankment"] }] },
-      {
-        id: 2,
-        word: "どうぞ",
-        senses: [
-          { pos: ["adv"], glosses: ["please"] },
-          { pos: ["adv"], glosses: ["here you are"] },
-        ],
-      },
+    const body = chatRequest("some-model", entries);
+    expect(body).toMatchObject({ model: "some-model", stream: false, temperature: 0 });
+    expect(body.response_format.json_schema.schema.type).toBe("object");
+    expect(JSON.parse(body.messages[1]?.content ?? "")).toEqual([
+      { id: 1, word: "土手 (どて)", senses: [["bank", "embankment"]] },
+      { id: 2, word: "どうぞ", senses: [["please"], ["here you are"]] },
     ]);
   });
 });
@@ -44,7 +37,7 @@ describe("parseResponse", () => {
   it("keeps entries with one non-empty gloss list per English sense", () => {
     const text = JSON.stringify({
       entries: [
-        { id: 1, senses: [["berge", " talus "]] },
+        { id: 1, senses: [["berge", " talus ", "berge"]] },
         { id: 2, senses: [["s'il vous plaît"], ["voici", ""]] },
       ],
     });
@@ -68,13 +61,14 @@ describe("parseResponse", () => {
     expect(parseResponse(text, entries)).toEqual({ translations: [], rejected: [1, 2] });
   });
 
-  it("rejects everything when the response does not match the schema", () => {
-    expect(parseResponse('{"items": []}', entries).rejected).toEqual([1, 2]);
+  it("ignores reasoning blocks and code fences around the JSON", () => {
+    const json = JSON.stringify({ entries: [{ id: 1, senses: [["berge"]] }] });
+    const text = `<think>bank = berge</think>\n\`\`\`json\n${json}\n\`\`\``;
+    expect(parseResponse(text, entries).translations).toHaveLength(1);
   });
-});
 
-describe("estimateCost", () => {
-  it("halves the cost with the Batch API", () => {
-    expect(estimateCost(entries, true)).toBeCloseTo(estimateCost(entries, false) / 2);
+  it("rejects everything when the response is not valid JSON or does not match", () => {
+    expect(parseResponse('{"items": []}', entries).rejected).toEqual([1, 2]);
+    expect(parseResponse("not json", entries).rejected).toEqual([1, 2]);
   });
 });

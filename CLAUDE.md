@@ -46,7 +46,7 @@ pnpm --filter @kakehashi/core test   # single package
 pnpm import:download # fetch JMdict into data/raw/
 pnpm import:all      # load everything into Postgres (re-runnable); or import:jmdict, import:kanji
 pnpm lookup <query> [--fr]   # search from the CLI (not `pnpm search`: that is a pnpm built-in)
-pnpm translate [--scope common|all] [--limit N] [--now] [--dry-run]   # French machine translations (paid API calls: get approval)
+pnpm translate --model <name> [--base-url URL] [--scope common|all] [--limit N] [--dry-run]   # French machine translations with a local model (MTPLX/Ollama, OpenAI-compatible)
 ```
 `DATABASE_URL` defaults to the Docker Postgres (`DEFAULT_DATABASE_URL` in `packages/db`); set it elsewhere.
 Integration tests (`packages/importer`) need that Postgres running; they use a scratch `kakehashi_test` database.
