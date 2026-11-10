@@ -27,18 +27,25 @@ pnpm import:all
 
 The database URL defaults to the Docker instance (`postgres://kakehashi:kakehashi@localhost:5432/kakehashi`). Set `DATABASE_URL` to use another one.
 
-### French machine translations (optional)
+### French machine translations (optional, free)
 
-JMdict has French meanings for only part of the dictionary. The rest can be machine-translated from English with Claude (needs an Anthropic API key in `ANTHROPIC_API_KEY`). Translations are stored apart from the dictionary tables, so they survive re-imports and are only paid for once; the site labels them "machine translation".
+JMdict has French meanings for only part of the dictionary. The rest can be machine-translated from English by a local model, for free, through any OpenAI-compatible server: [MTPLX](https://github.com/youssofal/MTPLX) (fastest on Apple Silicon), Ollama, LM Studio or `mlx_lm.server`. Translations are stored apart from the dictionary tables, so they survive re-imports and are only computed once; the site labels them "machine translation".
 
 ```bash
-pnpm translate --dry-run                 # how many entries, estimated cost
-pnpm translate --limit 40 --now          # try a small sample right away
-pnpm translate                           # common words, through the Batch API (half price)
-pnpm translate --scope all               # every entry without French
+brew install youssofal/mtplx/mtplx
+mtplx start        # pick a model (e.g. Qwen3.5 9B on a 16 GB+ Mac) and start the server on port 8000
 ```
 
-A batch usually finishes within the hour; if the command is interrupted, resume it with `--batch <id>`.
+Then, in another terminal:
+
+```bash
+pnpm translate --dry-run                                  # how many entries
+pnpm translate --model <model> --limit 30                 # try a small sample
+pnpm translate --model <model>                            # all common words without French
+pnpm translate --model <model> --base-url http://localhost:11434/v1   # with Ollama instead
+```
+
+`--model` is the model name as the server lists it (`/v1/models`). Progress is saved after each request: stop with Ctrl-C and run the same command again to continue.
 
 ## Run the app
 
