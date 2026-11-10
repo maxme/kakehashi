@@ -1,4 +1,4 @@
-import { kanaToRomaji, katakanaToHiragana } from "@kakehashi/core";
+import { kanaToRomaji, katakanaToHiragana, looseKana } from "@kakehashi/core";
 import { type Db, schema } from "@kakehashi/db";
 import { sql } from "drizzle-orm";
 import { chunks } from "./chunks";
@@ -58,6 +58,7 @@ async function insertBatch(db: Db, batch: JmdictEntry[]): Promise<void> {
           text: r.text,
           hiragana,
           romaji: kanaToRomaji(hiragana),
+          loose: looseKana(hiragana),
           noKanji: r.noKanji,
           restrictTo: r.restrictTo,
           priority: r.priority,

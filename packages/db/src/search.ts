@@ -1,6 +1,8 @@
 import {
   deinflect,
+  hasKanji,
   katakanaToHiragana,
+  looseKana,
   matchesPartOfSpeech,
   type NormalizedQuery,
   normalizeQuery,
@@ -16,6 +18,8 @@ export type GlossLang = "en" | "fr";
 export type Match =
   | { kind: "exact" }
   | { kind: "deinflected"; form: string; reasons: Reason[] }
+  /** Spelled differently from the query (konichiwa → こんにちは); `reading` is the right one. */
+  | { kind: "fuzzy"; reading: string }
   /** `exact`: a gloss is the query itself, ignoring a trailing parenthetical note. */
   | { kind: "gloss"; exact: boolean }
   | { kind: "prefix" };
@@ -35,12 +39,14 @@ export interface SearchResult {
 /**
  * Lower is better. An exact gloss match comes first: a Latin query that is a word in the
  * user's language ("chien") is more likely meant as that word than as romaji (ちえん).
+ * Exact and fuzzy spellings share a tier, ordered by `fuzzyRank` (see below).
  */
 function priority(match: Match): number {
   switch (match.kind) {
     case "gloss":
       return match.exact ? 0 : 3;
     case "exact":
+    case "fuzzy":
       return 1;
     case "deinflected":
       return 2;
@@ -49,6 +55,15 @@ function priority(match: Match): number {
   }
 }
 
+/**
+ * Commonness adjusted for misspelling: a fuzzy match pays a penalty, larger when its
+ * length differs more from the query. A common word with a near spelling (gakko → 学校)
+ * then beats a rare exact one (がっこ), but not a common exact one.
+ */
+const FUZZY_PENALTY = 40;
+const fuzzyRank = (rank: number, distance: number | undefined) =>
+  distance === undefined ? rank : rank + FUZZY_PENALTY * (1 + distance);
+
 export async function searchEntries(
   db: Db,
   input: string,
@@ -56,6 +71,7 @@ export async function searchEntries(
 ): Promise<{ query: NormalizedQuery; results: SearchResult[] }> {
   const query = normalizeQuery(input);
   const matches = new Map<number, Match>();
+  const fuzzyDistance = new Map<number, number>();
   const keep = (id: number, match: Match) => {
     const current = matches.get(id);
     if (!current || priority(match) < priority(current)) matches.set(id, match);
@@ -63,6 +79,14 @@ export async function searchEntries(
 
   if (query.japanese.length > 0) {
     for (const [id, match] of await findJapanese(db, query.japanese)) keep(id, match);
+  }
+  const kanaForms = query.japanese.filter((f) => !hasKanji(f));
+  if (kanaForms.length > 0) {
+    for (const [id, { reading, distance }] of await findFuzzy(db, kanaForms)) {
+      if (matches.has(id)) continue;
+      keep(id, { kind: "fuzzy", reading });
+      fuzzyDistance.set(id, distance);
+    }
   }
   if (query.gloss) {
     for (const { id, exact } of await findByGloss(db, query.gloss, lang, limit)) {
@@ -93,7 +117,8 @@ export async function searchEntries(
       return (
         priority(ma) - priority(mb) ||
         (ma.kind === "gloss" ? (order.get(a) ?? 0) - (order.get(b) ?? 0) : 0) ||
-        (ranks.get(a) ?? 1000) - (ranks.get(b) ?? 1000)
+        fuzzyRank(ranks.get(a) ?? 1000, fuzzyDistance.get(a)) -
+          fuzzyRank(ranks.get(b) ?? 1000, fuzzyDistance.get(b))
       );
     })
     .slice(0, limit);
@@ -153,6 +178,38 @@ async function findJapanese(db: Db, forms: string[]): Promise<Map<number, Match>
     }
   }
   return result;
+}
+
+/**
+ * Entries whose reading matches the query's forgiving spelling key (see looseKana), with
+ * how many characters longer or shorter that reading is than the query.
+ */
+async function findFuzzy(
+  db: Db,
+  forms: string[],
+): Promise<Map<number, { reading: string; distance: number }>> {
+  const kana = forms.map((f) => katakanaToHiragana(f));
+  const keys = [...new Set(kana.map(looseKana))].filter(Boolean);
+  if (keys.length === 0) return new Map();
+  const rows = await db
+    .select({
+      entryId: entryReadings.entryId,
+      text: entryReadings.text,
+      hiragana: entryReadings.hiragana,
+      loose: entryReadings.loose,
+    })
+    .from(entryReadings)
+    .where(inArray(entryReadings.loose, keys))
+    .orderBy(asc(entryReadings.position));
+  const found = new Map<number, { reading: string; distance: number }>();
+  for (const r of rows) {
+    const lengths = kana.filter((k) => looseKana(k) === r.loose).map((k) => [...k].length);
+    const distance = Math.min(...lengths.map((n) => Math.abs([...r.hiragana].length - n)));
+    const current = found.get(r.entryId);
+    if (!current || distance < current.distance)
+      found.set(r.entryId, { reading: r.text, distance });
+  }
+  return found;
 }
 
 async function partsOfSpeech(db: Db, ids: number[]): Promise<Map<number, string[]>> {

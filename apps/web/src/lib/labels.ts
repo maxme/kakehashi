@@ -58,6 +58,7 @@ const TAGS: Record<string, string> = {
   hum: "Humble",
   pol: "Polite",
   fam: "Familiar",
+  chn: "Children's language",
   sl: "Slang",
   vulg: "Vulgar",
   arch: "Archaic",

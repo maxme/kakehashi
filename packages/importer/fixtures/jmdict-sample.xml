@@ -8,6 +8,8 @@
 <!ENTITY vs "noun or participle which takes the aux. verb suru">
 <!ENTITY vt "transitive verb">
 <!ENTITY uk "word usually written using kana alone">
+<!ENTITY int "interjection (kandoushi)">
+<!ENTITY adv "adverb (fukushi)">
 <!ENTITY ateji "ateji (phonetic) reading">
 ]>
 <!-- Small hand-written sample in JMdict format, for tests. -->
@@ -80,5 +82,34 @@
 <r_ele><reb>ちえん</reb></r_ele>
 <sense><pos>&n;</pos><pos>&vs;</pos><gloss>delay</gloss></sense>
 <sense><gloss xml:lang="fre">retard</gloss></sense>
+</entry>
+<entry>
+<ent_seq>1289400</ent_seq>
+<k_ele><keb>今日は</keb></k_ele>
+<r_ele><reb>こんにちは</reb><re_pri>ichi1</re_pri></r_ele>
+<sense><pos>&int;</pos><misc>&uk;</misc><gloss>hello</gloss><gloss>good day</gloss></sense>
+<sense><gloss xml:lang="fre">bonjour</gloss></sense>
+</entry>
+<entry>
+<ent_seq>1008420</ent_seq>
+<r_ele><reb>どうぞ</reb><re_pri>ichi1</re_pri></r_ele>
+<sense><pos>&adv;</pos><misc>&uk;</misc><gloss>please</gloss><gloss>here you are</gloss></sense>
+</entry>
+<entry>
+<ent_seq>1206730</ent_seq>
+<k_ele><keb>学校</keb><ke_pri>ichi1</ke_pri><ke_pri>news1</ke_pri><ke_pri>nf01</ke_pri></k_ele>
+<r_ele><reb>がっこう</reb></r_ele>
+<sense><pos>&n;</pos><gloss>school</gloss></sense>
+</entry>
+<entry>
+<ent_seq>2840440</ent_seq>
+<r_ele><reb>がっこ</reb></r_ele>
+<sense><pos>&n;</pos><gloss>pickles (Tōhoku dialect)</gloss></sense>
+</entry>
+<entry>
+<ent_seq>1452680</ent_seq>
+<k_ele><keb>銅像</keb><ke_pri>news1</ke_pri><ke_pri>nf21</ke_pri></k_ele>
+<r_ele><reb>どうぞう</reb></r_ele>
+<sense><pos>&n;</pos><gloss>bronze statue</gloss></sense>
 </entry>
 </JMdict>

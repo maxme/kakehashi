@@ -83,8 +83,11 @@ interface ProgressProvider { id: string; validateToken(t): Promise<UserInfo>; fe
 Avancement (2026-11-10) : phases 1 à 3 terminées. Données : JMdict (219 044 entrées), KANJIDIC2
 (13 108 kanji), KanjiVG (6 417 avec ordre des traits), Tatoeba (148 396 phrases, 20 % traduites en
 français). API tRPC et site web (recherche, fiche mot, fiche kanji, EN/FR, clair/sombre).
+Recherche tolérante aux fautes (voyelles longues, っ, ん avant な-row, は/わ…) et liste de résultats
+à côté du mot sélectionné (premier résultat par défaut) sur grand écran.
 Limites connues :
-- classement par fréquence limité aux tags de priorité JMdict (« to eat » → 喫する avant 食べる) ;
+- classement par fréquence limité aux tags de priorité JMdict (« to eat » → 喫する avant 食べる ;
+  « dozo » → 土蔵 avant どうぞ, « kohi » → 公費 avant コーヒー) : ajouter une liste de fréquence d'usage ;
 - un résultat trouvé par une lecture secondaire affiche la lecture principale (kyou → 境 さかい) ;
 - pas encore de furigana sur les phrases d'exemple ; interface en anglais seulement ;
 - une fiche inexistante renvoie le statut 200 (notFound() dans un Suspense en streaming).

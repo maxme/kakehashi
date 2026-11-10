@@ -62,6 +62,8 @@ export const entryReadings = pgTable(
     /** Reading normalised to hiragana, used for matching. */
     hiragana: text("hiragana").notNull(),
     romaji: text("romaji").notNull(),
+    /** Forgiving spelling key (looseKana), for typos such as "konichiwa" or "dozo". */
+    loose: text("loose").notNull().default(""),
     noKanji: boolean("no_kanji").notNull().default(false),
     /** Restricts this reading to some kanji forms; empty = all. */
     restrictTo: text("restrict_to").array().notNull().default(sql`'{}'`),
@@ -70,6 +72,7 @@ export const entryReadings = pgTable(
   (t) => [
     index("entry_readings_hiragana_idx").on(t.hiragana),
     index("entry_readings_romaji_idx").on(t.romaji),
+    index("entry_readings_loose_idx").on(t.loose),
     index("entry_readings_hiragana_trgm_idx").using("gin", sql`${t.hiragana} gin_trgm_ops`),
     index("entry_readings_entry_idx").on(t.entryId),
   ],

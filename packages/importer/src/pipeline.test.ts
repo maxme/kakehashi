@@ -96,6 +96,29 @@ describe("searchEntries", () => {
     expect((await top("chien", "en"))[0]?.kanji[0]).toBe("遅延");
   });
 
+  it.each([
+    ["konichiwa", "こんにちは"],
+    ["konnichiwa", "こんにちは"],
+    ["こにちわ", "こんにちは"],
+    ["dozo", "どうぞ"],
+    ["douzo", "どうぞ"],
+  ])("tolerates spelling mistakes: %s → %s", async (query, reading) => {
+    const [first] = await top(query);
+    expect(first?.readings[0]).toBe(reading);
+  });
+
+  it("ranks a common near-spelling above a rare exact match or a farther spelling", async () => {
+    // がっこ (rare, exact) vs 学校 がっこう (very common, one character longer).
+    expect((await top("gakko")).map((r) => r.readings[0])).toEqual(["がっこう", "がっこ"]);
+    // どうぞ (1 character off) before 銅像 どうぞう (2 off), although 銅像 ranks higher.
+    expect((await top("dozo")).map((r) => r.readings[0])).toEqual(["どうぞ", "どうぞう"]);
+  });
+
+  it("says which spelling a fuzzy match has", async () => {
+    expect((await top("dozo"))[0]?.match).toEqual({ kind: "fuzzy", reading: "どうぞ" });
+    expect((await top("douzo"))[0]?.match).toEqual({ kind: "exact" });
+  });
+
   it("finds compounds by prefix after the exact match", async () => {
     expect((await top("neko")).map((r) => r.kanji[0])).toEqual(["猫", "猫舌"]);
   });
