@@ -16,7 +16,8 @@ export type GlossLang = "en" | "fr";
 export type Match =
   | { kind: "exact" }
   | { kind: "deinflected"; form: string; reasons: Reason[] }
-  | { kind: "gloss" }
+  /** `exact`: a gloss is the query itself, ignoring a trailing parenthetical note. */
+  | { kind: "gloss"; exact: boolean }
   | { kind: "prefix" };
 
 export interface SearchResult {
@@ -29,7 +30,22 @@ export interface SearchResult {
   match: Match;
 }
 
-const KIND_ORDER: Record<Match["kind"], number> = { exact: 0, deinflected: 1, gloss: 2, prefix: 3 };
+/**
+ * Lower is better. An exact gloss match comes first: a Latin query that is a word in the
+ * user's language ("chien") is more likely meant as that word than as romaji (ちえん).
+ */
+function priority(match: Match): number {
+  switch (match.kind) {
+    case "gloss":
+      return match.exact ? 0 : 3;
+    case "exact":
+      return 1;
+    case "deinflected":
+      return 2;
+    case "prefix":
+      return 4;
+  }
+}
 
 export async function searchEntries(
   db: Db,
@@ -40,14 +56,16 @@ export async function searchEntries(
   const matches = new Map<number, Match>();
   const keep = (id: number, match: Match) => {
     const current = matches.get(id);
-    if (!current || KIND_ORDER[match.kind] < KIND_ORDER[current.kind]) matches.set(id, match);
+    if (!current || priority(match) < priority(current)) matches.set(id, match);
   };
 
   if (query.japanese.length > 0) {
     for (const [id, match] of await findJapanese(db, query.japanese)) keep(id, match);
   }
   if (query.gloss) {
-    for (const id of await findByGloss(db, query.gloss, lang, limit)) keep(id, { kind: "gloss" });
+    for (const { id, exact } of await findByGloss(db, query.gloss, lang, limit)) {
+      keep(id, { kind: "gloss", exact });
+    }
   }
   if (query.japanese.length > 0 && matches.size < limit) {
     for (const id of await findByPrefix(db, query.japanese, limit)) keep(id, { kind: "prefix" });
@@ -63,15 +81,15 @@ export async function searchEntries(
         .where(inArray(entries.id, ids))
     ).map((r) => [r.id, r.rank]),
   );
-  // Map preserves insertion order, which already reflects relevance within a match kind
-  // for gloss results; break remaining ties by commonness.
+  // Gloss results were inserted in relevance order; keep it, and otherwise break ties by
+  // commonness.
   const order = new Map(ids.map((id, i) => [id, i]));
   const sorted = ids
     .sort((a, b) => {
       const ma = matches.get(a) as Match;
       const mb = matches.get(b) as Match;
       return (
-        KIND_ORDER[ma.kind] - KIND_ORDER[mb.kind] ||
+        priority(ma) - priority(mb) ||
         (ma.kind === "gloss" ? (order.get(a) ?? 0) - (order.get(b) ?? 0) : 0) ||
         (ranks.get(a) ?? 1000) - (ranks.get(b) ?? 1000)
       );
@@ -123,7 +141,7 @@ async function findJapanese(db: Db, forms: string[]): Promise<Map<number, Match>
       const current = result.get(hit.entryId);
       if (
         !current ||
-        KIND_ORDER[match.kind] < KIND_ORDER[current.kind] ||
+        priority(match) < priority(current) ||
         (match.kind === "deinflected" &&
           current.kind === "deinflected" &&
           match.reasons.length < current.reasons.length)
@@ -168,30 +186,43 @@ async function findByPrefix(db: Db, forms: string[], limit: number): Promise<num
 }
 
 /**
- * Full-text search on glosses of one language. Ranks a gloss that is exactly the query
- * ("chat") above one that is the query plus a parenthetical note ("cat (esp. …)"), above
- * any other gloss containing the words.
+ * Full-text search on glosses of one language. Ordering, best first:
+ * 1. the gloss is the query, ignoring a trailing note ("cat (esp. the domestic cat)"),
+ *    in the entry's first sense for this language; then the same in a later sense;
+ * 2. any other gloss containing the words, first sense then later senses;
+ * ties broken by commonness, so 猫 beats a rare entry glossed just "cat".
  */
 async function findByGloss(
   db: Db,
   text: string,
   lang: GlossLang,
   limit: number,
-): Promise<number[]> {
+): Promise<{ id: number; exact: boolean }[]> {
   // Must match the partial index expressions in schema.ts.
   const config = lang === "fr" ? sql.raw("'french'") : sql.raw("'english'");
-  const rows = await db.execute<{ entry_id: number }>(sql`
-    SELECT g.entry_id
-    FROM ${glosses} g JOIN ${entries} e ON e.id = g.entry_id
-    WHERE g.lang = ${lang}
-      AND to_tsvector(${config}, g.text) @@ plainto_tsquery(${config}, ${text})
-    GROUP BY g.entry_id, e.rank
-    ORDER BY min(CASE
-        WHEN lower(g.text) = ${text} THEN 0
-        WHEN lower(regexp_replace(g.text, '\\s*\\(.*\\)$', '')) = ${text} THEN 1
-        ELSE 2 END), e.rank, g.entry_id
+  const rows = await db.execute<{ entry_id: number; exact: boolean }>(sql`
+    WITH hits AS (
+      SELECT g.entry_id, s.position AS sense_position,
+        CASE WHEN lower(regexp_replace(g.text, '\\s*\\(.*\\)$', '')) = ${text} THEN 0 ELSE 1 END
+          AS inexact
+      FROM ${glosses} g JOIN ${senses} s ON s.id = g.sense_id
+      WHERE g.lang = ${lang}
+        AND to_tsvector(${config}, g.text) @@ plainto_tsquery(${config}, ${text})
+    ),
+    first_sense AS (
+      SELECT s.entry_id, min(s.position) AS position
+      FROM ${senses} s JOIN ${glosses} g ON g.sense_id = s.id
+      WHERE g.lang = ${lang} AND s.entry_id IN (SELECT entry_id FROM hits)
+      GROUP BY s.entry_id
+    )
+    SELECT h.entry_id, min(h.inexact) = 0 AS exact
+    FROM hits h
+      JOIN first_sense f ON f.entry_id = h.entry_id
+      JOIN ${entries} e ON e.id = h.entry_id
+    GROUP BY h.entry_id, e.rank
+    ORDER BY min(h.inexact * 2 + (h.sense_position > f.position)::int), e.rank, h.entry_id
     LIMIT ${limit}`);
-  return rows.map((r) => r.entry_id);
+  return rows.map((r) => ({ id: r.entry_id, exact: r.exact }));
 }
 
 async function loadEntries(

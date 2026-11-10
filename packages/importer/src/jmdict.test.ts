@@ -19,7 +19,7 @@ async function parse(chunkSize: number): Promise<JmdictEntry[]> {
 describe("parseJmdict", () => {
   it("parses entries with entity tag names, EN/FR glosses and inherited POS", async () => {
     const entries = await parse(1 << 16);
-    expect(entries).toHaveLength(6);
+    expect(entries).toHaveLength(10);
     const neko = entries[0];
     expect(neko).toMatchObject({
       id: 1467640,
