@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE JMdict [
+<!ELEMENT JMdict (entry*)>
+<!ENTITY n "noun (common) (futsuumeishi)">
+<!ENTITY v1 "Ichidan verb">
+<!ENTITY v5k "Godan verb with 'ku' ending">
+<!ENTITY vs "noun or participle which takes the aux. verb suru">
+<!ENTITY vt "transitive verb">
+<!ENTITY uk "word usually written using kana alone">
+<!ENTITY ateji "ateji (phonetic) reading">
+]>
+<!-- Small hand-written sample in JMdict format, for tests. -->
+<JMdict>
+<entry>
+<ent_seq>1467640</ent_seq>
+<k_ele><keb>猫</keb><ke_pri>ichi1</ke_pri><ke_pri>news1</ke_pri><ke_pri>nf10</ke_pri></k_ele>
+<r_ele><reb>ねこ</reb><re_pri>ichi1</re_pri><re_pri>news1</re_pri><re_pri>nf10</re_pri></r_ele>
+<sense><pos>&n;</pos><gloss>cat (esp. the domestic cat)</gloss></sense>
+<sense><gloss xml:lang="fre">chat</gloss><gloss xml:lang="fre">chatte</gloss></sense>
+<sense><gloss xml:lang="ger">Katze</gloss></sense>
+</entry>
+<entry>
+<ent_seq>1358280</ent_seq>
+<k_ele><keb>食べる</keb><ke_pri>ichi1</ke_pri><ke_pri>news2</ke_pri><ke_pri>nf25</ke_pri></k_ele>
+<k_ele><keb>喰べる</keb><ke_inf>&ateji;</ke_inf></k_ele>
+<r_ele><reb>たべる</reb><re_pri>ichi1</re_pri></r_ele>
+<sense><pos>&v1;</pos><pos>&vt;</pos><gloss>to eat</gloss></sense>
+<sense><gloss>to live on (e.g. a salary)</gloss></sense>
+<sense><gloss xml:lang="fre">manger</gloss></sense>
+</entry>
+<entry>
+<ent_seq>1310540</ent_seq>
+<k_ele><keb>書く</keb><ke_pri>ichi1</ke_pri><ke_pri>news1</ke_pri><ke_pri>nf04</ke_pri></k_ele>
+<r_ele><reb>かく</reb></r_ele>
+<sense><pos>&v5k;</pos><pos>&vt;</pos><gloss>to write</gloss><gloss>to compose</gloss></sense>
+<sense><gloss xml:lang="fre">écrire</gloss></sense>
+</entry>
+<entry>
+<ent_seq>1374550</ent_seq>
+<k_ele><keb>勉強</keb><ke_pri>ichi1</ke_pri><ke_pri>news1</ke_pri><ke_pri>nf05</ke_pri></k_ele>
+<r_ele><reb>べんきょう</reb></r_ele>
+<sense><pos>&n;</pos><pos>&vs;</pos><gloss>study</gloss></sense>
+<sense><gloss xml:lang="fre">étude</gloss></sense>
+</entry>
+<entry>
+<ent_seq>1002840</ent_seq>
+<r_ele><reb>おしゃべり</reb><re_nokanji/></r_ele>
+<sense><pos>&n;</pos><misc>&uk;</misc><gloss>chattering</gloss><gloss>chat</gloss></sense>
+<sense><gloss xml:lang="fre">bavardage</gloss></sense>
+</entry>
+<entry>
+<ent_seq>1583120</ent_seq>
+<k_ele><keb>猫舌</keb></k_ele>
+<r_ele><reb>ねこじた</reb></r_ele>
+<sense><pos>&n;</pos><gloss>being sensitive to hot food</gloss><gloss>cat tongue</gloss></sense>
+</entry>
+</JMdict>

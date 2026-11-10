@@ -3,6 +3,17 @@ on: [push, pull_request]
 jobs:
   check:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: kakehashi
+          POSTGRES_PASSWORD: kakehashi
+          POSTGRES_DB: kakehashi
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U kakehashi" --health-interval 5s --health-retries 10
+    env:
+      DATABASE_URL: postgres://kakehashi:kakehashi@localhost:5432/kakehashi
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4

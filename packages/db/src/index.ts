@@ -10,3 +10,4 @@ export function createDb(url = process.env.DATABASE_URL) {
 
 export type Db = ReturnType<typeof createDb>;
 export * as schema from "./schema";
+export * from "./search";
