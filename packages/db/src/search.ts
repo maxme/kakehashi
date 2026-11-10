@@ -29,7 +29,8 @@ export interface SearchResult {
   kanji: string[];
   readings: string[];
   /** Senses in the requested language, or English when the entry has none. */
-  senses: { partsOfSpeech: string[]; glosses: string[] }[];
+  /** `machine`: machine-translated from English (see entryTranslations). */
+  senses: { partsOfSpeech: string[]; glosses: string[]; machine: boolean }[];
   glossLang: GlossLang;
   /** Commonness from JMdict priority tags; lower is more common (see rankFromPriorities). */
   rank: number;
@@ -307,6 +308,7 @@ async function loadEntries(
         senseId: glosses.senseId,
         lang: glosses.lang,
         text: glosses.text,
+        machine: glosses.machine,
         pos: senses.partsOfSpeech,
       })
       .from(glosses)
@@ -319,10 +321,14 @@ async function loadEntries(
   for (const id of ids) {
     const own = glossRows.filter((g) => g.entryId === id);
     const glossLang: GlossLang = own.some((g) => g.lang === lang) ? lang : "en";
-    const bySense = new Map<number, { partsOfSpeech: string[]; glosses: string[] }>();
+    const bySense = new Map<number, SearchResult["senses"][number]>();
     for (const g of own) {
       if (g.lang !== glossLang) continue;
-      const sense = bySense.get(g.senseId) ?? { partsOfSpeech: g.pos, glosses: [] };
+      const sense = bySense.get(g.senseId) ?? {
+        partsOfSpeech: g.pos,
+        glosses: [] as string[],
+        machine: g.machine,
+      };
       sense.glosses.push(g.text);
       bySense.set(g.senseId, sense);
     }

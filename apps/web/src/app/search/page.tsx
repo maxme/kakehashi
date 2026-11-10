@@ -186,6 +186,9 @@ function ResultCard({
           )}
           {isCommon(r.rank) && <Badge>common</Badge>}
           {r.glossLang !== lang && <Badge title="No French translation yet">EN</Badge>}
+          {r.glossLang === lang && r.senses.some((s) => s.machine) && (
+            <Badge title="Machine translation from English">auto</Badge>
+          )}
         </span>
       </div>
       <ol className="mt-1.5 space-y-0.5 text-[15px] leading-relaxed">
