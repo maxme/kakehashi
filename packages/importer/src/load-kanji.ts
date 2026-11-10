@@ -1,8 +1,9 @@
+import { flattenComponents } from "@kakehashi/core";
 import { type Db, schema } from "@kakehashi/db";
 import { getTableColumns, sql } from "drizzle-orm";
 import { chunks } from "./chunks";
 import type { KanjidicCharacter } from "./kanjidic";
-import { flattenComponents, type KanjiVgCharacter, strokesToSvg } from "./kanjivg";
+import { type KanjiVgCharacter, strokesToSvg } from "./kanjivg";
 
 const BATCH_SIZE = 1000;
 

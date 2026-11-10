@@ -1,0 +1,196 @@
+import { type ComponentNode, flattenComponents } from "@kakehashi/core";
+import { asc, desc, eq, inArray, sql } from "drizzle-orm";
+import type { Db } from "./index";
+import {
+  entries,
+  entryKanji,
+  entryReadings,
+  entrySentences,
+  glosses,
+  kanji,
+  senses,
+  sentences,
+} from "./schema";
+import type { GlossLang } from "./search";
+
+export interface Sense {
+  partsOfSpeech: string[];
+  fields: string[];
+  misc: string[];
+  info: string | null;
+  glosses: string[];
+}
+
+export interface EntryDetails {
+  id: number;
+  rank: number;
+  kanji: { text: string; info: string[] }[];
+  readings: { text: string; romaji: string; noKanji: boolean; restrictTo: string[] }[];
+  /** Senses per language; an entry may have no French senses. */
+  senses: Record<GlossLang, Sense[]>;
+  /** Kanji used in the written forms, in order of first appearance. */
+  kanjiInfo: { literal: string; meanings: string[]; onReadings: string[]; kunReadings: string[] }[];
+  sentences: { id: number; ja: string; en: string | null; fr: string | null }[];
+}
+
+const SENTENCE_LIMIT = 10;
+
+export async function getEntry(
+  db: Db,
+  id: number,
+  lang: GlossLang = "en",
+): Promise<EntryDetails | null> {
+  const [entry] = await db.select().from(entries).where(eq(entries.id, id));
+  if (!entry) return null;
+
+  const [kanjiRows, readingRows, glossRows, sentenceRows] = await Promise.all([
+    db
+      .select()
+      .from(entryKanji)
+      .where(eq(entryKanji.entryId, id))
+      .orderBy(asc(entryKanji.position)),
+    db
+      .select()
+      .from(entryReadings)
+      .where(eq(entryReadings.entryId, id))
+      .orderBy(asc(entryReadings.position)),
+    db
+      .select({
+        senseId: senses.id,
+        partsOfSpeech: senses.partsOfSpeech,
+        fields: senses.fields,
+        misc: senses.misc,
+        info: senses.info,
+        lang: glosses.lang,
+        text: glosses.text,
+      })
+      .from(glosses)
+      .innerJoin(senses, eq(senses.id, glosses.senseId))
+      .where(eq(glosses.entryId, id))
+      .orderBy(asc(senses.position), asc(glosses.position)),
+    // Prefer sentences checked as good examples, then shorter ones, then ones translated
+    // into the requested language.
+    db
+      .select({ id: sentences.id, ja: sentences.ja, en: sentences.en, fr: sentences.fr })
+      .from(entrySentences)
+      .innerJoin(sentences, eq(sentences.id, entrySentences.sentenceId))
+      .where(eq(entrySentences.entryId, id))
+      .orderBy(
+        desc(entrySentences.verified),
+        sql`(${lang === "fr" ? sentences.fr : sentences.en}) IS NULL`,
+        sql`length(${sentences.ja})`,
+        asc(sentences.id),
+      )
+      .limit(SENTENCE_LIMIT),
+  ]);
+
+  const bySense = new Map<number, { lang: GlossLang; sense: Sense }>();
+  for (const g of glossRows) {
+    const current = bySense.get(g.senseId) ?? {
+      lang: g.lang,
+      sense: {
+        partsOfSpeech: g.partsOfSpeech,
+        fields: g.fields,
+        misc: g.misc,
+        info: g.info,
+        glosses: [],
+      },
+    };
+    current.sense.glosses.push(g.text);
+    bySense.set(g.senseId, current);
+  }
+  const sensesByLang: Record<GlossLang, Sense[]> = { en: [], fr: [] };
+  for (const { lang: l, sense } of bySense.values()) sensesByLang[l].push(sense);
+
+  const literals = [...new Set(kanjiRows.flatMap((k) => [...k.text]))];
+  const kanjiRowsInfo =
+    literals.length === 0
+      ? []
+      : await db
+          .select({
+            literal: kanji.literal,
+            meaningsEn: kanji.meaningsEn,
+            meaningsFr: kanji.meaningsFr,
+            onReadings: kanji.onReadings,
+            kunReadings: kanji.kunReadings,
+          })
+          .from(kanji)
+          .where(inArray(kanji.literal, literals));
+  const kanjiInfo = literals.flatMap((literal) => {
+    const k = kanjiRowsInfo.find((r) => r.literal === literal);
+    if (!k) return [];
+    const meanings = lang === "fr" && k.meaningsFr.length > 0 ? k.meaningsFr : k.meaningsEn;
+    return [{ literal, meanings, onReadings: k.onReadings, kunReadings: k.kunReadings }];
+  });
+
+  return {
+    id,
+    rank: entry.rank,
+    kanji: kanjiRows.map((k) => ({ text: k.text, info: k.info })),
+    readings: readingRows.map((r) => ({
+      text: r.text,
+      romaji: r.romaji,
+      noKanji: r.noKanji,
+      restrictTo: r.restrictTo,
+    })),
+    senses: sensesByLang,
+    kanjiInfo,
+    sentences: sentenceRows,
+  };
+}
+
+export interface KanjiDetails {
+  literal: string;
+  strokeCount: number;
+  grade: number | null;
+  jlpt: number | null;
+  frequency: number | null;
+  onReadings: string[];
+  kunReadings: string[];
+  nanori: string[];
+  meanings: Record<GlossLang, string[]>;
+  strokeSvg: string | null;
+  componentTree: ComponentNode | null;
+  /** Components that have their own kanji page. */
+  linkedComponents: string[];
+  /** Common words written with this kanji. */
+  words: { id: number; text: string; reading: string }[];
+}
+
+const WORD_LIMIT = 12;
+
+export async function getKanji(db: Db, literal: string): Promise<KanjiDetails | null> {
+  const [k] = await db.select().from(kanji).where(eq(kanji.literal, literal));
+  if (!k) return null;
+
+  const components = k.componentTree ? flattenComponents(k.componentTree) : [];
+  const [linked, words] = await Promise.all([
+    components.length === 0
+      ? []
+      : db.select({ literal: kanji.literal }).from(kanji).where(inArray(kanji.literal, components)),
+    db.execute<{ id: number; text: string; reading: string }>(sql`
+      SELECT DISTINCT ON (e.rank, e.id) e.id, k.text, r.text AS reading
+      FROM ${entryKanji} k
+        JOIN ${entries} e ON e.id = k.entry_id
+        JOIN ${entryReadings} r ON r.entry_id = e.id AND r.position = 0
+      WHERE k.text LIKE ${`%${literal}%`} AND k.position = 0
+      ORDER BY e.rank, e.id
+      LIMIT ${WORD_LIMIT}`),
+  ]);
+
+  return {
+    literal: k.literal,
+    strokeCount: k.strokeCount,
+    grade: k.grade,
+    jlpt: k.jlpt,
+    frequency: k.frequency,
+    onReadings: k.onReadings,
+    kunReadings: k.kunReadings,
+    nanori: k.nanori,
+    meanings: { en: k.meaningsEn, fr: k.meaningsFr },
+    strokeSvg: k.strokeSvg,
+    componentTree: k.componentTree,
+    linkedComponents: linked.map((r) => r.literal),
+    words: words.map((w) => ({ id: w.id, text: w.text, reading: w.reading })),
+  };
+}

@@ -18,6 +18,22 @@ importers:
         specifier: ^5.9.0
         version: 5.9.3
 
+  packages/api:
+    dependencies:
+      '@kakehashi/db':
+        specifier: workspace:*
+        version: link:../db
+      '@trpc/server':
+        specifier: ^11.4.0
+        version: 11.27.0(typescript@5.9.3)
+      zod:
+        specifier: ^4.0.0
+        version: 4.6.7
+    devDependencies:
+      '@types/node':
+        specifier: ^22.0.0
+        version: 22.20.5
+
   packages/core:
     dependencies:
       wanakana:
@@ -748,6 +764,27 @@ packages:
     cpu: [x64]
     os: [win32]
 
+  '@trpc/server@11.27.0':
+    resolution: {integrity: sha512-11+mYLTbE9wq6vS+jihjzkc1G2tOs0o/SB40/U18k0D1Er7EgV1eQGIRsIJzD1lrAe0pqjzMy0S1x0TPuCQjaA==}
+    peerDependencies:
+      '@types/aws-lambda': '*'
+      '@types/express': '*'
+      '@types/ws': '*'
+      fastify: '*'
+      next: '*'
+      typescript: '>=5.7.2'
+    peerDependenciesMeta:
+      '@types/aws-lambda':
+        optional: true
+      '@types/express':
+        optional: true
+      '@types/ws':
+        optional: true
+      fastify:
+        optional: true
+      next:
+        optional: true
+
   '@turbo/darwin-64@2.11.10':
     resolution: {integrity: sha512-By4idRap5+nLnMuRzLB4qkOPRlvNdyY1ne4VJYDyUoUB11H94k7uif9mbe3JT8JSNXs1D68uMcBj6hJ/jMQRvA==}
     cpu: [x64]
@@ -1281,6 +1318,9 @@ packages:
   xmlchars@2.2.0:
     resolution: {integrity: sha512-JZnDKK8B0RCDw84FNdDAIpZK+JuJw+s7Lz8nksI7SIuU3UXJJslUthsi+uWBUYOwPFwW7W7PRLRfUKpxjtjFCw==}
 
+  zod@4.6.7:
+    resolution: {integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==}
+
 snapshots:
 
   '@biomejs/biome@2.6.6':
@@ -1639,6 +1679,10 @@ snapshots:
 
   '@rollup/rollup-win32-x64-msvc@4.68.2':
     optional: true
+
+  '@trpc/server@11.27.0(typescript@5.9.3)':
+    dependencies:
+      typescript: 5.9.3
 
   '@turbo/darwin-64@2.11.10':
     optional: true
@@ -2158,3 +2202,5 @@ snapshots:
       stackback: 0.0.2
 
   xmlchars@2.2.0: {}
+
+  zod@4.6.7: {}
