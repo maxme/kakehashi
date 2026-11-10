@@ -1,7 +1,8 @@
 import { readFile } from "node:fs/promises";
+import { flattenComponents } from "@kakehashi/core";
 import { describe, expect, it } from "vitest";
 import { parseKanjidic } from "./kanjidic";
-import { flattenComponents, parseKanjiVg, strokesToSvg } from "./kanjivg";
+import { parseKanjiVg, strokesToSvg } from "./kanjivg";
 
 async function* file(name: string) {
   yield await readFile(new URL(`../fixtures/${name}`, import.meta.url), "utf8");

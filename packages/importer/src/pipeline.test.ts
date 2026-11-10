@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
-import { createDb, type Db, schema, searchEntries } from "@kakehashi/db";
+import { createDb, type Db, getEntry, getKanji, schema, searchEntries } from "@kakehashi/db";
 import { asc, eq } from "drizzle-orm";
 import { migrate } from "drizzle-orm/postgres-js/migrator";
 import postgres from "postgres";
@@ -204,5 +204,40 @@ describe("loadSentences", () => {
   it("skips index lines whose sentence is missing", async () => {
     const all = await db.select({ id: schema.sentences.id }).from(schema.sentences);
     expect(all.map((r) => r.id).sort()).toEqual([100, 101, 102, 103, 104]);
+  });
+});
+
+describe("getEntry", () => {
+  it("returns forms, readings, senses per language, kanji and example sentences", async () => {
+    const neko = await getEntry(db, 1467640, "fr");
+    expect(neko).toMatchObject({
+      kanji: [{ text: "猫", info: [] }],
+      readings: [{ text: "ねこ", romaji: "neko" }],
+      senses: {
+        en: [{ partsOfSpeech: ["n"], glosses: ["cat (esp. the domestic cat)"] }],
+        fr: [{ glosses: ["chat", "chatte"] }],
+      },
+      kanjiInfo: [{ literal: "猫", meanings: ["chat"], kunReadings: ["ねこ"] }],
+    });
+    // Verified example first.
+    expect(neko?.sentences.map((s) => s.id)).toEqual([100, 101]);
+  });
+
+  it("returns null for an unknown id", async () => {
+    expect(await getEntry(db, 1)).toBeNull();
+  });
+});
+
+describe("getKanji", () => {
+  it("returns details, linked components and words using the kanji", async () => {
+    const neko = await getKanji(db, "猫");
+    expect(neko).toMatchObject({
+      strokeCount: 11,
+      meanings: { en: ["cat"], fr: ["chat"] },
+      componentTree: { element: "猫" },
+      linkedComponents: ["田"],
+    });
+    // Most common first: 猫 (nf10) before 猫舌 (unranked).
+    expect(neko?.words.map((w) => w.text)).toEqual(["猫", "猫舌"]);
   });
 });

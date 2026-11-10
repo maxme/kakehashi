@@ -1,3 +1,4 @@
+import type { ComponentNode } from "@kakehashi/core";
 import { sql } from "drizzle-orm";
 import {
   boolean,
@@ -134,7 +135,7 @@ export const kanji = pgTable("kanji", {
   /** KanjiVG stroke-order SVG. */
   strokeSvg: text("stroke_svg"),
   /** KanjiVG component tree: { element, children[] }. */
-  componentTree: jsonb("component_tree"),
+  componentTree: jsonb("component_tree").$type<ComponentNode>(),
 });
 
 /** Flat KRADFILE decomposition, used for search-by-component. */
