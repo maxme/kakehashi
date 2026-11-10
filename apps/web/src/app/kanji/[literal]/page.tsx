@@ -45,7 +45,7 @@ async function Kanji({ params }: Pick<PageProps<"/kanji/[literal]">, "params">) 
     : [];
 
   return (
-    <article className="space-y-12">
+    <article className="mx-auto max-w-4xl space-y-12">
       <header className="grid items-start gap-8 sm:grid-cols-[minmax(0,15rem)_1fr]">
         {strokes.length > 0 ? (
           <StrokeOrder strokes={strokes} label={literal} />
