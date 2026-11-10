@@ -62,6 +62,7 @@ const COMMANDS: Record<string, (db: Db) => Promise<number>> = {
       eng: lines("tatoebaEng"),
       fra: lines("tatoebaFra"),
       jpnFraLinks: lines("tatoebaJpnFraLinks"),
+      engFraLinks: lines("tatoebaEngFraLinks"),
     }),
 };
 

@@ -12,11 +12,15 @@ export interface TatoebaFiles {
   fra: AsyncIterable<string>;
   /** Lines of jpn-fra_links.tsv. */
   jpnFraLinks: AsyncIterable<string>;
+  /** Lines of eng-fra_links.tsv, for French reached through the English translation. */
+  engFraLinks: AsyncIterable<string>;
 }
 
 /**
  * Loads Tatoeba sentences that appear in the B index, with English and French
  * translations, and links them to dictionary entries. Requires JMdict to be loaded.
+ * French comes from a direct translation of the Japanese sentence when there is one,
+ * otherwise from a French translation of its English translation.
  */
 export async function loadSentences(db: Db, files: TatoebaFiles): Promise<number> {
   const indexed = new Map<number, IndexedSentence>();
@@ -27,16 +31,18 @@ export async function loadSentences(db: Db, files: TatoebaFiles): Promise<number
   const jpnIds = new Set(indexed.keys());
   const japanese = await readSentences(files.jpn, jpnIds);
   const fraLinks = await readLinks(files.jpnFraLinks, jpnIds);
-  const english = await readSentences(
-    files.eng,
-    new Set([...indexed.values()].map((s) => s.engId)),
+  const engIds = new Set([...indexed.values()].map((s) => s.engId));
+  const english = await readSentences(files.eng, engIds);
+  const engFraLinks = await readLinks(files.engFraLinks, engIds);
+  const french = await readSentences(
+    files.fra,
+    new Set([...fraLinks.values(), ...engFraLinks.values()]),
   );
-  const french = await readSentences(files.fra, new Set(fraLinks.values()));
 
   const sentenceRows = [...indexed.values()].flatMap((s) => {
     const ja = japanese.get(s.jpnId);
     if (!ja) return [];
-    const fraId = fraLinks.get(s.jpnId);
+    const fraId = fraLinks.get(s.jpnId) ?? engFraLinks.get(s.engId);
     return [
       {
         id: s.jpnId,
