@@ -6,10 +6,11 @@ import { useEffect, useRef, useState } from "react";
 const DEBOUNCE_MS = 200;
 
 /**
- * Search-as-you-type input. Updates /search?q=… after a short pause, but never while an
- * IME composition is in progress (typing Japanese). Focus with "/" or ⌘K / Ctrl+K.
+ * Search-as-you-type input in the header. Updates /search?q=… after a short pause, but
+ * never while an IME composition is in progress (typing Japanese). Focused on arrival when
+ * there is no query yet; focus it any time with "/" or ⌘K / Ctrl+K.
  */
-export function SearchBox({ large = false }: { large?: boolean }) {
+export function SearchBox() {
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
@@ -69,7 +70,7 @@ export function SearchBox({ large = false }: { large?: boolean }) {
         <svg
           aria-hidden
           viewBox="0 0 24 24"
-          className={`pointer-events-none absolute top-1/2 -translate-y-1/2 fill-none stroke-muted stroke-2 ${large ? "left-5 size-6" : "left-3.5 size-4"}`}
+          className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 fill-none stroke-muted stroke-2"
         >
           <circle cx="11" cy="11" r="7" />
           <path d="m20 20-3.5-3.5" strokeLinecap="round" />
@@ -78,9 +79,9 @@ export function SearchBox({ large = false }: { large?: boolean }) {
           ref={input}
           type="search"
           aria-label="Search the dictionary"
-          placeholder={large ? "neko, ねこ, 猫, cat, chat…" : "Search…"}
-          // biome-ignore lint/a11y/noAutofocus: the home page exists to type a search
-          autoFocus={large}
+          placeholder="neko, ねこ, 猫, cat, chat…"
+          // biome-ignore lint/a11y/noAutofocus: a dictionary opens ready to type a search
+          autoFocus={!urlQuery}
           autoComplete="off"
           autoCapitalize="off"
           spellCheck={false}
@@ -91,9 +92,7 @@ export function SearchBox({ large = false }: { large?: boolean }) {
             setComposing(false);
             setValue(e.currentTarget.value);
           }}
-          className={`w-full rounded-full border [&::-webkit-search-cancel-button]:appearance-none border-line bg-surface text-ink shadow-sm outline-none transition placeholder:text-muted/70 focus:border-accent focus:ring-4 focus:ring-accent/15 ${
-            large ? "h-16 pl-14 pr-14 text-xl" : "h-10 pl-10 pr-10 text-[15px]"
-          }`}
+          className="h-10 w-full rounded-full border border-line bg-surface pr-10 pl-10 text-[15px] text-ink shadow-sm outline-none transition placeholder:text-muted/70 focus:border-accent focus:ring-4 focus:ring-accent/15 [&::-webkit-search-cancel-button]:appearance-none"
         />
         <kbd
           className={`pointer-events-none absolute top-1/2 right-4 hidden -translate-y-1/2 rounded border border-line px-1.5 font-sans text-xs text-muted sm:block ${value ? "opacity-0" : ""}`}
