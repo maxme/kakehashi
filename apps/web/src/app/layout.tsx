@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { Inter, Noto_Sans_JP, Noto_Serif_JP } from "next/font/google";
 import Link from "next/link";
 import { Suspense } from "react";
-import { HeaderSearch } from "@/components/header-search";
 import { LangToggle } from "@/components/lang-toggle";
+import { SearchBox } from "@/components/search-box";
 import { getLang } from "@/lib/lang";
 import "./globals.css";
 
@@ -52,7 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </Link>
             <div className="flex-1">
               <Suspense>
-                <HeaderSearch />
+                <SearchBox />
               </Suspense>
             </div>
             <Suspense fallback={<LangToggle lang="en" />}>

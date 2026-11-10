@@ -71,7 +71,7 @@ interface ProgressProvider { id: string; validateToken(t): Promise<UserInfo>; fe
 - Affichage : badges discrets sur les fiches (« WK niv. 12 · Guru », « Bunpro N4 · appris ») et filtres « connu / pas encore vu » dans les listes.
 
 ## UI / UX
-- Page d'accueil = grande barre de recherche centrée, recherche instantanée (debounce ~150 ms), raccourci `/` et `⌘K`.
+- Une seule mise en page dès l'accueil : barre de recherche dans l'en-tête (focus à l'arrivée), liste à gauche, mot sélectionné à droite (premier résultat par défaut) ; exemples et guide avant toute recherche. Recherche instantanée, raccourcis `/` et `⌘K`. Pas de grande barre centrée.
 - **Fiche mot** : forme principale avec furigana, toutes les lectures, sens groupés par catégorie grammaticale, onglets EN / FR (préférence mémorisée), phrases d'exemple avec furigana activables, kanji cliquables, badges JLPT/fréquence/WK/Bunpro, bouton « Sauvegarder » (choix de liste).
 - **Fiche kanji** : animation d'ordre des traits (KanjiVG), arbre de décomposition cliquable, lectures on/kun, mots courants contenant le kanji.
 - Historique : panneau latéral (web) / onglet (mobile), effaçable, désactivable.

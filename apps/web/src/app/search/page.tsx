@@ -2,7 +2,9 @@ import type { GlossLang, SearchResult } from "@kakehashi/db";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { type ReactNode, Suspense } from "react";
+import { SplitView } from "@/components/split-view";
 import { Badge } from "@/components/ui";
+import { Guide, Welcome } from "@/components/welcome";
 import { WordDetails } from "@/components/word-details";
 import { entry, search } from "@/lib/data";
 import { isCommon, reasonsLabel, tagLabel } from "@/lib/labels";
@@ -25,7 +27,7 @@ export default function SearchPage({ searchParams }: PageProps<"/search">) {
 async function Results({ searchParams }: Pick<PageProps<"/search">, "searchParams">) {
   const { q, id } = await searchParams;
   const input = typeof q === "string" ? q.trim() : "";
-  if (!input) return <p className="text-muted">Type something to search.</p>;
+  if (!input) return <Welcome />;
 
   const lang = await getLang();
   const { query, results } = await search(input, lang);
@@ -52,42 +54,45 @@ async function Results({ searchParams }: Pick<PageProps<"/search">, "searchParam
 
   if (!selected) {
     return (
-      <div className="mx-auto max-w-4xl">
-        {summary}
-        <NoResults />
-      </div>
+      <SplitView
+        list={
+          <>
+            {summary}
+            <NoResults />
+          </>
+        }
+        detail={<Guide />}
+      />
     );
   }
 
   return (
-    <div className="lg:grid lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)] lg:gap-10">
-      <div>
-        {summary}
-        <ul className="space-y-2">
-          {results.map((r) => (
-            <li key={r.id}>
-              <ResultLink
-                result={r}
-                selected={r.id === selected.id}
-                selectHref={`/search?q=${encodeURIComponent(input)}&id=${r.id}`}
-              >
-                <ResultCard result={r} query={query.raw} lang={lang} />
-              </ResultLink>
-            </li>
-          ))}
-        </ul>
-      </div>
-      {/* Keyed by id so the pane scrolls back to the top when the selection changes. */}
-      <aside
-        key={selected.id}
-        aria-label="Selected word"
-        className="sticky top-24 hidden max-h-[calc(100vh-7rem)] overflow-y-auto rounded-3xl border border-line bg-surface p-8 lg:block"
-      >
+    <SplitView
+      detailKey={selected.id}
+      list={
+        <>
+          {summary}
+          <ul className="space-y-2">
+            {results.map((r) => (
+              <li key={r.id}>
+                <ResultLink
+                  result={r}
+                  selected={r.id === selected.id}
+                  selectHref={`/search?q=${encodeURIComponent(input)}&id=${r.id}`}
+                >
+                  <ResultCard result={r} query={query.raw} lang={lang} />
+                </ResultLink>
+              </li>
+            ))}
+          </ul>
+        </>
+      }
+      detail={
         <Suspense fallback={<div className="h-64 animate-pulse rounded-2xl bg-paper" />}>
           <SelectedWord id={selected.id} lang={lang} />
         </Suspense>
-      </aside>
-    </div>
+      }
+    />
   );
 }
 
@@ -217,13 +222,15 @@ function NoResults() {
 
 function ResultsSkeleton() {
   return (
-    <div className="lg:grid lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)] lg:gap-10">
-      <ul className="space-y-2" aria-busy>
-        {[0, 1, 2, 3].map((i) => (
-          <li key={i} className="h-24 animate-pulse rounded-2xl border border-line bg-surface" />
-        ))}
-      </ul>
-      <div className="hidden h-96 animate-pulse rounded-3xl border border-line bg-surface lg:block" />
-    </div>
+    <SplitView
+      list={
+        <ul className="space-y-2 pt-9" aria-busy>
+          {[0, 1, 2, 3].map((i) => (
+            <li key={i} className="h-24 animate-pulse rounded-2xl border border-line bg-surface" />
+          ))}
+        </ul>
+      }
+      detail={<div className="h-64 animate-pulse rounded-2xl bg-paper" />}
+    />
   );
 }
