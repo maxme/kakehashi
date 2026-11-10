@@ -5,14 +5,23 @@ import { type CSSProperties, useState } from "react";
 const STROKE_SECONDS = 0.5;
 
 /** Draws a kanji stroke by stroke over a faint outline; click to replay. */
-export function StrokeOrder({ strokes, label }: { strokes: string[]; label: string }) {
+export function StrokeOrder({
+  strokes,
+  label,
+  compact = false,
+}: {
+  strokes: string[];
+  label: string;
+  /** Small version for kanji cards: less padding, no "replay" hint. */
+  compact?: boolean;
+}) {
   const [run, setRun] = useState(0);
   return (
     <button
       type="button"
       onClick={() => setRun((r) => r + 1)}
       title="Replay stroke order"
-      className="group relative block aspect-square w-full rounded-2xl border border-line bg-surface p-4 transition hover:border-accent/50"
+      className={`group relative block aspect-square w-full rounded-2xl border border-line bg-surface transition hover:border-accent/50 ${compact ? "p-1.5" : "p-4"}`}
     >
       <svg
         key={run}
@@ -46,9 +55,11 @@ export function StrokeOrder({ strokes, label }: { strokes: string[]; label: stri
           ))}
         </g>
       </svg>
-      <span className="absolute right-3 bottom-2 text-xs text-muted opacity-0 transition group-hover:opacity-100">
-        ↻ replay
-      </span>
+      {!compact && (
+        <span className="absolute right-3 bottom-2 text-xs text-muted opacity-0 transition group-hover:opacity-100">
+          ↻ replay
+        </span>
+      )}
     </button>
   );
 }

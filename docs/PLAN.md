@@ -72,7 +72,7 @@ interface ProgressProvider { id: string; validateToken(t): Promise<UserInfo>; fe
 
 ## UI / UX
 - Une seule mise en page dès l'accueil : barre de recherche dans l'en-tête (focus à l'arrivée), liste à gauche, mot sélectionné à droite (premier résultat par défaut) ; exemples et guide avant toute recherche. Recherche instantanée, raccourcis `/` et `⌘K`. Pas de grande barre centrée.
-- **Fiche mot** : forme principale avec furigana, toutes les lectures, sens groupés par catégorie grammaticale, onglets EN / FR (préférence mémorisée), phrases d'exemple avec furigana activables, kanji cliquables, badges JLPT/fréquence/WK/Bunpro, bouton « Sauvegarder » (choix de liste).
+- **Fiche mot** (dans le panneau à côté des résultats, pas de page séparée ; kanji avec animation des traits) : forme principale avec furigana, toutes les lectures, sens groupés par catégorie grammaticale, onglets EN / FR (préférence mémorisée), phrases d'exemple avec furigana activables, kanji cliquables, badges JLPT/fréquence/WK/Bunpro, bouton « Sauvegarder » (choix de liste).
 - **Fiche kanji** : animation d'ordre des traits (KanjiVG), arbre de décomposition cliquable, lectures on/kun, mots courants contenant le kanji.
 - Historique : panneau latéral (web) / onglet (mobile), effaçable, désactivable.
 - Typo : Noto Sans JP / Noto Serif JP pour le japonais, Inter pour le latin ; thème clair/sombre ; accessible (contraste AA, navigation clavier).

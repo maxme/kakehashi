@@ -1,4 +1,5 @@
 import type { ComponentNode } from "@kakehashi/core";
+import { strokePaths } from "@kakehashi/db";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -40,9 +41,7 @@ async function Kanji({ params }: Pick<PageProps<"/kanji/[literal]">, "params">) 
   if (!k) notFound();
 
   const meanings = k.meanings[lang].length > 0 ? k.meanings[lang] : k.meanings.en;
-  const strokes = k.strokeSvg
-    ? [...k.strokeSvg.matchAll(/ d="([^"]+)"/g)].map((m) => m[1] as string)
-    : [];
+  const strokes = strokePaths(k.strokeSvg);
 
   return (
     <article className="mx-auto max-w-4xl space-y-12">
@@ -99,7 +98,7 @@ async function Kanji({ params }: Pick<PageProps<"/kanji/[literal]">, "params">) 
             {k.words.map((w) => (
               <li key={w.id}>
                 <Link
-                  href={`/word/${w.id}`}
+                  href={`/search?q=${encodeURIComponent(w.text)}&id=${w.id}`}
                   className="flex items-baseline gap-2 rounded-xl border border-line bg-surface px-3 py-2 transition hover:border-accent/40"
                 >
                   <span lang="ja" className="text-lg font-medium">
