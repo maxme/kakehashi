@@ -11,6 +11,7 @@ import { parseKanjiVg } from "./kanjivg";
 import { loadJmdict } from "./load-jmdict";
 import { loadKanji } from "./load-kanji";
 import { loadSentences } from "./load-sentences";
+import { applyMachineTranslations, englishSenses, sourceHash } from "./machine-translations";
 
 // End-to-end: import every fixture into one scratch database, then query it.
 // (A single file, because test files run in parallel and would share the database.)
@@ -277,5 +278,58 @@ describe("getKanji", () => {
     });
     // Most common first: 猫 (nf10) before 猫舌 (unranked).
     expect(neko?.words.map((w) => w.text)).toEqual(["猫", "猫舌"]);
+  });
+});
+
+// Last: adds machine translations to the shared fixture database.
+describe("applyMachineTranslations", () => {
+  it("adds current translations as machine French senses, never over a human one", async () => {
+    const english = await englishSenses(db, [1583120, 1326980, 1467640]);
+    const hash = (id: number) => sourceHash(english.get(id) ?? []);
+    await db.insert(schema.entryTranslations).values([
+      // 猫舌: no French yet, translation made from the current English text.
+      {
+        entryId: 1583120,
+        lang: "fr",
+        sourceHash: hash(1583120),
+        senses: [["sensibilité aux aliments chauds", "langue de chat"]],
+        model: "test",
+      },
+      // 取る: made from English text that has since changed.
+      {
+        entryId: 1326980,
+        lang: "fr",
+        sourceHash: "stale",
+        senses: [["prendre"], ["manger"]],
+        model: "test",
+      },
+      // 猫: already has a human French translation.
+      {
+        entryId: 1467640,
+        lang: "fr",
+        sourceHash: hash(1467640),
+        senses: [["félin"]],
+        model: "test",
+      },
+    ]);
+
+    expect(await applyMachineTranslations(db)).toBe(1);
+    expect(await applyMachineTranslations(db)).toBe(1); // re-runnable, no duplicates
+
+    const nekojita = await getEntry(db, 1583120, "fr");
+    expect(nekojita?.senses.fr).toEqual([
+      expect.objectContaining({
+        partsOfSpeech: ["n"],
+        glosses: ["sensibilité aux aliments chauds", "langue de chat"],
+        machine: true,
+      }),
+    ]);
+    expect((await getEntry(db, 1326980, "fr"))?.senses.fr).toEqual([]);
+    expect((await getEntry(db, 1467640, "fr"))?.senses.fr.map((s) => s.machine)).toEqual([false]);
+
+    // Machine glosses are searchable and flagged in results.
+    const [found] = await top("langue de chat", "fr");
+    expect(found).toMatchObject({ id: 1583120, glossLang: "fr" });
+    expect(found?.senses[0]?.machine).toBe(true);
   });
 });

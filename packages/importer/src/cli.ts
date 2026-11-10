@@ -11,6 +11,7 @@ import { parseKanjiVg } from "./kanjivg";
 import { loadJmdict } from "./load-jmdict";
 import { loadKanji } from "./load-kanji";
 import { loadSentences } from "./load-sentences";
+import { applyMachineTranslations } from "./machine-translations";
 import { RAW_DIR, SOURCES } from "./paths";
 
 type Source = keyof typeof SOURCES;
@@ -53,7 +54,13 @@ async function* splitLines(chunks: AsyncIterable<string>): AsyncGenerator<string
 }
 
 const COMMANDS: Record<string, (db: Db) => Promise<number>> = {
-  jmdict: (db) => loadJmdict(db, parseJmdict(read("jmdict"))),
+  jmdict: async (db) => {
+    const count = await loadJmdict(db, parseJmdict(read("jmdict")));
+    // The import empties the gloss tables; put the stored machine translations back.
+    const machine = await applyMachineTranslations(db);
+    if (machine > 0) console.log(`jmdict: ${machine} machine translations re-applied`);
+    return count;
+  },
   kanji: (db) => loadKanji(db, parseKanjidic(read("kanjidic")), parseKanjiVg(read("kanjivg"))),
   sentences: (db) =>
     loadSentences(db, {

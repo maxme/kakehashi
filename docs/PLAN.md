@@ -85,6 +85,9 @@ Avancement (2026-11-10) : phases 1 à 3 terminées. Données : JMdict (219 044 e
 français). API tRPC et site web (recherche, fiche mot, fiche kanji, EN/FR, clair/sombre).
 Recherche tolérante aux fautes (voyelles longues, っ, ん avant な-row, は/わ…) et liste de résultats
 à côté du mot sélectionné (premier résultat par défaut) sur grand écran.
+Traductions françaises : phrases Tatoeba via l'anglais (20 % → 50 %) ; traduction automatique des sens
+anglais avec Claude (`pnpm translate`, Batch API), stockée à part et marquée « machine ». Couverture
+française des mots courants : 43 %, ~100 % après traduction (estimation ≈ 12 $ ; tous les mots ≈ 120 $).
 Limites connues :
 - classement par fréquence limité aux tags de priorité JMdict (« to eat » → 喫する avant 食べる ;
   « dozo » → 土蔵 avant どうぞ, « kohi » → 公費 avant コーヒー) : ajouter une liste de fréquence d'usage ;

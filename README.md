@@ -27,6 +27,19 @@ pnpm import:all
 
 The database URL defaults to the Docker instance (`postgres://kakehashi:kakehashi@localhost:5432/kakehashi`). Set `DATABASE_URL` to use another one.
 
+### French machine translations (optional)
+
+JMdict has French meanings for only part of the dictionary. The rest can be machine-translated from English with Claude (needs an Anthropic API key in `ANTHROPIC_API_KEY`). Translations are stored apart from the dictionary tables, so they survive re-imports and are only paid for once; the site labels them "machine translation".
+
+```bash
+pnpm translate --dry-run                 # how many entries, estimated cost
+pnpm translate --limit 40 --now          # try a small sample right away
+pnpm translate                           # common words, through the Batch API (half price)
+pnpm translate --scope all               # every entry without French
+```
+
+A batch usually finishes within the hour; if the command is interrupted, resume it with `--batch <id>`.
+
 ## Run the app
 
 Once the data is imported, start the web app:

@@ -46,6 +46,7 @@ pnpm --filter @kakehashi/core test   # single package
 pnpm import:download # fetch JMdict into data/raw/
 pnpm import:all      # load everything into Postgres (re-runnable); or import:jmdict, import:kanji
 pnpm lookup <query> [--fr]   # search from the CLI (not `pnpm search`: that is a pnpm built-in)
+pnpm translate [--scope common|all] [--limit N] [--now] [--dry-run]   # French machine translations (paid API calls: get approval)
 ```
 `DATABASE_URL` defaults to the Docker Postgres (`DEFAULT_DATABASE_URL` in `packages/db`); set it elsewhere.
 Integration tests (`packages/importer`) need that Postgres running; they use a scratch `kakehashi_test` database.
@@ -61,6 +62,8 @@ Node is pinned to 24 via `.npmrc` (`use-node-version`): Node 22.7 has a UTF-8 `B
 - Dictionary data is CC BY-SA / CC BY: keep attributions on the licences page when adding a source.
 - Raw downloaded dictionary files go in `data/raw/` (git-ignored).
 - Add tests for any change to search, romaji or deinflection logic.
+- Machine translations live in `entry_translations` (survives re-imports) and are copied into
+  `glosses` with `machine = true` by `applyMachineTranslations`; always label them in the UI.
 
 --
 

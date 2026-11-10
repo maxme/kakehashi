@@ -8,6 +8,7 @@ import { isCommon, tagLabel } from "@/lib/labels";
 export function WordDetails({ entry: e, lang }: { entry: EntryDetails; lang: GlossLang }) {
   const senses = e.senses[lang].length > 0 ? e.senses[lang] : e.senses.en;
   const fellBack = lang === "fr" && e.senses.fr.length === 0;
+  const machine = !fellBack && senses.some((s) => s.machine);
   const forms = [...e.kanji.map((k) => k.text), ...e.readings.map((r) => r.text)];
 
   return (
@@ -15,7 +16,15 @@ export function WordDetails({ entry: e, lang }: { entry: EntryDetails; lang: Glo
       <Headword entry={e} />
 
       <section>
-        <SectionTitle aside={fellBack ? "No French translation yet — showing English" : undefined}>
+        <SectionTitle
+          aside={
+            fellBack
+              ? "No French translation yet — showing English"
+              : machine
+                ? "Machine translation from English"
+                : undefined
+          }
+        >
           Meanings
         </SectionTitle>
         <Senses senses={senses} />

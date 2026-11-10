@@ -7,16 +7,19 @@
     "typecheck": "tsc",
     "test": "vitest run",
     "download": "tsx src/download.ts",
-    "load": "tsx src/cli.ts"
+    "load": "tsx src/cli.ts",
+    "translate": "tsx src/translate-cli.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.7.0",
     "@kakehashi/core": "workspace:*",
     "@kakehashi/db": "workspace:*",
     "drizzle-orm": "^0.44.0",
     "postgres": "^3.4.5",
     "saxes": "^6.0.0",
     "tar-stream": "^3.2.2",
-    "unbzip2-stream": "^1.4.3"
+    "unbzip2-stream": "^1.4.3",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

@@ -107,6 +107,8 @@ export const glosses = pgTable(
     lang: glossLang("lang").notNull(),
     position: smallint("position").notNull(),
     text: text("text").notNull(),
+    /** Machine-translated from the English senses (see entryTranslations). */
+    machine: boolean("machine").notNull().default(false),
   },
   (t) => [
     index("glosses_entry_idx").on(t.entryId),
@@ -119,6 +121,28 @@ export const glosses = pgTable(
       .using("gin", sql`to_tsvector('french', ${t.text})`)
       .where(sql`${t.lang} = 'fr'`),
   ],
+);
+
+/**
+ * Machine translations of an entry's English senses, kept apart from the JMdict tables so
+ * they survive re-imports (and are only paid for once). `sourceHash` identifies the
+ * English text they were made from: when JMdict changes it, the translation is stale.
+ * They are copied into senses/glosses (machine = true) after each import.
+ */
+export const entryTranslations = pgTable(
+  "entry_translations",
+  {
+    entryId: integer("entry_id")
+      .notNull()
+      .references(() => entries.id, { onDelete: "cascade" }),
+    lang: glossLang("lang").notNull(),
+    sourceHash: text("source_hash").notNull(),
+    /** Glosses for each English sense, in the same order. */
+    senses: jsonb("senses").$type<string[][]>().notNull(),
+    model: text("model").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.entryId, t.lang] })],
 );
 
 // ---------- Kanji (KANJIDIC2, KRADFILE, KanjiVG) ----------
