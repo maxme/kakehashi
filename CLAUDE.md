@@ -27,10 +27,15 @@ docker/                docker-compose (postgres; later web + worker)
 ```
 Internal packages are consumed from source (`"exports": "./src/index.ts"`), no build step.
 
+Web app (`apps/web`) uses Next.js 16 with Cache Components: read `apps/web/AGENTS.md` and the docs in
+`node_modules/next/dist/docs/` before changing it. Data that reads cookies/params/the DB must sit inside
+`<Suspense>`; dictionary queries go through the `"use cache"` helpers in `src/lib/data.ts`.
+
 ## Commands
 
 ```sh
 pnpm install
+pnpm dev            # web app on http://localhost:3000
 pnpm db:up          # start Postgres in Docker
 pnpm db:generate    # generate Drizzle migration from schema
 pnpm db:migrate     # apply migrations

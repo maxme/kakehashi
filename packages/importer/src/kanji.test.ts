@@ -57,7 +57,8 @@ describe("parseKanjiVg", () => {
 
   it("flattens components, including originals of variant forms", async () => {
     const [neko] = await all(parseKanjiVg(file("kanjivg-sample.xml")));
-    expect(flattenComponents(neko!.tree).sort()).toEqual(
+    if (!neko) throw new Error("fixture has no kanji");
+    expect(flattenComponents(neko.tree).sort()).toEqual(
       ["⺨", "犬", "苗", "艹", "艸", "田"].sort(),
     );
   });

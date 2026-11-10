@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+/* Paper and ink, with a vermilion accent (朱色). */
+:root {
+  --paper: #fbf8f3;
+  --surface: #ffffff;
+  --ink: #1d1b19;
+  --muted: #6b655e;
+  --line: #e8e2d9;
+  --accent: #c8402a;
+  --accent-soft: #fbe9e4;
+  --highlight: #fff1c2;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #151412;
+    --surface: #1e1c1a;
+    --ink: #ece7df;
+    --muted: #a39b90;
+    --line: #34302c;
+    --accent: #ef7a5f;
+    --accent-soft: #3a2420;
+    --highlight: #4a3d12;
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-highlight: var(--highlight);
+  --font-sans: var(--font-inter), var(--font-noto-sans-jp), system-ui, sans-serif;
+  --font-jp: var(--font-noto-sans-jp), "Hiragino Sans", sans-serif;
+  --font-serif-jp: var(--font-noto-serif-jp), "Hiragino Mincho ProN", serif;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* In the base layer so that font utilities (font-serif-jp) still apply. */
+@layer base {
+  :lang(ja) {
+    font-family: var(--font-jp);
+  }
+}
+
+ruby rt {
+  font-size: 0.42em;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+}
+
+/* Stroke-order animation: each path draws in turn (see StrokeOrder). Strokes stay hidden
+   until their turn, otherwise round line caps show as dots. */
+.stroke-draw {
+  opacity: 0;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw-stroke var(--stroke-duration) ease-in-out var(--stroke-delay) forwards;
+}
+
+@keyframes draw-stroke {
+  from {
+    opacity: 1;
+    stroke-dashoffset: 1;
+  }
+  to {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stroke-draw {
+    animation: none;
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}

@@ -27,6 +27,8 @@ export interface SearchResult {
   /** Senses in the requested language, or English when the entry has none. */
   senses: { partsOfSpeech: string[]; glosses: string[] }[];
   glossLang: GlossLang;
+  /** Commonness from JMdict priority tags; lower is more common (see rankFromPriorities). */
+  rank: number;
   match: Match;
 }
 
@@ -101,7 +103,7 @@ export async function searchEntries(
     query,
     results: sorted.flatMap((id) => {
       const d = details.get(id);
-      return d ? [{ ...d, match: matches.get(id) as Match }] : [];
+      return d ? [{ ...d, rank: ranks.get(id) ?? 1000, match: matches.get(id) as Match }] : [];
     }),
   };
 }
@@ -229,7 +231,7 @@ async function loadEntries(
   db: Db,
   ids: number[],
   lang: GlossLang,
-): Promise<Map<number, Omit<SearchResult, "match">>> {
+): Promise<Map<number, Omit<SearchResult, "match" | "rank">>> {
   const [kanjiRows, readingRows, glossRows] = await Promise.all([
     db
       .select()
@@ -255,7 +257,7 @@ async function loadEntries(
       .orderBy(asc(senses.position), asc(glosses.position)),
   ]);
 
-  const result = new Map<number, Omit<SearchResult, "match">>();
+  const result = new Map<number, Omit<SearchResult, "match" | "rank">>();
   for (const id of ids) {
     const own = glossRows.filter((g) => g.entryId === id);
     const glossLang: GlossLang = own.some((g) => g.lang === lang) ? lang : "en";

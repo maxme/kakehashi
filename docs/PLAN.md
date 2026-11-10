@@ -80,11 +80,14 @@ interface ProgressProvider { id: string; validateToken(t): Promise<UserInfo>; fe
 
 ## Phases de livraison
 
-Avancement (2026-11-10) : phase 1 terminée ; phase 2 en cours. Faits : déinflexion, import JMdict
-(219 044 entrées en ~1 min), recherche (exacte, déinflexion, gloses EN/FR, préfixe). Restent :
-KANJIDIC2, KRADFILE, KanjiVG, Tatoeba, API tRPC.
-Limite connue : le classement par fréquence vient seulement des tags de priorité JMdict
-(ex. « to eat » → 喫する avant 食べる) ; ajouter une liste de fréquence des mots.
+Avancement (2026-11-10) : phases 1 à 3 terminées. Données : JMdict (219 044 entrées), KANJIDIC2
+(13 108 kanji), KanjiVG (6 417 avec ordre des traits), Tatoeba (148 396 phrases, 20 % traduites en
+français). API tRPC et site web (recherche, fiche mot, fiche kanji, EN/FR, clair/sombre).
+Limites connues :
+- classement par fréquence limité aux tags de priorité JMdict (« to eat » → 喫する avant 食べる) ;
+- un résultat trouvé par une lecture secondaire affiche la lecture principale (kyou → 境 さかい) ;
+- pas encore de furigana sur les phrases d'exemple ; interface en anglais seulement ;
+- une fiche inexistante renvoie le statut 200 (notFound() dans un Suspense en streaming).
 
 1. **Socle** : monorepo, Docker Compose (Postgres 16), Drizzle, CI (lint, typecheck, tests Vitest).
 2. **Données + recherche** : importer JMdict/KANJIDIC2/KRADFILE/KanjiVG/Tatoeba, `core/search` + déinflexion, API tRPC `search`, `entry`, `kanji`.
