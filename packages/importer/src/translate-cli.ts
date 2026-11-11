@@ -2,8 +2,11 @@ import { parseArgs } from "node:util";
 import { createDb } from "@kakehashi/db";
 import { applyMachineTranslations } from "./machine-translations";
 import { findCandidates, translateLocally } from "./translate";
+import { exportBatches, importBatches } from "./translate-files";
 
-// pnpm translate --model <name> [--base-url URL] [--scope common|all] [--limit N] [--dry-run]
+// pnpm translate --model <name> [--base-url URL] [--scope common|all] [--limit N] [--redo] [--dry-run]
+// pnpm translate --export <dir> [--scope …] [--limit N] [--redo]   (batches for a file-based translator)
+// pnpm translate --import <dir> --model <name>                      (validate and save its output)
 // --base-url: any OpenAI-compatible server; MTPLX http://127.0.0.1:8000/v1 (default),
 // Ollama http://localhost:11434/v1, LM Studio http://localhost:1234/v1.
 const { values } = parseArgs({
@@ -13,16 +16,32 @@ const { values } = parseArgs({
     scope: { type: "string", default: "common" },
     limit: { type: "string" },
     "dry-run": { type: "boolean", default: false },
+    redo: { type: "boolean", default: false },
+    export: { type: "string" },
+    import: { type: "string" },
   },
 });
 const scope = values.scope === "all" ? "all" : "common";
 const limit = values.limit ? Number(values.limit) : undefined;
 
 const db = createDb();
-const candidates = await findCandidates(db, { scope, limit });
+
+if (values.import) {
+  if (!values.model) throw new Error("--import needs --model (the translator's name)");
+  const { saved, rejected, missing } = await importBatches(db, values.import, values.model);
+  console.log(`${saved} saved, ${rejected} rejected, ${missing} without output yet`);
+  console.log(`${await applyMachineTranslations(db)} machine translations applied`);
+  await db.$client.end();
+  process.exit(0);
+}
+
+const candidates = await findCandidates(db, { scope, limit, redo: values.redo });
 console.log(`${candidates.length} entries to translate (${scope} words)`);
 
-if (!values["dry-run"] && candidates.length > 0) {
+if (values.export) {
+  const batches = await exportBatches(values.export, candidates);
+  console.log(`${batches} batches written to ${values.export}`);
+} else if (!values["dry-run"] && candidates.length > 0) {
   if (!values.model) {
     console.error("Pass the model to use with --model (as the server names it, see /v1/models).");
     process.exit(1);
