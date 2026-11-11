@@ -20,6 +20,7 @@
     "import:kanji": "pnpm --filter @kakehashi/importer load kanji",
     "import:sentences": "pnpm --filter @kakehashi/importer load sentences",
     "import:all": "pnpm --filter @kakehashi/importer load all",
+    "export:static": "pnpm --filter @kakehashi/importer export",
     "dev": "pnpm --filter @kakehashi/web dev",
     "translate": "pnpm --filter @kakehashi/importer translate"
   },

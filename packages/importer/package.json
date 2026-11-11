@@ -8,7 +8,8 @@
     "test": "vitest run",
     "download": "tsx src/download.ts",
     "load": "tsx src/cli.ts",
-    "translate": "tsx src/translate-cli.ts"
+    "translate": "tsx src/translate-cli.ts",
+    "export": "tsx src/export-static-cli.ts"
   },
   "dependencies": {
     "@kakehashi/core": "workspace:*",

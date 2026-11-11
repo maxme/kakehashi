@@ -8,6 +8,8 @@
       "!**/.next",
       "!**/drizzle",
       "!**/.turbo",
+      "!**/out",
+      "!**/public/data",
       "!**/*.md"
     ]
   },

@@ -1,0 +1,193 @@
+"use client";
+
+import type { StaticKanji } from "@kakehashi/core";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { type ReactNode, Suspense } from "react";
+import { StrokeOrder } from "@/components/stroke-order";
+import { Badge, SectionTitle } from "@/components/ui";
+import { useKanji } from "@/lib/dictionary";
+import { useLang } from "@/lib/lang";
+
+export default function KanjiPage() {
+  return (
+    <Suspense fallback={<div className="h-80 animate-pulse rounded-2xl bg-surface" />}>
+      <Kanji />
+    </Suspense>
+  );
+}
+
+/** One kanji: meanings, readings, stroke order, components and common words. */
+function Kanji() {
+  const literal = (useSearchParams().get("c") ?? "").trim();
+  const lang = useLang();
+  const kanji = useKanji(literal !== "");
+
+  if (!literal) return <p className="text-muted">No kanji selected.</p>;
+  if (kanji.error) return <p className="text-muted">Could not load the kanji: {kanji.error}</p>;
+  if (!kanji.value) return <div className="h-80 animate-pulse rounded-2xl bg-surface" />;
+
+  const k = kanji.value.get(literal);
+  if (!k) {
+    return (
+      <p className="rounded-2xl border border-dashed border-line p-8 text-center text-muted">
+        <span lang="ja" className="font-serif-jp text-3xl text-ink">
+          {literal}
+        </span>
+        <br />
+        Not in the dictionary.
+      </p>
+    );
+  }
+  return <KanjiView k={k} lang={lang} />;
+}
+
+function KanjiView({ k, lang }: { k: StaticKanji; lang: "en" | "fr" }) {
+  const meanings = k.meanings[lang].length > 0 ? k.meanings[lang] : k.meanings.en;
+  const linked = new Set(k.linkedComponents);
+
+  return (
+    <article className="mx-auto max-w-4xl space-y-12">
+      <header className="grid items-start gap-8 sm:grid-cols-[minmax(0,15rem)_1fr]">
+        {k.strokes.length > 0 ? (
+          <StrokeOrder strokes={k.strokes} label={k.literal} />
+        ) : (
+          <div
+            lang="ja"
+            className="flex aspect-square items-center justify-center rounded-2xl border border-line bg-surface font-serif-jp text-[9rem]"
+          >
+            {k.literal}
+          </div>
+        )}
+        <div>
+          <h1 className="text-3xl font-semibold leading-tight">
+            <span lang="ja" className="sr-only">
+              {k.literal}
+            </span>
+            {meanings.join(", ")}
+          </h1>
+          {lang === "fr" && k.meanings.fr.length === 0 && (
+            <p className="mt-1 text-xs text-muted">No French meanings yet — showing English</p>
+          )}
+          <dl className="mt-6 space-y-3">
+            <Readings label="On'yomi" hint="Chinese-derived" readings={k.onReadings} />
+            <Readings label="Kun'yomi" hint="native Japanese" readings={k.kunReadings} />
+            <Readings label="Nanori" hint="in names" readings={k.nanori} />
+          </dl>
+          <div className="mt-6 flex flex-wrap gap-2">
+            <Badge>{k.strokeCount} strokes</Badge>
+            {k.grade && <Badge>{k.grade <= 6 ? `grade ${k.grade}` : "jōyō (secondary)"}</Badge>}
+            {k.jlpt && <Badge title="Pre-2010 JLPT level (1 is hardest)">old JLPT {k.jlpt}</Badge>}
+            {k.frequency && (
+              <Badge title="Rank among the 2,500 most frequent kanji in newspapers">
+                #{k.frequency} in frequency
+              </Badge>
+            )}
+          </div>
+        </div>
+      </header>
+
+      {k.componentTree && k.componentTree.children.length > 0 && (
+        <section>
+          <SectionTitle>Components</SectionTitle>
+          <ComponentTree node={k.componentTree} linked={linked} />
+        </section>
+      )}
+
+      {k.words.length > 0 && (
+        <section>
+          <SectionTitle>Common words</SectionTitle>
+          <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+            {k.words.map((w) => (
+              <li key={w.id}>
+                <Link
+                  href={`/search?q=${encodeURIComponent(w.text)}&id=${w.id}`}
+                  className="flex items-baseline gap-2 rounded-xl border border-line bg-surface px-3 py-2 transition hover:border-accent/40"
+                >
+                  <span lang="ja" className="text-lg font-medium">
+                    {w.text}
+                  </span>
+                  <span lang="ja" className="truncate text-sm text-muted">
+                    {w.reading}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </article>
+  );
+}
+
+function Readings({ label, hint, readings }: { label: string; hint: string; readings: string[] }) {
+  if (readings.length === 0) return null;
+  return (
+    <div className="flex gap-4">
+      <dt className="w-24 shrink-0 pt-1 text-sm text-muted" title={hint}>
+        {label}
+      </dt>
+      <dd lang="ja" className="flex flex-wrap gap-x-4 gap-y-1 text-xl">
+        {readings.map((r) => (
+          // Okurigana are written after a dot in KANJIDIC (た.べる).
+          <span key={r}>
+            {r.split(".")[0]}
+            {r.includes(".") && <span className="text-muted">{r.split(".")[1]}</span>}
+          </span>
+        ))}
+      </dd>
+    </div>
+  );
+}
+
+type TreeNode = NonNullable<StaticKanji["componentTree"]>;
+
+function ComponentTree({ node, linked }: { node: TreeNode; linked: Set<string> }): ReactNode {
+  return (
+    <ul className="flex flex-wrap gap-3">
+      {node.children.map((c, i) => (
+        // biome-ignore lint/suspicious/noArrayIndexKey: the same component can appear twice
+        <li key={i} className="rounded-2xl border border-line bg-surface p-3">
+          <ComponentLabel node={c} linked={linked} />
+          {c.children.length > 0 && (
+            <div className="mt-3 border-t border-line pt-3">
+              <ComponentTree node={c} linked={linked} />
+            </div>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function ComponentLabel({ node, linked }: { node: TreeNode; linked: Set<string> }) {
+  const target = linked.has(node.element)
+    ? node.element
+    : node.original && linked.has(node.original)
+      ? node.original
+      : null;
+  const char = (
+    <span lang="ja" className="font-serif-jp text-4xl leading-none">
+      {node.element}
+    </span>
+  );
+  return (
+    <div className="flex items-end gap-3">
+      {target ? (
+        <Link href={`/kanji?c=${encodeURIComponent(target)}`} className="hover:text-accent">
+          {char}
+        </Link>
+      ) : (
+        char
+      )}
+      <span className="text-xs text-muted">
+        {node.position && <span className="block">{node.position}</span>}
+        {node.original && (
+          <span lang="ja" className="block">
+            from {node.original}
+          </span>
+        )}
+      </span>
+    </div>
+  );
+}
