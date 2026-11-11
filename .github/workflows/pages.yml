@@ -43,6 +43,8 @@ jobs:
       - run: pnpm import:all
       - run: pnpm export:static
       - run: pnpm --filter @kakehashi/static build
+        env:
+          GITHUB_PAGES: "true"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

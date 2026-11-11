@@ -11,8 +11,9 @@ import {
 import { useEffect, useState } from "react";
 
 // The JSON files are written by `pnpm export:static` into public/data (see packages/importer).
-const DICTIONARY_URL = "/data/dictionary.json";
-const KANJI_URL = "/data/kanji.json";
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const DICTIONARY_URL = `${BASE_PATH}/data/dictionary.json`;
+const KANJI_URL = `${BASE_PATH}/data/kanji.json`;
 
 let dictionary: Promise<DictionaryIndex> | null = null;
 let kanji: Promise<Map<string, StaticKanji>> | null = null;
