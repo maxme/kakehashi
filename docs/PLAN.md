@@ -89,7 +89,7 @@ Avancement (2026-11-11) : phases 1 à 3 terminées. Deux déploiements, même do
 français). API tRPC et site web (recherche, fiche mot, fiche kanji, EN/FR, clair/sombre).
 Recherche tolérante aux fautes (voyelles longues, っ, ん avant な-row, は/わ…) et liste de résultats
 à côté du mot sélectionné (premier résultat par défaut) sur grand écran.
-Traductions françaises : 86 % des mots courants ont du français (43 % JMdict, 43 % traduction
+Traductions françaises : 100 % des mots courants ont du français (43 % JMdict, 57 % traduction
 automatique par Claude Haiku 5.5, marquée sur le site) ; phrases d'exemple 50 %. Détails, sources
 évaluées, outils et reste à faire : [TRADUCTIONS-FR.md](TRADUCTIONS-FR.md).
 Limites connues :

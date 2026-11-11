@@ -7,8 +7,8 @@ d'où vient le français de Kakehashi, comment on comble les manques, et ce qu'i
 
 | | Total | Français humain | Traduction automatique | Sans français |
 |---|---|---|---|---|
-| Mots courants (rang ≤ 100) | 30 171 | 13 096 (43 %) | 13 000 (43 %) | 4 075 (14 %) |
-| Toutes les entrées | 219 044 | 15 336 (7 %) | 13 000 (6 %) | 190 708 |
+| Mots courants (rang ≤ 100) | 30 171 | 13 096 (43 %) | 17 075 (57 %) | 0 |
+| Toutes les entrées | 219 044 | 15 336 (7 %) | 17 075 (8 %) | 186 633 |
 | Kanji (sens) | 13 108 | 2 066 (16 % ; 69 % des jōyō) | — | 11 042 |
 | Phrases d'exemple | 148 396 | 74 407 (50 %) | — | 73 989 |
 
@@ -85,21 +85,36 @@ redémarrage) : `sudo sysctl iogpu.wired_limit_mb=30720`, puis relancer MLX-Serv
 
 ### Ce qui a été traduit
 
-Les 13 000 traductions automatiques actuelles viennent toutes de **claude-haiku-5-5** : les 1 000
-mots courants les plus importants, puis les lots 1 à 120 (12 000 mots) de l'export des mots courants
-restants. Sous-agents Haiku de 1 000 mots chacun (10 lots), quatre en parallèle, ≈ 300 000 tokens
-par agent ; aucun mot rejeté. Correction manuelle : 円錐 (まるぎり), traduit « cône » par erreur,
-devient « vrille ronde ; foret rond » (le sous-agent avait pris le sens anglais pour une erreur).
+Les 17 075 traductions automatiques viennent toutes de **claude-haiku-5-5** : tous les mots courants
+sans français humain (les 1 000 plus importants, puis 161 lots de 100). Sous-agents Haiku de
+1 000 mots chacun (10 lots), quatre en parallèle, ≈ 270 000 à 310 000 tokens par agent ; aucun mot
+rejeté par la validation.
+
+Corrections manuelles (dans le `out-NNN.json` concerné, puis réimport) — à chaque fois, le
+sous-agent avait suivi la phrase d'exemple ou son intuition plutôt que le sens anglais :
+- 円錐 (まるぎり) « cône » → « vrille ronde ; foret rond » ;
+- ムース « mousse ; élan » → « mousse » ;
+- ホール « salle ; trou » → « trou ».
+
+Depuis, la consigne précise de faire confiance au sens anglais quand il paraît étrange (lecture
+rare, homographe).
+
+## Problème repéré : phrases d'exemple et homographes
+
+Les sous-agents ont signalé des phrases d'exemple sans rapport avec le mot : ビート « betterave »
+illustrée par une phrase sur le rythme (beat), ボーイング « jeu à l'archet » par Boeing, ライター
+« écrivain » par un briquet, マスト « nécessaire » par un mât, レア (le nandou) par un steak saignant.
+Cause : l'index Tatoeba relie un mot écrit en kana à toutes les entrées JMdict qui s'écrivent pareil
+et sont « en kana » (`load-sentences.ts`). Il faudrait départager les homographes (lecture ou sens
+indiqués dans l'index B quand ils existent, sinon ne pas relier un mot ambigu).
 
 ## Reste à faire
 
-1. **Finir les mots courants** : les lots 121 à 161 (≈ 4 100 mots) sont exportés dans le dossier de
-   travail de la session ; s'il a disparu, refaire `pnpm translate --export <dossier>` (sans
-   `--redo`, les mots déjà traduits sont ignorés). Environ 5 sous-agents Haiku de plus.
-2. **Sauvegarder les traductions** : elles ne sont que dans la base locale (`entry_translations`) et
+1. **Sauvegarder les traductions** : elles ne sont que dans la base locale (`entry_translations`) et
    les fichiers `out-*.json` sont dans un dossier temporaire. Les exporter dans un fichier versionné
    (ou un dump de la table) pour ne pas avoir à les refaire sur une autre machine.
-3. **Relecture** : échantillonner les traductions automatiques et corriger les erreurs repérées
+2. **Relecture** : échantillonner les traductions automatiques et corriger les erreurs repérées
    (en modifiant le `out-NNN.json` concerné puis en réimportant, pour que la correction survive).
+3. **Phrases d'exemple** : corriger le rattachement des homographes (voir ci-dessus).
 4. **Plus tard** : sens français des kanji hors jōyō (Wiktionnaire ou traduction automatique),
    phrases d'exemple sans français (traduction automatique), et éventuellement les mots non courants.
