@@ -1,5 +1,11 @@
 import { parseArgs } from "node:util";
 import { createDb } from "@kakehashi/db";
+import {
+  applyKanjiTranslations,
+  exportKanjiBatches,
+  findKanjiCandidates,
+  importKanjiBatches,
+} from "./kanji-translations";
 import { applyMachineTranslations } from "./machine-translations";
 import { findCandidates, translateLocally } from "./translate";
 import { exportBatches, importBatches } from "./translate-files";
@@ -19,12 +25,33 @@ const { values } = parseArgs({
     redo: { type: "boolean", default: false },
     export: { type: "string" },
     import: { type: "string" },
+    kanji: { type: "boolean", default: false },
   },
 });
 const scope = values.scope === "all" ? "all" : "common";
 const limit = values.limit ? Number(values.limit) : undefined;
 
 const db = createDb();
+
+// Kanji meanings: through files only.
+// pnpm translate --kanji --export <dir> [--limit N] | --kanji --import <dir> --model <name>
+if (values.kanji) {
+  if (values.import) {
+    if (!values.model) throw new Error("--import needs --model (the translator's name)");
+    const { saved, rejected, missing } = await importKanjiBatches(db, values.import, values.model);
+    console.log(`${saved} saved, ${rejected} rejected, ${missing} without output yet`);
+    console.log(`${await applyKanjiTranslations(db)} kanji translations applied`);
+  } else {
+    const candidates = await findKanjiCandidates(db, limit);
+    console.log(`${candidates.length} kanji to translate`);
+    if (values.export) {
+      const batches = await exportKanjiBatches(values.export, candidates);
+      console.log(`${batches} batches written to ${values.export}`);
+    }
+  }
+  await db.$client.end();
+  process.exit(0);
+}
 
 if (values.import) {
   if (!values.model) throw new Error("--import needs --model (the translator's name)");

@@ -161,11 +161,33 @@ export const kanji = pgTable("kanji", {
   nanori: text("nanori").array().notNull().default(sql`'{}'`),
   meaningsEn: text("meanings_en").array().notNull().default(sql`'{}'`),
   meaningsFr: text("meanings_fr").array().notNull().default(sql`'{}'`),
+  /** Model that machine-translated meaningsFr (see kanjiTranslations); null when from KANJIDIC2. */
+  meaningsFrModel: text("meanings_fr_model"),
   /** KanjiVG stroke-order SVG. */
   strokeSvg: text("stroke_svg"),
   /** KanjiVG component tree: { element, children[] }. */
   componentTree: jsonb("component_tree").$type<ComponentNode>(),
 });
+
+/**
+ * Machine translations of kanji meanings, kept apart from `kanji` so they survive
+ * re-imports of KANJIDIC2. `sourceHash` identifies the English meanings they come from.
+ * Copied into kanji.meaningsFr (with meaningsFrModel) when KANJIDIC2 has no French.
+ */
+export const kanjiTranslations = pgTable(
+  "kanji_translations",
+  {
+    literal: text("literal")
+      .notNull()
+      .references(() => kanji.literal, { onDelete: "cascade" }),
+    lang: glossLang("lang").notNull(),
+    sourceHash: text("source_hash").notNull(),
+    meanings: text("meanings").array().notNull(),
+    model: text("model").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.literal, t.lang] })],
+);
 
 /** Flat KRADFILE decomposition, used for search-by-component. */
 export const kanjiComponents = pgTable(

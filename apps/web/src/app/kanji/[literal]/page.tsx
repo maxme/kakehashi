@@ -7,6 +7,7 @@ import { Suspense } from "react";
 import { StrokeOrder } from "@/components/stroke-order";
 import { Badge, SectionTitle } from "@/components/ui";
 import { kanji } from "@/lib/data";
+import { modelLabel } from "@/lib/labels";
 import { getLang } from "@/lib/lang";
 
 const decode = (s: string) => {
@@ -65,6 +66,13 @@ async function Kanji({ params }: Pick<PageProps<"/kanji/[literal]">, "params">) 
           </h1>
           {lang === "fr" && k.meanings.fr.length === 0 && (
             <p className="mt-1 text-xs text-muted">No French meanings yet — showing English</p>
+          )}
+          {lang === "fr" && k.meanings.fr.length > 0 && k.frModel && (
+            <p className="mt-2">
+              <Badge title={`Machine-translated from English by ${k.frModel}`}>
+                Machine translation · {modelLabel(k.frModel)}
+              </Badge>
+            </p>
           )}
           <dl className="mt-6 space-y-3">
             <Readings label="On'yomi" hint="Chinese-derived" readings={k.onReadings} />

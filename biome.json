@@ -10,7 +10,8 @@
       "!**/.turbo",
       "!**/out",
       "!**/public/data",
-      "!**/*.md"
+      "!**/*.md",
+      "!**/.claude"
     ]
   },
   "formatter": {
