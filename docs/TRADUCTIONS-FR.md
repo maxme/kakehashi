@@ -68,6 +68,15 @@ est rejeté et sera retraduit plus tard.
    pnpm translate --import <dossier> --model <nom>          # valide, enregistre, applique
    ```
 
+### Sens des kanji
+
+Même principe, par fichiers uniquement : `pnpm translate --kanji --export <dossier>` (kanji avec
+sens anglais mais sans français KANJIDIC2 ; jōyō d'abord, puis par fréquence ; lots de 250) et
+`pnpm translate --kanji --import <dossier> --model <nom>`. Les traductions sont gardées dans
+`kanji_translations` et recopiées dans `kanji.meanings_fr` avec `meanings_fr_model` (aussi après
+chaque `pnpm import:kanji`). Le site affiche « Machine translation · <modèle> » sur la fiche kanji et
+un badge `auto` sur les cartes de kanji.
+
 ### Modèles essayés (sur les mêmes mots, Mac M3 Max 36 Go)
 
 | Modèle | Vitesse | Qualité | Remarques |

@@ -38,6 +38,8 @@ export interface EntryDetails {
     kunReadings: string[];
     /** Stroke paths in drawing order (empty when KanjiVG has no data for it). */
     strokes: string[];
+    /** Model that machine-translated the meanings shown; null when not machine-translated. */
+    meaningsModel: string | null;
   }[];
   sentences: { id: number; ja: string; en: string | null; fr: string | null }[];
 }
@@ -122,6 +124,7 @@ export async function getEntry(
             literal: kanji.literal,
             meaningsEn: kanji.meaningsEn,
             meaningsFr: kanji.meaningsFr,
+            meaningsFrModel: kanji.meaningsFrModel,
             onReadings: kanji.onReadings,
             kunReadings: kanji.kunReadings,
             strokeSvg: kanji.strokeSvg,
@@ -131,7 +134,8 @@ export async function getEntry(
   const kanjiInfo = literals.flatMap((literal) => {
     const k = kanjiRowsInfo.find((r) => r.literal === literal);
     if (!k) return [];
-    const meanings = lang === "fr" && k.meaningsFr.length > 0 ? k.meaningsFr : k.meaningsEn;
+    const french = lang === "fr" && k.meaningsFr.length > 0;
+    const meanings = french ? k.meaningsFr : k.meaningsEn;
     return [
       {
         literal,
@@ -139,6 +143,7 @@ export async function getEntry(
         onReadings: k.onReadings,
         kunReadings: k.kunReadings,
         strokes: strokePaths(k.strokeSvg),
+        meaningsModel: french ? k.meaningsFrModel : null,
       },
     ];
   });
@@ -169,6 +174,8 @@ export interface KanjiDetails {
   kunReadings: string[];
   nanori: string[];
   meanings: Record<GlossLang, string[]>;
+  /** Model that machine-translated the French meanings; null when they come from KANJIDIC2. */
+  frModel: string | null;
   strokeSvg: string | null;
   componentTree: ComponentNode | null;
   /** Components that have their own kanji page. */
@@ -208,6 +215,7 @@ export async function getKanji(db: Db, literal: string): Promise<KanjiDetails | 
     kunReadings: k.kunReadings,
     nanori: k.nanori,
     meanings: { en: k.meaningsEn, fr: k.meaningsFr },
+    frModel: k.meaningsFrModel,
     strokeSvg: k.strokeSvg,
     componentTree: k.componentTree,
     linkedComponents: linked.map((r) => r.literal),

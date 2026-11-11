@@ -8,6 +8,12 @@ import { migrate } from "drizzle-orm/postgres-js/migrator";
 import postgres from "postgres";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { parseJmdict } from "./jmdict";
+import {
+  applyKanjiTranslations,
+  exportKanjiBatches,
+  findKanjiCandidates,
+  importKanjiBatches,
+} from "./kanji-translations";
 import { parseKanjidic } from "./kanjidic";
 import { parseKanjiVg } from "./kanjivg";
 import { loadJmdict } from "./load-jmdict";
@@ -371,5 +377,43 @@ describe("translation through files", () => {
       .from(schema.entryTranslations)
       .where(eq(schema.entryTranslations.entryId, candidate.id));
     expect(row).toMatchObject({ model: "files-test", senses });
+  });
+});
+
+describe("kanji translations through files", () => {
+  it("translates kanji without French, labels them, and keeps them across re-imports", async () => {
+    const candidates = await findKanjiCandidates(db);
+    const literals = candidates.map((c) => c.kanji);
+    expect(literals).toContain("丂");
+    expect(literals).not.toContain("猫"); // KANJIDIC2 already has « chat »
+
+    const dir = await mkdtemp(join(tmpdir(), "kakehashi-kanji-"));
+    const one = candidates.filter((c) => c.kanji === "丂");
+    expect(await exportKanjiBatches(dir, one)).toBe(1);
+    await writeFile(
+      join(dir, "out-001.json"),
+      JSON.stringify({ kanji: [{ kanji: "丂", meanings: ["obstacle", " obstacle "] }] }),
+    );
+    expect(await importKanjiBatches(db, dir, "files-test")).toEqual({
+      saved: 1,
+      rejected: 0,
+      missing: 0,
+    });
+    expect(await applyKanjiTranslations(db)).toBe(1);
+    expect(await getKanji(db, "丂")).toMatchObject({
+      meanings: { fr: ["obstacle"] },
+      frModel: "files-test",
+    });
+    expect((await getKanji(db, "猫"))?.frModel).toBeNull();
+
+    // Re-importing KANJIDIC2 resets the meanings; applying again restores the translation.
+    await loadKanji(
+      db,
+      parseKanjidic(text("kanjidic2-sample.xml")),
+      parseKanjiVg(text("kanjivg-sample.xml")),
+    );
+    expect((await getKanji(db, "丂"))?.meanings.fr).toEqual([]);
+    await applyKanjiTranslations(db);
+    expect((await getKanji(db, "丂"))?.meanings.fr).toEqual(["obstacle"]);
   });
 });

@@ -60,7 +60,16 @@ export function WordDetails({ entry: e, lang }: { entry: EntryDetails; lang: Glo
                     )}
                   </div>
                   <div className="min-w-0 text-sm">
-                    <p className="font-medium">{k.meanings.slice(0, 4).join(", ")}</p>
+                    <p className="font-medium">
+                      {k.meanings.slice(0, 4).join(", ")}
+                      {k.meaningsModel && (
+                        <span className="ml-1.5 align-middle">
+                          <Badge title={`Machine-translated from English by ${k.meaningsModel}`}>
+                            auto
+                          </Badge>
+                        </span>
+                      )}
+                    </p>
                     <p lang="ja" className="mt-1 text-muted">
                       {[...k.onReadings, ...k.kunReadings].slice(0, 5).join("、")}
                     </p>

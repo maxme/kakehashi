@@ -6,6 +6,7 @@ import { createDb, type Db } from "@kakehashi/db";
 import tar from "tar-stream";
 import bunzip2 from "unbzip2-stream";
 import { parseJmdict } from "./jmdict";
+import { applyKanjiTranslations } from "./kanji-translations";
 import { parseKanjidic } from "./kanjidic";
 import { parseKanjiVg } from "./kanjivg";
 import { loadJmdict } from "./load-jmdict";
@@ -61,7 +62,17 @@ const COMMANDS: Record<string, (db: Db) => Promise<number>> = {
     if (machine > 0) console.log(`jmdict: ${machine} machine translations re-applied`);
     return count;
   },
-  kanji: (db) => loadKanji(db, parseKanjidic(read("kanjidic")), parseKanjiVg(read("kanjivg"))),
+  kanji: async (db) => {
+    const count = await loadKanji(
+      db,
+      parseKanjidic(read("kanjidic")),
+      parseKanjiVg(read("kanjivg")),
+    );
+    // The import resets kanji meanings to KANJIDIC2; put the machine translations back.
+    const machine = await applyKanjiTranslations(db);
+    if (machine > 0) console.log(`kanji: ${machine} machine translations re-applied`);
+    return count;
+  },
   sentences: (db) =>
     loadSentences(db, {
       index: lines("tatoebaIndex"),
