@@ -109,6 +109,8 @@ export const glosses = pgTable(
     text: text("text").notNull(),
     /** Machine-translated from the English senses (see entryTranslations). */
     machine: boolean("machine").notNull().default(false),
+    /** The model that made a machine translation, as the local server names it. */
+    machineModel: text("machine_model"),
   },
   (t) => [
     index("glosses_entry_idx").on(t.entryId),

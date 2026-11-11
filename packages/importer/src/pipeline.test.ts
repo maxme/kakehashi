@@ -12,6 +12,7 @@ import { loadJmdict } from "./load-jmdict";
 import { loadKanji } from "./load-kanji";
 import { loadSentences } from "./load-sentences";
 import { applyMachineTranslations, englishSenses, sourceHash } from "./machine-translations";
+import { findCandidates } from "./translate";
 
 // End-to-end: import every fixture into one scratch database, then query it.
 // (A single file, because test files run in parallel and would share the database.)
@@ -321,15 +322,23 @@ describe("applyMachineTranslations", () => {
       expect.objectContaining({
         partsOfSpeech: ["n"],
         glosses: ["sensibilité aux aliments chauds", "langue de chat"],
-        machine: true,
+        machineModel: "test",
       }),
     ]);
     expect((await getEntry(db, 1326980, "fr"))?.senses.fr).toEqual([]);
-    expect((await getEntry(db, 1467640, "fr"))?.senses.fr.map((s) => s.machine)).toEqual([false]);
+    expect((await getEntry(db, 1467640, "fr"))?.senses.fr.map((s) => s.machineModel)).toEqual([
+      null,
+    ]);
+
+    // Retranslate stale machine translations, never current ones or human French.
+    const ids = (await findCandidates(db, { scope: "all" })).map((c) => c.id);
+    expect(ids).toContain(1326980);
+    expect(ids).not.toContain(1583120);
+    expect(ids).not.toContain(1467640);
 
     // Machine glosses are searchable and flagged in results.
     const [found] = await top("langue de chat", "fr");
     expect(found).toMatchObject({ id: 1583120, glossLang: "fr" });
-    expect(found?.senses[0]?.machine).toBe(true);
+    expect(found?.senses[0]?.machineModel).toBe("test");
   });
 });

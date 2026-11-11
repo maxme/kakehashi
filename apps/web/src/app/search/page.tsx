@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui";
 import { Guide, Welcome } from "@/components/welcome";
 import { WordDetails } from "@/components/word-details";
 import { entry, search } from "@/lib/data";
-import { isCommon, reasonsLabel, tagLabel } from "@/lib/labels";
+import { isCommon, modelLabel, reasonsLabel, tagLabel } from "@/lib/labels";
 import { getLang } from "@/lib/lang";
 
 export const metadata: Metadata = { title: "Search" };
@@ -186,8 +186,14 @@ function ResultCard({
           )}
           {isCommon(r.rank) && <Badge>common</Badge>}
           {r.glossLang !== lang && <Badge title="No French translation yet">EN</Badge>}
-          {r.glossLang === lang && r.senses.some((s) => s.machine) && (
-            <Badge title="Machine translation from English">auto</Badge>
+          {r.glossLang === lang && r.senses.some((s) => s.machineModel) && (
+            <Badge
+              title={`Machine-translated from English by ${modelLabel(
+                r.senses.find((s) => s.machineModel)?.machineModel ?? "",
+              )}`}
+            >
+              auto
+            </Badge>
           )}
         </span>
       </div>

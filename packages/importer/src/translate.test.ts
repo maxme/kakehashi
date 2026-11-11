@@ -6,29 +6,52 @@ const entries: Candidate[] = [
     id: 1,
     headword: "土手",
     reading: "どて",
-    senses: [{ partsOfSpeech: ["n"], glosses: ["bank", "embankment"] }],
+    senses: [{ partsOfSpeech: ["n"], misc: [], info: null, glosses: ["bank", "embankment"] }],
     hash: "h1",
+    example: { ja: "土手を歩く。", en: "I walk along the bank." },
   },
   {
     id: 2,
     headword: "どうぞ",
     reading: "どうぞ",
     senses: [
-      { partsOfSpeech: ["adv"], glosses: ["please"] },
-      { partsOfSpeech: ["adv"], glosses: ["here you are"] },
+      { partsOfSpeech: ["adv"], misc: ["uk"], info: null, glosses: ["please"] },
+      {
+        partsOfSpeech: ["adv"],
+        misc: ["pol"],
+        info: "when handing something to someone",
+        glosses: ["here you are"],
+      },
     ],
     hash: "h2",
   },
 ];
 
 describe("chatRequest", () => {
-  it("sends the word, its reading and the English senses, with a JSON output schema", () => {
+  it("sends the word, its senses with part of speech and notes, and an example", () => {
     const body = chatRequest("some-model", entries);
     expect(body).toMatchObject({ model: "some-model", stream: false, temperature: 0 });
     expect(body.response_format.json_schema.schema.type).toBe("object");
     expect(JSON.parse(body.messages[1]?.content ?? "")).toEqual([
-      { id: 1, word: "土手 (どて)", senses: [["bank", "embankment"]] },
-      { id: 2, word: "どうぞ", senses: [["please"], ["here you are"]] },
+      {
+        id: 1,
+        word: "土手 (どて)",
+        senses: [{ pos: "noun", glosses: ["bank", "embankment"] }],
+        example: { ja: "土手を歩く。", en: "I walk along the bank." },
+      },
+      {
+        id: 2,
+        word: "どうぞ",
+        senses: [
+          // "uk" (usually kana) is not a usage note worth sending.
+          { pos: "adverb", glosses: ["please"] },
+          {
+            pos: "adverb",
+            glosses: ["here you are"],
+            notes: "polite; when handing something to someone",
+          },
+        ],
+      },
     ]);
   });
 });

@@ -13,10 +13,12 @@ export interface Candidate {
   reading: string;
   senses: EnglishSense[];
   hash: string;
+  /** A Tatoeba sentence using the word, with its English translation, as context. */
+  example?: { ja: string; en: string };
 }
 
 /**
- * Entries without any French gloss and without an up-to-date machine translation,
+ * Entries without a human French gloss and without an up-to-date machine translation,
  * most common first. `common` limits to JMdict's common-word lists (rank ≤ 100).
  */
 export async function findCandidates(
@@ -28,7 +30,7 @@ export async function findCandidates(
       (SELECT k.text FROM entry_kanji k WHERE k.entry_id = e.id ORDER BY k.position LIMIT 1) AS headword,
       (SELECT r.text FROM entry_readings r WHERE r.entry_id = e.id ORDER BY r.position LIMIT 1) AS reading
     FROM entries e
-    WHERE NOT EXISTS (SELECT 1 FROM glosses g WHERE g.entry_id = e.id AND g.lang = 'fr')
+    WHERE NOT EXISTS (SELECT 1 FROM glosses g WHERE g.entry_id = e.id AND g.lang = 'fr' AND NOT g.machine)
       ${scope === "common" ? sql`AND e.rank <= 100` : sql``}
     ORDER BY e.rank, e.id`);
   const english = await englishSenses(
@@ -62,20 +64,101 @@ export async function findCandidates(
     });
     if (limit !== undefined && candidates.length >= limit) break;
   }
+
+  const examples = await shortestExamples(
+    db,
+    candidates.map((c) => c.id),
+  );
+  for (const c of candidates) c.example = examples.get(c.id);
   return candidates;
+}
+
+/** One example per entry: checked ones first, then the shortest with an English translation. */
+async function shortestExamples(db: Db, entryIds: number[]) {
+  const result = new Map<number, { ja: string; en: string }>();
+  for (const ids of chunks(entryIds)) {
+    const rows = await db.execute<{ entry_id: number; ja: string; en: string }>(sql`
+      SELECT DISTINCT ON (es.entry_id) es.entry_id, s.ja, s.en
+      FROM entry_sentences es JOIN sentences s ON s.id = es.sentence_id
+      WHERE es.entry_id IN (${sql.join(
+        ids.map((id) => sql`${id}`),
+        sql`, `,
+      )}) AND s.en IS NOT NULL
+      ORDER BY es.entry_id, es.verified DESC, length(s.ja), s.id`);
+    for (const r of rows) result.set(r.entry_id, { ja: r.ja, en: r.en });
+  }
+  return result;
+}
+
+/** JMdict part-of-speech tags, as words a model understands. */
+function partOfSpeech(tags: string[]): string | undefined {
+  const tag = tags.find((t) => t !== "vt" && t !== "vi") ?? tags[0];
+  if (!tag) return undefined;
+  if (tag.startsWith("v")) return "verb";
+  if (tag.startsWith("adj")) return "adjective";
+  if (tag.startsWith("adv")) return "adverb";
+  if (tag.startsWith("n")) return "noun";
+  const names: Record<string, string> = {
+    exp: "expression",
+    int: "interjection",
+    pn: "pronoun",
+    prt: "particle",
+    conj: "conjunction",
+    ctr: "counter",
+    suf: "suffix",
+    pref: "prefix",
+    num: "numeral",
+  };
+  return names[tag];
+}
+
+/** JMdict usage tags worth telling the model about. */
+const USAGE: Record<string, string> = {
+  abbr: "abbreviation",
+  col: "colloquial",
+  sl: "slang",
+  vulg: "vulgar",
+  fam: "familiar",
+  chn: "children's language",
+  hon: "honorific",
+  hum: "humble",
+  pol: "polite",
+  arch: "archaic",
+  dated: "dated",
+  derog: "derogatory",
+  joc: "jocular",
+  id: "idiom",
+  "on-mim": "onomatopoeia",
+};
+
+/** A sense as sent to the model: glosses, plus part of speech and usage notes when known. */
+function senseInput(s: EnglishSense) {
+  const notes = [...s.misc.flatMap((t) => USAGE[t] ?? []), ...(s.info ? [s.info] : [])];
+  return {
+    pos: partOfSpeech(s.partsOfSpeech),
+    glosses: s.glosses,
+    ...(notes.length > 0 ? { notes: notes.join("; ") } : {}),
+  };
 }
 
 const SYSTEM = `You translate entries of a Japanese–English dictionary into French, for a Japanese–French dictionary.
 
-Each entry gives the Japanese word (written form and reading) and its English senses, each sense being a list of English glosses.
+Each entry gives the Japanese word (written form and reading) and its English senses: each sense has its English glosses, its part of speech, and sometimes usage notes. Some entries also come with an example sentence in Japanese and English, showing the word in use.
 
 For every sense, write the French glosses a good bilingual dictionary would give:
-- Translate the meaning of the Japanese word, using the English glosses and the Japanese word itself to pick the right French sense (the English is only a guide; "bank" for 土手 is « berge », not « banque »).
-- Keep glosses short, as dictionary equivalents, not sentences. Use the infinitive for verbs.
+- Translate the meaning of the Japanese word, using the English glosses, the notes, the example and the Japanese word itself to pick the right French sense (the English is only a guide; "bank" for 土手 is « berge », not « banque »).
+- Keep glosses short, as dictionary equivalents, not sentences: no article before nouns, the infinitive for verbs, the masculine singular for adjectives.
 - Write everything in correct French: no English words left (translate "esp." as « surtout », "e.g." as « p. ex. »), with correct genders and agreement.
-- Translate parenthetical notes too, keeping them in parentheses.
-- Keep names that have no French equivalent as they are.
+- Match the register: an interjection, polite or slang gloss gets a French one of the same kind (おっす as a casual greeting is « salut ! »).
+- Translate parenthetical notes too, keeping them in parentheses. Do not translate the notes or the example themselves: they are only there to help.
+- Keep names that have no French equivalent as they are, and do not repeat the same gloss twice in a sense.
 - Return exactly one list of French glosses per English sense, in the same order, and every entry id you were given.
+
+Example input:
+[{"id":1,"word":"土手 (どて)","senses":[{"pos":"noun","glosses":["bank","embankment","dike"]}]},{"id":2,"word":"引き下げる (ひきさげる)","senses":[{"pos":"verb","glosses":["to pull down","to lower"]},{"pos":"verb","glosses":["to reduce","to cut"]}],"example":{"ja":"値段を引き下げた。","en":"They lowered the price."}}]
+
+Example answer:
+{"entries":[{"id":1,"senses":[["berge","talus","digue"]]},{"id":2,"senses":[["abaisser","baisser"],["réduire","diminuer"]]}]}
 
 Answer with JSON only: {"entries": [{"id": <id>, "senses": [["...", "..."], ...]}]}`;
 
@@ -112,7 +195,8 @@ export function chatRequest(model: string, entries: Candidate[]) {
   const input = entries.map((e) => ({
     id: e.id,
     word: e.headword === e.reading ? e.reading : `${e.headword} (${e.reading})`,
-    senses: e.senses.map((s) => s.glosses),
+    senses: e.senses.map(senseInput),
+    ...(e.example ? { example: e.example } : {}),
   }));
   return {
     model,
