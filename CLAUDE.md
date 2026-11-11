@@ -52,7 +52,7 @@ pnpm translate --export <dir> | --import <dir> --model <name>   # same, through 
 `DATABASE_URL` defaults to the Docker Postgres (`DEFAULT_DATABASE_URL` in `packages/db`); set it elsewhere.
 Integration tests (`packages/importer`) need that Postgres running; they use a scratch `kakehashi_test` database.
 
-Node is pinned to 24 via `.npmrc` (`use-node-version`): Node 22.7 has a UTF-8 `Buffer.write` bug that corrupts large Postgres inserts.
+Node is pinned to 24 via `engines` in the root `package.json` (Vercel reads it too): Node 22.7 has a UTF-8 `Buffer.write` bug that corrupts large Postgres inserts.
 
 ## Conventions
 
