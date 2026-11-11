@@ -47,6 +47,8 @@ pnpm translate --model <model> --base-url http://localhost:11434/v1   # with Oll
 
 `--model` is the model name as the server lists it (`/v1/models`). Progress is saved after each request: stop with Ctrl-C and run the same command again to continue.
 
+Translations can also go through files, for a translator that is not a server (a person, or an agent such as Claude Code): `pnpm translate --export <dir> --limit 1000 [--redo]` writes the instructions and batches of 100 entries; the translator writes `out-NNN.json` next to each `batch-NNN.json`; `pnpm translate --import <dir> --model <name>` validates and saves them.
+
 ## Run the app
 
 Once the data is imported, start the web app:

@@ -19,11 +19,12 @@ export interface Candidate {
 
 /**
  * Entries without a human French gloss and without an up-to-date machine translation,
- * most common first. `common` limits to JMdict's common-word lists (rank ≤ 100).
+ * most common first. `common` limits to JMdict's common-word lists (rank ≤ 100);
+ * `redo` also includes entries that already have a machine translation.
  */
 export async function findCandidates(
   db: Db,
-  { scope, limit }: { scope: "common" | "all"; limit?: number },
+  { scope, limit, redo = false }: { scope: "common" | "all"; limit?: number; redo?: boolean },
 ): Promise<Candidate[]> {
   const rows = await db.execute<{ id: number; headword: string | null; reading: string }>(sql`
     SELECT e.id,
@@ -54,7 +55,7 @@ export async function findCandidates(
     const senses = english.get(r.id);
     if (!senses || senses.length === 0) continue;
     const hash = sourceHash(senses);
-    if (existing.get(r.id) === hash) continue;
+    if (!redo && existing.get(r.id) === hash) continue;
     candidates.push({
       id: r.id,
       headword: r.headword ?? r.reading,
@@ -141,7 +142,7 @@ function senseInput(s: EnglishSense) {
   };
 }
 
-const SYSTEM = `You translate entries of a Japanese–English dictionary into French, for a Japanese–French dictionary.
+export const SYSTEM = `You translate entries of a Japanese–English dictionary into French, for a Japanese–French dictionary.
 
 Each entry gives the Japanese word (written form and reading) and its English senses: each sense has its English glosses, its part of speech, and sometimes usage notes. Some entries also come with an example sentence in Japanese and English, showing the word in use.
 
@@ -191,13 +192,18 @@ const Response = z.object({
  * `response_format` still get the JSON shape from the instructions; Qwen-style
  * "thinking" is turned off where the server honours `chat_template_kwargs`.
  */
-export function chatRequest(model: string, entries: Candidate[]) {
-  const input = entries.map((e) => ({
+/** An entry as the model sees it: word, senses with part of speech and notes, example. */
+export function entryInput(e: Candidate) {
+  return {
     id: e.id,
     word: e.headword === e.reading ? e.reading : `${e.headword} (${e.reading})`,
     senses: e.senses.map(senseInput),
     ...(e.example ? { example: e.example } : {}),
-  }));
+  };
+}
+
+export function chatRequest(model: string, entries: Candidate[]) {
+  const input = entries.map(entryInput);
   return {
     model,
     stream: false,
@@ -259,7 +265,7 @@ function extractJson(text: string): string {
   return start === -1 || end < start ? noThinking : noThinking.slice(start, end + 1);
 }
 
-async function save(db: Db, model: string, translations: Translation[]) {
+export async function save(db: Db, model: string, translations: Translation[]) {
   for (const rows of chunks(translations)) {
     await db
       .insert(schema.entryTranslations)

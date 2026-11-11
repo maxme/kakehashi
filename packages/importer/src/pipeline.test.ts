@@ -1,4 +1,6 @@
-import { readFile } from "node:fs/promises";
+import { mkdtemp, readFile, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createDb, type Db, getEntry, getKanji, schema, searchEntries } from "@kakehashi/db";
 import { asc, eq } from "drizzle-orm";
@@ -13,6 +15,7 @@ import { loadKanji } from "./load-kanji";
 import { loadSentences } from "./load-sentences";
 import { applyMachineTranslations, englishSenses, sourceHash } from "./machine-translations";
 import { findCandidates } from "./translate";
+import { exportBatches, importBatches } from "./translate-files";
 
 // End-to-end: import every fixture into one scratch database, then query it.
 // (A single file, because test files run in parallel and would share the database.)
@@ -340,5 +343,33 @@ describe("applyMachineTranslations", () => {
     const [found] = await top("langue de chat", "fr");
     expect(found).toMatchObject({ id: 1583120, glossLang: "fr" });
     expect(found?.senses[0]?.machineModel).toBe("test");
+  });
+});
+
+describe("translation through files", () => {
+  it("exports batches with instructions, then validates and saves the output", async () => {
+    const dir = await mkdtemp(join(tmpdir(), "kakehashi-translate-"));
+    const [candidate] = await findCandidates(db, { scope: "all", limit: 1, redo: true });
+    if (!candidate) throw new Error("no candidate in fixtures");
+    expect(await exportBatches(dir, [candidate])).toBe(1);
+    expect(await readFile(join(dir, "INSTRUCTIONS.md"), "utf8")).toContain("into French");
+    const batch = JSON.parse(await readFile(join(dir, "batch-001.json"), "utf8"));
+    expect(batch.input[0]).toMatchObject({ id: candidate.id });
+
+    const senses = candidate.senses.map((_, i) => [`sens ${i + 1}`]);
+    await writeFile(
+      join(dir, "out-001.json"),
+      JSON.stringify({ entries: [{ id: candidate.id, senses }] }),
+    );
+    expect(await importBatches(db, dir, "files-test")).toEqual({
+      saved: 1,
+      rejected: 0,
+      missing: 0,
+    });
+    const [row] = await db
+      .select()
+      .from(schema.entryTranslations)
+      .where(eq(schema.entryTranslations.entryId, candidate.id));
+    expect(row).toMatchObject({ model: "files-test", senses });
   });
 });
