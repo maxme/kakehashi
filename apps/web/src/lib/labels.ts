@@ -113,3 +113,9 @@ export const reasonsLabel = (reasons: Reason[]) =>
 
 /** JMdict rank ≤ 100 means the word is in one of the common-word lists. */
 export const isCommon = (rank: number) => rank <= 100;
+
+/** Short model name: "lmstudio-community/Qwen3.5-9B-MLX-8bit" → "Qwen3.5-9B". */
+export const modelLabel = (model: string) =>
+  (model.split("/").pop() ?? model)
+    .replace(/:.*$/, "")
+    .replace(/[-_](mlx|gguf|\d+bit|q\d\w*).*$/i, "");

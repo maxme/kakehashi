@@ -2,13 +2,13 @@ import type { EntryDetails, GlossLang, Sense } from "@kakehashi/db";
 import Link from "next/link";
 import { StrokeOrder } from "@/components/stroke-order";
 import { Badge, Highlight, SectionTitle } from "@/components/ui";
-import { isCommon, tagLabel } from "@/lib/labels";
+import { isCommon, modelLabel, tagLabel } from "@/lib/labels";
 
 /** Everything about a word: headword, meanings, kanji (with stroke order) and examples. */
 export function WordDetails({ entry: e, lang }: { entry: EntryDetails; lang: GlossLang }) {
   const senses = e.senses[lang].length > 0 ? e.senses[lang] : e.senses.en;
   const fellBack = lang === "fr" && e.senses.fr.length === 0;
-  const machine = !fellBack && senses.some((s) => s.machine);
+  const machineModel = fellBack ? null : (senses.find((s) => s.machineModel)?.machineModel ?? null);
   const forms = [...e.kanji.map((k) => k.text), ...e.readings.map((r) => r.text)];
 
   return (
@@ -20,9 +20,11 @@ export function WordDetails({ entry: e, lang }: { entry: EntryDetails; lang: Glo
           aside={
             fellBack
               ? "No French translation yet — showing English"
-              : machine
-                ? "Machine translation from English"
-                : undefined
+              : machineModel && (
+                  <Badge title={`Machine-translated from English by ${machineModel}`}>
+                    Machine translation · {modelLabel(machineModel)}
+                  </Badge>
+                )
           }
         >
           Meanings

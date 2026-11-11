@@ -19,8 +19,8 @@ export interface Sense {
   misc: string[];
   info: string | null;
   glosses: string[];
-  /** Machine-translated from English (French senses only). */
-  machine: boolean;
+  /** Model that machine-translated this sense from English; null for a human translation. */
+  machineModel: string | null;
 }
 
 export interface EntryDetails {
@@ -72,7 +72,7 @@ export async function getEntry(
         info: senses.info,
         lang: glosses.lang,
         text: glosses.text,
-        machine: glosses.machine,
+        machineModel: glosses.machineModel,
       })
       .from(glosses)
       .innerJoin(senses, eq(senses.id, glosses.senseId))
@@ -104,7 +104,7 @@ export async function getEntry(
         misc: g.misc,
         info: g.info,
         glosses: [],
-        machine: g.machine,
+        machineModel: g.machineModel,
       },
     };
     current.sense.glosses.push(g.text);

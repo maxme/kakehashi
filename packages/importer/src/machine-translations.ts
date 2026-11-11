@@ -5,6 +5,10 @@ import { chunks } from "./chunks";
 
 export interface EnglishSense {
   partsOfSpeech: string[];
+  /** JMdict usage tags (sl, abbr, col…). */
+  misc: string[];
+  /** JMdict sense note ("when handing something to someone"). */
+  info: string | null;
   glosses: string[];
 }
 
@@ -20,6 +24,8 @@ export async function englishSenses(
         entryId: schema.glosses.entryId,
         senseId: schema.glosses.senseId,
         partsOfSpeech: schema.senses.partsOfSpeech,
+        misc: schema.senses.misc,
+        info: schema.senses.info,
         text: schema.glosses.text,
       })
       .from(schema.glosses)
@@ -33,7 +39,9 @@ export async function englishSenses(
     let lastSense = -1;
     for (const r of rows) {
       const senses = result.get(r.entryId) ?? [];
-      if (r.senseId !== lastSense) senses.push({ partsOfSpeech: r.partsOfSpeech, glosses: [] });
+      if (r.senseId !== lastSense) {
+        senses.push({ partsOfSpeech: r.partsOfSpeech, misc: r.misc, info: r.info, glosses: [] });
+      }
       senses.at(-1)?.glosses.push(r.text);
       lastSense = r.senseId;
       result.set(r.entryId, senses);
@@ -110,6 +118,7 @@ export async function applyMachineTranslations(db: Db): Promise<number> {
             position,
             text,
             machine: true,
+            machineModel: t.model,
           }));
         }),
       );

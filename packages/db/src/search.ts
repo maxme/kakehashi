@@ -29,8 +29,8 @@ export interface SearchResult {
   kanji: string[];
   readings: string[];
   /** Senses in the requested language, or English when the entry has none. */
-  /** `machine`: machine-translated from English (see entryTranslations). */
-  senses: { partsOfSpeech: string[]; glosses: string[]; machine: boolean }[];
+  /** `machineModel`: the model that machine-translated the sense from English, or null. */
+  senses: { partsOfSpeech: string[]; glosses: string[]; machineModel: string | null }[];
   glossLang: GlossLang;
   /** Commonness from JMdict priority tags; lower is more common (see rankFromPriorities). */
   rank: number;
@@ -308,7 +308,7 @@ async function loadEntries(
         senseId: glosses.senseId,
         lang: glosses.lang,
         text: glosses.text,
-        machine: glosses.machine,
+        machineModel: glosses.machineModel,
         pos: senses.partsOfSpeech,
       })
       .from(glosses)
@@ -327,7 +327,7 @@ async function loadEntries(
       const sense = bySense.get(g.senseId) ?? {
         partsOfSpeech: g.pos,
         glosses: [] as string[],
-        machine: g.machine,
+        machineModel: g.machineModel,
       };
       sense.glosses.push(g.text);
       bySense.set(g.senseId, sense);
