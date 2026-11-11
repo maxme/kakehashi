@@ -1,0 +1,127 @@
+import { describe, expect, it } from "vitest";
+import { buildDictionaryIndex, looseKana, type StaticEntry, searchDictionary } from "./index";
+
+const sense = (glosses: string[], partsOfSpeech: string[] = []) => ({
+  partsOfSpeech,
+  fields: [],
+  misc: [],
+  info: null,
+  glosses,
+  machineModel: null,
+});
+
+const reading = (text: string, hiragana: string, romaji: string, loose: string) => ({
+  text,
+  hiragana,
+  romaji,
+  loose,
+  noKanji: false,
+  restrictTo: [],
+});
+
+const entries: StaticEntry[] = [
+  {
+    id: 1467640,
+    rank: 1,
+    kanji: [{ text: "猫", info: [] }],
+    readings: [reading("ねこ", "ねこ", "neko", "neko")],
+    senses: {
+      en: [sense(["cat (esp. the domestic cat)", "feline"], ["n"])],
+      fr: [sense(["chat"], ["n"])],
+    },
+    sentences: [],
+  },
+  {
+    id: 1358280,
+    rank: 5,
+    kanji: [{ text: "食べる", info: [] }],
+    readings: [reading("たべる", "たべる", "taberu", "taberu")],
+    senses: { en: [sense(["to eat"], ["v1"])], fr: [] },
+    sentences: [],
+  },
+  {
+    id: 1157170,
+    rank: 10,
+    kanji: [],
+    readings: [reading("こんにちは", "こんにちは", "konnichiwa", looseKana("こんにちは"))],
+    senses: { en: [sense(["hello", "good day"], ["exp"])], fr: [] },
+    sentences: [],
+  },
+  {
+    id: 1167670,
+    rank: 20,
+    kanji: [{ text: "犬", info: [] }],
+    readings: [reading("いぬ", "いぬ", "inu", "inu")],
+    senses: {
+      en: [sense(["dog"], ["n"])],
+      fr: [sense(["chien"], ["n"])],
+    },
+    sentences: [],
+  },
+];
+
+const index = buildDictionaryIndex(entries);
+
+describe("searchDictionary", () => {
+  it("finds a word by romaji", () => {
+    const { results } = searchDictionary(index, "neko");
+    expect(results[0]?.id).toBe(1467640);
+    expect(results[0]?.match).toEqual({ kind: "exact" });
+    expect(results[0]?.kanji).toEqual(["猫"]);
+  });
+
+  it("finds a word by hiragana and by kanji", () => {
+    expect(searchDictionary(index, "ねこ").results[0]?.id).toBe(1467640);
+    expect(searchDictionary(index, "猫").results[0]?.id).toBe(1467640);
+  });
+
+  it("recognises conjugated forms", () => {
+    const { results } = searchDictionary(index, "食べなかった");
+    expect(results[0]?.id).toBe(1358280);
+    expect(results[0]?.match).toEqual({
+      kind: "deinflected",
+      form: "食べる",
+      reasons: expect.arrayContaining(["negative"]),
+    });
+  });
+
+  it("finds a word by English gloss, ignoring a trailing note", () => {
+    const { results } = searchDictionary(index, "cat", { lang: "en" });
+    expect(results[0]?.id).toBe(1467640);
+    expect(results[0]?.match).toEqual({ kind: "gloss", exact: true });
+  });
+
+  it("finds a word by French gloss in the French language", () => {
+    const { results } = searchDictionary(index, "chien", { lang: "fr" });
+    expect(results[0]?.id).toBe(1167670);
+    expect(results[0]?.glossLang).toBe("fr");
+  });
+
+  it("falls back to English senses when there is no French", () => {
+    const { results } = searchDictionary(index, "neko", { lang: "fr" });
+    expect(results[0]?.glossLang).toBe("fr");
+    const hello = searchDictionary(index, "konnichiwa", { lang: "fr" }).results[0];
+    expect(hello?.glossLang).toBe("en");
+    expect(hello?.senses[0]?.glosses).toEqual(["hello", "good day"]);
+  });
+
+  it("corrects a spelling mistake in kana", () => {
+    const { results } = searchDictionary(index, "konichiwa");
+    expect(results[0]?.id).toBe(1157170);
+    expect(results[0]?.match).toEqual({ kind: "fuzzy", reading: "こんにちは" });
+  });
+
+  it("matches prefixes when nothing matches exactly", () => {
+    const { results } = searchDictionary(index, "たべ");
+    expect(results[0]?.id).toBe(1358280);
+    expect(results[0]?.match).toEqual({ kind: "prefix" });
+  });
+
+  it("returns nothing for an unknown word", () => {
+    expect(searchDictionary(index, "zzzz").results).toEqual([]);
+  });
+
+  it("respects the limit", () => {
+    expect(searchDictionary(index, "a", { limit: 2 }).results.length).toBeLessThanOrEqual(2);
+  });
+});

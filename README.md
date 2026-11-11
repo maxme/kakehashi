@@ -74,9 +74,10 @@ pnpm lookup chien --fr
 
 ## Deploy
 
-The app needs a Node.js host and a PostgreSQL database with the imported data. GitHub Pages only serves static files, so `kakehashi.github.io` redirects to the Node host (keeping the path and query).
+There are two versions of the site, built from the same data:
 
-Node host (any provider that runs Node 24):
+- **Static (GitHub Pages)**: `apps/static`. Search runs in the browser on a JSON copy of the dictionary, so it needs no server. The `GitHub Pages` workflow builds the data in CI (download, import into a temporary PostgreSQL, export) and publishes it. Settings → Pages → Source must be "GitHub Actions".
+- **Server**: `apps/web`, with the tRPC API and PostgreSQL. It runs on any Node 24 host:
 
 ```bash
 pnpm install --frozen-lockfile
@@ -84,7 +85,14 @@ pnpm --filter @kakehashi/web build
 pnpm --filter @kakehashi/web start     # listens on $PORT; set DATABASE_URL to the database
 ```
 
-GitHub Pages: the site must live in a repository named `kakehashi.github.io`. In its settings, set Pages' source to "GitHub Actions" and add the repository variable `APP_URL` (for example `https://kakehashi.example.com`). The `GitHub Pages` workflow (`.github/workflows/pages.yml`) then publishes `site/index.html` with that address filled in.
+To build the static version locally, after `pnpm import:all`:
+
+```bash
+pnpm export:static                          # writes apps/static/public/data (about 60 MB, git-ignored)
+pnpm --filter @kakehashi/static build       # static site in apps/static/out
+```
+
+The exported files hold 3 example sentences per word (`SENTENCES_PER_ENTRY`, set to 0 for a smaller download).
 
 ## Testing
 

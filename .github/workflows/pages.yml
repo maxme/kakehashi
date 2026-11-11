@@ -1,8 +1,8 @@
 name: GitHub Pages
 
-# Publishes the redirect in site/ so that the GitHub Pages address forwards to the Node host
-# where the app runs. Set the repository variable APP_URL (for example https://kakehashi.example.com)
-# under Settings → Secrets and variables → Actions → Variables, and set Pages' source to "GitHub Actions".
+# Publishes the static dictionary (apps/static). The data is built here: the dictionary is
+# downloaded, imported into a throwaway PostgreSQL, exported to JSON, then the site is built.
+# Settings → Pages → Source must be "GitHub Actions".
 on:
   push:
     branches: [main]
@@ -18,32 +18,42 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+    timeout-minutes: 60
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: kakehashi
+          POSTGRES_PASSWORD: kakehashi
+          POSTGRES_DB: kakehashi
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U kakehashi" --health-interval 5s --health-retries 10
+    env:
+      DATABASE_URL: postgres://kakehashi:kakehashi@localhost:5432/kakehashi
     steps:
       - uses: actions/checkout@v4
-
-      - name: Fill in the app address
-        env:
-          APP_URL: ${{ vars.APP_URL }}
-        run: |
-          set -euo pipefail
-          url="${APP_URL%/}"
-          if [[ ! "$url" =~ ^https://[A-Za-z0-9.-]+(:[0-9]+)?(/[A-Za-z0-9._~/-]*)?$ ]]; then
-            echo "The APP_URL repository variable must be an https:// address, got: '${APP_URL}'" >&2
-            exit 1
-          fi
-          mkdir -p _site
-          sed "s#__APP_URL__#${url}#g" site/index.html > _site/index.html
-          cp _site/index.html _site/404.html
-
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm db:migrate
+      - run: pnpm import:download
+      - run: pnpm import:all
+      - run: pnpm export:static
+      - run: pnpm --filter @kakehashi/static build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: apps/static/out
 
-      - id: deploy
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
         uses: actions/deploy-pages@v4
