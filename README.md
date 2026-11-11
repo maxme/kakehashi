@@ -6,7 +6,7 @@ Work in progress: see [docs/PLAN.md](docs/PLAN.md) for the roadmap.
 
 ## Requirements
 
-- Node.js 24 (pnpm downloads it automatically via `.npmrc`)
+- Node.js 24 (see `engines` in `package.json`)
 - pnpm 10
 - Docker (for PostgreSQL)
 
@@ -71,6 +71,20 @@ You can also search from the terminal:
 pnpm lookup 食べなかった
 pnpm lookup chien --fr
 ```
+
+## Deploy
+
+The app needs a Node.js host and a PostgreSQL database with the imported data. GitHub Pages only serves static files, so `kakehashi.github.io` redirects to the Node host (keeping the path and query).
+
+Node host (any provider that runs Node 24):
+
+```bash
+pnpm install --frozen-lockfile
+pnpm --filter @kakehashi/web build
+pnpm --filter @kakehashi/web start     # listens on $PORT; set DATABASE_URL to the database
+```
+
+GitHub Pages: the site must live in a repository named `kakehashi.github.io`. In its settings, set Pages' source to "GitHub Actions" and add the repository variable `APP_URL` (for example `https://kakehashi.example.com`). The `GitHub Pages` workflow (`.github/workflows/pages.yml`) then publishes `site/index.html` with that address filled in.
 
 ## Testing
 

@@ -1,0 +1,49 @@
+name: GitHub Pages
+
+# Publishes the redirect in site/ so that the GitHub Pages address forwards to the Node host
+# where the app runs. Set the repository variable APP_URL (for example https://kakehashi.example.com)
+# under Settings → Secrets and variables → Actions → Variables, and set Pages' source to "GitHub Actions".
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fill in the app address
+        env:
+          APP_URL: ${{ vars.APP_URL }}
+        run: |
+          set -euo pipefail
+          url="${APP_URL%/}"
+          if [[ ! "$url" =~ ^https://[A-Za-z0-9.-]+(:[0-9]+)?(/[A-Za-z0-9._~/-]*)?$ ]]; then
+            echo "The APP_URL repository variable must be an https:// address, got: '${APP_URL}'" >&2
+            exit 1
+          fi
+          mkdir -p _site
+          sed "s#__APP_URL__#${url}#g" site/index.html > _site/index.html
+          cp _site/index.html _site/404.html
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deploy
+        uses: actions/deploy-pages@v4
