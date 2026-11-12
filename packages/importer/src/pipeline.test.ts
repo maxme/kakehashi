@@ -20,6 +20,7 @@ import { loadJmdict } from "./load-jmdict";
 import { loadKanji } from "./load-kanji";
 import { loadSentences } from "./load-sentences";
 import { applyMachineTranslations, englishSenses, sourceHash } from "./machine-translations";
+import { loadTranslations, saveTranslations } from "./saved-translations";
 import { findCandidates } from "./translate";
 import { exportBatches, importBatches } from "./translate-files";
 
@@ -249,9 +250,18 @@ describe("loadSentences", () => {
     expect(dogs?.fr).toBe("Les chiens détestent les chats.");
   });
 
+  it("links an ambiguous kana word only to its clearly most common entry", async () => {
+    // ビート is both "beet" and "beat", equally (un)common: 106 is linked to neither.
+    expect(await sentencesFor(1104420)).toEqual([]);
+    expect(await sentencesFor(1104430)).toEqual([]);
+    // ハム "ham" is common, ハム "hum" is not: 107 goes to "ham" only.
+    expect((await sentencesFor(1086830)).map((s) => s.ja)).toEqual(["ハムを食べた。"]);
+    expect(await sentencesFor(1086840)).toEqual([]);
+  });
+
   it("skips index lines whose sentence is missing", async () => {
     const all = await db.select({ id: schema.sentences.id }).from(schema.sentences);
-    expect(all.map((r) => r.id).sort()).toEqual([100, 101, 102, 103, 104]);
+    expect(all.map((r) => r.id).sort()).toEqual([100, 101, 102, 103, 104, 106, 107]);
   });
 });
 
@@ -415,5 +425,21 @@ describe("kanji translations through files", () => {
     expect((await getKanji(db, "丂"))?.meanings.fr).toEqual([]);
     await applyKanjiTranslations(db);
     expect((await getKanji(db, "丂"))?.meanings.fr).toEqual(["obstacle"]);
+  });
+});
+
+describe("saved translations", () => {
+  it("saves machine translations to files and restores them", async () => {
+    const dir = await mkdtemp(join(tmpdir(), "kakehashi-saved-"));
+    const saved = await saveTranslations(db, dir);
+    expect(saved.entries).toBeGreaterThan(0);
+    expect(saved.kanji).toBeGreaterThan(0);
+
+    await db.delete(schema.entryTranslations);
+    await db.delete(schema.kanjiTranslations);
+    await loadTranslations(db, dir);
+
+    expect((await getEntry(db, 1583120, "fr"))?.senses.fr[0]?.machineModel).toBe("test");
+    expect((await getKanji(db, "丂"))?.frModel).toBe("files-test");
   });
 });

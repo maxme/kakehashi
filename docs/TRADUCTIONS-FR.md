@@ -114,22 +114,29 @@ sous-agent avait suivi la phrase d'exemple ou son intuition plutôt que le sens 
 Depuis, la consigne précise de faire confiance au sens anglais quand il paraît étrange (lecture
 rare, homographe).
 
-## Problème repéré : phrases d'exemple et homographes
+## Sauvegarde
 
-Les sous-agents ont signalé des phrases d'exemple sans rapport avec le mot : ビート « betterave »
-illustrée par une phrase sur le rythme (beat), ボーイング « jeu à l'archet » par Boeing, ライター
-« écrivain » par un briquet, マスト « nécessaire » par un mât, レア (le nandou) par un steak saignant.
-Cause : l'index Tatoeba relie un mot écrit en kana à toutes les entrées JMdict qui s'écrivent pareil
-et sont « en kana » (`load-sentences.ts`). Il faudrait départager les homographes (lecture ou sens
-indiqués dans l'index B quand ils existent, sinon ne pas relier un mot ambigu).
+Les traductions automatiques sont versionnées dans `data/translations/` (`entries-fr.jsonl`,
+`kanji-fr.jsonl`, une ligne par mot ou kanji, triées) :
+```bash
+pnpm translations:save        # base → fichiers (après une nouvelle série de traductions)
+pnpm import:translations      # fichiers → base, puis application (inclus dans pnpm import:all)
+```
+Une correction manuelle se fait désormais directement dans ces fichiers, puis `pnpm import:translations`.
+
+## Phrases d'exemple et homographes (corrigé)
+
+Les sous-agents avaient signalé des phrases d'exemple sans rapport avec le mot : ビート « betterave »
+illustrée par le rythme (beat), ライター « écrivain » par un briquet, マスト « nécessaire » par un mât.
+L'index Tatoeba reliait un mot écrit en kana à toutes les entrées JMdict qui s'écrivent pareil.
+Désormais (`load-sentences.ts`), un mot en kana qui correspond à plusieurs entrées n'est relié qu'à
+la plus courante (rang JMdict), et à aucune s'il y a égalité. Les liens passent de 1,35 M à 1,10 M ;
+les mots courants gardent leurs exemples (いる « être » : 2 741 phrases). Limite : quand JMdict classe
+le mauvais homographe comme courant (ビート « betterave »), ses phrases vont encore au mauvais mot.
 
 ## Reste à faire
 
-1. **Sauvegarder les traductions** : elles ne sont que dans la base locale (`entry_translations`) et
-   les fichiers `out-*.json` sont dans un dossier temporaire. Les exporter dans un fichier versionné
-   (ou un dump de la table) pour ne pas avoir à les refaire sur une autre machine.
-2. **Relecture** : échantillonner les traductions automatiques et corriger les erreurs repérées
-   (en modifiant le `out-NNN.json` concerné puis en réimportant, pour que la correction survive).
-3. **Phrases d'exemple** : corriger le rattachement des homographes (voir ci-dessus).
-4. **Plus tard** : phrases d'exemple sans français (traduction automatique), et éventuellement les
+1. **Relecture** : échantillonner les traductions automatiques et corriger les erreurs repérées
+   (dans `data/translations/*.jsonl`, puis `pnpm import:translations`).
+2. **Plus tard** : phrases d'exemple sans français (traduction automatique), et éventuellement les
    mots non courants.

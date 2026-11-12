@@ -22,7 +22,9 @@
     "import:all": "pnpm --filter @kakehashi/importer load all",
     "export:static": "pnpm --filter @kakehashi/importer export",
     "dev": "pnpm --filter @kakehashi/web dev",
-    "translate": "pnpm --filter @kakehashi/importer translate"
+    "translate": "pnpm --filter @kakehashi/importer translate",
+    "import:translations": "pnpm --filter @kakehashi/importer load translations",
+    "translations:save": "pnpm --filter @kakehashi/importer translate --save"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.2.0",
