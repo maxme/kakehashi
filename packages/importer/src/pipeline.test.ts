@@ -519,13 +519,17 @@ describe("word frequencies and expressions", () => {
     expect(rain?.kanji[0]).toBe("雨");
     expect(cat?.kanji[0]).toBe("猫");
     await loadFrequencies(db, "newspapers", [
-      { lemma: "雨", reading: "アメ", usage: 0.0068 },
-      { lemma: "猫", reading: "ネコ", usage: 0.0012 },
+      { term: "雨", reading: "アメ", rank: 1, usage: 0.0068 },
+      { term: "猫", reading: "ネコ", rank: 2, usage: 0.0012 },
     ]);
+    await loadFrequencies(db, "anime", [{ term: "猫", reading: "ねこ", rank: 912, usage: null }]);
     const rainDetails = await getEntry(db, rain?.id ?? 0, "en");
     expect(rainDetails?.frequencies).toEqual([{ source: "newspapers", rank: 1, usage: 0.0068 }]);
     expect(rainDetails?.expressions.map((x) => x.kanji)).toEqual(["雨降って地固まる"]);
-    expect((await getEntry(db, cat?.id ?? 0, "en"))?.frequencies[0]?.rank).toBe(2);
+    expect((await getEntry(db, cat?.id ?? 0, "en"))?.frequencies).toEqual([
+      { source: "anime", rank: 912, usage: null },
+      { source: "newspapers", rank: 2, usage: 0.0012 },
+    ]);
     expect((await getEntry(db, cat?.id ?? 0, "en"))?.expressions).toEqual([]);
   });
 });

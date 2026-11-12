@@ -44,7 +44,7 @@ export interface EntryDetails {
   }[];
   sentences: { id: number; ja: string; en: string | null; fr: string | null }[];
   /** How common the word is per corpus (e.g. newspapers); rank 1 is the most common. */
-  frequencies: { source: string; rank: number; usage: number }[];
+  frequencies: { source: string; rank: number; usage: number | null }[];
   /** Expressions (JMdict "exp") written with this word's kanji, most common first. */
   expressions: { id: number; kanji: string | null; reading: string; gloss: string | null }[];
 }
