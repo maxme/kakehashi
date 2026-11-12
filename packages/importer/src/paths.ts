@@ -3,6 +3,11 @@ import { fileURLToPath } from "node:url";
 /** Raw dictionary files live in <repo>/data/raw (git-ignored). */
 export const RAW_DIR = fileURLToPath(new URL("../../../data/raw/", import.meta.url));
 
+/** Saved machine translations live in <repo>/data/translations (versioned). */
+export const TRANSLATIONS_DIR = fileURLToPath(
+  new URL("../../../data/translations/", import.meta.url),
+);
+
 export const SOURCES = {
   jmdict: { file: "JMdict.gz", url: "http://ftp.edrdg.org/pub/Nihongo/JMdict.gz" },
   kanjidic: { file: "kanjidic2.xml.gz", url: "http://www.edrdg.org/kanjidic/kanjidic2.xml.gz" },

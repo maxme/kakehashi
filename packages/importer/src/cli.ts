@@ -13,7 +13,8 @@ import { loadJmdict } from "./load-jmdict";
 import { loadKanji } from "./load-kanji";
 import { loadSentences } from "./load-sentences";
 import { applyMachineTranslations } from "./machine-translations";
-import { RAW_DIR, SOURCES } from "./paths";
+import { RAW_DIR, SOURCES, TRANSLATIONS_DIR } from "./paths";
+import { loadTranslations } from "./saved-translations";
 
 type Source = keyof typeof SOURCES;
 
@@ -82,6 +83,11 @@ const COMMANDS: Record<string, (db: Db) => Promise<number>> = {
       jpnFraLinks: lines("tatoebaJpnFraLinks"),
       engFraLinks: lines("tatoebaEngFraLinks"),
     }),
+  // Saved machine translations (after jmdict and kanji, whose rows they refer to).
+  translations: async (db) => {
+    const applied = await loadTranslations(db, TRANSLATIONS_DIR);
+    return applied.entries + applied.kanji;
+  },
 };
 
 const [command] = process.argv.slice(2);

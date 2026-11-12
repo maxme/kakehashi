@@ -7,6 +7,8 @@ import {
   importKanjiBatches,
 } from "./kanji-translations";
 import { applyMachineTranslations } from "./machine-translations";
+import { TRANSLATIONS_DIR } from "./paths";
+import { saveTranslations } from "./saved-translations";
 import { findCandidates, translateLocally } from "./translate";
 import { exportBatches, importBatches } from "./translate-files";
 
@@ -26,12 +28,23 @@ const { values } = parseArgs({
     export: { type: "string" },
     import: { type: "string" },
     kanji: { type: "boolean", default: false },
+    save: { type: "boolean", default: false },
   },
 });
 const scope = values.scope === "all" ? "all" : "common";
 const limit = values.limit ? Number(values.limit) : undefined;
 
 const db = createDb();
+
+// pnpm translate --save: write all machine translations to data/translations (versioned).
+if (values.save) {
+  const saved = await saveTranslations(db, TRANSLATIONS_DIR);
+  console.log(
+    `${saved.entries} entry and ${saved.kanji} kanji translations saved to ${TRANSLATIONS_DIR}`,
+  );
+  await db.$client.end();
+  process.exit(0);
+}
 
 // Kanji meanings: through files only.
 // pnpm translate --kanji --export <dir> [--limit N] | --kanji --import <dir> --model <name>

@@ -45,6 +45,8 @@ pnpm translate --model <model>                            # all common words wit
 pnpm translate --model <model> --base-url http://localhost:11434/v1   # with Ollama instead
 ```
 
+Translations are saved in `data/translations/` (versioned): `pnpm translations:save` writes them from the database, and `pnpm import:all` (or `pnpm import:translations`) loads them back, so a new machine gets them without translating again.
+
 `--model` is the model name as the server lists it (`/v1/models`). Progress is saved after each request: stop with Ctrl-C and run the same command again to continue.
 
 Translations can also go through files, for a translator that is not a server (a person, or an agent such as Claude Code): `pnpm translate --export <dir> --limit 1000 [--redo]` writes the instructions and batches of 100 entries; the translator writes `out-NNN.json` next to each `batch-NNN.json`; `pnpm translate --import <dir> --model <name>` validates and saves them.
