@@ -59,6 +59,7 @@ const EN = {
     machineFrom: (model: string) => `Machine-translated from English by ${model}`,
     moreMeanings: (n: number) => `+${n} more meanings`,
     back: "← Back",
+    backToResults: "← Results",
   },
   word: {
     meanings: "Meanings",
@@ -182,6 +183,7 @@ const FR: Messages = {
     machineFrom: (model: string) => `Traduit automatiquement de l'anglais par ${model}`,
     moreMeanings: (n: number) => `+${n} autres sens`,
     back: "← Retour",
+    backToResults: "← Résultats",
   },
   word: {
     meanings: "Sens",
