@@ -182,3 +182,23 @@ describe("searchDictionary", () => {
     expect(searchDictionary(index, "a", { limit: 2 }).results.length).toBeLessThanOrEqual(2);
   });
 });
+
+describe("hashtag filters", () => {
+  it("keeps only entries with the requested part of speech", () => {
+    const results = searchDictionary(index, "hello #expression").results;
+    expect(results.map((r) => r.id)).toEqual([1157170]);
+  });
+
+  it("keeps only verbs among the gloss matches", () => {
+    const results = searchDictionary(index, "cut #verb").results;
+    expect(results.length).toBeGreaterThan(0);
+    expect(
+      results.every((r) => r.senses.some((s) => s.partsOfSpeech.some((p) => p.startsWith("v")))),
+    ).toBe(true);
+    expect(searchDictionary(index, "cut #noun").results).toEqual([]);
+  });
+
+  it("returns nothing when no entry matches both filters", () => {
+    expect(searchDictionary(index, "cat #expression").results).toEqual([]);
+  });
+});

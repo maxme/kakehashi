@@ -112,6 +112,15 @@ describe("searchEntries", () => {
     ]);
   });
 
+  it("keeps only the entries of the filter's part of speech (#expression)", async () => {
+    expect((await top("ground hardens #expression")).map((r) => r.kanji[0])).toEqual([
+      "雨降って地固まる",
+    ]);
+    expect(await top("ground hardens #noun")).toEqual([]);
+    expect((await top("cat #noun")).map((r) => r.kanji[0])).toContain("猫");
+    expect(await top("cat #expression")).toEqual([]);
+  });
+
   it("ranks a word in the user's language above the same letters read as romaji", async () => {
     // "chien" is French for dog, and also romaji for ちえん (遅延).
     expect((await top("chien", "fr")).map((r) => r.kanji[0])).toEqual(["犬", "遅延"]);

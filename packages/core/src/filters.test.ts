@@ -1,0 +1,50 @@
+import { describe, expect, it } from "vitest";
+import { matchesFilters, parseFilters } from "./filters";
+
+describe("parseFilters", () => {
+  it.each([
+    ["neko #expression", "neko", ["expression"]],
+    ["#Noun neko", "neko", ["noun"]],
+    ["#verb #adj", "", ["verb", "adj"]],
+    ["hello #exp #expression", "hello", ["expression"]],
+    ["猫#noun", "猫", ["noun"]],
+  ])("reads %j as text %j with filters %j", (input, text, filters) => {
+    expect(parseFilters(input)).toEqual({ text, filters });
+  });
+
+  it("keeps unknown hashtags and #kanji in the text", () => {
+    expect(parseFilters("猫 #kanji")).toEqual({ text: "猫 #kanji", filters: [] });
+    expect(parseFilters("neko #inconnu")).toEqual({ text: "neko #inconnu", filters: [] });
+  });
+});
+
+describe("matchesFilters", () => {
+  it.each([
+    ["expression", ["exp"]],
+    ["noun", ["n"]],
+    ["noun", ["n-adv"]],
+    ["verb", ["v1"]],
+    ["verb", ["v5k"]],
+    ["verb", ["vs-i"]],
+    ["adj", ["adj-i"]],
+    ["adj", ["adj-na"]],
+    ["adv", ["adv"]],
+    ["adv", ["adv-to"]],
+    ["yoji", ["yoji"]],
+  ] as const)("#%s accepts the tag %j", (name, tags) => {
+    expect(matchesFilters([name], [...tags])).toBe(true);
+  });
+
+  it("rejects other parts of speech", () => {
+    expect(matchesFilters(["expression"], ["n"])).toBe(false);
+    expect(matchesFilters(["noun"], ["adj-na"])).toBe(false);
+    expect(matchesFilters(["verb"], ["n"])).toBe(false);
+    expect(matchesFilters(["adv"], ["adv-to-x"])).toBe(false);
+  });
+
+  it("requires every filter, and no filter accepts everything", () => {
+    expect(matchesFilters(["noun", "verb"], ["n", "v1"])).toBe(true);
+    expect(matchesFilters(["noun", "verb"], ["n"])).toBe(false);
+    expect(matchesFilters([], [])).toBe(true);
+  });
+});
