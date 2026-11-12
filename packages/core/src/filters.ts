@@ -1,23 +1,27 @@
 /**
- * "neko #noun" keeps the entries that have a sense of that part of speech. Each filter is a
- * POSIX regular expression on one of JMdict's tag lists of a sense, so the same pattern can run
- * in JavaScript (static index) and in PostgreSQL (`~`). "yoji" is a JMdict misc tag, not a
- * part of speech.
+ * "neko #noun" keeps the entries that have a sense of that part of speech. Each condition of a
+ * filter is a POSIX regular expression on one of a sense's tag lists (part of speech or misc),
+ * so the same pattern can run in JavaScript (static index) and in PostgreSQL (`~`). A filter
+ * needs all its conditions; each may be met by any sense of the entry.
  */
-const FILTERS = {
-  expression: { words: ["exp"], tag: "^exp$", field: "partsOfSpeech" },
-  noun: { words: ["noun"], tag: "^n(-|$)", field: "partsOfSpeech" },
-  verb: { words: ["verb"], tag: "^v", field: "partsOfSpeech" },
-  adj: { words: ["adj"], tag: "^adj-", field: "partsOfSpeech" },
-  adv: { words: ["adv"], tag: "^adv(-to)?$", field: "partsOfSpeech" },
-  yoji: { words: ["yoji"], tag: "^yoji$", field: "misc" },
-  idiom: { words: ["id"], tag: "^id$", field: "misc" },
-} as const;
+type Condition = { field: "partsOfSpeech" | "misc"; tag: string };
 
-/** The sense field a filter reads: its part-of-speech tags or its misc tags. */
-export function filterField(name: FilterName): "partsOfSpeech" | "misc" {
-  return FILTERS[name].field;
-}
+const FILTERS = {
+  expression: { words: ["exp"], conditions: [{ field: "partsOfSpeech", tag: "^exp$" }] },
+  noun: { words: ["noun"], conditions: [{ field: "partsOfSpeech", tag: "^n(-|$)" }] },
+  verb: { words: ["verb"], conditions: [{ field: "partsOfSpeech", tag: "^v" }] },
+  adj: { words: ["adj"], conditions: [{ field: "partsOfSpeech", tag: "^adj-" }] },
+  adv: { words: ["adv"], conditions: [{ field: "partsOfSpeech", tag: "^adv(-to)?$" }] },
+  yoji: { words: ["yoji"], conditions: [{ field: "misc", tag: "^yoji$" }] },
+  /** An idiomatic expression: a sense marked idiomatic (misc "id") and a phrase (part of speech "exp"). */
+  idiom: {
+    words: ["id"],
+    conditions: [
+      { field: "misc", tag: "^id$" },
+      { field: "partsOfSpeech", tag: "^exp$" },
+    ],
+  },
+} as const satisfies Record<string, { words: readonly string[]; conditions: readonly Condition[] }>;
 
 export type FilterName = keyof typeof FILTERS;
 
@@ -35,9 +39,9 @@ export function filterHashtag(name: FilterName): string {
   return `#${FILTERS[name].words[0]}`;
 }
 
-/** The part-of-speech tag pattern of a filter, for matching in SQL with `~`. */
-export function filterTagPattern(name: FilterName): string {
-  return FILTERS[name].tag;
+/** The conditions of a filter: each sense field and the tag pattern it must match. */
+export function filterConditions(name: FilterName): readonly Condition[] {
+  return FILTERS[name].conditions;
 }
 
 /**
@@ -59,7 +63,7 @@ export function parseFilters(input: string): { text: string; filters: FilterName
 }
 
 /**
- * True when every filter has a matching tag among the tags of an entry's senses: its
+ * True when every filter's conditions are met by the tags of an entry's senses: its
  * part-of-speech tags and its misc tags.
  */
 export function matchesFilters(
@@ -67,9 +71,11 @@ export function matchesFilters(
   partsOfSpeech: string[],
   misc: string[] = [],
 ): boolean {
-  return filters.every((name) => {
-    const pattern = new RegExp(FILTERS[name].tag);
-    const tags = FILTERS[name].field === "misc" ? misc : partsOfSpeech;
-    return tags.some((tag) => pattern.test(tag));
-  });
+  return filters.every((name) =>
+    FILTERS[name].conditions.every(({ field, tag }) => {
+      const pattern = new RegExp(tag);
+      const tags = field === "misc" ? misc : partsOfSpeech;
+      return tags.some((t) => pattern.test(t));
+    }),
+  );
 }
