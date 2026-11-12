@@ -556,3 +556,12 @@ describe("a part-of-speech filter alone", () => {
     expect(results.every((r) => r.match.kind === "filter")).toBe(true);
   });
 });
+
+describe("the yoji filter", () => {
+  it("lists the four-character idioms (#yoji), which JMdict tags as misc", async () => {
+    const results = await top("#yoji");
+    expect(results.map((r) => r.kanji[0])).toEqual(["一石二鳥"]);
+    expect(await top("two birds #yoji")).toHaveLength(1);
+    expect(await top("two birds #verb")).toEqual([]);
+  });
+});
