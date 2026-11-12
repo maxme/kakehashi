@@ -2,6 +2,7 @@ import type { GlossLang, SearchResult } from "@kakehashi/db";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { type ReactNode, Suspense } from "react";
+import { RecordSearch } from "@/components/record-search";
 import { SplitView } from "@/components/split-view";
 import { Badge } from "@/components/ui";
 import { Guide, Welcome } from "@/components/welcome";
@@ -35,21 +36,24 @@ async function Results({ searchParams }: Pick<PageProps<"/search">, "searchParam
   const selected = results.find((r) => r.id === requested) ?? results[0];
 
   const summary = (
-    <p className="mb-4 text-sm text-muted">
-      {results.length === 0
-        ? "No results for "
-        : `${results.length} result${results.length > 1 ? "s" : ""} for `}
-      <span className="font-medium text-ink">{query.raw}</span>
-      {query.script === "romaji" && query.japanese[0] && (
-        <>
-          {" "}
-          · read as{" "}
-          <span lang="ja" className="font-medium text-ink">
-            {query.japanese[0]}
-          </span>
-        </>
-      )}
-    </p>
+    <>
+      <RecordSearch query={input} lang={lang} />
+      <p className="mb-4 text-sm text-muted">
+        {results.length === 0
+          ? "No results for "
+          : `${results.length} result${results.length > 1 ? "s" : ""} for `}
+        <span className="font-medium text-ink">{query.raw}</span>
+        {query.script === "romaji" && query.japanese[0] && (
+          <>
+            {" "}
+            · read as{" "}
+            <span lang="ja" className="font-medium text-ink">
+              {query.japanese[0]}
+            </span>
+          </>
+        )}
+      </p>
+    </>
   );
 
   if (!selected) {

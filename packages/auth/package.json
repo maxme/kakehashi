@@ -1,0 +1,19 @@
+{
+  "name": "@kakehashi/auth",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "@kakehashi/db": "workspace:*",
+    "better-auth": "^1.7.22"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0"
+  }
+}

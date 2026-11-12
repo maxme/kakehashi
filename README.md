@@ -87,6 +87,8 @@ pnpm --filter @kakehashi/web build
 pnpm --filter @kakehashi/web start     # listens on $PORT; set DATABASE_URL to the database
 ```
 
+Accounts (saved lists and search history) need two more variables. `BETTER_AUTH_SECRET` signs the sessions: use a long random value in production (`openssl rand -base64 32`). `BETTER_AUTH_URL` is the public address of the site, e.g. `https://kakehashi.example.org`. Without the secret, sign-in works locally with a development secret and a warning.
+
 To build the static version locally, after `pnpm import:all`:
 
 ```bash

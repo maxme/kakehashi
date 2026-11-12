@@ -81,9 +81,9 @@ interface ProgressProvider { id: string; validateToken(t): Promise<UserInfo>; fe
 
 ## Phases de livraison
 
-Avancement (2026-11-11) : phases 1 à 3 terminées. Deux déploiements, même données :
+Avancement (2026-11-12) : phases 1 à 4 terminées ; phase 5 commencée (connecteur WaniKani). Deux déploiements, même données :
 - **version statique** (`apps/static`) sur GitHub Pages : https://maxme.github.io/kakehashi/ ; la recherche tourne dans le navigateur sur `dictionary.json` (3 phrases d'exemple par entrée, généré en CI par `pnpm export:static`). Pas de comptes possibles sans serveur.
-- **version serveur** (`apps/web` + tRPC + PostgreSQL) : inchangée, à héberger sur un serveur Node.
+- **version serveur** (`apps/web` + tRPC + PostgreSQL) : comptes email + mot de passe (Better Auth, `packages/auth`), listes de mots et historique des recherches (`lists`, `history` dans `packages/api`). Les recherches faites avant la connexion sont gardées dans le navigateur puis ajoutées au compte. À héberger sur un serveur Node ; Google n'est pas activé (il demande des identifiants OAuth).
 État des données (2026-11-10) : phases 1 à 3 terminées. Données : JMdict (219 044 entrées), KANJIDIC2
 (13 108 kanji), KanjiVG (6 417 avec ordre des traits), Tatoeba (148 396 phrases, 20 % traduites en
 français). API tRPC et site web (recherche, fiche mot, fiche kanji, EN/FR, clair/sombre).

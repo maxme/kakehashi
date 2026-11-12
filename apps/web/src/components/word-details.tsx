@@ -1,5 +1,6 @@
 import type { EntryDetails, GlossLang, Sense } from "@kakehashi/db";
 import Link from "next/link";
+import { SaveToLists } from "@/components/save-to-lists";
 import { SpeakButton } from "@/components/speak-button";
 import { StrokeOrder } from "@/components/stroke-order";
 import { Badge, Highlight, SectionTitle } from "@/components/ui";
@@ -15,6 +16,7 @@ export function WordDetails({ entry: e, lang }: { entry: EntryDetails; lang: Glo
   return (
     <article className="space-y-10">
       <Headword entry={e} />
+      <SaveToLists entryId={e.id} />
 
       <section>
         <SectionTitle

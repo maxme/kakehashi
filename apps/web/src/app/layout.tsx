@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Noto_Sans_JP, Noto_Serif_JP } from "next/font/google";
 import Link from "next/link";
 import { Suspense } from "react";
+import { AccountMenu } from "@/components/account-menu";
 import { LangToggle } from "@/components/lang-toggle";
 import { SearchBox } from "@/components/search-box";
 import { getLang } from "@/lib/lang";
@@ -58,6 +59,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Suspense fallback={<LangToggle lang="en" />}>
               <CurrentLangToggle />
             </Suspense>
+            <AccountMenu />
           </div>
         </header>
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">{children}</main>

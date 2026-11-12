@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX "lists_default_uq" ON "lists" USING btree ("user_id") WHERE "lists"."is_default";
