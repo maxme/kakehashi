@@ -17,10 +17,13 @@ export function WordDetails({
   entry: e,
   lang,
   kanji,
+  kanjiHref,
 }: {
   entry: StaticEntry;
   lang: Lang;
   kanji: Map<string, StaticKanji>;
+  /** Link to a kanji's details. */
+  kanjiHref: (literal: string) => string;
 }) {
   const senses = e.senses[lang].length > 0 ? e.senses[lang] : e.senses.en;
   const fellBack = lang === "fr" && e.senses.fr.length === 0;
@@ -92,7 +95,7 @@ export function WordDetails({
                         {[...k.onReadings, ...k.kunReadings].slice(0, 5).join("、")}
                       </p>
                       <Link
-                        href={`/kanji?c=${encodeURIComponent(k.literal)}`}
+                        href={kanjiHref(k.literal)}
                         className="mt-2 inline-block text-accent hover:underline"
                       >
                         <span lang="ja">{k.literal}</span> details →

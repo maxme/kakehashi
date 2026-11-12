@@ -13,28 +13,28 @@ const EXAMPLES = [
 
 /** What the app shows before anything is searched: example searches and a short guide. */
 export function Welcome() {
+  return <SplitView sidebar={<Examples />} detail={<Guide />} />;
+}
+
+/** Example searches; the sidebar when nothing is searched. */
+export function Examples() {
   return (
-    <SplitView
-      list={
-        <>
-          <p className="mb-4 text-sm text-muted">Try a search</p>
-          <ul className="space-y-2">
-            {EXAMPLES.map((e) => (
-              <li key={e.q}>
-                <Link
-                  href={`/search?q=${encodeURIComponent(e.q)}`}
-                  className="group flex items-baseline justify-between gap-3 rounded-2xl border border-line bg-surface p-4 transition hover:border-accent/40"
-                >
-                  <span className="text-lg font-medium group-hover:text-accent">{e.q}</span>
-                  <span className="text-xs text-muted">{e.note}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </>
-      }
-      detail={<Guide />}
-    />
+    <>
+      <p className="mb-4 text-sm text-muted">Try a search</p>
+      <ul className="space-y-2">
+        {EXAMPLES.map((e) => (
+          <li key={e.q}>
+            <Link
+              href={`/search?q=${encodeURIComponent(e.q)}`}
+              className="group flex items-baseline justify-between gap-3 rounded-2xl border border-line bg-surface p-4 transition hover:border-accent/40"
+            >
+              <span className="text-lg font-medium group-hover:text-accent">{e.q}</span>
+              <span className="text-xs text-muted">{e.note}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </>
   );
 }
 
