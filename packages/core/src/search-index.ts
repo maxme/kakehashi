@@ -59,6 +59,11 @@ interface LooseHit {
  * user's language ("chien") is more likely meant as that word than as romaji (ちえん).
  * Fuzzy matches only exist when nothing ranks better.
  */
+/** Inflections removed to reach the dictionary form: fewer means a more likely reading. */
+function reasonCount(match: Match): number {
+  return match.kind === "deinflected" ? match.reasons.length : 0;
+}
+
 function priority(match: Match): number {
   switch (match.kind) {
     case "gloss":
@@ -246,6 +251,7 @@ export function searchDictionary(
       const mb = matches.get(b) as Match;
       return (
         priority(ma) - priority(mb) ||
+        reasonCount(ma) - reasonCount(mb) ||
         (ma.kind === "gloss" ? (order.get(a) ?? 0) - (order.get(b) ?? 0) : 0) ||
         fuzzyRank(rankOf(a), fuzzyDistance.get(a)) - fuzzyRank(rankOf(b), fuzzyDistance.get(b))
       );

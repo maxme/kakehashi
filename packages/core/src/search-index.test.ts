@@ -69,6 +69,22 @@ const entries: StaticEntry[] = [
     },
     sentences: [],
   },
+  {
+    id: 1384830,
+    rank: 2,
+    kanji: [{ text: "切る", info: [] }],
+    readings: [reading("きる", "きる", "kiru", "kiru")],
+    senses: { en: [sense(["to cut"], ["v5r"])], fr: [] },
+    sentences: [],
+  },
+  {
+    id: 1384860,
+    rank: 30,
+    kanji: [{ text: "切れる", info: [] }],
+    readings: [reading("きれる", "きれる", "kireru", "kireru")],
+    senses: { en: [sense(["to be cut", "to run out"], ["v1"])], fr: [] },
+    sentences: [],
+  },
 ];
 
 const index = buildDictionaryIndex(entries);
@@ -120,6 +136,13 @@ describe("searchDictionary", () => {
     const { results } = searchDictionary(index, "konichiwa");
     expect(results[0]?.id).toBe(1157170);
     expect(results[0]?.match).toEqual({ kind: "fuzzy", reading: "こんにちは" });
+  });
+
+  it("prefers the reading that needs fewer inflections, even over a more common word", () => {
+    // きれた is the past of 切れる; 切る would need two inflections (potential + past).
+    const { results } = searchDictionary(index, "kireta");
+    expect(results[0]?.id).toBe(1384860);
+    expect(results[0]?.match).toEqual({ kind: "deinflected", form: "きれる", reasons: ["past"] });
   });
 
   it("matches prefixes when nothing matches exactly", () => {
