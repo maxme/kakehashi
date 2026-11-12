@@ -53,9 +53,10 @@ describe("matchesFilters", () => {
 });
 
 describe("the idiom filter reads misc tags", () => {
-  it("accepts the misc tag id (idiomatic expression)", () => {
-    expect(matchesFilters(["idiom"], [], ["id"])).toBe(true);
-    expect(matchesFilters(["idiom"], ["id"], [])).toBe(false);
+  it("needs an idiomatic sense (misc id) and a phrase (part of speech exp)", () => {
+    expect(matchesFilters(["idiom"], ["exp"], ["id"])).toBe(true);
+    expect(matchesFilters(["idiom"], [], ["id"])).toBe(false);
+    expect(matchesFilters(["idiom"], ["exp"], [])).toBe(false);
   });
 });
 

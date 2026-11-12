@@ -1,8 +1,7 @@
 import {
   deinflect,
   type FilterName,
-  filterField,
-  filterTagPattern,
+  filterConditions,
   hasKanji,
   katakanaToHiragana,
   looseKana,
@@ -179,12 +178,14 @@ export async function searchEntries(
 function hasFilters(entryId: SQL | Column, filters: FilterName[]): SQL {
   if (filters.length === 0) return sql`TRUE`;
   return sql`(${sql.join(
-    filters.map((name) => {
-      // The column is one of two fixed names, never user input.
-      const column = sql.raw(filterField(name) === "misc" ? "misc" : "parts_of_speech");
-      return sql`EXISTS (SELECT 1 FROM ${senses} fs, unnest(fs.${column}) AS fp
-          WHERE fs.entry_id = ${entryId} AND fp ~ ${filterTagPattern(name)})`;
-    }),
+    filters.flatMap((name) =>
+      filterConditions(name).map(({ field, tag }) => {
+        // The column is one of two fixed names, never user input.
+        const column = sql.raw(field === "misc" ? "misc" : "parts_of_speech");
+        return sql`EXISTS (SELECT 1 FROM ${senses} fs, unnest(fs.${column}) AS fp
+          WHERE fs.entry_id = ${entryId} AND fp ~ ${tag})`;
+      }),
+    ),
     sql` AND `,
   )})`;
 }
