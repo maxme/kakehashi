@@ -171,6 +171,11 @@ describe("searchEntries", () => {
     expect(nekojita?.glossLang).toBe("en");
   });
 
+  it("falls back to English glosses when a French search finds nothing", async () => {
+    const [first] = await top("cat tongue", "fr");
+    expect(first).toMatchObject({ kanji: ["猫舌"], glossLang: "en" });
+  });
+
   it("English 'chat' finds おしゃべり, not 猫", async () => {
     expect((await top("chat", "en"))[0]?.readings[0]).toBe("おしゃべり");
   });
