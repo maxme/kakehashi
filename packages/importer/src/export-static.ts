@@ -99,6 +99,12 @@ export async function buildStaticData(
         });
       }
     }
+    // A sense with only a Japanese note is left out once the language has glossed senses.
+    for (const lang of ["en", "fr"] as const) {
+      if (senses[lang].some((s) => s.glosses.length > 0)) {
+        senses[lang] = senses[lang].filter((s) => s.glosses.length > 0);
+      }
+    }
     return {
       id: row.id,
       rank: row.rank,

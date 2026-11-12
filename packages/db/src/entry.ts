@@ -121,6 +121,12 @@ export async function getEntry(
   }
   const sensesByLang: Record<GlossLang, Sense[]> = { en: [], fr: [] };
   for (const { lang: l, sense } of bySense.values()) sensesByLang[l].push(sense);
+  // A sense with only a Japanese note is left out once the language has glossed senses.
+  for (const l of ["en", "fr"] as const) {
+    if (sensesByLang[l].some((s) => s.glosses.length > 0)) {
+      sensesByLang[l] = sensesByLang[l].filter((s) => s.glosses.length > 0);
+    }
+  }
 
   const literals = [...new Set(kanjiRows.flatMap((k) => [...k.text]))];
   const kanjiRowsInfo =

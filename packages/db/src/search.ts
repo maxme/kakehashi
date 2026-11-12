@@ -352,11 +352,20 @@ async function loadEntries(
       kanji: kanjiRows.filter((k) => k.entryId === id).map((k) => k.text),
       readings: readingRows.filter((r) => r.entryId === id).map((r) => r.text),
       // A sense glossed only in the other language is left out of this list.
-      senses: [...bySense.values()]
-        .filter((sense) => !sense.glossed || sense.glosses.length > 0)
-        .map(({ glossed: _glossed, ...sense }) => sense),
+      senses: keepGlossedSenses([...bySense.values()]).map(
+        ({ glossed: _glossed, ...sense }) => sense,
+      ),
       glossLang,
     });
   }
   return result;
+}
+
+/**
+ * Drops senses glossed only in the other language. A sense with only a Japanese note is kept
+ * only when no sense of the entry has glosses.
+ */
+function keepGlossedSenses<T extends { glosses: string[]; glossed: boolean }>(list: T[]): T[] {
+  const anyGlossed = list.some((sense) => sense.glosses.length > 0);
+  return list.filter((sense) => (sense.glossed ? sense.glosses.length > 0 : !anyGlossed));
 }

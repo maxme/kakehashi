@@ -202,7 +202,15 @@ export function entryInput(e: Candidate) {
   };
 }
 
-export function chatRequest(model: string, entries: Candidate[]) {
+/** What a translation run produces: the language of the glosses and the instructions. */
+export interface Target {
+  lang: "en" | "fr";
+  system: string;
+}
+
+export const FRENCH: Target = { lang: "fr", system: SYSTEM };
+
+export function chatRequest(model: string, entries: Candidate[], system = SYSTEM) {
   const input = entries.map(entryInput);
   return {
     model,
@@ -214,7 +222,7 @@ export function chatRequest(model: string, entries: Candidate[]) {
     },
     chat_template_kwargs: { enable_thinking: false },
     messages: [
-      { role: "system", content: SYSTEM },
+      { role: "system", content: system },
       { role: "user", content: JSON.stringify(input) },
     ],
   };
@@ -265,11 +273,16 @@ function extractJson(text: string): string {
   return start === -1 || end < start ? noThinking : noThinking.slice(start, end + 1);
 }
 
-export async function save(db: Db, model: string, translations: Translation[]) {
+export async function save(
+  db: Db,
+  model: string,
+  translations: Translation[],
+  lang: "en" | "fr" = "fr",
+) {
   for (const rows of chunks(translations)) {
     await db
       .insert(schema.entryTranslations)
-      .values(rows.map((t) => ({ ...t, lang: "fr" as const, model })))
+      .values(rows.map((t) => ({ ...t, lang, model })))
       .onConflictDoUpdate({
         target: [schema.entryTranslations.entryId, schema.entryTranslations.lang],
         set: {
@@ -282,11 +295,11 @@ export async function save(db: Db, model: string, translations: Translation[]) {
   }
 }
 
-async function ask(baseUrl: string, model: string, group: Candidate[]) {
+async function ask(baseUrl: string, model: string, group: Candidate[], system: string) {
   const res = await fetch(`${baseUrl}/chat/completions`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(chatRequest(model, group)),
+    body: JSON.stringify(chatRequest(model, group, system)),
   });
   if (!res.ok) throw new Error(`${baseUrl}: HTTP ${res.status} ${await res.text()}`);
   const body = (await res.json()) as { choices?: { message?: { content?: string } }[] };
@@ -306,25 +319,27 @@ export async function translateLocally(
     model,
     baseUrl,
     log = console.log,
-  }: { model: string; baseUrl: string; log?: (s: string) => void },
+    target = FRENCH,
+  }: { model: string; baseUrl: string; log?: (s: string) => void; target?: Target },
 ) {
   let saved = 0;
   let rejected = 0;
   const started = Date.now();
   for (let i = 0; i < entries.length; i += ENTRIES_PER_REQUEST) {
     const group = entries.slice(i, i + ENTRIES_PER_REQUEST);
-    const result = await ask(baseUrl, model, group);
+    const result = await ask(baseUrl, model, group, target.system);
     const translations = [...result.translations];
     for (const id of result.rejected) {
       const retry = await ask(
         baseUrl,
         model,
         group.filter((e) => e.id === id),
+        target.system,
       );
       translations.push(...retry.translations);
       rejected += retry.rejected.length;
     }
-    await save(db, model, translations);
+    await save(db, model, translations, target.lang);
     saved += translations.length;
 
     const done = i + group.length;

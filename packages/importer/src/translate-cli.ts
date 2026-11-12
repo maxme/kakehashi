@@ -11,6 +11,7 @@ import { TRANSLATIONS_DIR } from "./paths";
 import { saveTranslations } from "./saved-translations";
 import { findCandidates, translateLocally } from "./translate";
 import { exportBatches, importBatches } from "./translate-files";
+import { findJapaneseCandidates, JAPANESE_TARGET } from "./translate-japanese";
 
 // pnpm translate --model <name> [--base-url URL] [--scope common|all] [--limit N] [--redo] [--dry-run]
 // pnpm translate --export <dir> [--scope …] [--limit N] [--redo]   (batches for a file-based translator)
@@ -28,6 +29,7 @@ const { values } = parseArgs({
     export: { type: "string" },
     import: { type: "string" },
     kanji: { type: "boolean", default: false },
+    japanese: { type: "boolean", default: false },
     save: { type: "boolean", default: false },
   },
 });
@@ -62,6 +64,28 @@ if (values.kanji) {
       console.log(`${batches} batches written to ${values.export}`);
     }
   }
+  await db.$client.end();
+  process.exit(0);
+}
+
+// Wiktionary idioms: English from their Japanese definitions (French then follows as usual).
+// pnpm translate --japanese --model <name> [--limit N] [--redo] [--dry-run]
+if (values.japanese) {
+  const candidates = await findJapaneseCandidates(db, { limit, redo: values.redo });
+  console.log(`${candidates.length} Wiktionary entries to translate from Japanese`);
+  if (!values["dry-run"] && candidates.length > 0) {
+    if (!values.model) {
+      console.error("Pass the model to use with --model (as the server names it, see /v1/models).");
+      process.exit(1);
+    }
+    const { saved, rejected } = await translateLocally(db, candidates, {
+      model: values.model,
+      baseUrl: values["base-url"],
+      target: JAPANESE_TARGET,
+    });
+    console.log(`${saved} translated, ${rejected} rejected (left for a later run)`);
+  }
+  console.log(`${await applyMachineTranslations(db)} machine translations applied`);
   await db.$client.end();
   process.exit(0);
 }
