@@ -61,11 +61,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="flex min-h-full flex-col font-sans">
         <header className="sticky top-0 z-10 border-b border-line/70 bg-paper/85 backdrop-blur">
-          <div className="mx-auto flex h-16 max-w-none items-center gap-4 px-4 sm:px-6 lg:px-10">
+          <div className="mx-auto flex max-w-none flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3 sm:h-16 sm:flex-nowrap sm:px-6 sm:py-0 lg:px-10">
             <Suspense fallback={<HomeLink lang="en" />}>
               <CurrentHomeLink />
             </Suspense>
-            <div className="flex-1">
+            <div className="order-last min-w-0 flex-1 basis-full sm:order-none sm:basis-auto">
               <Suspense>
                 <CurrentSearchBox />
               </Suspense>

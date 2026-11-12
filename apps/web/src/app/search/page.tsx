@@ -38,11 +38,22 @@ async function Results({ searchParams }: Pick<PageProps<"/search">, "searchParam
   const results = searched?.results ?? [];
   const selected = results.find((r) => r.id === requested) ?? results[0];
   const kanjiHref = (l: string) => searchHref(input, { id: selected?.id, k: l });
+  // Phones show either the list or the open word: the word is open when the URL names one.
+  const wordOpen = Boolean(literal) || !Number.isNaN(requested);
+  const backToList = (
+    <Link
+      href={searchHref(input)}
+      className="mb-4 inline-block text-sm text-accent hover:underline lg:hidden"
+    >
+      {messages(lang).search.backToResults}
+    </Link>
+  );
 
   let detail: ReactNode;
   if (literal) {
     detail = (
       <>
+        {backToList}
         <Link
           href={searchHref(input, { id: selected?.id })}
           className="mb-6 inline-block text-sm text-accent hover:underline"
@@ -56,9 +67,12 @@ async function Results({ searchParams }: Pick<PageProps<"/search">, "searchParam
     );
   } else if (selected) {
     detail = (
-      <Suspense fallback={<div className="h-64 animate-pulse rounded-2xl bg-paper" />}>
-        <SelectedWord id={selected.id} lang={lang} kanjiHref={kanjiHref} />
-      </Suspense>
+      <>
+        {backToList}
+        <Suspense fallback={<div className="h-64 animate-pulse rounded-2xl bg-paper" />}>
+          <SelectedWord id={selected.id} lang={lang} kanjiHref={kanjiHref} />
+        </Suspense>
+      </>
     );
   } else {
     detail = <Guide lang={lang} />;
@@ -66,6 +80,7 @@ async function Results({ searchParams }: Pick<PageProps<"/search">, "searchParam
 
   return (
     <SplitView
+      focus={wordOpen ? "detail" : input ? "list" : undefined}
       detailKey={literal ? `k-${literal}` : selected?.id}
       sidebar={
         <>

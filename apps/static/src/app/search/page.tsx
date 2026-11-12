@@ -49,11 +49,22 @@ function Results() {
   const results = search?.results ?? [];
   const selected = results.find((r) => r.id === requested) ?? results[0];
   const kanjiHref = (k: string) => searchHref(input, { id: selected?.id, k });
+  // Phones show either the list or the open word: the word is open when the URL names one.
+  const wordOpen = Boolean(literal) || params.has("id");
+  const backToList = (
+    <Link
+      href={searchHref(input)}
+      className="mb-4 inline-block text-sm text-accent hover:underline lg:hidden"
+    >
+      {messages(lang).search.backToResults}
+    </Link>
+  );
 
   let detail: ReactNode;
   if (literal) {
     detail = (
       <>
+        {backToList}
         <Link
           href={searchHref(input, { id: selected?.id })}
           className="mb-6 inline-block text-sm text-accent hover:underline"
@@ -65,7 +76,15 @@ function Results() {
     );
   } else if (selected) {
     detail = (
-      <SelectedWord id={selected.id} lang={lang} entries={dictionary.value} kanjiHref={kanjiHref} />
+      <>
+        {backToList}
+        <SelectedWord
+          id={selected.id}
+          lang={lang}
+          entries={dictionary.value}
+          kanjiHref={kanjiHref}
+        />
+      </>
     );
   } else if (input && !search) {
     detail = <div className="h-64 animate-pulse rounded-2xl bg-paper" />;
@@ -75,6 +94,7 @@ function Results() {
 
   return (
     <SplitView
+      focus={wordOpen ? "detail" : input ? "list" : undefined}
       detailKey={literal ? `k-${literal}` : selected?.id}
       sidebar={
         <Sidebar
