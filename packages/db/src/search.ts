@@ -8,7 +8,7 @@ import {
   normalizeQuery,
   type Reason,
 } from "@kakehashi/core";
-import { and, asc, inArray, like, or, sql } from "drizzle-orm";
+import { and, asc, eq, inArray, like, or, sql } from "drizzle-orm";
 import { union } from "drizzle-orm/pg-core";
 import type { Db } from "./index";
 import { entries, entryKanji, entryReadings, glosses, senses } from "./schema";
@@ -30,7 +30,12 @@ export interface SearchResult {
   readings: string[];
   /** Senses in the requested language, or English when the entry has none. */
   /** `machineModel`: the model that machine-translated the sense from English, or null. */
-  senses: { partsOfSpeech: string[]; glosses: string[]; machineModel: string | null }[];
+  senses: {
+    partsOfSpeech: string[];
+    glosses: string[];
+    machineModel: string | null;
+    info: string | null;
+  }[];
   glossLang: GlossLang;
   /** Commonness from JMdict priority tags; lower is more common (see rankFromPriorities). */
   rank: number;
@@ -303,18 +308,20 @@ async function loadEntries(
       .from(entryReadings)
       .where(inArray(entryReadings.entryId, ids))
       .orderBy(asc(entryReadings.position)),
+    // Senses without any gloss (a Japanese definition only) are kept, with their note.
     db
       .select({
-        entryId: glosses.entryId,
-        senseId: glosses.senseId,
+        entryId: senses.entryId,
+        senseId: senses.id,
         lang: glosses.lang,
         text: glosses.text,
         machineModel: glosses.machineModel,
         pos: senses.partsOfSpeech,
+        info: senses.info,
       })
-      .from(glosses)
-      .innerJoin(senses, sql`${senses.id} = ${glosses.senseId}`)
-      .where(and(inArray(glosses.entryId, ids), inArray(glosses.lang, [lang, "en"])))
+      .from(senses)
+      .leftJoin(glosses, and(eq(glosses.senseId, senses.id), inArray(glosses.lang, [lang, "en"])))
+      .where(inArray(senses.entryId, ids))
       .orderBy(asc(senses.position), asc(glosses.position)),
   ]);
 
@@ -322,22 +329,32 @@ async function loadEntries(
   for (const id of ids) {
     const own = glossRows.filter((g) => g.entryId === id);
     const glossLang: GlossLang = own.some((g) => g.lang === lang) ? lang : "en";
-    const bySense = new Map<number, SearchResult["senses"][number]>();
+    const bySense = new Map<number, SearchResult["senses"][number] & { glossed: boolean }>();
     for (const g of own) {
-      if (g.lang !== glossLang) continue;
       const sense = bySense.get(g.senseId) ?? {
         partsOfSpeech: g.pos,
         glosses: [] as string[],
-        machineModel: g.machineModel,
+        machineModel: null as string | null,
+        info: g.info,
+        glossed: false,
       };
-      sense.glosses.push(g.text);
+      if (g.lang !== null) {
+        sense.glossed = true;
+        if (g.lang === glossLang && g.text !== null) {
+          sense.glosses.push(g.text);
+          sense.machineModel ??= g.machineModel;
+        }
+      }
       bySense.set(g.senseId, sense);
     }
     result.set(id, {
       id,
       kanji: kanjiRows.filter((k) => k.entryId === id).map((k) => k.text),
       readings: readingRows.filter((r) => r.entryId === id).map((r) => r.text),
-      senses: [...bySense.values()],
+      // A sense glossed only in the other language is left out of this list.
+      senses: [...bySense.values()]
+        .filter((sense) => !sense.glossed || sense.glosses.length > 0)
+        .map(({ glossed: _glossed, ...sense }) => sense),
       glossLang,
     });
   }

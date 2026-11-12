@@ -10,7 +10,7 @@ const EN = {
   searchLabel: "Search the dictionary",
   meaningLanguage: "Meaning language",
   footer:
-    "Data: JMdict & KANJIDIC2 (EDRDG, CC BY-SA 4.0) · KanjiVG (CC BY-SA 3.0) · Tatoeba (CC BY 2.0 FR)",
+    "Data: JMdict & KANJIDIC2 (EDRDG, CC BY-SA 4.0) · KanjiVG (CC BY-SA 3.0) · Tatoeba (CC BY 2.0 FR) · ja.wiktionary (CC BY-SA)",
   tryASearch: "Try a search",
   guideTagline: "A bridge between Japanese, English and French.",
   guideType: "Type anything:",
@@ -116,7 +116,7 @@ const FR: Messages = {
   searchLabel: "Rechercher dans le dictionnaire",
   meaningLanguage: "Langue des sens",
   footer:
-    "Données : JMdict et KANJIDIC2 (EDRDG, CC BY-SA 4.0) · KanjiVG (CC BY-SA 3.0) · Tatoeba (CC BY 2.0 FR)",
+    "Données : JMdict et KANJIDIC2 (EDRDG, CC BY-SA 4.0) · KanjiVG (CC BY-SA 3.0) · Tatoeba (CC BY 2.0 FR) · ja.wiktionary (CC BY-SA)",
   tryASearch: "Essayez une recherche",
   guideTagline: "Un pont entre le japonais, l'anglais et le français.",
   guideType: "Tapez ce que vous voulez :",

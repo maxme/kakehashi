@@ -3,6 +3,7 @@ import { type Db, schema } from "@kakehashi/db";
 import { sql } from "drizzle-orm";
 import { chunks } from "./chunks";
 import { type JmdictEntry, rankFromPriorities } from "./jmdict";
+import { WIKTIONARY_ID_BASE } from "./paths";
 
 const BATCH_SIZE = 500;
 /**
@@ -10,7 +11,14 @@ const BATCH_SIZE = 500;
  * and `entries` is upserted, so rows referenced by user lists are never deleted.
  */
 export async function loadJmdict(db: Db, entries: AsyncIterable<JmdictEntry>): Promise<number> {
-  await db.execute(sql`TRUNCATE glosses, senses, entry_readings, entry_kanji RESTART IDENTITY`);
+  // Only JMdict's rows: Wiktionary entries (ids from WIKTIONARY_ID_BASE) are left alone.
+  await db.transaction(async (tx) => {
+    for (const table of ["glosses", "senses", "entry_readings", "entry_kanji"]) {
+      await tx.execute(
+        sql`DELETE FROM ${sql.identifier(table)} WHERE entry_id < ${WIKTIONARY_ID_BASE}`,
+      );
+    }
+  });
 
   let count = 0;
   let batch: JmdictEntry[] = [];

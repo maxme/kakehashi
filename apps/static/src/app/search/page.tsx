@@ -269,7 +269,7 @@ function ResultCard({
                   {tagLabel(s.partsOfSpeech[0], lang)}
                 </span>
               )}
-              {s.glosses.join("; ")}
+              {s.glosses.length > 0 ? s.glosses.join("; ") : s.info}
             </span>
           </li>
         ))}

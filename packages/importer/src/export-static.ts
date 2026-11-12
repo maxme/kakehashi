@@ -74,6 +74,18 @@ export async function buildStaticData(
     const senses: Record<Lang, StaticSense[]> = { en: [], fr: [] };
     for (const sense of sensesByEntry.get(row.id) ?? []) {
       const glosses = glossesBySense.get(sense.id) ?? [];
+      if (glosses.length === 0) {
+        // A sense without glosses (a Japanese definition only) is shown in English.
+        senses.en.push({
+          partsOfSpeech: sense.partsOfSpeech,
+          fields: sense.fields,
+          misc: sense.misc,
+          info: sense.info,
+          glosses: [],
+          machineModel: null,
+        });
+        continue;
+      }
       for (const lang of ["en", "fr"] as const) {
         const own = glosses.filter((g) => g.lang === lang);
         if (own.length === 0) continue;

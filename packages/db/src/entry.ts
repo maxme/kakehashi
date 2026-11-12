@@ -65,6 +65,7 @@ export async function getEntry(
       .from(entryReadings)
       .where(eq(entryReadings.entryId, id))
       .orderBy(asc(entryReadings.position)),
+    // Every sense, even one without glosses (a Japanese definition only): it shows in English.
     db
       .select({
         senseId: senses.id,
@@ -76,9 +77,9 @@ export async function getEntry(
         text: glosses.text,
         machineModel: glosses.machineModel,
       })
-      .from(glosses)
-      .innerJoin(senses, eq(senses.id, glosses.senseId))
-      .where(eq(glosses.entryId, id))
+      .from(senses)
+      .leftJoin(glosses, eq(glosses.senseId, senses.id))
+      .where(eq(senses.entryId, id))
       .orderBy(asc(senses.position), asc(glosses.position)),
     // Prefer sentences checked as good examples, then shorter ones, then ones translated
     // into the requested language.
@@ -96,10 +97,13 @@ export async function getEntry(
       .limit(SENTENCE_LIMIT),
   ]);
 
-  const bySense = new Map<number, { lang: GlossLang; sense: Sense }>();
+  // One sense per language: a sense with English and French glosses is listed twice.
+  const bySense = new Map<string, { lang: GlossLang; sense: Sense }>();
   for (const g of glossRows) {
-    const current = bySense.get(g.senseId) ?? {
-      lang: g.lang,
+    const lang: GlossLang = g.lang ?? "en";
+    const key = `${g.senseId}:${lang}`;
+    const current = bySense.get(key) ?? {
+      lang,
       sense: {
         partsOfSpeech: g.partsOfSpeech,
         fields: g.fields,
@@ -109,8 +113,11 @@ export async function getEntry(
         machineModel: g.machineModel,
       },
     };
-    current.sense.glosses.push(g.text);
-    bySense.set(g.senseId, current);
+    if (g.text !== null) {
+      current.sense.glosses.push(g.text);
+      current.sense.machineModel ??= g.machineModel;
+    }
+    bySense.set(key, current);
   }
   const sensesByLang: Record<GlossLang, Sense[]> = { en: [], fr: [] };
   for (const { lang: l, sense } of bySense.values()) sensesByLang[l].push(sense);

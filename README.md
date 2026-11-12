@@ -18,7 +18,7 @@ pnpm db:up          # start PostgreSQL 16 in Docker
 pnpm db:migrate     # create the tables
 ```
 
-Load the data (downloads ~70 MB from edrdg.org, GitHub and tatoeba.org; the import takes about two minutes):
+Load the data (downloads ~160 MB from edrdg.org, GitHub, tatoeba.org and dumps.wikimedia.org; the import takes about three minutes):
 
 ```bash
 pnpm import:download
@@ -136,6 +136,7 @@ flowchart LR
     KD["KANJIDIC2<br/>kanji readings, meanings"]
     KV["KanjiVG<br/>stroke order, components"]
     TA["Tatoeba<br/>example sentences"]
+    WT["ja.wiktionary<br/>idioms and proverbs"]
     LM["Local model<br/>French translations"]
     WK["WaniKani API<br/>read-only progress"]
   end
@@ -149,6 +150,7 @@ flowchart LR
   KD --> IMP
   KV --> IMP
   TA --> IMP
+  WT --> IMP
   IMP --> DB
   LM --> TR
   TR -- "applyMachineTranslations" --> DB
@@ -168,13 +170,13 @@ flowchart LR
 | KANJIDIC2 | Kanji readings, meanings, grade, JLPT, frequency | Kanji pages, word pages | CC BY-SA 4.0 |
 | KanjiVG | Stroke order, component trees | Kanji pages, stroke animation, similar kanji | CC BY-SA 3.0 |
 | Tatoeba | Example sentences with English and French translations | Word pages | CC BY 2.0 FR |
+| ja.wiktionary | About 1 000 Japanese idioms and proverbs: reading, Japanese definition, English and French where the page gives them | Search, word pages (the Japanese definition is shown as a note) | CC BY-SA (see ja.wiktionary.org) |
 | Local model | French machine translations of entries and kanji meanings, labelled as such | Both apps, when JMdict has no French | Model output, see the model's licence |
 | WaniKani | Learning progress (read-only, planned for the account page) | Not connected to the UI yet | Service terms |
-
-The Wiktionary dump was evaluated for idioms and not imported: it adds about 80 entries, all defined in Japanese.
 
 ## Data licences
 
 - [JMdict](https://www.edrdg.org/jmdict/j_jmdict.html) and [KANJIDIC2](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project) by the Electronic Dictionary Research and Development Group, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 - [KanjiVG](https://kanjivg.tagaini.net) by Ulrich Apel, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
 - Example sentences from [Tatoeba](https://tatoeba.org), [CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/)
+- Idioms and proverbs from [ja.wiktionary](https://ja.wiktionary.org), CC BY-SA (check the version on the page's licence notice)

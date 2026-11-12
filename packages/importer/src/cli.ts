@@ -12,9 +12,11 @@ import { parseKanjiVg } from "./kanjivg";
 import { loadJmdict } from "./load-jmdict";
 import { loadKanji } from "./load-kanji";
 import { loadSentences } from "./load-sentences";
+import { loadWiktionary } from "./load-wiktionary";
 import { applyMachineTranslations } from "./machine-translations";
 import { RAW_DIR, SOURCES, TRANSLATIONS_DIR } from "./paths";
 import { loadTranslations } from "./saved-translations";
+import { parseWiktionaryDump } from "./wiktionary";
 
 type Source = keyof typeof SOURCES;
 
@@ -63,6 +65,7 @@ const COMMANDS: Record<string, (db: Db) => Promise<number>> = {
     if (machine > 0) console.log(`jmdict: ${machine} machine translations re-applied`);
     return count;
   },
+  wiktionary: (db) => loadWiktionary(db, parseWiktionaryDump(read("jawiktionary"))),
   kanji: async (db) => {
     const count = await loadKanji(
       db,

@@ -25,7 +25,12 @@ export interface SearchResult {
   kanji: string[];
   readings: string[];
   /** Senses in the requested language, or English when the entry has none. */
-  senses: { partsOfSpeech: string[]; glosses: string[]; machineModel: string | null }[];
+  senses: {
+    partsOfSpeech: string[];
+    glosses: string[];
+    machineModel: string | null;
+    info: string | null;
+  }[];
   glossLang: Lang;
   /** Commonness; lower is more common. */
   rank: number;
@@ -277,6 +282,7 @@ function toResult(e: StaticEntry, lang: Lang): Omit<SearchResult, "match" | "ran
       partsOfSpeech: s.partsOfSpeech,
       glosses: s.glosses,
       machineModel: s.machineModel,
+      info: s.info,
     })),
     glossLang,
   };
