@@ -58,6 +58,17 @@ const entries: StaticEntry[] = [
     },
     sentences: [],
   },
+  {
+    id: 1600001,
+    rank: 300,
+    kanji: [{ text: "地中海", info: [] }],
+    readings: [reading("ちちゅうかい", "ちちゅうかい", "chichuukai", looseKana("ちちゅうかい"))],
+    senses: {
+      en: [sense(["Mediterranean (sea)"], ["n"])],
+      fr: [sense(["Méditerranée"], ["n"])],
+    },
+    sentences: [],
+  },
 ];
 
 const index = buildDictionaryIndex(entries);
@@ -115,6 +126,29 @@ describe("searchDictionary", () => {
     const { results } = searchDictionary(index, "たべ");
     expect(results[0]?.id).toBe(1358280);
     expect(results[0]?.match).toEqual({ kind: "prefix" });
+  });
+
+  it("matches the start of an English word", () => {
+    expect(searchDictionary(index, "mediterra", { lang: "en" }).results[0]?.id).toBe(1600001);
+    expect(searchDictionary(index, "mediterra", { lang: "fr" }).results[0]?.id).toBe(1600001);
+  });
+
+  it("corrects a misspelled English or French word", () => {
+    const { results } = searchDictionary(index, "meditera", { lang: "en" });
+    expect(results[0]?.id).toBe(1600001);
+    expect(results[0]?.match).toEqual({ kind: "fuzzy", reading: "mediterranean" });
+    expect(searchDictionary(index, "meditrranee", { lang: "fr" }).results[0]?.id).toBe(1600001);
+  });
+
+  it("does not correct a word that is too short to be a typo", () => {
+    expect(searchDictionary(index, "cta", { lang: "en" }).results).toEqual([]);
+  });
+
+  it("finds English and French words whatever the selected language", () => {
+    expect(searchDictionary(index, "chien", { lang: "en" }).results[0]?.id).toBe(1167670);
+    expect(searchDictionary(index, "dog", { lang: "fr" }).results[0]?.id).toBe(1167670);
+    expect(searchDictionary(index, "chat", { lang: "en" }).results[0]?.id).toBe(1467640);
+    expect(searchDictionary(index, "méditerranée", { lang: "en" }).results[0]?.id).toBe(1600001);
   });
 
   it("returns nothing for an unknown word", () => {

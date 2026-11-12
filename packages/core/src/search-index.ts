@@ -42,6 +42,8 @@ export interface DictionaryIndex {
   loose: Map<string, LooseHit[]>;
   /** Entry indices whose glosses contain each stemmed word, per language. */
   glossWords: Record<Lang, Map<string, number[]>>;
+  /** A readable spelling for each gloss stem, e.g. "mediterranean" for "mediterranean". */
+  surfaceForm: Map<string, string>;
 }
 
 interface LooseHit {
@@ -78,35 +80,60 @@ const FUZZY_PENALTY = 40;
 const fuzzyRank = (rank: number, distance: number | undefined) =>
   distance === undefined ? rank : rank + FUZZY_PENALTY * distance;
 
-const STOP_WORDS: Record<Lang, Set<string>> = {
-  en: new Set([
-    "a",
-    "an",
-    "the",
-    "of",
-    "to",
-    "in",
-    "on",
-    "at",
-    "for",
-    "and",
-    "or",
-    "is",
-    "it",
-    "be",
-  ]),
-  fr: new Set(["le", "la", "les", "un", "une", "des", "de", "du", "et", "en", "au", "aux", "a"]),
-};
+/** Words ignored in glosses and queries, in both languages. */
+const STOP_WORDS = new Set([
+  "a",
+  "an",
+  "the",
+  "of",
+  "to",
+  "in",
+  "on",
+  "at",
+  "for",
+  "and",
+  "or",
+  "is",
+  "it",
+  "be",
+  "le",
+  "la",
+  "les",
+  "un",
+  "une",
+  "des",
+  "de",
+  "du",
+  "et",
+  "en",
+  "au",
+  "aux",
+]);
 
-/** Words of a gloss, lowercased, without accents and stop words, stemmed by suffix only. */
-export function glossWords(text: string, lang: Lang): string[] {
-  const words = text
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/\p{M}/gu, "")
-    .match(/[\p{L}\p{N}]+/gu);
-  if (!words) return [];
-  return words.filter((w) => !STOP_WORDS[lang].has(w)).map((w) => stem(w));
+/** Lowercase, without accents: the form glosses and queries are compared in. */
+const fold = (s: string) => s.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").trim();
+
+/** Query words of this length or more also match the words that start with them. */
+const PREFIX_MIN = 3;
+/** A gloss in the other language ranks after one in the requested language. */
+const OTHER_LANG_PENALTY = 4;
+
+const wordMatches = (gloss: string, query: string) =>
+  query.length >= PREFIX_MIN ? gloss.startsWith(query) : gloss === query;
+
+/** Words of a gloss or query, without stop words, with their stem and readable form. */
+export function glossTokens(text: string): { stem: string; surface: string }[] {
+  const tokens: { stem: string; surface: string }[] = [];
+  for (const surface of text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []) {
+    const folded = fold(surface);
+    if (!STOP_WORDS.has(folded)) tokens.push({ stem: stem(folded), surface });
+  }
+  return tokens;
+}
+
+/** Stems of the words of a gloss or query (see glossTokens). */
+export function glossWords(text: string): string[] {
+  return glossTokens(text).map((t) => t.stem);
 }
 
 function stem(word: string): string {
@@ -117,11 +144,7 @@ function stem(word: string): string {
 }
 
 /** A gloss without its trailing parenthetical note, lowercased: "cat (esp. …)" → "cat". */
-const normalizeGloss = (text: string) =>
-  text
-    .replace(/\s*\(.*\)$/, "")
-    .trim()
-    .toLowerCase();
+const normalizeGloss = (text: string) => fold(text.replace(/\s*\(.*\)$/, ""));
 
 const pushTo = <K, V>(map: Map<K, V[]>, key: K, value: V) => {
   const list = map.get(key);
@@ -138,6 +161,7 @@ export function buildDictionaryIndex(entries: StaticEntry[]): DictionaryIndex {
     readings: new Map(),
     loose: new Map(),
     glossWords: { en: new Map(), fr: new Map() },
+    surfaceForm: new Map(),
   };
   entries.forEach((e, i) => {
     index.byId.set(e.id, i);
@@ -157,7 +181,8 @@ export function buildDictionaryIndex(entries: StaticEntry[]): DictionaryIndex {
       for (const s of e.senses[lang]) {
         for (const p of s.partsOfSpeech) pos.add(p);
         for (const g of s.glosses) {
-          for (const word of glossWords(g, lang)) {
+          for (const { stem: word, surface } of glossTokens(g)) {
+            if (!index.surfaceForm.has(word)) index.surfaceForm.set(word, surface);
             const list = index.glossWords[lang].get(word);
             if (!list) index.glossWords[lang].set(word, [i]);
             else if (list[list.length - 1] !== i) list.push(i);
@@ -202,6 +227,13 @@ export function searchDictionary(
   }
   if (query.japanese.length > 0 && matches.size < limit) {
     for (const entry of findByPrefix(index, query.japanese, limit)) keep(entry, { kind: "prefix" });
+  }
+  if (matches.size === 0 && query.gloss) {
+    const corrected = findByCorrectedGloss(index, query.gloss, limit);
+    if (corrected) {
+      for (const entry of corrected.entries)
+        keep(entry, { kind: "fuzzy", reading: corrected.label });
+    }
   }
   if (matches.size === 0) return { query, results: [] };
 
@@ -325,31 +357,38 @@ function findByPrefix(index: DictionaryIndex, forms: string[], limit: number): n
 }
 
 /**
- * Entries with a gloss containing all the query's words, in the requested language. Ordering,
- * best first: the gloss is the query itself (ignoring a trailing note), in the entry's first
- * sense; then the same in a later sense; then other glosses, first sense before later senses;
- * ties broken by commonness.
+ * Entries with a gloss containing all the query's words, in either language. Glosses in the
+ * requested language rank first. Ordering, best first: the gloss is the query itself (ignoring
+ * a trailing note), in the entry's first sense; then the same in a later sense; then other
+ * glosses, first sense before later senses; ties broken by commonness.
  */
 function findByGloss(
   index: DictionaryIndex,
   text: string,
-  lang: Lang,
+  selected: Lang,
   limit: number,
 ): { entry: number; exact: boolean }[] {
-  const words = [...new Set(glossWords(text, lang))];
+  const words = [...new Set(glossWords(text))];
   if (words.length === 0) return [];
-  const postings = words.map((w) => index.glossWords[lang].get(w) ?? []);
+  const postings = words.map((w) => postingsFor(index, w));
   if (postings.some((p) => p.length === 0)) return [];
   postings.sort((a, b) => a.length - b.length);
   const [smallest, ...others] = postings as [number[], ...number[][]];
   const otherSets = others.map((p) => new Set(p));
-  const queryGloss = text.toLowerCase().trim();
+  const queryGloss = fold(text);
+  const otherLang: Lang = selected === "en" ? "fr" : "en";
 
   const scored: { entry: number; score: number }[] = [];
   for (const entry of smallest) {
     if (!otherSets.every((s) => s.has(entry))) continue;
-    const score = scoreGloss(index.entries[entry] as StaticEntry, lang, words, queryGloss);
-    if (score !== null) scored.push({ entry, score });
+    const e = index.entries[entry] as StaticEntry;
+    const own = scoreGloss(e, selected, words, queryGloss);
+    const other = scoreGloss(e, otherLang, words, queryGloss);
+    const score = Math.min(
+      own ?? Number.POSITIVE_INFINITY,
+      other === null ? Number.POSITIVE_INFINITY : other + OTHER_LANG_PENALTY,
+    );
+    if (Number.isFinite(score)) scored.push({ entry, score });
   }
   scored.sort(
     (a, b) =>
@@ -360,7 +399,111 @@ function findByGloss(
   return scored.slice(0, limit).map(({ entry, score }) => ({ entry, exact: score < 2 }));
 }
 
-/** Lower is better: 0–1 for an exact gloss (sense 1 or later), 2–3 for other matching glosses. */
+/**
+ * Entries for a query whose words are misspelled ("meditera" → mediterranean): each word is
+ * replaced by the gloss words within one or two letters of it, and every word must match.
+ * Used only when nothing else matched, and labelled with the corrected words.
+ */
+function findByCorrectedGloss(
+  index: DictionaryIndex,
+  text: string,
+  limit: number,
+): { entries: number[]; label: string } | null {
+  const words = [...new Set(glossWords(text))];
+  if (words.length === 0) return null;
+  let entries: number[] | null = null;
+  const labels: string[] = [];
+  for (const word of words) {
+    const exact = postingsFor(index, word);
+    const options = exact.length > 0 ? [word] : nearestWords(index, word);
+    if (options.length === 0) return null;
+    const found = new Set<number>();
+    for (const option of options) for (const e of postingsFor(index, option)) found.add(e);
+    const sorted = [...found];
+    entries = entries === null ? sorted : entries.filter((e) => found.has(e));
+    labels.push(surfaceOf(index, options[0] ?? word));
+  }
+  if (!entries || entries.length === 0) return null;
+  entries.sort(
+    (a, b) =>
+      (index.entries[a]?.rank ?? 1000) - (index.entries[b]?.rank ?? 1000) ||
+      (index.entries[a]?.id ?? 0) - (index.entries[b]?.id ?? 0),
+  );
+  return { entries: entries.slice(0, limit), label: labels.join(" ") };
+}
+
+/** The gloss words closest to `word` (by its start): none for words under 4 letters. */
+function nearestWords(index: DictionaryIndex, word: string): string[] {
+  const max = word.length >= 8 ? 2 : word.length >= 4 ? 1 : 0;
+  if (max === 0) return [];
+  let best = max + 1;
+  let nearest: string[] = [];
+  for (const lang of ["en", "fr"] as const) {
+    for (const candidate of index.glossWords[lang].keys()) {
+      // The word may be a typo of the start of a longer word: "meditera" for "mediterra…".
+      const d = closestStart(word, candidate, max);
+      if (d > max) continue;
+      if (d < best) {
+        best = d;
+        nearest = [];
+      }
+      if (d === best && !nearest.includes(candidate)) nearest.push(candidate);
+    }
+  }
+  return nearest;
+}
+
+const surfaceOf = (index: DictionaryIndex, stem: string) => index.surfaceForm.get(stem) ?? stem;
+
+/** Distance from `word` to the start of `candidate` (or to the whole of it), at most max + 1. */
+function closestStart(word: string, candidate: string, max: number): number {
+  let best = max + 1;
+  const from = Math.max(1, word.length - max);
+  const to = Math.min(candidate.length, word.length + max);
+  for (let length = from; length <= to; length++) {
+    best = Math.min(best, editDistance(word, candidate.slice(0, length), max));
+  }
+  return best;
+}
+
+/** Levenshtein distance, or max + 1 as soon as it is known to be larger than `max`. */
+function editDistance(a: string, b: string, max: number): number {
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    let rowMin = i;
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      const v = Math.min(
+        (prev[j] ?? Infinity) + 1,
+        (cur[j - 1] ?? Infinity) + 1,
+        (prev[j - 1] ?? Infinity) + cost,
+      );
+      cur.push(v);
+      rowMin = Math.min(rowMin, v);
+    }
+    if (rowMin > max) return max + 1;
+    prev = cur;
+  }
+  return prev[b.length] ?? max + 1;
+}
+
+/** Entry indices with a gloss word matching `word` in either language, sorted. */
+function postingsFor(index: DictionaryIndex, word: string): number[] {
+  const found = new Set<number>();
+  for (const lang of ["en", "fr"] as const) {
+    for (const [gloss, entries] of index.glossWords[lang]) {
+      if (!wordMatches(gloss, word)) continue;
+      for (const entry of entries) found.add(entry);
+    }
+  }
+  return [...found].sort((a, b) => a - b);
+}
+
+/**
+ * Lower is better: 0–1 for an exact gloss (first sense, or a later one), 2–3 for other glosses
+ * containing every query word. Null when no gloss in `lang` does.
+ */
 function scoreGloss(
   e: StaticEntry,
   lang: Lang,
@@ -370,8 +513,8 @@ function scoreGloss(
   let best: number | null = null;
   e.senses[lang].forEach((sense, si) => {
     for (const g of sense.glosses) {
-      const gWords = new Set(glossWords(g, lang));
-      if (!words.every((w) => gWords.has(w))) continue;
+      const gWords = glossWords(g);
+      if (!words.every((w) => gWords.some((gw) => wordMatches(gw, w)))) continue;
       const inexact = normalizeGloss(g) === queryGloss ? 0 : 1;
       const score = inexact * 2 + (si > 0 ? 1 : 0);
       if (best === null || score < best) best = score;
