@@ -34,7 +34,6 @@ describe("matchesFilters", () => {
     ["adj", ["adj-na"]],
     ["adv", ["adv"]],
     ["adv", ["adv-to"]],
-    ["yoji", ["yoji"]],
   ] as const)("#%s accepts the tag %j", (name, tags) => {
     expect(matchesFilters([name], [...tags])).toBe(true);
   });
@@ -50,5 +49,12 @@ describe("matchesFilters", () => {
     expect(matchesFilters(["noun", "verb"], ["n", "v1"])).toBe(true);
     expect(matchesFilters(["noun", "verb"], ["n"])).toBe(false);
     expect(matchesFilters([], [])).toBe(true);
+  });
+});
+
+describe("the yoji filter reads misc tags", () => {
+  it("accepts the misc tag yoji, not a part of speech", () => {
+    expect(matchesFilters(["yoji"], [], ["yoji"])).toBe(true);
+    expect(matchesFilters(["yoji"], ["yoji"], [])).toBe(false);
   });
 });

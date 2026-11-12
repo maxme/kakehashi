@@ -45,6 +45,8 @@ export interface DictionaryIndex {
   /** Entry index by JMdict id. */
   byId: Map<number, number>;
   partsOfSpeech: string[][];
+  /** Misc tags of the senses (e.g. "yoji"), per entry. */
+  misc: string[][];
   kanji: Map<string, number[]>;
   readings: Map<string, number[]>;
   loose: Map<string, LooseHit[]>;
@@ -172,6 +174,7 @@ export function buildDictionaryIndex(entries: StaticEntry[]): DictionaryIndex {
     entries,
     byId: new Map(),
     partsOfSpeech: [],
+    misc: [],
     kanji: new Map(),
     readings: new Map(),
     loose: new Map(),
@@ -181,6 +184,7 @@ export function buildDictionaryIndex(entries: StaticEntry[]): DictionaryIndex {
   entries.forEach((e, i) => {
     index.byId.set(e.id, i);
     const pos = new Set<string>();
+    const misc = new Set<string>();
     for (const k of e.kanji) pushTo(index.kanji, k.text, i);
     e.readings.forEach((r, position) => {
       pushTo(index.readings, r.hiragana, i);
@@ -195,6 +199,7 @@ export function buildDictionaryIndex(entries: StaticEntry[]): DictionaryIndex {
     for (const lang of ["en", "fr"] as const) {
       for (const s of e.senses[lang]) {
         for (const p of s.partsOfSpeech) pos.add(p);
+        for (const m of s.misc) misc.add(m);
         for (const g of s.glosses) {
           for (const { stem: word, surface } of glossTokens(g)) {
             if (!index.surfaceForm.has(word)) index.surfaceForm.set(word, surface);
@@ -206,6 +211,7 @@ export function buildDictionaryIndex(entries: StaticEntry[]): DictionaryIndex {
       }
     }
     index.partsOfSpeech.push([...pos]);
+    index.misc.push([...misc]);
   });
   return index;
 }
@@ -230,7 +236,7 @@ export function searchDictionary(
   const parsed = parseFilters(input);
   const query = normalizeQuery(parsed.text);
   const accept = (entry: number) =>
-    matchesFilters(parsed.filters, index.partsOfSpeech[entry] ?? []);
+    matchesFilters(parsed.filters, index.partsOfSpeech[entry] ?? [], index.misc[entry] ?? []);
   // A part-of-speech filter alone ("#exp") lists those entries, the most frequent first.
   if (!parsed.text) {
     if (parsed.filters.length === 0) return { query, results: [] };

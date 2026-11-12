@@ -12,6 +12,7 @@
 <!ENTITY adv "adverb (fukushi)">
 <!ENTITY ateji "ateji (phonetic) reading">
 <!ENTITY exp "expression (phrase, clause, etc.)">
+<!ENTITY yoji "yojijukugo (four-character idiom)">
 ]>
 <!-- Small hand-written sample in JMdict format, for tests. -->
 <JMdict>
@@ -144,5 +145,11 @@
 <k_ele><keb>雨</keb></k_ele>
 <r_ele><reb>あめ</reb></r_ele>
 <sense><pos>&n;</pos><gloss>rain</gloss></sense>
+</entry>
+<entry>
+<ent_seq>1000003</ent_seq>
+<k_ele><keb>一石二鳥</keb></k_ele>
+<r_ele><reb>いっせきにちょう</reb></r_ele>
+<sense><pos>&n;</pos><misc>&yoji;</misc><gloss>two birds with one stone</gloss></sense>
 </entry>
 </JMdict>

@@ -1,6 +1,7 @@
 import {
   deinflect,
   type FilterName,
+  filterField,
   filterTagPattern,
   hasKanji,
   katakanaToHiragana,
@@ -178,11 +179,12 @@ export async function searchEntries(
 function hasFilters(entryId: SQL | Column, filters: FilterName[]): SQL {
   if (filters.length === 0) return sql`TRUE`;
   return sql`(${sql.join(
-    filters.map(
-      (name) =>
-        sql`EXISTS (SELECT 1 FROM ${senses} fs, unnest(fs.parts_of_speech) AS fp
-          WHERE fs.entry_id = ${entryId} AND fp ~ ${filterTagPattern(name)})`,
-    ),
+    filters.map((name) => {
+      // The column is one of two fixed names, never user input.
+      const column = sql.raw(filterField(name) === "misc" ? "misc" : "parts_of_speech");
+      return sql`EXISTS (SELECT 1 FROM ${senses} fs, unnest(fs.${column}) AS fp
+          WHERE fs.entry_id = ${entryId} AND fp ~ ${filterTagPattern(name)})`;
+    }),
     sql` AND `,
   )})`;
 }
@@ -236,16 +238,16 @@ async function findJapanese(
   const hits = [...kanjiHits, ...readingHits];
   if (hits.length === 0) return new Map();
 
-  const pos = await partsOfSpeech(
-    db,
-    hits.map((h) => h.entryId),
-  );
+  const ids = hits.map((h) => h.entryId);
+  const pos = await partsOfSpeech(db, ids);
+  const misc = await miscTags(db, ids);
   const result = new Map<number, Match>();
   for (const hit of hits) {
     for (const c of candidates) {
       if (c.term !== hit.text && katakanaToHiragana(c.term) !== hit.text) continue;
       if (!matchesPartOfSpeech(c.types, pos.get(hit.entryId) ?? [])) continue;
-      if (!matchesFilters(filters, pos.get(hit.entryId) ?? [])) continue;
+      if (!matchesFilters(filters, pos.get(hit.entryId) ?? [], misc.get(hit.entryId) ?? []))
+        continue;
       const match: Match =
         c.reasons.length === 0
           ? { kind: "exact" }
@@ -305,6 +307,17 @@ async function partsOfSpeech(db: Db, ids: number[]): Promise<Map<number, string[
     .where(inArray(senses.entryId, [...new Set(ids)]));
   const map = new Map<number, string[]>();
   for (const r of rows) map.set(r.entryId, [...(map.get(r.entryId) ?? []), ...r.pos]);
+  return map;
+}
+
+/** Misc tags of an entry's senses (such as "yoji"), keyed by entry. */
+async function miscTags(db: Db, ids: number[]): Promise<Map<number, string[]>> {
+  const rows = await db
+    .select({ entryId: senses.entryId, misc: senses.misc })
+    .from(senses)
+    .where(inArray(senses.entryId, [...new Set(ids)]));
+  const map = new Map<number, string[]>();
+  for (const r of rows) map.set(r.entryId, [...(map.get(r.entryId) ?? []), ...r.misc]);
   return map;
 }
 

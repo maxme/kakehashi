@@ -1,16 +1,22 @@
 /**
  * "neko #noun" keeps the entries that have a sense of that part of speech. Each filter is a
- * POSIX regular expression on JMdict's part-of-speech tags, so the same pattern can run in
- * JavaScript (static index) and in PostgreSQL (`~`).
+ * POSIX regular expression on one of JMdict's tag lists of a sense, so the same pattern can run
+ * in JavaScript (static index) and in PostgreSQL (`~`). "yoji" is a JMdict misc tag, not a
+ * part of speech.
  */
 const FILTERS = {
-  expression: { words: ["exp"], tag: "^exp$" },
-  noun: { words: ["noun"], tag: "^n(-|$)" },
-  verb: { words: ["verb"], tag: "^v" },
-  adj: { words: ["adj"], tag: "^adj-" },
-  adv: { words: ["adv"], tag: "^adv(-to)?$" },
-  yoji: { words: ["yoji"], tag: "^yoji$" },
+  expression: { words: ["exp"], tag: "^exp$", field: "partsOfSpeech" },
+  noun: { words: ["noun"], tag: "^n(-|$)", field: "partsOfSpeech" },
+  verb: { words: ["verb"], tag: "^v", field: "partsOfSpeech" },
+  adj: { words: ["adj"], tag: "^adj-", field: "partsOfSpeech" },
+  adv: { words: ["adv"], tag: "^adv(-to)?$", field: "partsOfSpeech" },
+  yoji: { words: ["yoji"], tag: "^yoji$", field: "misc" },
 } as const;
+
+/** The sense field a filter reads: its part-of-speech tags or its misc tags. */
+export function filterField(name: FilterName): "partsOfSpeech" | "misc" {
+  return FILTERS[name].field;
+}
 
 export type FilterName = keyof typeof FILTERS;
 
@@ -51,10 +57,18 @@ export function parseFilters(input: string): { text: string; filters: FilterName
   return { text, filters };
 }
 
-/** True when every filter has a part-of-speech tag among these tags (an entry's senses). */
-export function matchesFilters(filters: FilterName[], partsOfSpeech: string[]): boolean {
+/**
+ * True when every filter has a matching tag among the tags of an entry's senses: its
+ * part-of-speech tags and its misc tags.
+ */
+export function matchesFilters(
+  filters: FilterName[],
+  partsOfSpeech: string[],
+  misc: string[] = [],
+): boolean {
   return filters.every((name) => {
     const pattern = new RegExp(FILTERS[name].tag);
-    return partsOfSpeech.some((tag) => pattern.test(tag));
+    const tags = FILTERS[name].field === "misc" ? misc : partsOfSpeech;
+    return tags.some((tag) => pattern.test(tag));
   });
 }
