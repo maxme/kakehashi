@@ -5,4 +5,5 @@ export * from "./kanji";
 export * from "./query";
 export * from "./script";
 export * from "./search-index";
+export * from "./similar-kanji";
 export * from "./static-data";

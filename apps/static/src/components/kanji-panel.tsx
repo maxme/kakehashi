@@ -1,8 +1,9 @@
 "use client";
 
-import type { StaticKanji } from "@kakehashi/core";
+import { findSimilarKanji, type StaticKanji, sampleGlyph } from "@kakehashi/core";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { useMemo } from "react";
 import { SpeakButton } from "@/components/speak-button";
 import { StrokeOrder } from "@/components/stroke-order";
 import { Badge, SectionTitle } from "@/components/ui";
@@ -10,8 +11,8 @@ import { useKanji } from "@/lib/dictionary";
 import { useLang } from "@/lib/lang";
 
 /**
- * One kanji: meanings, readings, stroke order, components and common words.
- * `kanjiHref` gives the link to another kanji (used for the components).
+ * One kanji: meanings, readings, stroke order, components, similar kanji and common words.
+ * `kanjiHref` gives the link to another kanji.
  */
 export function KanjiPanel({
   literal,
@@ -22,11 +23,31 @@ export function KanjiPanel({
 }) {
   const lang = useLang();
   const kanji = useKanji(true);
+  const map = kanji.value;
+
+  // Every kanji's strokes are sampled once; the similar kanji of each page are then cheap.
+  const pool = useMemo(
+    () =>
+      map
+        ? [...map.values()].flatMap((k) =>
+            k.strokes.length > 0 ? [sampleGlyph(k.literal, k.strokes)] : [],
+          )
+        : null,
+    [map],
+  );
+  const similar = useMemo(() => {
+    const k = map?.get(literal);
+    if (!map || !pool || !k || k.strokes.length === 0) return [];
+    return findSimilarKanji(sampleGlyph(k.literal, k.strokes), pool, 8).flatMap((l) => {
+      const found = map.get(l);
+      return found ? [found] : [];
+    });
+  }, [map, pool, literal]);
 
   if (kanji.error) return <p className="text-muted">Could not load the kanji: {kanji.error}</p>;
-  if (!kanji.value) return <div className="h-80 animate-pulse rounded-2xl bg-surface" />;
+  if (!map) return <div className="h-80 animate-pulse rounded-2xl bg-surface" />;
 
-  const k = kanji.value.get(literal);
+  const k = map.get(literal);
   if (!k) {
     return (
       <p className="rounded-2xl border border-dashed border-line p-8 text-center text-muted">
@@ -38,15 +59,17 @@ export function KanjiPanel({
       </p>
     );
   }
-  return <KanjiView k={k} lang={lang} kanjiHref={kanjiHref} />;
+  return <KanjiView k={k} similar={similar} lang={lang} kanjiHref={kanjiHref} />;
 }
 
 function KanjiView({
   k,
+  similar,
   lang,
   kanjiHref,
 }: {
   k: StaticKanji;
+  similar: StaticKanji[];
   lang: "en" | "fr";
   kanjiHref: (literal: string) => string;
 }) {
@@ -98,6 +121,32 @@ function KanjiView({
         <section>
           <SectionTitle>Components</SectionTitle>
           <ComponentTree node={k.componentTree} linked={linked} kanjiHref={kanjiHref} />
+        </section>
+      )}
+
+      {similar.length > 0 && (
+        <section>
+          <SectionTitle aside="by stroke shape">Similar kanji</SectionTitle>
+          <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+            {similar.map((s) => {
+              const meanings = s.meanings[lang].length > 0 ? s.meanings[lang] : s.meanings.en;
+              return (
+                <li key={s.literal}>
+                  <Link
+                    href={kanjiHref(s.literal)}
+                    className="flex h-full gap-3 rounded-xl border border-line bg-surface px-3 py-2 transition hover:border-accent/40"
+                  >
+                    <span lang="ja" className="font-serif-jp text-3xl leading-none">
+                      {s.literal}
+                    </span>
+                    <span className="min-w-0 self-center text-sm leading-snug text-muted">
+                      {meanings.slice(0, 2).join(", ")}
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
         </section>
       )}
 
