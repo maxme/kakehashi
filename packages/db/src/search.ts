@@ -83,9 +83,10 @@ export async function searchEntries(
     for (const [id, match] of await findJapanese(db, query.japanese)) keep(id, match);
   }
   if (query.gloss) {
-    for (const { id, exact } of await findByGloss(db, query.gloss, lang, limit)) {
-      keep(id, { kind: "gloss", exact });
-    }
+    // Glosses in the requested language; English when that finds nothing (oolong → 烏龍).
+    let hits = await findByGloss(db, query.gloss, lang, limit);
+    if (hits.length === 0 && lang !== "en") hits = await findByGloss(db, query.gloss, "en", limit);
+    for (const { id, exact } of hits) keep(id, { kind: "gloss", exact });
   }
   // Spelling mistakes are only considered when nothing matches as typed.
   const kanaForms = query.japanese.filter((f) => !hasKanji(f));
