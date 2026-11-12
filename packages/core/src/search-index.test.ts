@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { buildDictionaryIndex, looseKana, type StaticEntry, searchDictionary } from "./index";
+import {
+  buildDictionaryIndex,
+  looseKana,
+  restoreDictionaryIndex,
+  type StaticEntry,
+  searchDictionary,
+  serializeDictionaryIndex,
+} from "./index";
 
 const sense = (glosses: string[], partsOfSpeech: string[] = []) => ({
   partsOfSpeech,
@@ -297,5 +304,16 @@ describe("a part-of-speech filter alone", () => {
 
   it("lists nothing for an empty query", () => {
     expect(searchDictionary(index, "  ").results).toEqual([]);
+  });
+});
+
+describe("serialised index", () => {
+  it("searches the same after being saved and restored", () => {
+    const restored = restoreDictionaryIndex(serializeDictionaryIndex(index), entries);
+    for (const q of ["neko", "cat", "hello #exp", "ねこ", "konichiwa"]) {
+      expect(searchDictionary(restored, q).results.map((r) => r.id)).toEqual(
+        searchDictionary(index, q).results.map((r) => r.id),
+      );
+    }
   });
 });
