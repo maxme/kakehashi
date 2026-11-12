@@ -26,7 +26,9 @@ export type Match =
   | { kind: "fuzzy"; reading: string }
   /** `exact`: a gloss is the query itself, ignoring a trailing parenthetical note. */
   | { kind: "gloss"; exact: boolean }
-  | { kind: "prefix" };
+  | { kind: "prefix" }
+  /** Listed by a part-of-speech filter alone ("#exp"): no word was matched. */
+  | { kind: "filter" };
 
 export interface SearchResult {
   id: number;
@@ -63,6 +65,8 @@ function priority(match: Match): number {
       return 3;
     case "prefix":
       return 5;
+    case "filter":
+      return 0;
   }
 }
 const isStrong = (match: Match) => priority(match) < priority({ kind: "fuzzy", reading: "" });
@@ -83,6 +87,12 @@ export async function searchEntries(
   const parsed = parseFilters(input);
   const query = normalizeQuery(parsed.text);
   const filters = parsed.filters;
+  // A part-of-speech filter alone ("#exp") lists those entries, the most frequent first.
+  if (!parsed.text) {
+    return filters.length > 0
+      ? { query, results: await listByFilters(db, filters, lang) }
+      : { query, results: [] };
+  }
   const matches = new Map<number, Match>();
   const fuzzyDistance = new Map<number, number>();
   const keep = (id: number, match: Match) => {
@@ -175,6 +185,32 @@ function hasFilters(entryId: SQL | Column, filters: FilterName[]): SQL {
     ),
     sql` AND `,
   )})`;
+}
+
+/** How many entries a part-of-speech filter alone lists. */
+const FILTER_LIST_LIMIT = 200;
+
+/**
+ * Entries that have a sense for every filter, the most frequent in any corpus first (entries
+ * without a frequency last), then by JMdict's commonness.
+ */
+async function listByFilters(
+  db: Db,
+  filters: FilterName[],
+  lang: GlossLang,
+): Promise<SearchResult[]> {
+  const rows = await db.execute<{ id: number; rank: number }>(sql`
+    SELECT e.id, e.rank FROM ${entries} e
+    WHERE ${hasFilters(sql.raw("e.id"), filters)}
+    ORDER BY (SELECT min(f.rank) FROM ${entryFrequencies} f WHERE f.entry_id = e.id) ASC NULLS LAST,
+      e.rank, e.id
+    LIMIT ${FILTER_LIST_LIMIT}`);
+  const ids = rows.map((r) => r.id);
+  const details = await loadEntries(db, ids, lang);
+  return rows.flatMap((row) => {
+    const d = details.get(row.id);
+    return d ? [{ ...d, rank: row.rank, match: { kind: "filter" as const } }] : [];
+  });
 }
 
 /** Exact and deinflected matches on kanji forms and readings. */
