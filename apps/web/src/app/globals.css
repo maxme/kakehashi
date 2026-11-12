@@ -4,13 +4,13 @@
    prefers it, or when the reader picks it with the toggle (data-theme set on <html>). */
 :root {
   color-scheme: light;
-  --paper: #f7f8f2;
-  --surface: #ffffff;
+  --paper: #e6eadb;
+  --surface: #f3f6ec;
   --ink: #1b1f17;
-  --muted: #5d6654;
-  --line: #e2e6d8;
-  --accent: #3f6b32;
-  --accent-soft: #e7f0df;
+  --muted: #545d4a;
+  --line: #cbd3bd;
+  --accent: #3a6330;
+  --accent-soft: #d6e5c9;
   --highlight: #fff1c2;
 }
 

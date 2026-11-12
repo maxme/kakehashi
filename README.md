@@ -125,6 +125,54 @@ pnpm --filter @kakehashi/core test
 | `packages/importer` | Download, parse and load JMdict, KANJIDIC2, KanjiVG and Tatoeba |
 | `docker/` | docker-compose for PostgreSQL |
 
+## Data sources
+
+Every source is loaded by `packages/importer` (or, for machine translations, by `pnpm translate`) into PostgreSQL. The web app reads that database directly; the static site reads a JSON export of it.
+
+```mermaid
+flowchart LR
+  subgraph Sources
+    JM["JMdict<br/>words, senses, readings"]
+    KD["KANJIDIC2<br/>kanji readings, meanings"]
+    KV["KanjiVG<br/>stroke order, components"]
+    TA["Tatoeba<br/>example sentences"]
+    LM["Local model<br/>French translations"]
+    WK["WaniKani API<br/>read-only progress"]
+  end
+
+  IMP["packages/importer<br/>download, parse, load"]
+  DB[("PostgreSQL<br/>entries, senses, kanji, sentences")]
+  TR[("entry_translations<br/>data/translations/*.jsonl")]
+  CORE["packages/core<br/>deinflection, romaji, search index"]
+
+  JM --> IMP
+  KD --> IMP
+  KV --> IMP
+  TA --> IMP
+  IMP --> DB
+  LM --> TR
+  TR -- "applyMachineTranslations" --> DB
+
+  DB --> WEB["apps/web<br/>Next.js server and tRPC API"]
+  DB -- "pnpm export:static" --> JSON["dictionary.json, kanji.json"]
+  JSON --> STATIC["apps/static<br/>GitHub Pages"]
+  CORE -. "search in the browser" .-> STATIC
+  CORE -. "search on the server" .-> WEB
+
+  WK --> INT["packages/integrations<br/>ProgressProvider (not in the UI yet)"]
+```
+
+| Source | Provides | Used by | Licence |
+|---|---|---|---|
+| JMdict | Words, senses in English and French, readings, frequency rank | Search, word pages, both apps | CC BY-SA 4.0 |
+| KANJIDIC2 | Kanji readings, meanings, grade, JLPT, frequency | Kanji pages, word pages | CC BY-SA 4.0 |
+| KanjiVG | Stroke order, component trees | Kanji pages, stroke animation, similar kanji | CC BY-SA 3.0 |
+| Tatoeba | Example sentences with English and French translations | Word pages | CC BY 2.0 FR |
+| Local model | French machine translations of entries and kanji meanings, labelled as such | Both apps, when JMdict has no French | Model output, see the model's licence |
+| WaniKani | Learning progress (read-only, planned for the account page) | Not connected to the UI yet | Service terms |
+
+The Wiktionary dump was evaluated for idioms and not imported: it adds about 80 entries, all defined in Japanese.
+
 ## Data licences
 
 - [JMdict](https://www.edrdg.org/jmdict/j_jmdict.html) and [KANJIDIC2](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project) by the Electronic Dictionary Research and Development Group, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
