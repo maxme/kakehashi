@@ -1,4 +1,4 @@
-import { type ComponentNode, flattenComponents } from "@kakehashi/core";
+import { type ComponentNode, distinctExamples, flattenComponents } from "@kakehashi/core";
 import { asc, desc, eq, inArray, sql } from "drizzle-orm";
 import type { Db } from "./index";
 import {
@@ -94,7 +94,8 @@ export async function getEntry(
         sql`length(${sentences.ja})`,
         asc(sentences.id),
       )
-      .limit(SENTENCE_LIMIT),
+      // Several rows more than shown: some are repeats of a translation (see distinctExamples).
+      .limit(SENTENCE_LIMIT * 4),
   ]);
 
   // One sense per language: a sense with English and French glosses is listed twice.
@@ -173,7 +174,7 @@ export async function getEntry(
     })),
     senses: sensesByLang,
     kanjiInfo,
-    sentences: sentenceRows,
+    sentences: distinctExamples(sentenceRows, SENTENCE_LIMIT),
   };
 }
 
