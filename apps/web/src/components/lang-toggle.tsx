@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
+import { messages } from "@/lib/i18n";
 
 const LANGS = [
   { code: "en", label: "EN", name: "English" },
@@ -25,7 +26,7 @@ export function LangToggle({ lang: serverLang }: { lang: "en" | "fr" }) {
 
   return (
     <fieldset
-      aria-label="Meaning language"
+      aria-label={messages(lang).meaningLanguage}
       className={`flex rounded-full border border-line bg-surface p-0.5 text-xs font-semibold ${pending ? "opacity-60" : ""}`}
     >
       {LANGS.map((l) => (

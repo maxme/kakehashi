@@ -1,15 +1,18 @@
 "use client";
 
+import type { Lang } from "@kakehashi/core";
 import { useRouter } from "next/navigation";
 import { type FormEvent, useState } from "react";
 import { authClient } from "@/lib/auth-client";
+import { messages } from "@/lib/i18n";
 import { syncLocalHistory } from "@/lib/local-history";
 
 const field =
   "mt-1 w-full rounded-xl border border-line bg-surface px-3 py-2 text-base outline-none focus:border-accent";
 
 /** Sign in or create an account with email and password. */
-export function AuthForm() {
+export function AuthForm({ lang }: { lang: Lang }) {
+  const t = messages(lang);
   const router = useRouter();
   const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [error, setError] = useState<string | null>(null);
@@ -27,7 +30,7 @@ export function AuthForm() {
         ? await authClient.signUp.email({ name: String(form.get("name") ?? ""), email, password })
         : await authClient.signIn.email({ email, password });
     if (result.error) {
-      setError(result.error.message ?? "Something went wrong, please try again.");
+      setError(result.error.message ?? t.auth.genericError);
       setBusy(false);
       return;
     }
@@ -50,23 +53,23 @@ export function AuthForm() {
               mode === m ? "bg-accent text-paper" : "text-muted hover:text-ink"
             }`}
           >
-            {m === "signin" ? "Sign in" : "Create account"}
+            {m === "signin" ? t.auth.signIn : t.auth.createAccount}
           </button>
         ))}
       </div>
       <form onSubmit={onSubmit} className="space-y-4">
         {mode === "signup" && (
           <label className="block text-sm font-medium">
-            Name
+            {t.account.name}
             <input name="name" required autoComplete="name" className={field} />
           </label>
         )}
         <label className="block text-sm font-medium">
-          Email
+          {t.account.email}
           <input name="email" type="email" required autoComplete="email" className={field} />
         </label>
         <label className="block text-sm font-medium">
-          Password
+          {t.account.password}
           <input
             name="password"
             type="password"
@@ -76,9 +79,7 @@ export function AuthForm() {
             className={field}
           />
           {mode === "signup" && (
-            <span className="mt-1 block text-xs font-normal text-muted">
-              At least 8 characters.
-            </span>
+            <span className="mt-1 block text-xs font-normal text-muted">{t.auth.atLeast8}</span>
           )}
         </label>
         {error && (
@@ -91,7 +92,7 @@ export function AuthForm() {
           disabled={busy}
           className="w-full rounded-full bg-accent px-4 py-2 font-medium text-paper disabled:opacity-60"
         >
-          {mode === "signup" ? "Create account" : "Sign in"}
+          {mode === "signup" ? t.auth.createAccount : t.auth.signIn}
         </button>
       </form>
     </div>

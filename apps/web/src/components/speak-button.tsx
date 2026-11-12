@@ -1,6 +1,8 @@
 "use client";
 
+import type { Lang } from "@kakehashi/core";
 import { type ReactNode, useEffect, useState } from "react";
+import { messages } from "@/lib/i18n";
 
 // Prefer the standard, natural-sounding voices (macOS also ships playful ones: Eddy, Grandma…).
 const STANDARD_VOICES = /kyoko|otoya|hattori|o-ren|google|microsoft|nanami|haruka|ayumi|ichiro/i;
@@ -29,7 +31,16 @@ function useJapaneseVoice() {
  * Reads Japanese text aloud with the browser's speech synthesis. Hidden when the browser
  * has no Japanese voice. With children, the children themselves are the button.
  */
-export function SpeakButton({ text, children }: { text: string; children?: ReactNode }) {
+export function SpeakButton({
+  text,
+  children,
+  lang,
+}: {
+  text: string;
+  children?: ReactNode;
+  lang: Lang;
+}) {
+  const m = messages(lang);
   const voice = useJapaneseVoice();
   const [speaking, setSpeaking] = useState(false);
   if (!voice) return children ?? null;
@@ -63,8 +74,8 @@ export function SpeakButton({ text, children }: { text: string; children?: React
     <button
       type="button"
       onClick={speak}
-      title={speaking ? "Stop" : "Listen"}
-      aria-label={children ? undefined : `Listen: ${text}`}
+      title={speaking ? m.audio.stop : m.audio.listen}
+      aria-label={children ? undefined : m.audio.listenTo(text)}
       className={
         children
           ? "group inline-flex items-center gap-1 rounded hover:text-accent"

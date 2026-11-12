@@ -8,6 +8,7 @@ import { SpeakButton } from "@/components/speak-button";
 import { StrokeOrder } from "@/components/stroke-order";
 import { Badge, SectionTitle } from "@/components/ui";
 import { useKanji } from "@/lib/dictionary";
+import { type Messages, messages } from "@/lib/i18n";
 import { useLang } from "@/lib/lang";
 
 /**
@@ -22,6 +23,7 @@ export function KanjiPanel({
   kanjiHref: (literal: string) => string;
 }) {
   const lang = useLang();
+  const m = messages(lang);
   const kanji = useKanji(true);
   const map = kanji.value;
 
@@ -44,7 +46,7 @@ export function KanjiPanel({
     });
   }, [map, pool, literal]);
 
-  if (kanji.error) return <p className="text-muted">Could not load the kanji: {kanji.error}</p>;
+  if (kanji.error) return <p className="text-muted">{kanji.error}</p>;
   if (!map) return <div className="h-80 animate-pulse rounded-2xl bg-surface" />;
 
   const k = map.get(literal);
@@ -55,24 +57,27 @@ export function KanjiPanel({
           {literal}
         </span>
         <br />
-        Not in the dictionary.
+        {m.kanjiPanel.notInDictionary}
       </p>
     );
   }
-  return <KanjiView k={k} similar={similar} lang={lang} kanjiHref={kanjiHref} />;
+  return <KanjiView k={k} similar={similar} lang={lang} m={m} kanjiHref={kanjiHref} />;
 }
 
 function KanjiView({
   k,
   similar,
   lang,
+  m,
   kanjiHref,
 }: {
   k: StaticKanji;
   similar: StaticKanji[];
   lang: "en" | "fr";
+  m: Messages;
   kanjiHref: (literal: string) => string;
 }) {
+  const t = m.kanjiPanel;
   const meanings = k.meanings[lang].length > 0 ? k.meanings[lang] : k.meanings.en;
   const linked = new Set(k.linkedComponents);
 
@@ -97,36 +102,32 @@ function KanjiView({
             {meanings.join(", ")}
           </h1>
           {lang === "fr" && k.meanings.fr.length === 0 && (
-            <p className="mt-1 text-xs text-muted">No French meanings yet — showing English</p>
+            <p className="mt-1 text-xs text-muted">{t.noFrenchMeanings}</p>
           )}
           <dl className="mt-6 space-y-3">
-            <Readings label="On'yomi" hint="Chinese-derived" readings={k.onReadings} />
-            <Readings label="Kun'yomi" hint="native Japanese" readings={k.kunReadings} />
-            <Readings label="Nanori" hint="in names" readings={k.nanori} />
+            <Readings label={t.onYomi} hint={t.onYomiHint} readings={k.onReadings} />
+            <Readings label={t.kunYomi} hint={t.kunYomiHint} readings={k.kunReadings} />
+            <Readings label={t.nanori} hint={t.nanoriHint} readings={k.nanori} />
           </dl>
           <div className="mt-6 flex flex-wrap gap-2">
-            <Badge>{k.strokeCount} strokes</Badge>
-            {k.grade && <Badge>{k.grade <= 6 ? `grade ${k.grade}` : "jōyō (secondary)"}</Badge>}
-            {k.jlpt && <Badge title="Pre-2010 JLPT level (1 is hardest)">old JLPT {k.jlpt}</Badge>}
-            {k.frequency && (
-              <Badge title="Rank among the 2,500 most frequent kanji in newspapers">
-                #{k.frequency} in frequency
-              </Badge>
-            )}
+            <Badge>{t.strokes(k.strokeCount)}</Badge>
+            {k.grade && <Badge>{t.grade(k.grade)}</Badge>}
+            {k.jlpt && <Badge title={t.oldJlptTitle}>{t.oldJlpt(k.jlpt)}</Badge>}
+            {k.frequency && <Badge title={t.frequencyTitle}>{t.frequency(k.frequency)}</Badge>}
           </div>
         </div>
       </header>
 
       {k.componentTree && k.componentTree.children.length > 0 && (
         <section>
-          <SectionTitle>Components</SectionTitle>
-          <ComponentTree node={k.componentTree} linked={linked} kanjiHref={kanjiHref} />
+          <SectionTitle>{t.components}</SectionTitle>
+          <ComponentTree node={k.componentTree} linked={linked} m={m} kanjiHref={kanjiHref} />
         </section>
       )}
 
       {similar.length > 0 && (
         <section>
-          <SectionTitle aside="by stroke shape">Similar kanji</SectionTitle>
+          <SectionTitle aside={t.similarAside}>{t.similar}</SectionTitle>
           <ul className="grid grid-cols-2 gap-2 md:grid-cols-3 2xl:grid-cols-4">
             {similar.map((s) => {
               const meanings = s.meanings[lang].length > 0 ? s.meanings[lang] : s.meanings.en;
@@ -152,7 +153,7 @@ function KanjiView({
 
       {k.words.length > 0 && (
         <section>
-          <SectionTitle>Common words</SectionTitle>
+          <SectionTitle>{t.commonWords}</SectionTitle>
           <ul className="grid grid-cols-2 gap-2 md:grid-cols-4 2xl:grid-cols-6">
             {k.words.map((w) => (
               <li key={w.id}>
@@ -205,10 +206,12 @@ type TreeNode = NonNullable<StaticKanji["componentTree"]>;
 function ComponentTree({
   node,
   linked,
+  m,
   kanjiHref,
 }: {
   node: TreeNode;
   linked: Set<string>;
+  m: Messages;
   kanjiHref: (literal: string) => string;
 }): ReactNode {
   return (
@@ -216,10 +219,10 @@ function ComponentTree({
       {node.children.map((c, i) => (
         // biome-ignore lint/suspicious/noArrayIndexKey: the same component can appear twice
         <li key={i} className="rounded-2xl border border-line bg-surface p-3">
-          <ComponentLabel node={c} linked={linked} kanjiHref={kanjiHref} />
+          <ComponentLabel node={c} linked={linked} m={m} kanjiHref={kanjiHref} />
           {c.children.length > 0 && (
             <div className="mt-3 border-t border-line pt-3">
-              <ComponentTree node={c} linked={linked} kanjiHref={kanjiHref} />
+              <ComponentTree node={c} linked={linked} m={m} kanjiHref={kanjiHref} />
             </div>
           )}
         </li>
@@ -231,10 +234,12 @@ function ComponentTree({
 function ComponentLabel({
   node,
   linked,
+  m,
   kanjiHref,
 }: {
   node: TreeNode;
   linked: Set<string>;
+  m: Messages;
   kanjiHref: (literal: string) => string;
 }) {
   const target = linked.has(node.element)
@@ -257,10 +262,12 @@ function ComponentLabel({
         char
       )}
       <span className="text-xs text-muted">
-        {node.position && <span className="block">{node.position}</span>}
+        {node.position && (
+          <span className="block">{m.positions[node.position] ?? node.position}</span>
+        )}
         {node.original && (
           <span lang="ja" className="block">
-            from {node.original}
+            {m.kanjiPanel.from(node.original)}
           </span>
         )}
       </span>

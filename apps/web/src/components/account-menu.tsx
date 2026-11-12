@@ -1,11 +1,14 @@
 "use client";
 
+import type { Lang } from "@kakehashi/core";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
+import { messages } from "@/lib/i18n";
 
 /** Header links for signed-in users; a sign-in link otherwise. */
-export function AccountMenu() {
+export function AccountMenu({ lang }: { lang: Lang }) {
+  const m = messages(lang);
   const router = useRouter();
   const { data: session, isPending } = authClient.useSession();
 
@@ -13,17 +16,17 @@ export function AccountMenu() {
   if (!session) {
     return (
       <Link href="/login" className="shrink-0 text-sm font-medium text-accent hover:underline">
-        Sign in
+        {m.auth.signIn}
       </Link>
     );
   }
   return (
-    <nav aria-label="Account" className="flex shrink-0 items-center gap-4 text-sm">
+    <nav aria-label={m.nav.account} className="flex shrink-0 items-center gap-4 text-sm">
       <Link href="/lists" className="hover:text-accent">
-        Lists
+        {m.nav.lists}
       </Link>
       <Link href="/history" className="hover:text-accent">
-        History
+        {m.nav.history}
       </Link>
       <button
         type="button"
@@ -33,7 +36,7 @@ export function AccountMenu() {
           router.refresh();
         }}
       >
-        Sign out
+        {m.auth.signOut}
       </button>
     </nav>
   );

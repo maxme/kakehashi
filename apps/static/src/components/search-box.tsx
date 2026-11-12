@@ -1,7 +1,10 @@
 "use client";
 
+import { kanjiQueryLiteral } from "@kakehashi/core";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { messages } from "@/lib/i18n";
+import { useLang } from "@/lib/lang";
 
 const DEBOUNCE_MS = 200;
 
@@ -11,6 +14,7 @@ const DEBOUNCE_MS = 200;
  * there is no query yet; focus it any time with "/" or ⌘K / Ctrl+K.
  */
 export function SearchBox() {
+  const m = messages(useLang());
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
@@ -32,8 +36,13 @@ export function SearchBox() {
   const go = (q: string) => {
     const query = q.trim();
     if (!query || query === lastSent.current) return;
-    lastSent.current = query;
-    const url = `/search?q=${encodeURIComponent(query)}`;
+    const kanji = kanjiQueryLiteral(query);
+    // "猫 #kanji" opens the kanji's details, the same page as a kanji link. Nothing is searched,
+    // so the URL has no query to follow and the box keeps what was typed.
+    lastSent.current = kanji ? "" : query;
+    const url = kanji
+      ? `/search?k=${encodeURIComponent(kanji)}`
+      : `/search?q=${encodeURIComponent(query)}`;
     if (pathname === "/search") router.replace(url, { scroll: false });
     else router.push(url);
   };
@@ -78,7 +87,7 @@ export function SearchBox() {
         <input
           ref={input}
           type="search"
-          aria-label="Search the dictionary"
+          aria-label={m.searchLabel}
           placeholder="neko, ねこ, 猫, cat, chat…"
           // biome-ignore lint/a11y/noAutofocus: a dictionary opens ready to type a search
           autoFocus={!urlQuery}

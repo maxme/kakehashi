@@ -1,6 +1,7 @@
 "use client";
 
 import type { Lang } from "@kakehashi/core";
+import { messages } from "@/lib/i18n";
 import { useLang, writeLang } from "@/lib/lang";
 
 const LANGS = [
@@ -13,7 +14,7 @@ export function LangToggle() {
   const lang = useLang();
   return (
     <fieldset
-      aria-label="Meaning language"
+      aria-label={messages(lang).meaningLanguage}
       className="flex rounded-full border border-line bg-surface p-0.5 text-xs font-semibold"
     >
       {LANGS.map((l) => (

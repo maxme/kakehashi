@@ -10,6 +10,7 @@ import Link from "next/link";
 import { SpeakButton } from "@/components/speak-button";
 import { StrokeOrder } from "@/components/stroke-order";
 import { Badge, Highlight, SectionTitle } from "@/components/ui";
+import { messages } from "@/lib/i18n";
 import { isCommon, modelLabel, tagLabel } from "@/lib/labels";
 
 /** Everything about a word: headword, meanings, kanji (with stroke order) and examples. */
@@ -25,6 +26,7 @@ export function WordDetails({
   /** Link to a kanji's details. */
   kanjiHref: (literal: string) => string;
 }) {
+  const m = messages(lang);
   const senses = e.senses[lang].length > 0 ? e.senses[lang] : e.senses.en;
   const fellBack = lang === "fr" && e.senses.fr.length === 0;
   const machineModel = fellBack ? null : (senses.find((s) => s.machineModel)?.machineModel ?? null);
@@ -41,31 +43,31 @@ export function WordDetails({
 
   return (
     <article className="space-y-10">
-      <Headword entry={e} />
+      <Headword entry={e} lang={lang} />
 
       <div className="grid gap-10 xl:grid-cols-2 xl:items-start xl:gap-x-12">
         <section>
           <SectionTitle
             aside={
               fellBack
-                ? "No French translation yet — showing English"
+                ? m.word.noFrenchShowingEnglish
                 : machineModel && (
-                    <Badge title={`Machine-translated from English by ${machineModel}`}>
-                      Machine translation · {modelLabel(machineModel)}
+                    <Badge title={m.search.machineFrom(modelLabel(machineModel))}>
+                      {m.word.machineTranslation} · {modelLabel(machineModel)}
                     </Badge>
                   )
             }
           >
-            Meanings
+            {m.word.meanings}
           </SectionTitle>
-          <Senses senses={senses} />
+          <Senses senses={senses} lang={lang} />
           {lang === "fr" && e.senses.fr.length > 0 && (
             <details className="mt-6 text-sm">
               <summary className="cursor-pointer text-muted hover:text-ink">
-                English meanings
+                {m.word.englishMeanings}
               </summary>
               <div className="mt-4">
-                <Senses senses={e.senses.en} />
+                <Senses senses={e.senses.en} lang={lang} />
               </div>
             </details>
           )}
@@ -73,7 +75,7 @@ export function WordDetails({
 
         {kanjiInfo.length > 0 && (
           <section>
-            <SectionTitle>Kanji</SectionTitle>
+            <SectionTitle>{m.word.kanji}</SectionTitle>
             <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-1">
               {kanjiInfo.map((k) => {
                 const meanings = k.meanings[lang].length > 0 ? k.meanings[lang] : k.meanings.en;
@@ -101,7 +103,7 @@ export function WordDetails({
                           href={kanjiHref(k.literal)}
                           className="mt-2 inline-block text-accent hover:underline"
                         >
-                          <span lang="ja">{k.literal}</span> details →
+                          <span lang="ja">{k.literal}</span> {m.word.details}
                         </Link>
                       </div>
                     </div>
@@ -115,7 +117,7 @@ export function WordDetails({
 
       {e.sentences.length > 0 && (
         <section>
-          <SectionTitle aside="Tatoeba">Examples</SectionTitle>
+          <SectionTitle aside="Tatoeba">{m.word.examples}</SectionTitle>
           <ul className="space-y-5">
             {e.sentences.map((s) => {
               const translation = (lang === "fr" ? s.fr : s.en) ?? s.en;
@@ -142,8 +144,8 @@ export function WordDetails({
       )}
       {table && (
         <section>
-          <SectionTitle>Conjugation</SectionTitle>
-          <ConjugationTable forms={table} />
+          <SectionTitle>{m.word.conjugation}</SectionTitle>
+          <ConjugationTable forms={table} lang={lang} />
         </section>
       )}
     </article>
@@ -156,7 +158,8 @@ function mainReading(e: StaticEntry) {
   return e.readings.find((r) => r.restrictTo.length === 0 || (main && r.restrictTo.includes(main)));
 }
 
-function Headword({ entry: e }: { entry: StaticEntry }) {
+function Headword({ entry: e, lang }: { entry: StaticEntry; lang: Lang }) {
+  const m = messages(lang);
   const main = e.kanji[0]?.text;
   const reading = mainReading(e);
   const otherForms = e.kanji.slice(1);
@@ -177,20 +180,20 @@ function Headword({ entry: e }: { entry: StaticEntry }) {
       <div className="mt-4 flex flex-wrap items-center gap-2">
         {reading && <span className="text-muted italic">{reading.romaji}</span>}
         {reading && <SpeakButton text={reading.text} />}
-        {isCommon(e.rank) && <Badge tone="accent">common</Badge>}
+        {isCommon(e.rank) && <Badge tone="accent">{m.search.common}</Badge>}
       </div>
       {(otherForms.length > 0 || otherReadings.length > 0) && (
         <dl className="mt-4 space-y-1 text-sm">
           {otherForms.length > 0 && (
             <div className="flex gap-2">
-              <dt className="text-muted">Also written</dt>
+              <dt className="text-muted">{m.word.alsoWritten}</dt>
               <dd lang="ja">
                 {otherForms.map((k) => (
                   <span key={k.text} className="mr-3">
                     {k.text}
                     {k.info.length > 0 && (
                       <span className="ml-1 text-xs text-muted">
-                        ({k.info.map(tagLabel).join(", ")})
+                        ({k.info.map((t) => tagLabel(t, lang)).join(", ")})
                       </span>
                     )}
                   </span>
@@ -200,7 +203,7 @@ function Headword({ entry: e }: { entry: StaticEntry }) {
           )}
           {otherReadings.length > 0 && (
             <div className="flex gap-2">
-              <dt className="text-muted">Also read</dt>
+              <dt className="text-muted">{m.word.alsoRead}</dt>
               <dd lang="ja">{otherReadings.map((r) => r.text).join("、")}</dd>
             </div>
           )}
@@ -211,12 +214,15 @@ function Headword({ entry: e }: { entry: StaticEntry }) {
 }
 
 /** The common inflections of a verb: a compact grid of label and kana form. */
-function ConjugationTable({ forms }: { forms: ConjugatedForm[] }) {
+function ConjugationTable({ forms, lang }: { forms: ConjugatedForm[]; lang: Lang }) {
+  const labels = messages(lang).conjugation;
   return (
     <dl className="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
       {forms.map((f) => (
         <div key={f.label}>
-          <dt className="text-xs text-muted">{f.label}</dt>
+          <dt className="text-xs text-muted">
+            {labels[f.label as keyof typeof labels] ?? f.label}
+          </dt>
           <dd lang="ja" className="font-serif-jp text-base">
             {f.form}
           </dd>
@@ -227,7 +233,7 @@ function ConjugationTable({ forms }: { forms: ConjugatedForm[] }) {
 }
 
 /** Senses grouped under their part of speech, which is shown only when it changes. */
-function Senses({ senses }: { senses: StaticSense[] }) {
+function Senses({ senses, lang }: { senses: StaticSense[]; lang: Lang }) {
   return (
     <ol className="space-y-4">
       {senses.map((s, i) => {
@@ -239,7 +245,7 @@ function Senses({ senses }: { senses: StaticSense[] }) {
           <li key={i}>
             {showPos && (
               <p className="mb-2 text-xs font-semibold text-accent">
-                {s.partsOfSpeech.map(tagLabel).join(" · ")}
+                {s.partsOfSpeech.map((t) => tagLabel(t, lang)).join(" · ")}
               </p>
             )}
             <div className="flex gap-3">
@@ -251,7 +257,7 @@ function Senses({ senses }: { senses: StaticSense[] }) {
                 {(tags.length > 0 || s.info) && (
                   <p className="mt-1 flex flex-wrap items-center gap-1.5 text-sm text-muted">
                     {tags.map((t) => (
-                      <Badge key={t}>{tagLabel(t)}</Badge>
+                      <Badge key={t}>{tagLabel(t, lang)}</Badge>
                     ))}
                     {s.info && <span className="italic">{s.info}</span>}
                   </p>

@@ -1,6 +1,8 @@
 "use client";
 
 import { type CSSProperties, useState } from "react";
+import { messages } from "@/lib/i18n";
+import { useLang } from "@/lib/lang";
 
 const STROKE_SECONDS = 0.5;
 
@@ -15,19 +17,20 @@ export function StrokeOrder({
   /** Small version for kanji cards: less padding, no "replay" hint. */
   compact?: boolean;
 }) {
+  const m = messages(useLang());
   const [run, setRun] = useState(0);
   return (
     <button
       type="button"
       onClick={() => setRun((r) => r + 1)}
-      title="Replay stroke order"
+      title={m.stroke.replay}
       className={`group relative block aspect-square w-full rounded-2xl border border-line bg-surface transition hover:border-accent/50 ${compact ? "p-1.5" : "p-4"}`}
     >
       <svg
         key={run}
         viewBox="0 0 109 109"
         role="img"
-        aria-label={`Stroke order of ${label}`}
+        aria-label={m.stroke.of(label)}
         className="size-full fill-none stroke-[3.2] [stroke-linecap:round] [stroke-linejoin:round]"
       >
         <g className="stroke-line" strokeDasharray="2 2">
