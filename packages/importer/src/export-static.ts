@@ -4,6 +4,7 @@ import {
   type DictionaryFile,
   distinctExamples,
   encodeEntry,
+  expressionsByWord,
   flattenComponents,
   type KanjiFile,
   type Lang,
@@ -18,6 +19,8 @@ import { asc, sql } from "drizzle-orm";
 
 /** Words listed on each kanji page (same as the database version). */
 const WORD_LIMIT = 12;
+/** Expressions listed under each word (same as getEntry in @kakehashi/db). */
+const EXPRESSION_LIMIT = 10;
 
 /**
  * Reads the dictionary from Postgres and turns it into the static files the web app loads.
@@ -65,14 +68,20 @@ export async function buildStaticData(
     WHERE rn <= ${sentencesPerEntry * 4}
     ORDER BY entry_id, rn`);
 
+  const frequencyRows = await db
+    .select()
+    .from(schema.entryFrequencies)
+    .orderBy(asc(schema.entryFrequencies.entryId), asc(schema.entryFrequencies.source));
+
   const kanjiByEntry = groupBy(kanjiRows, (k) => k.entryId);
+  const frequenciesByEntry = groupBy(frequencyRows, (f) => f.entryId);
   const readingsByEntry = groupBy(readingRows, (r) => r.entryId);
   const sensesByEntry = groupBy(senseRows, (s) => s.entryId);
   const glossesBySense = groupBy(glossRows, (g) => g.senseId);
   // Several rows per entry are fetched: some repeat a translation, and are dropped here.
   const sentencesByEntry = groupBy(sentenceRows, (s) => s.entry_id);
 
-  const entries: StaticEntry[] = entryRows.map((row) => {
+  const partial: StaticEntry[] = entryRows.map((row) => {
     const senses: Record<Lang, StaticSense[]> = { en: [], fr: [] };
     for (const sense of sensesByEntry.get(row.id) ?? []) {
       const glosses = glossesBySense.get(sense.id) ?? [];
@@ -123,11 +132,19 @@ export async function buildStaticData(
       sentences: distinctExamples(sentencesByEntry.get(row.id) ?? [], sentencesPerEntry).map(
         (s): StaticSentence => ({ id: s.id, ja: s.ja, en: s.en, fr: s.fr }),
       ),
+      frequencies: (frequenciesByEntry.get(row.id) ?? []).map((f) => ({
+        source: f.source,
+        rank: f.rank,
+        usage: f.usage,
+      })),
+      expressions: [],
     };
   });
+  const expressions = expressionsByWord(partial, EXPRESSION_LIMIT);
+  const entries = partial.map((e) => ({ ...e, expressions: expressions.get(e.id) ?? [] }));
 
   return {
-    dictionary: { version: 2, entries: entries.map(encodeEntry) },
+    dictionary: { version: 3, entries: entries.map(encodeEntry) },
     kanji: { version: 1, kanji: await buildKanji(db, entries) },
   };
 }

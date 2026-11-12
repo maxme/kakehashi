@@ -142,6 +142,34 @@ export function WordDetails({
           </ul>
         </section>
       )}
+      {e.expressions.length > 0 && (
+        <section>
+          <SectionTitle>{m.word.expressions}</SectionTitle>
+          <ul className="grid gap-3 md:grid-cols-2">
+            {e.expressions.map((x) => {
+              const gloss = x.gloss[lang] ?? x.gloss.en;
+              return (
+                <li key={x.id}>
+                  <Link
+                    href={`/search?q=${encodeURIComponent(x.kanji ?? x.reading)}&id=${x.id}`}
+                    className="block rounded-2xl border border-line bg-paper/50 p-3 hover:border-accent"
+                  >
+                    <span lang="ja" className="font-serif-jp text-lg">
+                      {x.kanji ?? x.reading}
+                    </span>
+                    {x.kanji && (
+                      <span lang="ja" className="ml-2 text-sm text-muted">
+                        {x.reading}
+                      </span>
+                    )}
+                    {gloss && <p className="mt-1 text-sm text-muted">{gloss}</p>}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
       {table && (
         <section>
           <SectionTitle>{m.word.conjugation}</SectionTitle>
@@ -160,6 +188,8 @@ function mainReading(e: StaticEntry) {
 
 function Headword({ entry: e, lang }: { entry: StaticEntry; lang: Lang }) {
   const m = messages(lang);
+  const senses = e.senses[lang].length > 0 ? e.senses[lang] : e.senses.en;
+  const partsOfSpeech = [...new Set(senses.flatMap((s) => s.partsOfSpeech))];
   const main = e.kanji[0]?.text;
   const reading = mainReading(e);
   const otherForms = e.kanji.slice(1);
@@ -181,6 +211,16 @@ function Headword({ entry: e, lang }: { entry: StaticEntry; lang: Lang }) {
         {reading && <span className="text-muted italic">{reading.romaji}</span>}
         {reading && <SpeakButton text={reading.text} />}
         {isCommon(e.rank) && <Badge tone="accent">{m.search.common}</Badge>}
+        {partsOfSpeech.map((t) => (
+          <Badge key={t} title={m.word.partsOfSpeech}>
+            {tagLabel(t, lang)}
+          </Badge>
+        ))}
+        {e.frequencies.map((f) => (
+          <Badge key={f.source} title={m.word.frequencyHint}>
+            {m.word.frequency(f.source, f.rank)}
+          </Badge>
+        ))}
       </div>
       {(otherForms.length > 0 || otherReadings.length > 0) && (
         <dl className="mt-4 space-y-1 text-sm">
