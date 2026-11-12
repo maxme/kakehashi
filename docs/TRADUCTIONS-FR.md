@@ -9,7 +9,7 @@ d'où vient le français de Kakehashi, comment on comble les manques, et ce qu'i
 |---|---|---|---|---|
 | Mots courants (rang ≤ 100) | 30 171 | 13 096 (43 %) | 17 075 (57 %) | 0 |
 | Toutes les entrées | 219 044 | 15 336 (7 %) | 17 075 (8 %) | 186 633 |
-| Kanji (sens) | 13 108 | 2 066 (16 % ; 69 % des jōyō) | — | 11 042 |
+| Kanji (sens) | 13 108 | 2 066 (16 %) | 8 318 (63 %) | 2 724 (sans sens anglais à traduire) |
 | Phrases d'exemple | 148 396 | 74 407 (50 %) | — | 73 989 |
 
 ## Sources humaines (importées)
@@ -77,6 +77,12 @@ sens anglais mais sans français KANJIDIC2 ; jōyō d'abord, puis par fréquence
 chaque `pnpm import:kanji`). Le site affiche « Machine translation · <modèle> » sur la fiche kanji et
 un badge `auto` sur les cartes de kanji.
 
+Fait : les 8 318 kanji qui avaient un sens anglais sans français, par claude-haiku-5-5 (34 lots de
+250, quatre sous-agents ; deux ont été coupés par la limite d'usage hebdomadaire et ont repris
+ensuite). Les kanji scolaires (jōyō, jinmeiyō) ont tous un sens français sauf 25. Quelques kanji
+de l'entrée sont des idéogrammes de compatibilité CJK (U+F9xx) : la sortie doit garder le même
+point de code, sinon l'import les ignore.
+
 ### Modèles essayés (sur les mêmes mots, Mac M3 Max 36 Go)
 
 | Modèle | Vitesse | Qualité | Remarques |
@@ -125,5 +131,5 @@ indiqués dans l'index B quand ils existent, sinon ne pas relier un mot ambigu).
 2. **Relecture** : échantillonner les traductions automatiques et corriger les erreurs repérées
    (en modifiant le `out-NNN.json` concerné puis en réimportant, pour que la correction survive).
 3. **Phrases d'exemple** : corriger le rattachement des homographes (voir ci-dessus).
-4. **Plus tard** : sens français des kanji hors jōyō (Wiktionnaire ou traduction automatique),
-   phrases d'exemple sans français (traduction automatique), et éventuellement les mots non courants.
+4. **Plus tard** : phrases d'exemple sans français (traduction automatique), et éventuellement les
+   mots non courants.

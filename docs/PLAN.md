@@ -90,7 +90,7 @@ français). API tRPC et site web (recherche, fiche mot, fiche kanji, EN/FR, clai
 Recherche tolérante aux fautes (voyelles longues, っ, ん avant な-row, は/わ…) et liste de résultats
 à côté du mot sélectionné (premier résultat par défaut) sur grand écran.
 Traductions françaises : 100 % des mots courants ont du français (43 % JMdict, 57 % traduction
-automatique par Claude Haiku 5.5, marquée sur le site) ; phrases d'exemple 50 %. Détails, sources
+automatique par Claude Haiku 5.5, marquée sur le site) ; sens des kanji 79 % ; phrases d'exemple 50 %. Détails, sources
 évaluées, outils et reste à faire : [TRADUCTIONS-FR.md](TRADUCTIONS-FR.md).
 Limites connues :
 - classement par fréquence limité aux tags de priorité JMdict (« to eat » → 喫する avant 食べる ;
@@ -114,3 +114,8 @@ Limites connues :
 - E2E Playwright sur le web : recherche → fiche → inscription → sauvegarde → historique.
 - `docker compose up` sur une machine propre puis `pnpm import:all` : l'app répond sur `localhost:3000`.
 - Mobile : lancement Expo sur simulateur iOS/Android, parcours recherche → fiche → sauvegarde.
+
+
+## Autres
+- Ajouter un indicateur de fréquence (dépend de la source eg. 912e dans anime, 1203e dans les journaux, 1301e dans les romans) pour chaque mot.
+- 
