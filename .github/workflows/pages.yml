@@ -49,6 +49,25 @@ jobs:
           done
           exit 1
       - run: pnpm import:all
+      # Word frequency: BCCWJ newspapers (NINJAL) and Jiten's anime and novel lists (CC BY-SA 4.0).
+      - name: Download the frequency lists (retried)
+        run: |
+          fetch() {
+            for attempt in 1 2 3 4; do
+              curl -fsSL --retry 2 -o "$1" "$2" && return 0
+              echo "Download of $2 failed (attempt $attempt), retrying in 30 s"
+              sleep 30
+            done
+            return 1
+          }
+          mkdir -p data/raw/bccwj data/raw/jiten
+          fetch data/raw/bccwj/BCCWJ-main_goihyo.zip "https://clrd.ninjal.ac.jp/bccwj/data-files/frequency-list/BCCWJ-main_goihyo.zip"
+          unzip -q -o data/raw/bccwj/BCCWJ-main_goihyo.zip -d data/raw/bccwj/main_goihyo
+          fetch data/raw/jiten/anime.zip "https://api.jiten.moe/api/frequency-list/download?downloadType=yomitan&mediaType=1"
+          fetch data/raw/jiten/novel.zip "https://api.jiten.moe/api/frequency-list/download?downloadType=yomitan&mediaType=4"
+          unzip -q -o data/raw/jiten/anime.zip -d data/raw/jiten/anime
+          unzip -q -o data/raw/jiten/novel.zip -d data/raw/jiten/novel
+      - run: pnpm import:frequency
       - run: pnpm export:static
       - run: pnpm --filter @kakehashi/static build
         env:
