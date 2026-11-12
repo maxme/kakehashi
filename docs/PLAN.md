@@ -30,6 +30,7 @@ packages/
 docker/       docker-compose.yml (web, postgres, worker de synchro)
 ```
 
+- **Déploiement statique** : `apps/static` (export Next.js) et la recherche en mémoire de `packages/core/search-index.ts` ajoutés en plus de la version serveur, pour GitHub Pages. Les comptes (phase 4) exigent la version serveur.
 - **API** : tRPC monté dans `apps/web/app/api/trpc/[trpc]/route.ts`, client tRPC dans web et mobile (types partagés de bout en bout).
 - **Auth** : Better Auth (email + mot de passe, OAuth Google/Apple optionnels), sessions par cookie sur web et token stocké dans `expo-secure-store` côté mobile.
 - **Worker** : petit process Node (même image Docker) qui rafraîchit périodiquement la progression WaniKani/Bunpro des utilisateurs connectés (job queue via `pg-boss`, sans Redis).
@@ -80,7 +81,10 @@ interface ProgressProvider { id: string; validateToken(t): Promise<UserInfo>; fe
 
 ## Phases de livraison
 
-Avancement (2026-11-10) : phases 1 à 3 terminées. Données : JMdict (219 044 entrées), KANJIDIC2
+Avancement (2026-11-11) : phases 1 à 3 terminées. Deux déploiements, même données :
+- **version statique** (`apps/static`) sur GitHub Pages : https://maxme.github.io/kakehashi/ ; la recherche tourne dans le navigateur sur `dictionary.json` (3 phrases d'exemple par entrée, généré en CI par `pnpm export:static`). Pas de comptes possibles sans serveur.
+- **version serveur** (`apps/web` + tRPC + PostgreSQL) : inchangée, à héberger sur un serveur Node.
+État des données (2026-11-10) : phases 1 à 3 terminées. Données : JMdict (219 044 entrées), KANJIDIC2
 (13 108 kanji), KanjiVG (6 417 avec ordre des traits), Tatoeba (148 396 phrases, 20 % traduites en
 français). API tRPC et site web (recherche, fiche mot, fiche kanji, EN/FR, clair/sombre).
 Recherche tolérante aux fautes (voyelles longues, っ, ん avant な-row, は/わ…) et liste de résultats
