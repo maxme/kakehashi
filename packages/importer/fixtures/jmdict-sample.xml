@@ -11,6 +11,7 @@
 <!ENTITY int "interjection (kandoushi)">
 <!ENTITY adv "adverb (fukushi)">
 <!ENTITY ateji "ateji (phonetic) reading">
+<!ENTITY exp "expression (phrase, clause, etc.)">
 ]>
 <!-- Small hand-written sample in JMdict format, for tests. -->
 <JMdict>
@@ -131,5 +132,11 @@
 <ent_seq>1086840</ent_seq>
 <r_ele><reb>ハム</reb></r_ele>
 <sense><pos>&n;</pos><gloss>hum</gloss></sense>
+</entry>
+<entry>
+<ent_seq>1000001</ent_seq>
+<k_ele><keb>雨降って地固まる</keb></k_ele>
+<r_ele><reb>あめふってじかたまる</reb></r_ele>
+<sense><pos>&exp;</pos><gloss>after the rain, the ground hardens (adversity strengthens bonds)</gloss></sense>
 </entry>
 </JMdict>

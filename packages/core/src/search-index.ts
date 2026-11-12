@@ -1,4 +1,5 @@
 import { deinflect, matchesPartOfSpeech, type Reason } from "./deinflect";
+import { matchesFilters, parseFilters } from "./filters";
 import { katakanaToHiragana, looseKana } from "./kana";
 import { normalizeQuery } from "./query";
 import { hasKanji } from "./script";
@@ -211,10 +212,14 @@ export function searchDictionary(
   input: string,
   { lang = "en", limit = 30 }: { lang?: Lang; limit?: number } = {},
 ): { query: ReturnType<typeof normalizeQuery>; results: SearchResult[] } {
-  const query = normalizeQuery(input);
+  const parsed = parseFilters(input);
+  const query = normalizeQuery(parsed.text);
+  const accept = (entry: number) =>
+    matchesFilters(parsed.filters, index.partsOfSpeech[entry] ?? []);
   const matches = new Map<number, Match>();
   const fuzzyDistance = new Map<number, number>();
   const keep = (entry: number, match: Match) => {
+    if (!accept(entry)) return;
     const current = matches.get(entry);
     if (!current || priority(match) < priority(current)) matches.set(entry, match);
   };
@@ -223,7 +228,7 @@ export function searchDictionary(
     for (const [entry, match] of findJapanese(index, query.japanese)) keep(entry, match);
   }
   if (query.gloss) {
-    for (const { entry, exact } of findByGloss(index, query.gloss, lang, limit)) {
+    for (const { entry, exact } of findByGloss(index, query.gloss, lang, limit, accept)) {
       keep(entry, { kind: "gloss", exact });
     }
   }
@@ -236,10 +241,11 @@ export function searchDictionary(
     }
   }
   if (query.japanese.length > 0 && matches.size < limit) {
-    for (const entry of findByPrefix(index, query.japanese, limit)) keep(entry, { kind: "prefix" });
+    for (const entry of findByPrefix(index, query.japanese, limit, accept))
+      keep(entry, { kind: "prefix" });
   }
   if (matches.size === 0 && query.gloss) {
-    const corrected = findByCorrectedGloss(index, query.gloss, limit);
+    const corrected = findByCorrectedGloss(index, query.gloss, limit, accept);
     if (corrected) {
       for (const entry of corrected.entries)
         keep(entry, { kind: "fuzzy", reading: corrected.label });
@@ -348,13 +354,19 @@ function findFuzzy(
   return found;
 }
 
-function findByPrefix(index: DictionaryIndex, forms: string[], limit: number): number[] {
+function findByPrefix(
+  index: DictionaryIndex,
+  forms: string[],
+  limit: number,
+  accept: (entry: number) => boolean,
+): number[] {
   const kana = forms.map((f) => katakanaToHiragana(f));
   const hits: number[] = [];
   index.entries.forEach((e, i) => {
     if (
-      e.kanji.some((k) => forms.some((f) => k.text.startsWith(f))) ||
-      e.readings.some((r) => kana.some((k) => r.hiragana.startsWith(k)))
+      accept(i) &&
+      (e.kanji.some((k) => forms.some((f) => k.text.startsWith(f))) ||
+        e.readings.some((r) => kana.some((k) => r.hiragana.startsWith(k))))
     ) {
       hits.push(i);
     }
@@ -379,6 +391,7 @@ function findByGloss(
   text: string,
   selected: Lang,
   limit: number,
+  accept: (entry: number) => boolean,
 ): { entry: number; exact: boolean }[] {
   const words = [...new Set(glossWords(text))];
   if (words.length === 0) return [];
@@ -392,7 +405,7 @@ function findByGloss(
 
   const scored: { entry: number; score: number }[] = [];
   for (const entry of smallest) {
-    if (!otherSets.every((s) => s.has(entry))) continue;
+    if (!accept(entry) || !otherSets.every((s) => s.has(entry))) continue;
     const e = index.entries[entry] as StaticEntry;
     const own = scoreGloss(e, selected, words, queryGloss);
     const other = scoreGloss(e, otherLang, words, queryGloss);
@@ -420,6 +433,7 @@ function findByCorrectedGloss(
   index: DictionaryIndex,
   text: string,
   limit: number,
+  accept: (entry: number) => boolean,
 ): { entries: number[]; label: string } | null {
   const words = [...new Set(glossWords(text))];
   if (words.length === 0) return null;
@@ -441,7 +455,7 @@ function findByCorrectedGloss(
       (index.entries[a]?.rank ?? 1000) - (index.entries[b]?.rank ?? 1000) ||
       (index.entries[a]?.id ?? 0) - (index.entries[b]?.id ?? 0),
   );
-  return { entries: entries.slice(0, limit), label: labels.join(" ") };
+  return { entries: entries.filter(accept).slice(0, limit), label: labels.join(" ") };
 }
 
 /** The gloss words closest to `word` (by its start): none for words under 4 letters. */

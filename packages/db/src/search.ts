@@ -1,14 +1,18 @@
 import {
   deinflect,
+  type FilterName,
+  filterTagPattern,
   hasKanji,
   katakanaToHiragana,
   looseKana,
+  matchesFilters,
   matchesPartOfSpeech,
   type NormalizedQuery,
   normalizeQuery,
+  parseFilters,
   type Reason,
 } from "@kakehashi/core";
-import { and, asc, eq, inArray, like, or, sql } from "drizzle-orm";
+import { and, asc, type Column, eq, inArray, like, or, type SQL, sql } from "drizzle-orm";
 import { union } from "drizzle-orm/pg-core";
 import type { Db } from "./index";
 import { entries, entryKanji, entryReadings, glosses, senses } from "./schema";
@@ -76,7 +80,9 @@ export async function searchEntries(
   input: string,
   { lang = "en", limit = 30 }: { lang?: GlossLang; limit?: number } = {},
 ): Promise<{ query: NormalizedQuery; results: SearchResult[] }> {
-  const query = normalizeQuery(input);
+  const parsed = parseFilters(input);
+  const query = normalizeQuery(parsed.text);
+  const filters = parsed.filters;
   const matches = new Map<number, Match>();
   const fuzzyDistance = new Map<number, number>();
   const keep = (id: number, match: Match) => {
@@ -85,24 +91,26 @@ export async function searchEntries(
   };
 
   if (query.japanese.length > 0) {
-    for (const [id, match] of await findJapanese(db, query.japanese)) keep(id, match);
+    for (const [id, match] of await findJapanese(db, query.japanese, filters)) keep(id, match);
   }
   if (query.gloss) {
     // Glosses in the requested language; English when that finds nothing (oolong → 烏龍).
-    let hits = await findByGloss(db, query.gloss, lang, limit);
-    if (hits.length === 0 && lang !== "en") hits = await findByGloss(db, query.gloss, "en", limit);
+    let hits = await findByGloss(db, query.gloss, lang, limit, filters);
+    if (hits.length === 0 && lang !== "en")
+      hits = await findByGloss(db, query.gloss, "en", limit, filters);
     for (const { id, exact } of hits) keep(id, { kind: "gloss", exact });
   }
   // Spelling mistakes are only considered when nothing matches as typed.
   const kanaForms = query.japanese.filter((f) => !hasKanji(f));
   if (kanaForms.length > 0 && ![...matches.values()].some(isStrong)) {
-    for (const [id, { reading, distance }] of await findFuzzy(db, kanaForms)) {
+    for (const [id, { reading, distance }] of await findFuzzy(db, kanaForms, filters)) {
       keep(id, { kind: "fuzzy", reading });
       fuzzyDistance.set(id, distance);
     }
   }
   if (query.japanese.length > 0 && matches.size < limit) {
-    for (const id of await findByPrefix(db, query.japanese, limit)) keep(id, { kind: "prefix" });
+    for (const id of await findByPrefix(db, query.japanese, limit, filters))
+      keep(id, { kind: "prefix" });
   }
   if (matches.size === 0) return { query, results: [] };
 
@@ -141,8 +149,28 @@ export async function searchEntries(
   };
 }
 
+/**
+ * SQL that is true when the entry (`entryId`) has a sense for every filter, see parseFilters.
+ * Filtering in the query itself, not after it, keeps the result limits exact.
+ */
+function hasFilters(entryId: SQL | Column, filters: FilterName[]): SQL {
+  if (filters.length === 0) return sql`TRUE`;
+  return sql`(${sql.join(
+    filters.map(
+      (name) =>
+        sql`EXISTS (SELECT 1 FROM ${senses} fs, unnest(fs.parts_of_speech) AS fp
+          WHERE fs.entry_id = ${entryId} AND fp ~ ${filterTagPattern(name)})`,
+    ),
+    sql` AND `,
+  )})`;
+}
+
 /** Exact and deinflected matches on kanji forms and readings. */
-async function findJapanese(db: Db, forms: string[]): Promise<Map<number, Match>> {
+async function findJapanese(
+  db: Db,
+  forms: string[],
+  filters: FilterName[],
+): Promise<Map<number, Match>> {
   const candidates = forms.flatMap((f) => deinflect(f));
   const terms = [...new Set(candidates.map((c) => c.term))];
   const kana = [...new Set(terms.map((t) => katakanaToHiragana(t)))];
@@ -169,6 +197,7 @@ async function findJapanese(db: Db, forms: string[]): Promise<Map<number, Match>
     for (const c of candidates) {
       if (c.term !== hit.text && katakanaToHiragana(c.term) !== hit.text) continue;
       if (!matchesPartOfSpeech(c.types, pos.get(hit.entryId) ?? [])) continue;
+      if (!matchesFilters(filters, pos.get(hit.entryId) ?? [])) continue;
       const match: Match =
         c.reasons.length === 0
           ? { kind: "exact" }
@@ -195,6 +224,7 @@ async function findJapanese(db: Db, forms: string[]): Promise<Map<number, Match>
 async function findFuzzy(
   db: Db,
   forms: string[],
+  filters: FilterName[],
 ): Promise<Map<number, { reading: string; distance: number }>> {
   const kana = forms.map((f) => katakanaToHiragana(f));
   const keys = [...new Set(kana.map(looseKana))].filter(Boolean);
@@ -207,7 +237,7 @@ async function findFuzzy(
       loose: entryReadings.loose,
     })
     .from(entryReadings)
-    .where(inArray(entryReadings.loose, keys))
+    .where(and(inArray(entryReadings.loose, keys), hasFilters(entryReadings.entryId, filters)))
     .orderBy(asc(entryReadings.position));
   const found = new Map<number, { reading: string; distance: number }>();
   for (const r of rows) {
@@ -230,7 +260,12 @@ async function partsOfSpeech(db: Db, ids: number[]): Promise<Map<number, string[
   return map;
 }
 
-async function findByPrefix(db: Db, forms: string[], limit: number): Promise<number[]> {
+async function findByPrefix(
+  db: Db,
+  forms: string[],
+  limit: number,
+  filters: FilterName[],
+): Promise<number[]> {
   const pattern = (s: string) => `${s.replace(/[\\%_]/g, "\\$&")}%`;
   const kana = forms.map((f) => katakanaToHiragana(f));
   const matching = union(
@@ -246,7 +281,7 @@ async function findByPrefix(db: Db, forms: string[], limit: number): Promise<num
   const rows = await db
     .select({ id: entries.id })
     .from(entries)
-    .where(inArray(entries.id, matching))
+    .where(and(inArray(entries.id, matching), hasFilters(entries.id, filters)))
     .orderBy(asc(entries.rank), asc(entries.id))
     .limit(limit);
   return rows.map((r) => r.id);
@@ -264,6 +299,7 @@ async function findByGloss(
   text: string,
   lang: GlossLang,
   limit: number,
+  filters: FilterName[],
 ): Promise<{ id: number; exact: boolean }[]> {
   // Must match the partial index expressions in schema.ts.
   const config = lang === "fr" ? sql.raw("'french'") : sql.raw("'english'");
@@ -286,6 +322,7 @@ async function findByGloss(
     FROM hits h
       JOIN first_sense f ON f.entry_id = h.entry_id
       JOIN ${entries} e ON e.id = h.entry_id
+    WHERE ${hasFilters(sql.raw("h.entry_id"), filters)}
     GROUP BY h.entry_id, e.rank
     ORDER BY min(h.inexact * 2 + (h.sense_position > f.position)::int), e.rank, h.entry_id
     LIMIT ${limit}`);
