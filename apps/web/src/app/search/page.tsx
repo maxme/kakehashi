@@ -196,7 +196,7 @@ function ResultCard({
               ≈ {r.match.reading}
             </Badge>
           )}
-          {isCommon(r.rank) && <Badge>common</Badge>}
+          {isCommon(r.rank) && <Badge tone="accent">common</Badge>}
           {r.glossLang !== lang && <Badge title="No French translation yet">EN</Badge>}
           {r.glossLang === lang && r.senses.some((s) => s.machineModel) && (
             <Badge

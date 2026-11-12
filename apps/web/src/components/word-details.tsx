@@ -25,79 +25,82 @@ export function WordDetails({
   return (
     <article className="space-y-10">
       <Headword entry={e} />
-      <SaveToLists entryId={e.id} />
 
-      <section>
-        <SectionTitle
-          aside={
-            fellBack
-              ? "No French translation yet — showing English"
-              : machineModel && (
-                  <Badge title={`Machine-translated from English by ${machineModel}`}>
-                    Machine translation · {modelLabel(machineModel)}
-                  </Badge>
-                )
-          }
-        >
-          Meanings
-        </SectionTitle>
-        <Senses senses={senses} />
-        {lang === "fr" && e.senses.fr.length > 0 && (
-          <details className="mt-6 text-sm">
-            <summary className="cursor-pointer text-muted hover:text-ink">English meanings</summary>
-            <div className="mt-4">
-              <Senses senses={e.senses.en} />
-            </div>
-          </details>
-        )}
-      </section>
-
-      {e.kanjiInfo.length > 0 && (
+      <div className="grid gap-10 xl:grid-cols-2 xl:items-start xl:gap-x-12">
         <section>
-          <SectionTitle>Kanji</SectionTitle>
-          <ul className="grid gap-3 sm:grid-cols-2">
-            {e.kanjiInfo.map((k) => (
-              <li key={k.literal}>
-                <div className="flex gap-4 rounded-2xl border border-line bg-paper/50 p-3">
-                  <div className="w-24 shrink-0">
-                    {k.strokes.length > 0 ? (
-                      <StrokeOrder strokes={k.strokes} label={k.literal} compact />
-                    ) : (
-                      <div
-                        lang="ja"
-                        className="flex aspect-square items-center justify-center rounded-2xl border border-line bg-surface font-serif-jp text-5xl"
-                      >
-                        {k.literal}
-                      </div>
-                    )}
-                  </div>
-                  <div className="min-w-0 text-sm">
-                    <p className="font-medium">
-                      {k.meanings.slice(0, 4).join(", ")}
-                      {k.meaningsModel && (
-                        <span className="ml-1.5 align-middle">
-                          <Badge title={`Machine-translated from English by ${k.meaningsModel}`}>
-                            auto
-                          </Badge>
-                        </span>
-                      )}
-                    </p>
-                    <p lang="ja" className="mt-1 text-muted">
-                      {[...k.onReadings, ...k.kunReadings].slice(0, 5).join("、")}
-                    </p>
-                    <Link
-                      href={kanjiHref(k.literal)}
-                      className="mt-2 inline-block text-accent hover:underline"
-                    >
-                      <span lang="ja">{k.literal}</span> details →
-                    </Link>
-                  </div>
-                </div>
-              </li>
-            ))}
-          </ul>
+          <SectionTitle
+            aside={
+              fellBack
+                ? "No French translation yet — showing English"
+                : machineModel && (
+                    <Badge title={`Machine-translated from English by ${machineModel}`}>
+                      Machine translation · {modelLabel(machineModel)}
+                    </Badge>
+                  )
+            }
+          >
+            Meanings
+          </SectionTitle>
+          <Senses senses={senses} />
+          {lang === "fr" && e.senses.fr.length > 0 && (
+            <details className="mt-6 text-sm">
+              <summary className="cursor-pointer text-muted hover:text-ink">
+                English meanings
+              </summary>
+              <div className="mt-4">
+                <Senses senses={e.senses.en} />
+              </div>
+            </details>
+          )}
         </section>
-      )}
+
+        {e.kanjiInfo.length > 0 && (
+          <section>
+            <SectionTitle>Kanji</SectionTitle>
+            <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-1">
+              {e.kanjiInfo.map((k) => (
+                <li key={k.literal}>
+                  <div className="flex gap-4 rounded-2xl border border-line bg-paper/50 p-3">
+                    <div className="w-24 shrink-0">
+                      {k.strokes.length > 0 ? (
+                        <StrokeOrder strokes={k.strokes} label={k.literal} compact />
+                      ) : (
+                        <div
+                          lang="ja"
+                          className="flex aspect-square items-center justify-center rounded-2xl border border-line bg-surface font-serif-jp text-5xl"
+                        >
+                          {k.literal}
+                        </div>
+                      )}
+                    </div>
+                    <div className="min-w-0 text-sm">
+                      <p className="font-medium">
+                        {k.meanings.slice(0, 4).join(", ")}
+                        {k.meaningsModel && (
+                          <span className="ml-1.5 align-middle">
+                            <Badge title={`Machine-translated from English by ${k.meaningsModel}`}>
+                              auto
+                            </Badge>
+                          </span>
+                        )}
+                      </p>
+                      <p lang="ja" className="mt-1 text-muted">
+                        {[...k.onReadings, ...k.kunReadings].slice(0, 5).join("、")}
+                      </p>
+                      <Link
+                        href={kanjiHref(k.literal)}
+                        className="mt-2 inline-block text-accent hover:underline"
+                      >
+                        <span lang="ja">{k.literal}</span> details →
+                      </Link>
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </div>
 
       {e.sentences.length > 0 && (
         <section>
@@ -153,7 +156,10 @@ function Headword({ entry: e }: { entry: EntryDetails }) {
       <div className="mt-4 flex flex-wrap items-center gap-2">
         {reading && <span className="text-muted italic">{reading.romaji}</span>}
         {reading && <SpeakButton text={reading.text} />}
-        {isCommon(e.rank) && <Badge tone="accent">common word</Badge>}
+        {isCommon(e.rank) && <Badge tone="accent">common</Badge>}
+        <div className="ml-auto">
+          <SaveToLists entryId={e.id} />
+        </div>
       </div>
       {(otherForms.length > 0 || otherReadings.length > 0) && (
         <dl className="mt-4 space-y-1 text-sm">
