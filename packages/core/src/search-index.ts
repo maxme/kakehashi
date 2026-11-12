@@ -138,12 +138,30 @@ const OTHER_LANG_PENALTY = 4;
 const wordMatches = (gloss: string, query: string) =>
   query.length >= PREFIX_MIN ? gloss.startsWith(query) : gloss === query;
 
-/** Words of a gloss or query, without stop words, with their stem and readable form. */
-export function glossTokens(text: string): { stem: string; surface: string }[] {
-  const tokens: { stem: string; surface: string }[] = [];
-  for (const surface of text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []) {
+type Token = { stem: string; surface: string };
+
+/**
+ * The token of a word, or null for a stop word. Glosses repeat the same words over and over,
+ * so each word is folded and stemmed once, and its token is shared (building the index is
+ * the slow part of loading the static site).
+ */
+const tokenCache = new Map<string, Token | null>();
+function tokenOf(surface: string): Token | null {
+  let token = tokenCache.get(surface);
+  if (token === undefined) {
     const folded = fold(surface);
-    if (!STOP_WORDS.has(folded)) tokens.push({ stem: stem(folded), surface });
+    token = STOP_WORDS.has(folded) ? null : { stem: stem(folded), surface };
+    tokenCache.set(surface, token);
+  }
+  return token;
+}
+
+/** Words of a gloss or query, without stop words, with their stem and readable form. */
+export function glossTokens(text: string): Token[] {
+  const tokens: Token[] = [];
+  for (const surface of text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []) {
+    const token = tokenOf(surface);
+    if (token) tokens.push(token);
   }
   return tokens;
 }
@@ -183,8 +201,9 @@ export function buildDictionaryIndex(entries: StaticEntry[]): DictionaryIndex {
   };
   entries.forEach((e, i) => {
     index.byId.set(e.id, i);
-    const pos = new Set<string>();
-    const misc = new Set<string>();
+    // Few tags per entry: a short array with a duplicate check is cheaper than a Set each.
+    const pos: string[] = [];
+    const misc: string[] = [];
     for (const k of e.kanji) pushTo(index.kanji, k.text, i);
     e.readings.forEach((r, position) => {
       pushTo(index.readings, r.hiragana, i);
@@ -198,8 +217,8 @@ export function buildDictionaryIndex(entries: StaticEntry[]): DictionaryIndex {
     });
     for (const lang of ["en", "fr"] as const) {
       for (const s of e.senses[lang]) {
-        for (const p of s.partsOfSpeech) pos.add(p);
-        for (const m of s.misc) misc.add(m);
+        for (const p of s.partsOfSpeech) if (!pos.includes(p)) pos.push(p);
+        for (const m of s.misc) if (!misc.includes(m)) misc.push(m);
         for (const g of s.glosses) {
           for (const { stem: word, surface } of glossTokens(g)) {
             if (!index.surfaceForm.has(word)) index.surfaceForm.set(word, surface);
@@ -210,8 +229,8 @@ export function buildDictionaryIndex(entries: StaticEntry[]): DictionaryIndex {
         }
       }
     }
-    index.partsOfSpeech.push([...pos]);
-    index.misc.push([...misc]);
+    index.partsOfSpeech.push(pos);
+    index.misc.push(misc);
   });
   return index;
 }
