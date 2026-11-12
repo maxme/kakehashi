@@ -112,4 +112,24 @@
 <r_ele><reb>どうぞう</reb></r_ele>
 <sense><pos>&n;</pos><gloss>bronze statue</gloss></sense>
 </entry>
+<entry>
+<ent_seq>1104420</ent_seq>
+<r_ele><reb>ビート</reb></r_ele>
+<sense><pos>&n;</pos><gloss>beet</gloss></sense>
+</entry>
+<entry>
+<ent_seq>1104430</ent_seq>
+<r_ele><reb>ビート</reb></r_ele>
+<sense><pos>&n;</pos><gloss>beat</gloss><gloss>rhythm</gloss></sense>
+</entry>
+<entry>
+<ent_seq>1086830</ent_seq>
+<r_ele><reb>ハム</reb><re_pri>gai1</re_pri></r_ele>
+<sense><pos>&n;</pos><gloss>ham</gloss></sense>
+</entry>
+<entry>
+<ent_seq>1086840</ent_seq>
+<r_ele><reb>ハム</reb></r_ele>
+<sense><pos>&n;</pos><gloss>hum</gloss></sense>
+</entry>
 </JMdict>

@@ -1,4 +1,4 @@
-import { katakanaToHiragana } from "@kakehashi/core";
+import { hasKanji, katakanaToHiragana } from "@kakehashi/core";
 import { type Db, schema } from "@kakehashi/db";
 import { sql } from "drizzle-orm";
 import { chunks } from "./chunks";
@@ -70,12 +70,15 @@ export async function loadSentences(db: Db, files: TatoebaFiles): Promise<number
 
     await tx.execute(sql`
       CREATE TEMP TABLE sentence_words (
-        sentence_id integer, headword text, reading text, verified boolean
+        word_id serial, sentence_id integer, headword text, reading text, verified boolean, kana boolean
       ) ON COMMIT DROP`);
     for (const rows of chunks(wordRows)) {
       await tx.execute(
-        sql`INSERT INTO sentence_words VALUES ${sql.join(
-          rows.map((r) => sql`(${r.sentenceId}, ${r.headword}, ${r.reading}, ${r.verified})`),
+        sql`INSERT INTO sentence_words (sentence_id, headword, reading, verified, kana) VALUES ${sql.join(
+          rows.map(
+            (r) =>
+              sql`(${r.sentenceId}, ${r.headword}, ${r.reading}, ${r.verified}, ${!hasKanji(r.headword)})`,
+          ),
           sql`, `,
         )}`,
       );
@@ -83,20 +86,41 @@ export async function loadSentences(db: Db, files: TatoebaFiles): Promise<number
     // A kanji headword matches entries with that form (and that reading, when given).
     // A kana headword matches entries read that way only if they are written in kana:
     // no kanji form, or usually written in kana ("uk"), so する does not match 刷る.
+    // A kana word that still matches several entries (ハム: ham or hum) is linked only to the
+    // most common one, and not at all when several are equally common (ビート: beet or beat):
+    // the index does not say which one the sentence uses. (Ambiguous kanji words usually come
+    // with a reading in the index, so they are kept as they are.)
     await tx.execute(sql`
-      INSERT INTO entry_sentences (entry_id, sentence_id, verified)
-      SELECT entry_id, sentence_id, bool_or(verified)
-      FROM (
-        SELECT k.entry_id, w.sentence_id, w.verified
+      WITH matches AS (
+        SELECT w.word_id, w.kana, k.entry_id, w.sentence_id, w.verified
         FROM sentence_words w JOIN entry_kanji k ON k.text = w.headword
         WHERE w.reading IS NULL OR EXISTS (
           SELECT 1 FROM entry_readings r WHERE r.entry_id = k.entry_id AND r.hiragana = w.reading)
-        UNION ALL
-        SELECT r.entry_id, w.sentence_id, w.verified
+        UNION
+        SELECT w.word_id, w.kana, r.entry_id, w.sentence_id, w.verified
         FROM sentence_words w JOIN entry_readings r ON r.text = w.headword
         WHERE NOT EXISTS (SELECT 1 FROM entry_kanji k WHERE k.entry_id = r.entry_id)
            OR EXISTS (SELECT 1 FROM senses s WHERE s.entry_id = r.entry_id AND 'uk' = ANY(s.misc))
-      ) matches
+      ),
+      best AS (
+        SELECT m.word_id, min(e.rank) AS rank
+        FROM matches m JOIN entries e ON e.id = m.entry_id
+        WHERE m.kana GROUP BY m.word_id
+      ),
+      kept AS (
+        SELECT m.* FROM matches m
+          JOIN entries e ON e.id = m.entry_id
+          LEFT JOIN best b ON b.word_id = m.word_id
+        WHERE NOT m.kana OR e.rank = b.rank
+      ),
+      unambiguous AS (
+        SELECT word_id FROM kept
+        GROUP BY word_id, kana HAVING NOT kana OR count(DISTINCT entry_id) = 1
+      )
+      INSERT INTO entry_sentences (entry_id, sentence_id, verified)
+      SELECT entry_id, sentence_id, bool_or(verified)
+      FROM kept
+      WHERE word_id IN (SELECT word_id FROM unambiguous)
       GROUP BY entry_id, sentence_id`);
   });
   return sentenceRows.length;
