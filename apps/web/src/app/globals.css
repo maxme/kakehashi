@@ -1,7 +1,9 @@
 @import "tailwindcss";
 
-/* Paper and ink, with a matcha green accent (抹茶). */
+/* Paper and ink, with a matcha green accent (抹茶). Light by default, dark when the system
+   prefers it, or when the reader picks it with the toggle (data-theme set on <html>). */
 :root {
+  color-scheme: light;
   --paper: #f7f8f2;
   --surface: #ffffff;
   --ink: #1b1f17;
@@ -13,7 +15,8 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
     --paper: #121510;
     --surface: #1a1f17;
     --ink: #e8ede1;
@@ -23,6 +26,18 @@
     --accent-soft: #26331f;
     --highlight: #4a3d12;
   }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #121510;
+  --surface: #1a1f17;
+  --ink: #e8ede1;
+  --muted: #a3ad98;
+  --line: #2e3529;
+  --accent: #9bcf86;
+  --accent-soft: #26331f;
+  --highlight: #4a3d12;
 }
 
 @theme inline {

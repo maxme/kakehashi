@@ -156,6 +156,7 @@ const EN = {
     email: "Email",
     password: "Password",
   },
+  theme: { toDark: "Dark mode", toLight: "Light mode" },
 };
 
 export type Messages = typeof EN;
@@ -313,6 +314,7 @@ const FR: Messages = {
     email: "E-mail",
     password: "Mot de passe",
   },
+  theme: { toDark: "Mode sombre", toLight: "Mode clair" },
 };
 
 /** The interface texts for a language. */
