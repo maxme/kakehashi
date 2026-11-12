@@ -37,6 +37,23 @@ export interface StaticEntry {
   senses: Record<Lang, StaticSense[]>;
   /** Example sentences (Tatoeba), best first. */
   sentences: StaticSentence[];
+  /** How common the word is per corpus (newspapers, anime, novels); rank 1 is the most common. */
+  frequencies: StaticFrequency[];
+  /** Expressions written with this word's kanji, most common first (see expressionsByWord). */
+  expressions: StaticExpression[];
+}
+
+export interface StaticFrequency {
+  source: string;
+  rank: number;
+  usage: number | null;
+}
+
+export interface StaticExpression {
+  id: number;
+  kanji: string | null;
+  reading: string;
+  gloss: Record<Lang, string | null>;
 }
 
 export interface StaticSentence {
@@ -73,7 +90,7 @@ export interface StaticKanji {
 
 /** Shape of data/dictionary.json: entries in compact form, ordered by id. */
 export interface DictionaryFile {
-  version: 2;
+  version: 3;
   entries: CompactEntry[];
 }
 
@@ -104,6 +121,14 @@ export type CompactReading = [
   restrictTo: string[],
 ];
 export type CompactSentence = [id: number, ja: string, en: string | null, fr: string | null];
+export type CompactFrequency = [source: string, rank: number, usage: number | null];
+export type CompactExpression = [
+  id: number,
+  kanji: string | null,
+  reading: string,
+  en: string | null,
+  fr: string | null,
+];
 export type CompactEntry = [
   id: number,
   rank: number,
@@ -111,6 +136,8 @@ export type CompactEntry = [
   readings: CompactReading[],
   senses: [en: CompactSense[], fr: CompactSense[]],
   sentences: CompactSentence[],
+  frequencies: CompactFrequency[],
+  expressions: CompactExpression[],
 ];
 
 const compactSense = (s: StaticSense): CompactSense => [
@@ -130,6 +157,8 @@ export function encodeEntry(e: StaticEntry): CompactEntry {
     e.readings.map((r) => [r.text, r.hiragana, r.romaji, r.loose, r.noKanji ? 1 : 0, r.restrictTo]),
     [e.senses.en.map(compactSense), e.senses.fr.map(compactSense)],
     e.sentences.map((s) => [s.id, s.ja, s.en, s.fr]),
+    e.frequencies.map((f) => [f.source, f.rank, f.usage]),
+    e.expressions.map((x) => [x.id, x.kanji, x.reading, x.gloss.en, x.gloss.fr]),
   ];
 }
 
@@ -140,6 +169,8 @@ export function decodeEntry([
   readings,
   senses,
   sentences,
+  frequencies,
+  expressions,
 ]: CompactEntry): StaticEntry {
   const sense = ([partsOfSpeech, glosses, misc, fields, info, machineModel]: CompactSense) => ({
     partsOfSpeech,
@@ -163,5 +194,75 @@ export function decodeEntry([
     })),
     senses: { en: senses[0].map(sense), fr: senses[1].map(sense) },
     sentences: sentences.map(([id, ja, en, fr]) => ({ id, ja, en, fr })),
+    frequencies: frequencies.map(([source, rank, usage]) => ({ source, rank, usage })),
+    expressions: expressions.map(([id, kanji, reading, en, fr]) => ({
+      id,
+      kanji,
+      reading,
+      gloss: { en, fr },
+    })),
   };
+}
+
+/**
+ * Expressions (JMdict part of speech "exp") written with each word's kanji, the static version
+ * of the database query in @kakehashi/db (getEntry). A word's kanji is its first written form;
+ * an expression matches when one of its written forms contains that kanji. The word itself is
+ * left out; the most common expressions come first.
+ */
+export function expressionsByWord(
+  entries: StaticEntry[],
+  limit: number,
+): Map<number, StaticExpression[]> {
+  const wordsByKanji = new Map<string, number[]>();
+  let longest = 0;
+  for (const e of entries) {
+    const main = e.kanji[0]?.text;
+    if (!main) continue;
+    longest = Math.max(longest, main.length);
+    const list = wordsByKanji.get(main);
+    if (list) list.push(e.id);
+    else wordsByKanji.set(main, [e.id]);
+  }
+
+  const expressions = entries.filter((e) =>
+    [...e.senses.en, ...e.senses.fr].some((s) => s.partsOfSpeech.includes("exp")),
+  );
+  const found = new Map<number, StaticExpression[]>();
+  for (const x of expressions) {
+    const expression: StaticExpression = {
+      id: x.id,
+      kanji: x.kanji[0]?.text ?? null,
+      reading: x.readings[0]?.text ?? "",
+      gloss: { en: firstGloss(x, "en"), fr: firstGloss(x, "fr") },
+    };
+    const matched = new Set<string>();
+    for (const k of x.kanji) {
+      for (let start = 0; start < k.text.length; start++) {
+        for (let end = start + 1; end <= Math.min(k.text.length, start + longest); end++) {
+          matched.add(k.text.slice(start, end));
+        }
+      }
+    }
+    for (const substring of matched) {
+      for (const wordId of wordsByKanji.get(substring) ?? []) {
+        if (wordId === x.id) continue;
+        const list = found.get(wordId);
+        if (list) list.push(expression);
+        else found.set(wordId, [expression]);
+      }
+    }
+  }
+
+  const rankOf = new Map(entries.map((e) => [e.id, e.rank]));
+  for (const [wordId, list] of found) {
+    list.sort((a, b) => (rankOf.get(a.id) ?? 0) - (rankOf.get(b.id) ?? 0) || a.id - b.id);
+    found.set(wordId, list.slice(0, limit));
+  }
+  return found;
+}
+
+/** The first gloss in a language, or the first English one when the language has none. */
+function firstGloss(e: StaticEntry, lang: Lang): string | null {
+  return e.senses[lang].find((s) => s.glosses.length > 0)?.glosses[0] ?? null;
 }

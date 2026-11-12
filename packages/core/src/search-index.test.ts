@@ -30,6 +30,8 @@ const entries: StaticEntry[] = [
       fr: [sense(["chat"], ["n"])],
     },
     sentences: [],
+    frequencies: [],
+    expressions: [],
   },
   {
     id: 1358280,
@@ -38,6 +40,8 @@ const entries: StaticEntry[] = [
     readings: [reading("たべる", "たべる", "taberu", "taberu")],
     senses: { en: [sense(["to eat"], ["v1"])], fr: [] },
     sentences: [],
+    frequencies: [],
+    expressions: [],
   },
   {
     id: 1157170,
@@ -46,6 +50,8 @@ const entries: StaticEntry[] = [
     readings: [reading("こんにちは", "こんにちは", "konnichiwa", looseKana("こんにちは"))],
     senses: { en: [sense(["hello", "good day"], ["exp"])], fr: [] },
     sentences: [],
+    frequencies: [],
+    expressions: [],
   },
   {
     id: 1167670,
@@ -57,6 +63,8 @@ const entries: StaticEntry[] = [
       fr: [sense(["chien"], ["n"])],
     },
     sentences: [],
+    frequencies: [],
+    expressions: [],
   },
   {
     id: 1600001,
@@ -68,6 +76,8 @@ const entries: StaticEntry[] = [
       fr: [sense(["Méditerranée"], ["n"])],
     },
     sentences: [],
+    frequencies: [],
+    expressions: [],
   },
   {
     id: 1384830,
@@ -76,6 +86,8 @@ const entries: StaticEntry[] = [
     readings: [reading("きる", "きる", "kiru", "kiru")],
     senses: { en: [sense(["to cut"], ["v5r"])], fr: [] },
     sentences: [],
+    frequencies: [],
+    expressions: [],
   },
   {
     id: 1384860,
@@ -84,6 +96,8 @@ const entries: StaticEntry[] = [
     readings: [reading("きれる", "きれる", "kireru", "kireru")],
     senses: { en: [sense(["to be cut", "to run out"], ["v1"])], fr: [] },
     sentences: [],
+    frequencies: [],
+    expressions: [],
   },
 ];
 
