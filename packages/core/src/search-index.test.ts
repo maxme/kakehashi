@@ -275,3 +275,27 @@ describe("ordering by frequency", () => {
     expect(searchDictionary(idx, "hayaku").results.map((r) => r.id)).toEqual([2, 1]);
   });
 });
+
+describe("a part-of-speech filter alone", () => {
+  it("lists the entries of that part of speech", () => {
+    const ids = searchDictionary(index, "#exp").results.map((r) => r.id);
+    expect(ids).toEqual([1157170]);
+    expect(searchDictionary(index, "#exp").results[0]?.match).toEqual({ kind: "filter" });
+  });
+
+  it("lists the most frequent first, entries without a frequency last", () => {
+    const withFrequency = buildDictionaryIndex(
+      entries.map((e) =>
+        e.id === 1167670 ? { ...e, frequencies: [{ source: "anime", rank: 5, usage: null }] } : e,
+      ),
+    );
+    const nouns = searchDictionary(withFrequency, "#noun").results.map((r) => r.id);
+    expect(nouns[0]).toBe(1167670);
+    expect(nouns).toContain(1467640);
+    expect(nouns.indexOf(1467640)).toBeGreaterThan(0);
+  });
+
+  it("lists nothing for an empty query", () => {
+    expect(searchDictionary(index, "  ").results).toEqual([]);
+  });
+});

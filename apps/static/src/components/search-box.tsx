@@ -1,6 +1,6 @@
 "use client";
 
-import { kanjiQueryLiteral, parseFilters } from "@kakehashi/core";
+import { kanjiQueryLiteral } from "@kakehashi/core";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { FilterMenu } from "@/components/filter-menu";
@@ -37,8 +37,7 @@ export function SearchBox() {
 
   const go = (q: string) => {
     const query = q.trim();
-    // A filter alone ("#exp") has nothing to look up: keep it in the box until words follow.
-    if (!parseFilters(query).text || query === lastSent.current) return;
+    if (!query || query === lastSent.current) return;
     const kanji = kanjiQueryLiteral(query);
     // "猫 #kanji" opens the kanji's details, the same page as a kanji link. Nothing is searched,
     // so the URL has no query to follow and the box keeps what was typed.

@@ -547,3 +547,12 @@ describe("ordering by frequency", () => {
     ]);
   });
 });
+
+describe("a part-of-speech filter alone", () => {
+  it("lists the expressions of the dictionary (#exp)", async () => {
+    const results = await top("#exp");
+    expect(results.map((r) => r.kanji[0])).toContain("雨降って地固まる");
+    expect(results.every((r) => r.senses.some((s) => s.partsOfSpeech.includes("exp")))).toBe(true);
+    expect(results.every((r) => r.match.kind === "filter")).toBe(true);
+  });
+});

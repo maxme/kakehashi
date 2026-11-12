@@ -19,7 +19,9 @@ export type Match =
   | { kind: "fuzzy"; reading: string }
   /** `exact`: a gloss is the query itself, ignoring a trailing parenthetical note. */
   | { kind: "gloss"; exact: boolean }
-  | { kind: "prefix" };
+  | { kind: "prefix" }
+  /** Listed by a part-of-speech filter alone ("#exp"): no word was matched. */
+  | { kind: "filter" };
 
 export interface SearchResult {
   id: number;
@@ -82,6 +84,8 @@ function priority(match: Match): number {
       return 3;
     case "prefix":
       return 5;
+    case "filter":
+      return 0;
   }
 }
 const isStrong = (match: Match) => priority(match) < priority({ kind: "fuzzy", reading: "" });
@@ -206,6 +210,9 @@ export function buildDictionaryIndex(entries: StaticEntry[]): DictionaryIndex {
   return index;
 }
 
+/** How many entries a part-of-speech filter alone lists (the same as in @kakehashi/db). */
+const FILTER_LIST_LIMIT = 200;
+
 /** The best frequency rank of an entry in any corpus; Infinity when it has none. */
 function bestFrequency(index: DictionaryIndex, entry: number): number {
   return Math.min(
@@ -224,6 +231,25 @@ export function searchDictionary(
   const query = normalizeQuery(parsed.text);
   const accept = (entry: number) =>
     matchesFilters(parsed.filters, index.partsOfSpeech[entry] ?? []);
+  // A part-of-speech filter alone ("#exp") lists those entries, the most frequent first.
+  if (!parsed.text) {
+    if (parsed.filters.length === 0) return { query, results: [] };
+    const listed = index.entries.map((_, i) => i).filter(accept);
+    const rankOf = (entry: number) => index.entries[entry]?.rank ?? 1000;
+    listed.sort(
+      (a, b) =>
+        bestFrequency(index, a) - bestFrequency(index, b) ||
+        rankOf(a) - rankOf(b) ||
+        (index.entries[a]?.id ?? 0) - (index.entries[b]?.id ?? 0),
+    );
+    return {
+      query,
+      results: listed.slice(0, FILTER_LIST_LIMIT).map((entry) => {
+        const e = index.entries[entry] as StaticEntry;
+        return { ...toResult(e, lang), rank: e.rank, match: { kind: "filter" as const } };
+      }),
+    };
+  }
   const matches = new Map<number, Match>();
   const fuzzyDistance = new Map<number, number>();
   const keep = (entry: number, match: Match) => {
