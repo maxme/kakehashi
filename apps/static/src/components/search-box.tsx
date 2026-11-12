@@ -20,7 +20,9 @@ export function SearchBox() {
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
-  const urlQuery = pathname === "/search" ? (params.get("q") ?? "") : "";
+  // The static build has trailing slashes ("/search/"), so compare without them.
+  const onSearch = pathname.replace(/\/$/, "") === "/search";
+  const urlQuery = onSearch ? (params.get("q") ?? "") : "";
 
   const [value, setValue] = useState(urlQuery);
   const [composing, setComposing] = useState(false);
@@ -45,7 +47,7 @@ export function SearchBox() {
     const url = kanji
       ? `/search?k=${encodeURIComponent(kanji)}`
       : `/search?q=${encodeURIComponent(query)}`;
-    if (pathname === "/search") router.replace(url, { scroll: false });
+    if (onSearch) router.replace(url, { scroll: false });
     else router.push(url);
   };
 
