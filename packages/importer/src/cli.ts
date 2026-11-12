@@ -10,13 +10,18 @@ import { parseJmdict } from "./jmdict";
 import { applyKanjiTranslations } from "./kanji-translations";
 import { parseKanjidic } from "./kanjidic";
 import { parseKanjiVg } from "./kanjivg";
-import { loadFrequencies, parseBccwjNewspapers } from "./load-frequency";
+import {
+  type FrequencyTerm,
+  loadFrequencies,
+  parseBccwjNewspapers,
+  parseYomitanFrequency,
+} from "./load-frequency";
 import { loadJmdict } from "./load-jmdict";
 import { loadKanji } from "./load-kanji";
 import { loadSentences } from "./load-sentences";
 import { loadWiktionary } from "./load-wiktionary";
 import { applyMachineTranslations } from "./machine-translations";
-import { BCCWJ_FILE, RAW_DIR, SOURCES, TRANSLATIONS_DIR } from "./paths";
+import { BCCWJ_FILE, JITEN_FILES, RAW_DIR, SOURCES, TRANSLATIONS_DIR } from "./paths";
 import { loadTranslations } from "./saved-translations";
 import { parseWiktionaryDump } from "./wiktionary";
 
@@ -85,11 +90,19 @@ const COMMANDS: Record<string, (db: Db) => Promise<number>> = {
     if (machine > 0) console.log(`kanji: ${machine} machine translations re-applied`);
     return count;
   },
-  // Word frequency in newspapers (BCCWJ). Run after jmdict: it ranks the entries that exist.
+  // Word frequency per corpus, after jmdict (it ranks the entries that exist): newspapers
+  // (BCCWJ) and Jiten's anime and novel lists.
   frequency: async (db) => {
-    const bytes = await readFile(join(RAW_DIR, BCCWJ_FILE));
-    const text = new TextDecoder("utf-16le").decode(bytes);
-    return loadFrequencies(db, "newspapers", parseBccwjNewspapers(text));
+    const bccwj = new TextDecoder("utf-16le").decode(await readFile(join(RAW_DIR, BCCWJ_FILE)));
+    let count = await loadFrequencies(db, "newspapers", parseBccwjNewspapers(bccwj));
+    for (const [source, file] of Object.entries(JITEN_FILES)) {
+      const json = await readFile(join(RAW_DIR, file), "utf8");
+      const terms: FrequencyTerm[] = parseYomitanFrequency(json);
+      const stored = await loadFrequencies(db, source, terms);
+      console.log(`frequency: ${source} ${stored} entries`);
+      count += stored;
+    }
+    return count;
   },
   sentences: (db) =>
     loadSentences(db, {

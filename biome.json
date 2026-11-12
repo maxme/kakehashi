@@ -11,7 +11,8 @@
       "!**/out",
       "!**/public/data",
       "!**/*.md",
-      "!**/.claude"
+      "!**/.claude",
+      "!data/raw"
     ]
   },
   "formatter": {

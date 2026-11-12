@@ -14,6 +14,15 @@ export const TRANSLATIONS_DIR = fileURLToPath(
  */
 export const BCCWJ_FILE = "bccwj/main_goihyo/2_BCCWJ/BCCWJ.txt";
 
+/**
+ * Jiten frequency lists (CC BY-SA 4.0), downloaded as Yomitan dictionaries and extracted into
+ * data/raw/jiten/<list>/. Anime and novels are separate lists.
+ */
+export const JITEN_FILES = {
+  anime: "jiten/anime/term_meta_bank_1.json",
+  novel: "jiten/novel/term_meta_bank_1.json",
+} as const;
+
 /** Ids of Wiktionary idioms start here: above every JMdict id (they stop near 10 million). */
 export const WIKTIONARY_ID_BASE = 1_000_000_000;
 

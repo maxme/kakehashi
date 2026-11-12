@@ -247,7 +247,8 @@ export const entryFrequencies = pgTable(
       .references(() => entries.id, { onDelete: "cascade" }),
     source: text("source").notNull(),
     rank: integer("rank").notNull(),
-    usage: real("usage").notNull(),
+    /** Normalised share of the corpus; null for lists that only rank words (Jiten). */
+    usage: real("usage"),
   },
   (t) => [primaryKey({ columns: [t.entryId, t.source] })],
 );

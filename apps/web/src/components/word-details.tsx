@@ -202,7 +202,7 @@ function Headword({
         ))}
         {e.frequencies.map((f) => (
           <Badge key={f.source} title={m.word.frequencyHint}>
-            {m.word.frequency(f.rank)}
+            {m.word.frequency(f.source, f.rank)}
           </Badge>
         ))}
         <div className="ml-auto">
