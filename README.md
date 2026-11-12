@@ -77,6 +77,16 @@ pnpm lookup 食べなかった
 pnpm lookup chien --fr
 ```
 
+## Update the data
+
+One command downloads and imports every source (migrations, JMdict, kanji, example sentences, word frequency). It needs `unzip` for the frequency lists, and it takes a while:
+
+```bash
+pnpm data:update
+```
+
+Run it again to refresh the data; the imports are re-runnable. The static site is built from the same data with `pnpm export:static`.
+
 ## Deploy
 
 There are two versions of the site, built from the same data:
