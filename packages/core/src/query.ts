@@ -1,4 +1,4 @@
-import { katakanaToHiragana, romajiToHiragana } from "./kana";
+import { katakanaToHiragana, romajiReadings } from "./kana";
 import { detectScript, type Script } from "./script";
 
 export interface NormalizedQuery {
@@ -36,7 +36,7 @@ export function normalizeQuery(input: string): NormalizedQuery {
       japanese.add(katakanaToHiragana(raw));
       break;
     case "romaji":
-      japanese.add(romajiToHiragana(raw));
+      for (const reading of romajiReadings(raw)) japanese.add(reading);
       gloss = raw.toLowerCase();
       break;
     case "latin":

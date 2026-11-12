@@ -14,6 +14,36 @@ const MACRONS: Record<string, string> = {
 };
 
 /** Converts romaji (including macrons) to hiragana. */
+/** Dashes after a vowel may be at most this many: more would give too many readings. */
+const MAX_LONG_VOWEL_DASHES = 4;
+
+/**
+ * Every hiragana reading a romaji query can stand for. A dash after a vowel is either a long
+ * vowel mark ("se-ta-" is seetaa, セーター) or a separator ("ni-hon" is nihon, にほん), so both
+ * are tried. Dashes after anything else only separate.
+ */
+export function romajiReadings(input: string): string[] {
+  const romaji = input
+    .toLowerCase()
+    .replace(/[āīūēōâîûêô]/g, (c) => MACRONS[c] ?? c)
+    .replace(/\s+/g, "");
+  let spellings = [""];
+  let longVowelDashes = 0;
+  for (let i = 0; i < romaji.length; i++) {
+    const c = romaji[i] ?? "";
+    if (c !== "-") {
+      spellings = spellings.map((s) => s + c);
+      continue;
+    }
+    const before = romaji[i - 1] ?? "";
+    if (/[aiueo]/.test(before) && longVowelDashes < MAX_LONG_VOWEL_DASHES) {
+      longVowelDashes++;
+      spellings = spellings.flatMap((s) => [s, s + before]);
+    }
+  }
+  return [...new Set(spellings.map((s) => toHiragana(s.replace(/-/g, ""))))].filter(Boolean);
+}
+
 export function romajiToHiragana(input: string): string {
   const expanded = input.toLowerCase().replace(/[āīūēōâîûêô]/g, (c) => MACRONS[c] ?? c);
   return toHiragana(expanded.replace(/[\s-]+/g, ""));
