@@ -44,9 +44,6 @@ async function CurrentThemeToggle() {
 async function CurrentHomeLink() {
   return <HomeLink lang={await getLang()} />;
 }
-async function CurrentFooter() {
-  return <SiteFooter lang={await getLang()} />;
-}
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -84,9 +81,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main className="mx-auto w-full max-w-none flex-1 px-4 py-8 sm:px-6 lg:px-10">
           {children}
         </main>
-        <Suspense fallback={<SiteFooter lang="en" />}>
-          <CurrentFooter />
-        </Suspense>
+        <SiteFooter />
       </body>
     </html>
   );

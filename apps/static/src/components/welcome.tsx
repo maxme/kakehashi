@@ -78,6 +78,9 @@ export function Guide() {
         {m.guideShortcutOr} <kbd className="rounded border border-line px-1.5 text-xs">⌘K</kbd>{" "}
         {m.guideShortcutAfter}
       </p>
+      <Link href="/licenses" className="text-sm text-accent hover:underline">
+        {m.licenses.link}
+      </Link>
     </div>
   );
 }

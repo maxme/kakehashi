@@ -20,10 +20,6 @@ export function HomeLink({ lang }: { lang: Lang }) {
   );
 }
 
-export function SiteFooter({ lang }: { lang: Lang }) {
-  return (
-    <footer className="border-t border-line/70 py-6 text-center text-xs text-muted">
-      {messages(lang).footer}
-    </footer>
-  );
+export function SiteFooter() {
+  return <footer className="py-3" />;
 }

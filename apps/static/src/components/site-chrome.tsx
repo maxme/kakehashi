@@ -18,10 +18,5 @@ export function HomeLink() {
 }
 
 export function SiteFooter() {
-  const m = messages(useLang());
-  return (
-    <footer className="border-t border-line/70 py-6 text-center text-xs text-muted">
-      {m.footer}
-    </footer>
-  );
+  return <footer className="py-3" />;
 }

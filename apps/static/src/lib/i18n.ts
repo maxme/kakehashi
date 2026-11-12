@@ -9,8 +9,6 @@ const EN = {
   homeLabel: "Kakehashi home",
   searchLabel: "Search the dictionary",
   meaningLanguage: "Meaning language",
-  footer:
-    "Data: JMdict & KANJIDIC2 (EDRDG, CC BY-SA 4.0) · KanjiVG (CC BY-SA 3.0) · Tatoeba (CC BY 2.0 FR) · ja.wiktionary (CC BY-SA) · BCCWJ word list (NINJAL) · Jiten frequency lists (CC BY-SA 4.0)",
   tryASearch: "Try a search",
   guideTagline: "A bridge between Japanese, English and French.",
   guideType: "Type anything:",
@@ -45,6 +43,51 @@ const EN = {
       adv: "Adverb",
       yoji: "Four-character idiom",
     },
+  },
+  licenses: {
+    link: "Licences and sources →",
+    title: "Licences and sources",
+    intro: "The dictionary is built from these open data sources. Each one keeps its own licence.",
+    machine:
+      "Machine translations (French, and some kanji meanings) come from a local language model. They are labelled as such wherever they appear.",
+    sources: [
+      {
+        name: "JMdict and KANJIDIC2 (EDRDG)",
+        use: "Words, senses, kanji readings and meanings",
+        licence: "CC BY-SA 4.0",
+        url: "https://www.edrdg.org/",
+      },
+      {
+        name: "KanjiVG",
+        use: "Stroke order and components",
+        licence: "CC BY-SA 3.0",
+        url: "https://kanjivg.tagaini.net/",
+      },
+      {
+        name: "Tatoeba",
+        use: "Example sentences with English and French translations",
+        licence: "CC BY 2.0 FR",
+        url: "https://tatoeba.org/",
+      },
+      {
+        name: "ja.wiktionary",
+        use: "Japanese idioms and proverbs not in JMdict",
+        licence: "CC BY-SA",
+        url: "https://ja.wiktionary.org/",
+      },
+      {
+        name: "BCCWJ word list (NINJAL)",
+        use: "Word frequency in newspapers",
+        licence: "Free for research and education",
+        url: "https://clrd.ninjal.ac.jp/bccwj/",
+      },
+      {
+        name: "Jiten frequency lists",
+        use: "Word frequency in anime and novels",
+        licence: "CC BY-SA 4.0",
+        url: "https://jiten.moe/",
+      },
+    ],
   },
   search: {
     noResultsFor: "No results for",
@@ -133,8 +176,6 @@ const FR: Messages = {
   homeLabel: "Accueil Kakehashi",
   searchLabel: "Rechercher dans le dictionnaire",
   meaningLanguage: "Langue des sens",
-  footer:
-    "Données : JMdict et KANJIDIC2 (EDRDG, CC BY-SA 4.0) · KanjiVG (CC BY-SA 3.0) · Tatoeba (CC BY 2.0 FR) · ja.wiktionary (CC BY-SA) · liste de mots BCCWJ (NINJAL) · listes de fréquence Jiten (CC BY-SA 4.0)",
   tryASearch: "Essayez une recherche",
   guideTagline: "Un pont entre le japonais, l'anglais et le français.",
   guideType: "Tapez ce que vous voulez :",
@@ -169,6 +210,52 @@ const FR: Messages = {
       adv: "Adverbe",
       yoji: "Idiome en quatre caractères",
     },
+  },
+  licenses: {
+    link: "Licences et sources →",
+    title: "Licences et sources",
+    intro:
+      "Le dictionnaire est construit à partir de ces sources de données ouvertes. Chacune garde sa propre licence.",
+    machine:
+      "Les traductions automatiques (français, et certains sens de kanji) viennent d'un modèle de langue local. Elles sont signalées partout où elles apparaissent.",
+    sources: [
+      {
+        name: "JMdict and KANJIDIC2 (EDRDG)",
+        use: "Mots, sens, lectures et sens des kanji",
+        licence: "CC BY-SA 4.0",
+        url: "https://www.edrdg.org/",
+      },
+      {
+        name: "KanjiVG",
+        use: "Ordre des traits et composants",
+        licence: "CC BY-SA 3.0",
+        url: "https://kanjivg.tagaini.net/",
+      },
+      {
+        name: "Tatoeba",
+        use: "Phrases d'exemple avec traductions anglaises et françaises",
+        licence: "CC BY 2.0 FR",
+        url: "https://tatoeba.org/",
+      },
+      {
+        name: "ja.wiktionary",
+        use: "Expressions et proverbes japonais absents de JMdict",
+        licence: "CC BY-SA",
+        url: "https://ja.wiktionary.org/",
+      },
+      {
+        name: "BCCWJ word list (NINJAL)",
+        use: "Fréquence des mots dans les journaux",
+        licence: "Libre pour la recherche et l'éducation",
+        url: "https://clrd.ninjal.ac.jp/bccwj/",
+      },
+      {
+        name: "Jiten frequency lists",
+        use: "Fréquence des mots dans les animes et les romans",
+        licence: "CC BY-SA 4.0",
+        url: "https://jiten.moe/",
+      },
+    ],
   },
   search: {
     noResultsFor: "Aucun résultat pour",
