@@ -253,13 +253,15 @@ function Senses({ senses, lang }: { senses: StaticSense[]; lang: Lang }) {
                 {i + 1}.
               </span>
               <div>
-                <p className="text-lg leading-snug">{s.glosses.join("; ")}</p>
-                {(tags.length > 0 || s.info) && (
+                <p className="text-lg leading-snug">
+                  {s.glosses.length > 0 ? s.glosses.join("; ") : s.info}
+                </p>
+                {(tags.length > 0 || (s.info && s.glosses.length > 0)) && (
                   <p className="mt-1 flex flex-wrap items-center gap-1.5 text-sm text-muted">
                     {tags.map((t) => (
                       <Badge key={t}>{tagLabel(t, lang)}</Badge>
                     ))}
-                    {s.info && <span className="italic">{s.info}</span>}
+                    {s.info && s.glosses.length > 0 && <span className="italic">{s.info}</span>}
                   </p>
                 )}
               </div>

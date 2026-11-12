@@ -19,10 +19,12 @@ import { parseKanjiVg } from "./kanjivg";
 import { loadJmdict } from "./load-jmdict";
 import { loadKanji } from "./load-kanji";
 import { loadSentences } from "./load-sentences";
+import { loadWiktionary } from "./load-wiktionary";
 import { applyMachineTranslations, englishSenses, sourceHash } from "./machine-translations";
 import { loadTranslations, saveTranslations } from "./saved-translations";
 import { findCandidates } from "./translate";
 import { exportBatches, importBatches } from "./translate-files";
+import { parseWiktionaryDump } from "./wiktionary";
 
 // End-to-end: import every fixture into one scratch database, then query it.
 // (A single file, because test files run in parallel and would share the database.)
@@ -62,6 +64,7 @@ beforeAll(async () => {
     parseKanjidic(text("kanjidic2-sample.xml")),
     parseKanjiVg(text("kanjivg-sample.xml")),
   );
+  await loadWiktionary(db, parseWiktionaryDump(text("wiktionary-sample.xml")));
   await loadSentences(db, {
     index: lines("tatoeba/jpn_indices.csv"),
     jpn: lines("tatoeba/jpn_sentences.tsv"),
@@ -174,6 +177,22 @@ describe("searchEntries", () => {
   it("falls back to English glosses when a French search finds nothing", async () => {
     const [first] = await top("cat tongue", "fr");
     expect(first).toMatchObject({ kanji: ["猫舌"], glossLang: "en" });
+  });
+
+  it("finds Wiktionary idioms by kanji, reading and English", async () => {
+    expect((await top("石の上にも三年"))[0]?.kanji[0]).toBe("石の上にも三年");
+    expect((await top("いそがばまわれ"))[0]?.kanji[0]).toBe("急がば回れ");
+    expect((await top("persistence pays", "en")).map((r) => r.kanji[0])).toContain(
+      "石の上にも三年",
+    );
+  });
+
+  it("keeps Wiktionary idioms when JMdict is loaded again", async () => {
+    async function* xml() {
+      yield await readFile(FIXTURE, "utf8");
+    }
+    await loadJmdict(db, parseJmdict(xml()));
+    expect((await top("石の上にも三年"))[0]?.kanji[0]).toBe("石の上にも三年");
   });
 
   it("English 'chat' finds おしゃべり, not 猫", async () => {

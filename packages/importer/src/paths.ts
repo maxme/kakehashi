@@ -8,7 +8,15 @@ export const TRANSLATIONS_DIR = fileURLToPath(
   new URL("../../../data/translations/", import.meta.url),
 );
 
+/** Ids of Wiktionary idioms start here: above every JMdict id (they stop near 10 million). */
+export const WIKTIONARY_ID_BASE = 1_000_000_000;
+
 export const SOURCES = {
+  // ja.wiktionary articles (CC BY-SA): idioms and proverbs with Japanese definitions.
+  jawiktionary: {
+    file: "jawiktionary-pages-articles.xml.bz2",
+    url: "https://dumps.wikimedia.org/jawiktionary/latest/jawiktionary-latest-pages-articles.xml.bz2",
+  },
   jmdict: { file: "JMdict.gz", url: "http://ftp.edrdg.org/pub/Nihongo/JMdict.gz" },
   kanjidic: { file: "kanjidic2.xml.gz", url: "http://www.edrdg.org/kanjidic/kanjidic2.xml.gz" },
   kanjivg: {
