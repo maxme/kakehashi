@@ -13,6 +13,11 @@ const EXAMPLES = [
   { q: "tōkyō", note: "macrons" },
   { q: "cat", note: "english" },
   { q: "chat", note: "french" },
+  { q: "cat #noun", note: "filter" },
+  { q: "to eat #verb", note: "filter" },
+  { q: "good #adj", note: "filter" },
+  { q: "quickly #adv", note: "filter" },
+  { q: "rain #exp", note: "filter" },
 ] as const;
 
 /** What the app shows before anything is searched: example searches and a short guide. */
