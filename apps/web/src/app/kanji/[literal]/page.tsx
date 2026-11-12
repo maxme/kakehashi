@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { SpeakButton } from "@/components/speak-button";
 import { StrokeOrder } from "@/components/stroke-order";
 import { Badge, SectionTitle } from "@/components/ui";
 import { kanji } from "@/lib/data";
@@ -136,8 +137,12 @@ function Readings({ label, hint, readings }: { label: string; hint: string; read
         {readings.map((r) => (
           // Okurigana are written after a dot in KANJIDIC (た.べる).
           <span key={r}>
-            {r.split(".")[0]}
-            {r.includes(".") && <span className="text-muted">{r.split(".")[1]}</span>}
+            <SpeakButton text={r.replace(/[.-]/g, "")}>
+              <span>
+                {r.split(".")[0]}
+                {r.includes(".") && <span className="text-muted">{r.split(".")[1]}</span>}
+              </span>
+            </SpeakButton>
           </span>
         ))}
       </dd>

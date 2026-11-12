@@ -1,5 +1,6 @@
 import type { EntryDetails, GlossLang, Sense } from "@kakehashi/db";
 import Link from "next/link";
+import { SpeakButton } from "@/components/speak-button";
 import { StrokeOrder } from "@/components/stroke-order";
 import { Badge, Highlight, SectionTitle } from "@/components/ui";
 import { isCommon, modelLabel, tagLabel } from "@/lib/labels";
@@ -96,7 +97,11 @@ export function WordDetails({ entry: e, lang }: { entry: EntryDetails; lang: Glo
               return (
                 <li key={s.id} className="border-l-2 border-line pl-4">
                   <p lang="ja" className="text-lg leading-relaxed">
-                    <Highlight text={s.ja} forms={forms} />
+                    <SpeakButton text={s.ja}>
+                      <span className="text-left">
+                        <Highlight text={s.ja} forms={forms} />
+                      </span>
+                    </SpeakButton>
                   </p>
                   {translation && (
                     <p className="mt-1 text-muted">
@@ -136,6 +141,7 @@ function Headword({ entry: e }: { entry: EntryDetails }) {
       </h1>
       <div className="mt-4 flex flex-wrap items-center gap-2">
         {reading && <span className="text-muted italic">{reading.romaji}</span>}
+        {reading && <SpeakButton text={reading.text} />}
         {isCommon(e.rank) && <Badge tone="accent">common word</Badge>}
       </div>
       {(otherForms.length > 0 || otherReadings.length > 0) && (
