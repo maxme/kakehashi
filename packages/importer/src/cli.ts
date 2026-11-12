@@ -1,4 +1,5 @@
 import { createReadStream } from "node:fs";
+import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { PassThrough, type Readable } from "node:stream";
 import { createGunzip } from "node:zlib";
@@ -9,12 +10,13 @@ import { parseJmdict } from "./jmdict";
 import { applyKanjiTranslations } from "./kanji-translations";
 import { parseKanjidic } from "./kanjidic";
 import { parseKanjiVg } from "./kanjivg";
+import { loadFrequencies, parseBccwjNewspapers } from "./load-frequency";
 import { loadJmdict } from "./load-jmdict";
 import { loadKanji } from "./load-kanji";
 import { loadSentences } from "./load-sentences";
 import { loadWiktionary } from "./load-wiktionary";
 import { applyMachineTranslations } from "./machine-translations";
-import { RAW_DIR, SOURCES, TRANSLATIONS_DIR } from "./paths";
+import { BCCWJ_FILE, RAW_DIR, SOURCES, TRANSLATIONS_DIR } from "./paths";
 import { loadTranslations } from "./saved-translations";
 import { parseWiktionaryDump } from "./wiktionary";
 
@@ -82,6 +84,12 @@ const COMMANDS: Record<string, (db: Db) => Promise<number>> = {
     const machine = await applyKanjiTranslations(db);
     if (machine > 0) console.log(`kanji: ${machine} machine translations re-applied`);
     return count;
+  },
+  // Word frequency in newspapers (BCCWJ). Run after jmdict: it ranks the entries that exist.
+  frequency: async (db) => {
+    const bytes = await readFile(join(RAW_DIR, BCCWJ_FILE));
+    const text = new TextDecoder("utf-16le").decode(bytes);
+    return loadFrequencies(db, "newspapers", parseBccwjNewspapers(text));
   },
   sentences: (db) =>
     loadSentences(db, {

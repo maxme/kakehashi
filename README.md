@@ -174,6 +174,7 @@ flowchart LR
 | KanjiVG | Stroke order, component trees | Kanji pages, stroke animation, similar kanji | CC BY-SA 3.0 |
 | Tatoeba | Example sentences with English and French translations | Word pages | CC BY 2.0 FR |
 | ja.wiktionary | Japanese idioms and proverbs that JMdict does not have (about 260): reading, Japanese definition, English and French from the page or the local model | Search, word pages (the Japanese definition is shown as a note) | CC BY-SA (see ja.wiktionary.org) |
+| BCCWJ word list (NINJAL) | Newspaper word frequency (normalised share of the newspaper sample) | Word pages | Free for research and education (see clrd.ninjal.ac.jp/bccwj) |
 | Local model | French machine translations of entries and kanji meanings, labelled as such | Both apps, when JMdict has no French | Model output, see the model's licence |
 | WaniKani | Learning progress (read-only, planned for the account page) | Not connected to the UI yet | Service terms |
 

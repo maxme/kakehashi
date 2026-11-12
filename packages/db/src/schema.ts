@@ -9,6 +9,7 @@ import {
   pgEnum,
   pgTable,
   primaryKey,
+  real,
   serial,
   smallint,
   text,
@@ -232,6 +233,23 @@ export const entrySentences = pgTable(
     primaryKey({ columns: [t.entryId, t.sentenceId] }),
     index("entry_sentences_sentence_idx").on(t.sentenceId),
   ],
+);
+
+/**
+ * How common a word is in one kind of text. `source` names the corpus (e.g. "newspapers",
+ * BCCWJ); `rank` 1 is the most common; `usage` is the normalised share of that corpus.
+ */
+export const entryFrequencies = pgTable(
+  "entry_frequencies",
+  {
+    entryId: integer("entry_id")
+      .notNull()
+      .references(() => entries.id, { onDelete: "cascade" }),
+    source: text("source").notNull(),
+    rank: integer("rank").notNull(),
+    usage: real("usage").notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.entryId, t.source] })],
 );
 
 // ---------- Users (Better Auth core tables) ----------

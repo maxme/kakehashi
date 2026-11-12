@@ -10,7 +10,7 @@ const EN = {
   searchLabel: "Search the dictionary",
   meaningLanguage: "Meaning language",
   footer:
-    "Data: JMdict & KANJIDIC2 (EDRDG, CC BY-SA 4.0) · KanjiVG (CC BY-SA 3.0) · Tatoeba (CC BY 2.0 FR) · ja.wiktionary (CC BY-SA)",
+    "Data: JMdict & KANJIDIC2 (EDRDG, CC BY-SA 4.0) · KanjiVG (CC BY-SA 3.0) · Tatoeba (CC BY 2.0 FR) · ja.wiktionary (CC BY-SA) · BCCWJ word list (NINJAL, newspaper frequency)",
   tryASearch: "Try a search",
   guideTagline: "A bridge between Japanese, English and French.",
   guideType: "Type anything:",
@@ -51,6 +51,11 @@ const EN = {
     meanings: "Meanings",
     kanji: "Kanji",
     examples: "Examples",
+    expressions: "Common expressions",
+    frequency: (rank: number) => `Newspapers · #${rank}`,
+    frequencyHint:
+      "Share of this word in the BCCWJ newspaper sample (normalised). #1 is the most common.",
+    partsOfSpeech: "Parts of speech",
     englishMeanings: "English meanings",
     noFrenchShowingEnglish: "No French translation yet — showing English",
     machineTranslation: "Machine translation",
@@ -167,7 +172,7 @@ const FR: Messages = {
   searchLabel: "Rechercher dans le dictionnaire",
   meaningLanguage: "Langue des sens",
   footer:
-    "Données : JMdict et KANJIDIC2 (EDRDG, CC BY-SA 4.0) · KanjiVG (CC BY-SA 3.0) · Tatoeba (CC BY 2.0 FR) · ja.wiktionary (CC BY-SA)",
+    "Données : JMdict et KANJIDIC2 (EDRDG, CC BY-SA 4.0) · KanjiVG (CC BY-SA 3.0) · Tatoeba (CC BY 2.0 FR) · ja.wiktionary (CC BY-SA) · liste de mots BCCWJ (NINJAL, fréquence dans les journaux)",
   tryASearch: "Essayez une recherche",
   guideTagline: "Un pont entre le japonais, l'anglais et le français.",
   guideType: "Tapez ce que vous voulez :",
@@ -208,6 +213,11 @@ const FR: Messages = {
     meanings: "Sens",
     kanji: "Kanji",
     examples: "Exemples",
+    expressions: "Expressions courantes",
+    frequency: (rank: number) => `Journaux · n° ${rank}`,
+    frequencyHint:
+      "Part de ce mot dans l'échantillon de journaux du BCCWJ (normalisée). n° 1 est le plus courant.",
+    partsOfSpeech: "Natures",
     englishMeanings: "Sens en anglais",
     noFrenchShowingEnglish: "Pas encore de traduction française — affichage en anglais",
     machineTranslation: "Traduction automatique",

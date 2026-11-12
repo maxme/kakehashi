@@ -8,6 +8,12 @@ export const TRANSLATIONS_DIR = fileURLToPath(
   new URL("../../../data/translations/", import.meta.url),
 );
 
+/**
+ * BCCWJ word list (NINJAL, free for research and education), extracted from
+ * BCCWJ-main_goihyo.zip. It is UTF-16 text; the newspaper frequency comes from it.
+ */
+export const BCCWJ_FILE = "bccwj/main_goihyo/2_BCCWJ/BCCWJ.txt";
+
 /** Ids of Wiktionary idioms start here: above every JMdict id (they stop near 10 million). */
 export const WIKTIONARY_ID_BASE = 1_000_000_000;
 

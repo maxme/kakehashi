@@ -16,6 +16,7 @@ import {
 } from "./kanji-translations";
 import { parseKanjidic } from "./kanjidic";
 import { parseKanjiVg } from "./kanjivg";
+import { loadFrequencies } from "./load-frequency";
 import { loadJmdict } from "./load-jmdict";
 import { loadKanji } from "./load-kanji";
 import { loadSentences } from "./load-sentences";
@@ -508,5 +509,23 @@ describe("saved translations", () => {
 
     expect((await getEntry(db, 1583120, "fr"))?.senses.fr[0]?.machineModel).toBe("test");
     expect((await getKanji(db, "丂"))?.frModel).toBe("files-test");
+  });
+});
+
+describe("word frequencies and expressions", () => {
+  it("ranks entries by newspaper usage and lists the expressions made with their kanji", async () => {
+    const rain = (await top("rain"))[0];
+    const cat = (await top("cat"))[0];
+    expect(rain?.kanji[0]).toBe("雨");
+    expect(cat?.kanji[0]).toBe("猫");
+    await loadFrequencies(db, "newspapers", [
+      { lemma: "雨", reading: "アメ", usage: 0.0068 },
+      { lemma: "猫", reading: "ネコ", usage: 0.0012 },
+    ]);
+    const rainDetails = await getEntry(db, rain?.id ?? 0, "en");
+    expect(rainDetails?.frequencies).toEqual([{ source: "newspapers", rank: 1, usage: 0.0068 }]);
+    expect(rainDetails?.expressions.map((x) => x.kanji)).toEqual(["雨降って地固まる"]);
+    expect((await getEntry(db, cat?.id ?? 0, "en"))?.frequencies[0]?.rank).toBe(2);
+    expect((await getEntry(db, cat?.id ?? 0, "en"))?.expressions).toEqual([]);
   });
 });

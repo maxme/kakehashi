@@ -139,4 +139,10 @@
 <r_ele><reb>あめふってじかたまる</reb></r_ele>
 <sense><pos>&exp;</pos><gloss>after the rain, the ground hardens (adversity strengthens bonds)</gloss></sense>
 </entry>
+<entry>
+<ent_seq>1000002</ent_seq>
+<k_ele><keb>雨</keb></k_ele>
+<r_ele><reb>あめ</reb></r_ele>
+<sense><pos>&n;</pos><gloss>rain</gloss></sense>
+</entry>
 </JMdict>

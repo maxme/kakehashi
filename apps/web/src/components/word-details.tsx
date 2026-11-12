@@ -23,10 +23,11 @@ export function WordDetails({
   const fellBack = lang === "fr" && e.senses.fr.length === 0;
   const machineModel = fellBack ? null : (senses.find((s) => s.machineModel)?.machineModel ?? null);
   const forms = [...e.kanji.map((k) => k.text), ...e.readings.map((r) => r.text)];
+  const partsOfSpeech = [...new Set(senses.flatMap((s) => s.partsOfSpeech))];
 
   return (
     <article className="space-y-10">
-      <Headword entry={e} lang={lang} />
+      <Headword entry={e} lang={lang} partsOfSpeech={partsOfSpeech} />
 
       <div className="grid gap-10 xl:grid-cols-2 xl:items-start xl:gap-x-12">
         <section>
@@ -131,11 +132,45 @@ export function WordDetails({
           </ul>
         </section>
       )}
+
+      {e.expressions.length > 0 && (
+        <section>
+          <SectionTitle>{m.word.expressions}</SectionTitle>
+          <ul className="grid gap-3 md:grid-cols-2">
+            {e.expressions.map((x) => (
+              <li key={x.id}>
+                <Link
+                  href={`/search?q=${encodeURIComponent(x.kanji ?? x.reading)}&id=${x.id}`}
+                  className="block rounded-2xl border border-line bg-paper/50 p-3 hover:border-accent"
+                >
+                  <span lang="ja" className="font-serif-jp text-lg">
+                    {x.kanji ?? x.reading}
+                  </span>
+                  {x.kanji && (
+                    <span lang="ja" className="ml-2 text-sm text-muted">
+                      {x.reading}
+                    </span>
+                  )}
+                  {x.gloss && <p className="mt-1 text-sm text-muted">{x.gloss}</p>}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </article>
   );
 }
 
-function Headword({ entry: e, lang }: { entry: EntryDetails; lang: GlossLang }) {
+function Headword({
+  entry: e,
+  lang,
+  partsOfSpeech,
+}: {
+  entry: EntryDetails;
+  lang: GlossLang;
+  partsOfSpeech: string[];
+}) {
   const m = messages(lang);
   const main = e.kanji[0]?.text;
   const reading = e.readings.find(
@@ -160,6 +195,16 @@ function Headword({ entry: e, lang }: { entry: EntryDetails; lang: GlossLang }) 
         {reading && <span className="text-muted italic">{reading.romaji}</span>}
         {reading && <SpeakButton text={reading.text} lang={lang} />}
         {isCommon(e.rank) && <Badge tone="accent">{m.search.common}</Badge>}
+        {partsOfSpeech.map((t) => (
+          <Badge key={t} title={m.word.partsOfSpeech}>
+            {tagLabel(t, lang)}
+          </Badge>
+        ))}
+        {e.frequencies.map((f) => (
+          <Badge key={f.source} title={m.word.frequencyHint}>
+            {m.word.frequency(f.rank)}
+          </Badge>
+        ))}
         <div className="ml-auto">
           <SaveToLists entryId={e.id} lang={lang} />
         </div>
