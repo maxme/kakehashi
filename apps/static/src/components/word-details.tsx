@@ -65,13 +65,6 @@ export function WordDetails({
         )}
       </section>
 
-      {table && (
-        <section>
-          <SectionTitle>Conjugation</SectionTitle>
-          <ConjugationTable forms={table} />
-        </section>
-      )}
-
       {kanjiInfo.length > 0 && (
         <section>
           <SectionTitle>Kanji</SectionTitle>
@@ -140,6 +133,12 @@ export function WordDetails({
           </ul>
         </section>
       )}
+      {table && (
+        <section>
+          <SectionTitle>Conjugation</SectionTitle>
+          <ConjugationTable forms={table} />
+        </section>
+      )}
     </article>
   );
 }
@@ -204,25 +203,19 @@ function Headword({ entry: e }: { entry: StaticEntry }) {
   );
 }
 
-/** The common inflections of a verb, each in kana. */
+/** The common inflections of a verb: a compact grid of label and kana form. */
 function ConjugationTable({ forms }: { forms: ConjugatedForm[] }) {
   return (
-    <div className="max-w-md rounded-2xl border border-line bg-paper/50 px-4">
-      <table className="w-full text-sm">
-        <tbody>
-          {forms.map((f) => (
-            <tr key={f.label} className="border-b border-line last:border-0">
-              <th scope="row" className="py-2.5 pr-4 text-left font-normal text-muted">
-                {f.label}
-              </th>
-              <td lang="ja" className="py-2.5 font-serif-jp text-base">
-                {f.form}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <dl className="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
+      {forms.map((f) => (
+        <div key={f.label}>
+          <dt className="text-xs text-muted">{f.label}</dt>
+          <dd lang="ja" className="font-serif-jp text-base">
+            {f.form}
+          </dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 
