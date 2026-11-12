@@ -45,6 +45,8 @@ jobs:
       - run: pnpm --filter @kakehashi/static build
         env:
           GITHUB_PAGES: "true"
+          # Browsers keep the data files until this value changes (apps/static/src/lib/dictionary.ts).
+          NEXT_PUBLIC_DATA_VERSION: ${{ github.run_id }}-${{ github.run_attempt }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
