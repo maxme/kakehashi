@@ -2,10 +2,11 @@ import type { GlossLang, SearchResult } from "@kakehashi/db";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { type ReactNode, Suspense } from "react";
+import { KanjiDetails } from "@/components/kanji-details";
 import { RecordSearch } from "@/components/record-search";
 import { SplitView } from "@/components/split-view";
 import { Badge } from "@/components/ui";
-import { Guide, Welcome } from "@/components/welcome";
+import { Examples, Guide } from "@/components/welcome";
 import { WordDetails } from "@/components/word-details";
 import { entry, search } from "@/lib/data";
 import { isCommon, modelLabel, reasonsLabel, tagLabel } from "@/lib/labels";
@@ -14,8 +15,8 @@ import { getLang } from "@/lib/lang";
 export const metadata: Metadata = { title: "Search" };
 
 /**
- * Results list with the selected word beside it on wide screens (?id=…, the first result
- * by default). On small screens the list and the selected word are shown one at a time.
+ * The search results sit in a sidebar that is always shown. The detail pane beside it shows
+ * the selected word (?id=…, the first result by default) or a kanji (?k=…).
  */
 export default function SearchPage({ searchParams }: PageProps<"/search">) {
   return (
@@ -26,106 +27,113 @@ export default function SearchPage({ searchParams }: PageProps<"/search">) {
 }
 
 async function Results({ searchParams }: Pick<PageProps<"/search">, "searchParams">) {
-  const { q, id } = await searchParams;
+  const { q, id, k } = await searchParams;
   const input = typeof q === "string" ? q.trim() : "";
-  if (!input) return <Welcome />;
-
-  const lang = await getLang();
-  const { query, results } = await search(input, lang);
+  const literal = typeof k === "string" ? k.trim() : "";
   const requested = typeof id === "string" ? Number(id) : Number.NaN;
+  const lang = await getLang();
+  const searched = input ? await search(input, lang) : null;
+  const results = searched?.results ?? [];
   const selected = results.find((r) => r.id === requested) ?? results[0];
+  const kanjiHref = (l: string) => searchHref(input, { id: selected?.id, k: l });
 
-  const summary = (
-    <>
-      <RecordSearch query={input} lang={lang} />
-      <p className="mb-4 text-sm text-muted">
-        {results.length === 0
-          ? "No results for "
-          : `${results.length} result${results.length > 1 ? "s" : ""} for `}
-        <span className="font-medium text-ink">{query.raw}</span>
-        {query.script === "romaji" && query.japanese[0] && (
-          <>
-            {" "}
-            · read as{" "}
-            <span lang="ja" className="font-medium text-ink">
-              {query.japanese[0]}
-            </span>
-          </>
-        )}
-      </p>
-    </>
-  );
-
-  if (!selected) {
-    return (
-      <SplitView
-        list={
-          <>
-            {summary}
-            <NoResults />
-          </>
-        }
-        detail={<Guide />}
-      />
+  let detail: ReactNode;
+  if (literal) {
+    detail = (
+      <>
+        <Link
+          href={searchHref(input, { id: selected?.id })}
+          className="mb-6 inline-block text-sm text-accent hover:underline"
+        >
+          ← Back
+        </Link>
+        <Suspense fallback={<div className="h-80 animate-pulse rounded-2xl bg-surface" />}>
+          <KanjiDetails literal={literal} kanjiHref={kanjiHref} />
+        </Suspense>
+      </>
     );
+  } else if (selected) {
+    detail = (
+      <Suspense fallback={<div className="h-64 animate-pulse rounded-2xl bg-paper" />}>
+        <SelectedWord id={selected.id} lang={lang} kanjiHref={kanjiHref} />
+      </Suspense>
+    );
+  } else {
+    detail = <Guide />;
   }
 
   return (
     <SplitView
-      detailKey={selected.id}
-      detailOnMobile={selected.id === requested}
-      list={
+      detailKey={literal ? `k-${literal}` : selected?.id}
+      sidebar={
         <>
-          {summary}
-          <ul className="space-y-2">
-            {results.map((r) => (
-              <li key={r.id}>
-                <ResultLink
-                  selected={r.id === selected.id}
-                  href={`/search?q=${encodeURIComponent(input)}&id=${r.id}`}
-                >
-                  <ResultCard result={r} query={query.raw} lang={lang} />
-                </ResultLink>
-              </li>
-            ))}
-          </ul>
+          {input && <RecordSearch query={input} lang={lang} />}
+          {input ? (
+            <>
+              <p className="mb-4 text-sm text-muted">
+                {results.length === 0
+                  ? "No results for "
+                  : `${results.length} result${results.length > 1 ? "s" : ""} for `}
+                <span className="font-medium text-ink">{searched?.query.raw}</span>
+                {searched?.query.script === "romaji" && searched.query.japanese[0] && (
+                  <>
+                    {" "}
+                    · read as{" "}
+                    <span lang="ja" className="font-medium text-ink">
+                      {searched.query.japanese[0]}
+                    </span>
+                  </>
+                )}
+              </p>
+              {results.length === 0 ? (
+                <NoResults />
+              ) : (
+                <ul className="space-y-2">
+                  {results.map((r) => (
+                    <li key={r.id}>
+                      <ResultLink
+                        selected={r.id === selected?.id}
+                        href={searchHref(input, { id: r.id })}
+                      >
+                        <ResultCard result={r} query={searched?.query.raw ?? input} lang={lang} />
+                      </ResultLink>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </>
+          ) : (
+            <Examples />
+          )}
         </>
       }
-      detail={
-        <Suspense fallback={<div className="h-64 animate-pulse rounded-2xl bg-paper" />}>
-          <SelectedWord
-            id={selected.id}
-            lang={lang}
-            listHref={`/search?q=${encodeURIComponent(input)}`}
-          />
-        </Suspense>
-      }
+      detail={detail}
     />
   );
+}
+
+/** The search page's URL: the query, a selected word (`id`) and a kanji shown beside it (`k`). */
+function searchHref(query: string, { id, k }: { id?: number; k?: string } = {}) {
+  const params = new URLSearchParams();
+  if (query) params.set("q", query);
+  if (id !== undefined) params.set("id", String(id));
+  if (k) params.set("k", k);
+  const qs = params.toString();
+  return qs ? `/search?${qs}` : "/search";
 }
 
 async function SelectedWord({
   id,
   lang,
-  listHref,
+  kanjiHref,
 }: {
   id: number;
   lang: GlossLang;
-  listHref: string;
+  kanjiHref: (literal: string) => string;
 }) {
   const e = await entry(id, lang);
   if (!e) return null;
-  return (
-    <>
-      <Link
-        href={listHref}
-        className="mb-6 inline-block text-sm text-accent hover:underline lg:hidden"
-      >
-        ← All results
-      </Link>
-      <WordDetails entry={e} lang={lang} />
-    </>
-  );
+  return <WordDetails entry={e} lang={lang} kanjiHref={kanjiHref} />;
 }
 
 /** Selects a result: shown beside the list on wide screens, instead of it on phones. */
@@ -235,8 +243,8 @@ function NoResults() {
 function ResultsSkeleton() {
   return (
     <SplitView
-      list={
-        <ul className="space-y-2 pt-9" aria-busy>
+      sidebar={
+        <ul className="space-y-2" aria-busy>
           {[0, 1, 2, 3].map((i) => (
             <li key={i} className="h-24 animate-pulse rounded-2xl border border-line bg-surface" />
           ))}

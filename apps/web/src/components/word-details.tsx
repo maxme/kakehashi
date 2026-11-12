@@ -7,7 +7,16 @@ import { Badge, Highlight, SectionTitle } from "@/components/ui";
 import { isCommon, modelLabel, tagLabel } from "@/lib/labels";
 
 /** Everything about a word: headword, meanings, kanji (with stroke order) and examples. */
-export function WordDetails({ entry: e, lang }: { entry: EntryDetails; lang: GlossLang }) {
+export function WordDetails({
+  entry: e,
+  lang,
+  kanjiHref,
+}: {
+  entry: EntryDetails;
+  lang: GlossLang;
+  /** Link to a kanji's details. */
+  kanjiHref: (literal: string) => string;
+}) {
   const senses = e.senses[lang].length > 0 ? e.senses[lang] : e.senses.en;
   const fellBack = lang === "fr" && e.senses.fr.length === 0;
   const machineModel = fellBack ? null : (senses.find((s) => s.machineModel)?.machineModel ?? null);
@@ -77,7 +86,7 @@ export function WordDetails({ entry: e, lang }: { entry: EntryDetails; lang: Glo
                       {[...k.onReadings, ...k.kunReadings].slice(0, 5).join("、")}
                     </p>
                     <Link
-                      href={`/kanji/${encodeURIComponent(k.literal)}`}
+                      href={kanjiHref(k.literal)}
                       className="mt-2 inline-block text-accent hover:underline"
                     >
                       <span lang="ja">{k.literal}</span> details →

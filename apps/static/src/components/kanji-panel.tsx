@@ -78,7 +78,7 @@ function KanjiView({
 
   return (
     <article className="space-y-12">
-      <header className="grid items-start gap-8 sm:grid-cols-[minmax(0,15rem)_1fr]">
+      <header className="grid items-start gap-8 xl:grid-cols-[minmax(0,20rem)_1fr]">
         {k.strokes.length > 0 ? (
           <StrokeOrder strokes={k.strokes} label={k.literal} />
         ) : (
@@ -127,7 +127,7 @@ function KanjiView({
       {similar.length > 0 && (
         <section>
           <SectionTitle aside="by stroke shape">Similar kanji</SectionTitle>
-          <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+          <ul className="grid grid-cols-2 gap-2 md:grid-cols-3 2xl:grid-cols-4">
             {similar.map((s) => {
               const meanings = s.meanings[lang].length > 0 ? s.meanings[lang] : s.meanings.en;
               return (
@@ -153,7 +153,7 @@ function KanjiView({
       {k.words.length > 0 && (
         <section>
           <SectionTitle>Common words</SectionTitle>
-          <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+          <ul className="grid grid-cols-2 gap-2 md:grid-cols-4 2xl:grid-cols-6">
             {k.words.map((w) => (
               <li key={w.id}>
                 <Link

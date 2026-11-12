@@ -38,7 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex min-h-full flex-col font-sans">
         <header className="sticky top-0 z-10 border-b border-line/70 bg-paper/85 backdrop-blur">
-          <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4">
+          <div className="mx-auto flex h-16 max-w-none items-center gap-4 px-4 sm:px-6 lg:px-10">
             <Link
               href="/"
               className="flex shrink-0 items-baseline gap-2"
@@ -62,7 +62,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <AccountMenu />
           </div>
         </header>
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">{children}</main>
+        <main className="mx-auto w-full max-w-none flex-1 px-4 py-8 sm:px-6 lg:px-10">
+          {children}
+        </main>
         <footer className="border-t border-line/70 py-6 text-center text-xs text-muted">
           Data: JMdict &amp; KANJIDIC2 (EDRDG, CC BY-SA 4.0) · KanjiVG (CC BY-SA 3.0) · Tatoeba (CC
           BY 2.0 FR)
