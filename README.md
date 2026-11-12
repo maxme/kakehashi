@@ -48,6 +48,8 @@ pnpm translate --japanese --model <model>                 # English for the Wikt
 
 Translations are saved in `data/translations/` (versioned): `pnpm translations:save` writes them from the database, and `pnpm import:all` (or `pnpm import:translations`) loads them back, so a new machine gets them without translating again.
 
+The English translations of Wiktionary idioms (`pnpm translate --japanese`) are saved the same way, in `entries-en.jsonl`. They can also be translated by files, for an agent or a person: `pnpm translate --japanese --export <dir>`, then `pnpm translate --japanese --import <dir> --model <name>`.
+
 `--model` is the model name as the server lists it (`/v1/models`). Progress is saved after each request: stop with Ctrl-C and run the same command again to continue.
 
 Translations can also go through files, for a translator that is not a server (a person, or an agent such as Claude Code): `pnpm translate --export <dir> --limit 1000 [--redo]` writes the instructions and batches of 100 entries; the translator writes `out-NNN.json` next to each `batch-NNN.json`; `pnpm translate --import <dir> --model <name>` validates and saves them.
