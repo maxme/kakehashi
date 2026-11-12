@@ -415,10 +415,17 @@ function findByGloss(
     );
     if (Number.isFinite(score)) scored.push({ entry, score });
   }
+  // Ties: JMdict commonness, then the best frequency rank in any corpus, then the id.
+  const bestFrequency = (entry: number) =>
+    Math.min(
+      ...(index.entries[entry]?.frequencies ?? []).map((f) => f.rank),
+      Number.POSITIVE_INFINITY,
+    );
   scored.sort(
     (a, b) =>
       a.score - b.score ||
       (index.entries[a.entry]?.rank ?? 0) - (index.entries[b.entry]?.rank ?? 0) ||
+      bestFrequency(a.entry) - bestFrequency(b.entry) ||
       (index.entries[a.entry]?.id ?? 0) - (index.entries[b.entry]?.id ?? 0),
   );
   return scored.slice(0, limit).map(({ entry, score }) => ({ entry, exact: score < 2 }));
