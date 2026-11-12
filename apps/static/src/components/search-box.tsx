@@ -1,8 +1,9 @@
 "use client";
 
-import { kanjiQueryLiteral } from "@kakehashi/core";
+import { kanjiQueryLiteral, parseFilters } from "@kakehashi/core";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { FilterMenu } from "@/components/filter-menu";
 import { messages } from "@/lib/i18n";
 import { useLang } from "@/lib/lang";
 
@@ -14,7 +15,8 @@ const DEBOUNCE_MS = 200;
  * there is no query yet; focus it any time with "/" or ⌘K / Ctrl+K.
  */
 export function SearchBox() {
-  const m = messages(useLang());
+  const lang = useLang();
+  const m = messages(lang);
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
@@ -35,7 +37,8 @@ export function SearchBox() {
 
   const go = (q: string) => {
     const query = q.trim();
-    if (!query || query === lastSent.current) return;
+    // A filter alone ("#exp") has nothing to look up: keep it in the box until words follow.
+    if (!parseFilters(query).text || query === lastSent.current) return;
     const kanji = kanjiQueryLiteral(query);
     // "猫 #kanji" opens the kanji's details, the same page as a kanji link. Nothing is searched,
     // so the URL has no query to follow and the box keeps what was typed.
@@ -68,13 +71,13 @@ export function SearchBox() {
   }, []);
 
   return (
-    <search className="block w-full">
+    <search className="flex w-full items-center gap-2">
       <form
         onSubmit={(e) => {
           e.preventDefault();
           go(value);
         }}
-        className="relative w-full"
+        className="relative min-w-0 flex-1"
       >
         <svg
           aria-hidden
@@ -109,6 +112,13 @@ export function SearchBox() {
           /
         </kbd>
       </form>
+      <FilterMenu
+        lang={lang}
+        onPick={(hashtag) => {
+          setValue((current) => `${current.trimEnd()}${current.trim() ? " " : ""}${hashtag} `);
+          input.current?.focus();
+        }}
+      />
     </search>
   );
 }
