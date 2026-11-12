@@ -11,6 +11,7 @@ const FILTERS = {
   adj: { words: ["adj"], tag: "^adj-", field: "partsOfSpeech" },
   adv: { words: ["adv"], tag: "^adv(-to)?$", field: "partsOfSpeech" },
   yoji: { words: ["yoji"], tag: "^yoji$", field: "misc" },
+  idiom: { words: ["id"], tag: "^id$", field: "misc" },
 } as const;
 
 /** The sense field a filter reads: its part-of-speech tags or its misc tags. */

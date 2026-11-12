@@ -52,6 +52,13 @@ describe("matchesFilters", () => {
   });
 });
 
+describe("the idiom filter reads misc tags", () => {
+  it("accepts the misc tag id (idiomatic expression)", () => {
+    expect(matchesFilters(["idiom"], [], ["id"])).toBe(true);
+    expect(matchesFilters(["idiom"], ["id"], [])).toBe(false);
+  });
+});
+
 describe("the yoji filter reads misc tags", () => {
   it("accepts the misc tag yoji, not a part of speech", () => {
     expect(matchesFilters(["yoji"], [], ["yoji"])).toBe(true);
