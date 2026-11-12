@@ -4,7 +4,7 @@
  * JavaScript (static index) and in PostgreSQL (`~`).
  */
 const FILTERS = {
-  expression: { words: ["expression", "exp"], tag: "^exp$" },
+  expression: { words: ["exp"], tag: "^exp$" },
   noun: { words: ["noun"], tag: "^n(-|$)" },
   verb: { words: ["verb"], tag: "^v" },
   adj: { words: ["adj"], tag: "^adj-" },
@@ -19,6 +19,14 @@ const WORD_TO_FILTER = new Map<string, FilterName>(
     FILTERS[name].words.map((word) => [word, name] as const),
   ),
 );
+
+/** Every filter, in the order the search menu lists them. */
+export const FILTER_NAMES = Object.keys(FILTERS) as FilterName[];
+
+/** The hashtag that selects a filter, as typed in the search box: "#exp". */
+export function filterHashtag(name: FilterName): string {
+  return `#${FILTERS[name].words[0]}`;
+}
 
 /** The part-of-speech tag pattern of a filter, for matching in SQL with `~`. */
 export function filterTagPattern(name: FilterName): string {

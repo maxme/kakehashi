@@ -199,7 +199,7 @@ describe("searchDictionary", () => {
 
 describe("hashtag filters", () => {
   it("keeps only entries with the requested part of speech", () => {
-    const results = searchDictionary(index, "hello #expression").results;
+    const results = searchDictionary(index, "hello #exp").results;
     expect(results.map((r) => r.id)).toEqual([1157170]);
   });
 
@@ -213,6 +213,6 @@ describe("hashtag filters", () => {
   });
 
   it("returns nothing when no entry matches both filters", () => {
-    expect(searchDictionary(index, "cat #expression").results).toEqual([]);
+    expect(searchDictionary(index, "cat #exp").results).toEqual([]);
   });
 });
