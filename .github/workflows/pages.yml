@@ -39,7 +39,15 @@ jobs:
         with: { node-version-file: .nvmrc, cache: pnpm }
       - run: pnpm install --frozen-lockfile
       - run: pnpm db:migrate
-      - run: pnpm import:download
+      # ftp.edrdg.org often times out from the runners: retry before giving up.
+      - name: Download the dictionary (retried)
+        run: |
+          for attempt in 1 2 3 4; do
+            pnpm import:download && exit 0
+            echo "Download failed (attempt $attempt), retrying in 30 s"
+            sleep 30
+          done
+          exit 1
       - run: pnpm import:all
       - run: pnpm export:static
       - run: pnpm --filter @kakehashi/static build
