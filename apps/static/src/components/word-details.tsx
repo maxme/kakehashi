@@ -1,4 +1,11 @@
-import type { Lang, StaticEntry, StaticKanji, StaticSense } from "@kakehashi/core";
+import {
+  type ConjugatedForm,
+  conjugationTable,
+  type Lang,
+  type StaticEntry,
+  type StaticKanji,
+  type StaticSense,
+} from "@kakehashi/core";
 import Link from "next/link";
 import { SpeakButton } from "@/components/speak-button";
 import { StrokeOrder } from "@/components/stroke-order";
@@ -19,6 +26,10 @@ export function WordDetails({
   const fellBack = lang === "fr" && e.senses.fr.length === 0;
   const machineModel = fellBack ? null : (senses.find((s) => s.machineModel)?.machineModel ?? null);
   const forms = [...e.kanji.map((k) => k.text), ...e.readings.map((r) => r.text)];
+  const table = conjugationTable(
+    mainReading(e)?.text ?? "",
+    senses.flatMap((s) => s.partsOfSpeech),
+  );
   const literals = [...new Set(e.kanji.flatMap((k) => [...k.text]))];
   const kanjiInfo = literals.flatMap((literal) => {
     const k = kanji.get(literal);
@@ -53,6 +64,13 @@ export function WordDetails({
           </details>
         )}
       </section>
+
+      {table && (
+        <section>
+          <SectionTitle>Conjugation</SectionTitle>
+          <ConjugationTable forms={table} />
+        </section>
+      )}
 
       {kanjiInfo.length > 0 && (
         <section>
@@ -126,11 +144,15 @@ export function WordDetails({
   );
 }
 
+/** The reading that applies to the main written form (the first one, when all do). */
+function mainReading(e: StaticEntry) {
+  const main = e.kanji[0]?.text;
+  return e.readings.find((r) => r.restrictTo.length === 0 || (main && r.restrictTo.includes(main)));
+}
+
 function Headword({ entry: e }: { entry: StaticEntry }) {
   const main = e.kanji[0]?.text;
-  const reading = e.readings.find(
-    (r) => r.restrictTo.length === 0 || (main && r.restrictTo.includes(main)),
-  );
+  const reading = mainReading(e);
   const otherForms = e.kanji.slice(1);
   const otherReadings = e.readings.filter((r) => r !== reading);
 
@@ -179,6 +201,28 @@ function Headword({ entry: e }: { entry: StaticEntry }) {
         </dl>
       )}
     </header>
+  );
+}
+
+/** The common inflections of a verb, each in kana. */
+function ConjugationTable({ forms }: { forms: ConjugatedForm[] }) {
+  return (
+    <div className="max-w-md rounded-2xl border border-line bg-paper/50 px-4">
+      <table className="w-full text-sm">
+        <tbody>
+          {forms.map((f) => (
+            <tr key={f.label} className="border-b border-line last:border-0">
+              <th scope="row" className="py-2.5 pr-4 text-left font-normal text-muted">
+                {f.label}
+              </th>
+              <td lang="ja" className="py-2.5 font-serif-jp text-base">
+                {f.form}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 

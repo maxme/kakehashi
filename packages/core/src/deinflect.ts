@@ -60,7 +60,7 @@ const add = (from: string, to: string, inTypes: WordType[], out: WordType[], rea
   rules.push({ from, to, in: inTypes, out, reason });
 
 // ---- Godan verbs: generated from each ending's kana row. ----
-const GODAN: [u: string, a: string, i: string, e: string, o: string, te: string][] = [
+export const GODAN: [u: string, a: string, i: string, e: string, o: string, te: string][] = [
   ["う", "わ", "い", "え", "お", "って"],
   ["く", "か", "き", "け", "こ", "いて"],
   ["ぐ", "が", "ぎ", "げ", "ご", "いで"],
