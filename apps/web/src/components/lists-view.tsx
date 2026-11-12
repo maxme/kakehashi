@@ -1,15 +1,19 @@
 "use client";
 
+import type { Lang } from "@kakehashi/core";
 import Link from "next/link";
 import { type FormEvent, useCallback, useEffect, useState } from "react";
 import { SignInPrompt } from "@/components/sign-in-prompt";
 import { authClient } from "@/lib/auth-client";
+import { messages } from "@/lib/i18n";
 import { trpc } from "@/lib/trpc";
 
 type ListItem = { id: number; name: string; isDefault: boolean; count: number };
 
 /** The signed-in user's lists: open, create and delete. */
-export function ListsView() {
+export function ListsView({ lang }: { lang: Lang }) {
+  const m = messages(lang);
+  const couldNotLoad = m.account.couldNotLoadLists;
   const { data: session, isPending } = authClient.useSession();
   const signedIn = Boolean(session);
   const [lists, setLists] = useState<ListItem[] | null>(null);
@@ -21,16 +25,16 @@ export function ListsView() {
       trpc.lists.list
         .query()
         .then(setLists)
-        .catch(() => setError("Could not load your lists.")),
-    [],
+        .catch(() => setError(couldNotLoad)),
+    [couldNotLoad],
   );
 
   useEffect(() => {
     if (signedIn) load();
   }, [signedIn, load]);
 
-  if (isPending) return <p className="text-muted">Loading…</p>;
-  if (!signedIn) return <SignInPrompt message="Sign in to keep lists of words." />;
+  if (isPending) return <p className="text-muted">{m.account.loading}</p>;
+  if (!signedIn) return <SignInPrompt message={m.account.signInLists} lang={lang} />;
 
   async function create(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -38,16 +42,14 @@ export function ListsView() {
     if (!trimmed) return;
     await trpc.lists.create
       .mutate({ name: trimmed })
-      .catch(() => setError("Could not create the list."));
+      .catch(() => setError(m.account.couldNotCreate));
     setName("");
     load();
   }
 
   async function remove(list: ListItem) {
-    if (!window.confirm(`Delete the list “${list.name}”?`)) return;
-    await trpc.lists.delete
-      .mutate({ id: list.id })
-      .catch(() => setError("Could not delete the list."));
+    if (!window.confirm(m.lists.confirmDelete(list.name))) return;
+    await trpc.lists.delete.mutate({ id: list.id }).catch(() => setError(m.account.couldNotDelete));
     load();
   }
 
@@ -58,8 +60,8 @@ export function ListsView() {
           value={name}
           onChange={(e) => setName(e.target.value)}
           maxLength={60}
-          placeholder="New list name"
-          aria-label="New list name"
+          placeholder={m.lists.newListName}
+          aria-label={m.lists.newListName}
           className="min-w-0 flex-1 rounded-xl border border-line bg-surface px-3 py-2 outline-none focus:border-accent"
         />
         <button
@@ -67,7 +69,7 @@ export function ListsView() {
           disabled={!name.trim()}
           className="rounded-full bg-accent px-4 py-2 font-medium text-paper disabled:opacity-50"
         >
-          Create
+          {m.account.create}
         </button>
       </form>
 
@@ -78,7 +80,7 @@ export function ListsView() {
       )}
 
       {lists === null ? (
-        <p className="text-muted">Loading…</p>
+        <p className="text-muted">{m.account.loading}</p>
       ) : (
         <ul className="divide-y divide-line rounded-2xl border border-line bg-surface">
           {lists.map((list) => (
@@ -86,16 +88,14 @@ export function ListsView() {
               <Link href={`/lists/${list.id}`} className="flex-1 font-medium hover:text-accent">
                 {list.name}
               </Link>
-              <span className="text-sm text-muted">
-                {list.count} word{list.count === 1 ? "" : "s"}
-              </span>
+              <span className="text-sm text-muted">{m.account.words(list.count)}</span>
               {!list.isDefault && (
                 <button
                   type="button"
                   onClick={() => remove(list)}
                   className="text-sm text-muted hover:text-red-600"
                 >
-                  Delete
+                  {m.lists.delete}
                 </button>
               )}
             </li>

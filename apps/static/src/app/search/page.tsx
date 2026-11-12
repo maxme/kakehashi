@@ -17,6 +17,7 @@ import { Badge } from "@/components/ui";
 import { Examples, Guide } from "@/components/welcome";
 import { WordDetails } from "@/components/word-details";
 import { useDictionary, useKanji } from "@/lib/dictionary";
+import { messages } from "@/lib/i18n";
 import { isCommon, modelLabel, reasonsLabel, tagLabel } from "@/lib/labels";
 import { useLang } from "@/lib/lang";
 
@@ -57,7 +58,7 @@ function Results() {
           href={searchHref(input, { id: selected?.id })}
           className="mb-6 inline-block text-sm text-accent hover:underline"
         >
-          ← Back
+          {messages(lang).search.back}
         </Link>
         <KanjiPanel literal={literal} kanjiHref={kanjiHref} />
       </>
@@ -102,8 +103,9 @@ function Sidebar({
   lang: Lang;
   selectedId: number | undefined;
 }) {
+  const m = messages(lang);
   if (!input) return <Examples />;
-  if (error) return <Message>Could not load the dictionary: {error}</Message>;
+  if (error) return <Message>{error}</Message>;
   if (!search) return <ListSkeleton />;
 
   const { query, results } = search;
@@ -111,13 +113,13 @@ function Sidebar({
     <>
       <p className="mb-4 text-sm text-muted">
         {results.length === 0
-          ? "No results for "
-          : `${results.length} result${results.length > 1 ? "s" : ""} for `}
+          ? `${m.search.noResultsFor} `
+          : `${m.search.resultCount(results.length, "").trimEnd()} `}
         <span className="font-medium text-ink">{query.raw}</span>
         {query.script === "romaji" && query.japanese[0] && (
           <>
             {" "}
-            · read as{" "}
+            · {m.search.readAs}{" "}
             <span lang="ja" className="font-medium text-ink">
               {query.japanese[0]}
             </span>
@@ -125,7 +127,7 @@ function Sidebar({
         )}
       </p>
       {results.length === 0 ? (
-        <NoResults />
+        <NoResults lang={lang} />
       ) : (
         <ul className="space-y-2">
           {results.map((r) => (
@@ -220,6 +222,7 @@ function ResultCard({
 }) {
   const headword = r.kanji[0] ?? r.readings[0] ?? "";
   const reading = r.kanji.length > 0 ? r.readings[0] : null;
+  const m = messages(lang);
   return (
     <>
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
@@ -233,24 +236,24 @@ function ResultCard({
         )}
         <span className="ml-auto flex flex-wrap gap-1.5">
           {r.match.kind === "deinflected" && (
-            <Badge tone="accent" title={`${query} is a form of ${r.match.form}`}>
-              {query} → {reasonsLabel(r.match.reasons)}
+            <Badge tone="accent" title={m.search.isFormOf(query, r.match.form)}>
+              {query} → {reasonsLabel(r.match.reasons, lang)}
             </Badge>
           )}
           {r.match.kind === "fuzzy" && (
-            <Badge tone="accent" title={`Spelled ${r.match.reading}`}>
+            <Badge tone="accent" title={m.search.spelled(r.match.reading)}>
               ≈ {r.match.reading}
             </Badge>
           )}
-          {isCommon(r.rank) && <Badge tone="accent">common</Badge>}
-          {r.glossLang !== lang && <Badge title="No French translation yet">EN</Badge>}
+          {isCommon(r.rank) && <Badge tone="accent">{m.search.common}</Badge>}
+          {r.glossLang !== lang && <Badge title={m.search.noFrench}>EN</Badge>}
           {r.glossLang === lang && r.senses.some((s) => s.machineModel) && (
             <Badge
-              title={`Machine-translated from English by ${modelLabel(
-                r.senses.find((s) => s.machineModel)?.machineModel ?? "",
-              )}`}
+              title={m.search.machineFrom(
+                modelLabel(r.senses.find((s) => s.machineModel)?.machineModel ?? ""),
+              )}
             >
-              auto
+              {m.kanjiPanel.auto}
             </Badge>
           )}
         </span>
@@ -262,7 +265,9 @@ function ResultCard({
             <span className="w-4 shrink-0 text-right text-sm text-muted">{i + 1}.</span>
             <span className="line-clamp-2">
               {s.partsOfSpeech[0] && (
-                <span className="mr-2 text-xs text-muted">{tagLabel(s.partsOfSpeech[0])}</span>
+                <span className="mr-2 text-xs text-muted">
+                  {tagLabel(s.partsOfSpeech[0], lang)}
+                </span>
               )}
               {s.glosses.join("; ")}
             </span>
@@ -270,7 +275,9 @@ function ResultCard({
         ))}
       </ol>
       {r.senses.length > 2 && (
-        <p className="mt-0.5 pl-6 text-xs text-muted">+{r.senses.length - 2} more meanings</p>
+        <p className="mt-0.5 pl-6 text-xs text-muted">
+          {messages(lang).search.moreMeanings(r.senses.length - 2)}
+        </p>
       )}
     </>
   );
@@ -280,12 +287,10 @@ function Message({ children }: { children: ReactNode }) {
   return <p className="rounded-2xl border border-line p-8 text-center text-muted">{children}</p>;
 }
 
-function NoResults() {
+function NoResults({ lang }: { lang: Lang }) {
   return (
     <div className="rounded-2xl border border-dashed border-line p-8 text-center text-muted">
-      <p>
-        Nothing found. Try the dictionary form (食べる rather than 食べた), or another spelling.
-      </p>
+      <p>{messages(lang).search.nothingFound}</p>
     </div>
   );
 }

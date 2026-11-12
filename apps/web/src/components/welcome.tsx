@@ -1,26 +1,29 @@
+import type { Lang } from "@kakehashi/core";
 import Link from "next/link";
+import { messages } from "@/lib/i18n";
 import { SplitView } from "./split-view";
 
 const EXAMPLES = [
   { q: "neko", note: "romaji" },
   { q: "たべる", note: "hiragana" },
-  { q: "食べなかった", note: "conjugated form" },
-  { q: "konichiwa", note: "approximate spelling" },
+  { q: "食べなかった", note: "conjugated" },
+  { q: "konichiwa", note: "approximate" },
   { q: "tōkyō", note: "macrons" },
-  { q: "cat", note: "English" },
-  { q: "chat", note: "French (switch to FR)" },
-];
+  { q: "cat", note: "english" },
+  { q: "chat", note: "french" },
+] as const;
 
 /** What the app shows before anything is searched: example searches and a short guide. */
-export function Welcome() {
-  return <SplitView sidebar={<Examples />} detail={<Guide />} />;
+export function Welcome({ lang }: { lang: Lang }) {
+  return <SplitView sidebar={<Examples lang={lang} />} detail={<Guide lang={lang} />} />;
 }
 
 /** Example searches; the sidebar when nothing is searched. */
-export function Examples() {
+export function Examples({ lang }: { lang: Lang }) {
+  const m = messages(lang);
   return (
     <>
-      <p className="mb-4 text-sm text-muted">Try a search</p>
+      <p className="mb-4 text-sm text-muted">{m.tryASearch}</p>
       <ul className="space-y-2">
         {EXAMPLES.map((e) => (
           <li key={e.q}>
@@ -29,7 +32,7 @@ export function Examples() {
               className="group flex items-baseline justify-between gap-3 rounded-2xl border border-line bg-surface p-4 transition hover:border-accent/40"
             >
               <span className="text-lg font-medium group-hover:text-accent">{e.q}</span>
-              <span className="text-xs text-muted">{e.note}</span>
+              <span className="text-xs text-muted">{m.examples[e.note]}</span>
             </Link>
           </li>
         ))}
@@ -39,37 +42,34 @@ export function Examples() {
 }
 
 /** How to search; shown beside the examples and when a search finds nothing. */
-export function Guide() {
+export function Guide({ lang }: { lang: Lang }) {
+  const m = messages(lang);
   return (
     <div className="space-y-8">
       <div>
         <p lang="ja" className="font-serif-jp text-5xl font-bold text-accent">
           架け橋
         </p>
-        <p className="mt-3 max-w-prose text-lg">A bridge between Japanese, English and French.</p>
+        <p className="mt-3 max-w-prose text-lg">{m.guideTagline}</p>
       </div>
       <ul className="max-w-prose space-y-3 text-muted">
         <li>
-          <span className="font-medium text-ink">Type anything:</span> romaji, hiragana, katakana,
-          kanji, or a word in English or French.
+          <span className="font-medium text-ink">{m.guideType}</span> {m.guideTypeText}
         </li>
         <li>
-          <span className="font-medium text-ink">Conjugated forms and typos are fine:</span>{" "}
-          食べなかった finds 食べる, konichiwa finds こんにちは.
+          <span className="font-medium text-ink">{m.guideTypos}</span> {m.guideTyposText}
         </li>
         <li>
-          <span className="font-medium text-ink">Click a kanji</span> to see its meaning, readings,
-          stroke order and components.
+          <span className="font-medium text-ink">{m.guideKanji}</span> {m.guideKanjiText}
         </li>
         <li>
-          <span className="font-medium text-ink">Meanings in French:</span> use the EN / FR switch
-          at the top.
+          <span className="font-medium text-ink">{m.guideFrench}</span> {m.guideFrenchText}
         </li>
       </ul>
       <p className="text-sm text-muted">
-        Press <kbd className="rounded border border-line px-1.5 text-xs">/</kbd> or{" "}
-        <kbd className="rounded border border-line px-1.5 text-xs">⌘K</kbd> to jump to the search
-        box.
+        {m.guideShortcutBefore} <kbd className="rounded border border-line px-1.5 text-xs">/</kbd>{" "}
+        {m.guideShortcutOr} <kbd className="rounded border border-line px-1.5 text-xs">⌘K</kbd>{" "}
+        {m.guideShortcutAfter}
       </p>
     </div>
   );

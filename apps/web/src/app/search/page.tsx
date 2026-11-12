@@ -1,3 +1,4 @@
+import type { Lang } from "@kakehashi/core";
 import type { GlossLang, SearchResult } from "@kakehashi/db";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -9,6 +10,7 @@ import { Badge } from "@/components/ui";
 import { Examples, Guide } from "@/components/welcome";
 import { WordDetails } from "@/components/word-details";
 import { entry, search } from "@/lib/data";
+import { messages } from "@/lib/i18n";
 import { isCommon, modelLabel, reasonsLabel, tagLabel } from "@/lib/labels";
 import { getLang } from "@/lib/lang";
 
@@ -45,7 +47,7 @@ async function Results({ searchParams }: Pick<PageProps<"/search">, "searchParam
           href={searchHref(input, { id: selected?.id })}
           className="mb-6 inline-block text-sm text-accent hover:underline"
         >
-          ← Back
+          {messages(lang).search.back}
         </Link>
         <Suspense fallback={<div className="h-80 animate-pulse rounded-2xl bg-surface" />}>
           <KanjiDetails literal={literal} kanjiHref={kanjiHref} />
@@ -59,7 +61,7 @@ async function Results({ searchParams }: Pick<PageProps<"/search">, "searchParam
       </Suspense>
     );
   } else {
-    detail = <Guide />;
+    detail = <Guide lang={lang} />;
   }
 
   return (
@@ -72,13 +74,13 @@ async function Results({ searchParams }: Pick<PageProps<"/search">, "searchParam
             <>
               <p className="mb-4 text-sm text-muted">
                 {results.length === 0
-                  ? "No results for "
-                  : `${results.length} result${results.length > 1 ? "s" : ""} for `}
+                  ? `${messages(lang).search.noResultsFor} `
+                  : `${messages(lang).search.resultCount(results.length, "").trimEnd()} `}
                 <span className="font-medium text-ink">{searched?.query.raw}</span>
                 {searched?.query.script === "romaji" && searched.query.japanese[0] && (
                   <>
                     {" "}
-                    · read as{" "}
+                    · {messages(lang).search.readAs}{" "}
                     <span lang="ja" className="font-medium text-ink">
                       {searched.query.japanese[0]}
                     </span>
@@ -86,7 +88,7 @@ async function Results({ searchParams }: Pick<PageProps<"/search">, "searchParam
                 )}
               </p>
               {results.length === 0 ? (
-                <NoResults />
+                <NoResults lang={lang} />
               ) : (
                 <ul className="space-y-2">
                   {results.map((r) => (
@@ -103,7 +105,7 @@ async function Results({ searchParams }: Pick<PageProps<"/search">, "searchParam
               )}
             </>
           ) : (
-            <Examples />
+            <Examples lang={lang} />
           )}
         </>
       }
@@ -187,24 +189,24 @@ function ResultCard({
         )}
         <span className="ml-auto flex flex-wrap gap-1.5">
           {r.match.kind === "deinflected" && (
-            <Badge tone="accent" title={`${query} is a form of ${r.match.form}`}>
-              {query} → {reasonsLabel(r.match.reasons)}
+            <Badge tone="accent" title={messages(lang).search.isFormOf(query, r.match.form)}>
+              {query} → {reasonsLabel(r.match.reasons, lang)}
             </Badge>
           )}
           {r.match.kind === "fuzzy" && (
-            <Badge tone="accent" title={`Spelled ${r.match.reading}`}>
+            <Badge tone="accent" title={messages(lang).search.spelled(r.match.reading)}>
               ≈ {r.match.reading}
             </Badge>
           )}
-          {isCommon(r.rank) && <Badge tone="accent">common</Badge>}
-          {r.glossLang !== lang && <Badge title="No French translation yet">EN</Badge>}
+          {isCommon(r.rank) && <Badge tone="accent">{messages(lang).search.common}</Badge>}
+          {r.glossLang !== lang && <Badge title={messages(lang).search.noFrench}>EN</Badge>}
           {r.glossLang === lang && r.senses.some((s) => s.machineModel) && (
             <Badge
-              title={`Machine-translated from English by ${modelLabel(
-                r.senses.find((s) => s.machineModel)?.machineModel ?? "",
-              )}`}
+              title={messages(lang).search.machineFrom(
+                modelLabel(r.senses.find((s) => s.machineModel)?.machineModel ?? ""),
+              )}
             >
-              auto
+              {messages(lang).kanjiPanel.auto}
             </Badge>
           )}
         </span>
@@ -216,7 +218,9 @@ function ResultCard({
             <span className="w-4 shrink-0 text-right text-sm text-muted">{i + 1}.</span>
             <span className="line-clamp-2">
               {s.partsOfSpeech[0] && (
-                <span className="mr-2 text-xs text-muted">{tagLabel(s.partsOfSpeech[0])}</span>
+                <span className="mr-2 text-xs text-muted">
+                  {tagLabel(s.partsOfSpeech[0], lang)}
+                </span>
               )}
               {s.glosses.join("; ")}
             </span>
@@ -224,18 +228,18 @@ function ResultCard({
         ))}
       </ol>
       {r.senses.length > 2 && (
-        <p className="mt-0.5 pl-6 text-xs text-muted">+{r.senses.length - 2} more meanings</p>
+        <p className="mt-0.5 pl-6 text-xs text-muted">
+          {messages(lang).search.moreMeanings(r.senses.length - 2)}
+        </p>
       )}
     </>
   );
 }
 
-function NoResults() {
+function NoResults({ lang }: { lang: Lang }) {
   return (
     <div className="rounded-2xl border border-dashed border-line p-8 text-center text-muted">
-      <p>
-        Nothing found. Try the dictionary form (食べる rather than 食べた), or another spelling.
-      </p>
+      <p>{messages(lang).search.nothingFound}</p>
     </div>
   );
 }

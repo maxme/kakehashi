@@ -1,14 +1,17 @@
 "use client";
 
+import type { Lang } from "@kakehashi/core";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { authClient } from "@/lib/auth-client";
+import { messages } from "@/lib/i18n";
 import { trpc } from "@/lib/trpc";
 
 type ListItem = { id: number; name: string; isDefault: boolean; count: number };
 
 /** Adds or removes a word from the signed-in user's lists. */
-export function SaveToLists({ entryId }: { entryId: number }) {
+export function SaveToLists({ entryId, lang }: { entryId: number; lang: Lang }) {
+  const m = messages(lang);
   const { data: session, isPending } = authClient.useSession();
   const signedIn = Boolean(session);
   const [open, setOpen] = useState(false);
@@ -34,7 +37,7 @@ export function SaveToLists({ entryId }: { entryId: number }) {
   if (!signedIn) {
     return (
       <Link href="/login" className="text-sm text-accent hover:underline">
-        Sign in to save this word to a list
+        {m.auth.signInToSave}
       </Link>
     );
   }
@@ -61,9 +64,7 @@ export function SaveToLists({ entryId }: { entryId: number }) {
         onClick={() => setOpen((o) => !o)}
         className="rounded-full border border-line px-3 py-1 text-sm hover:border-accent/40"
       >
-        {saved.length > 0
-          ? `Saved in ${saved.length} list${saved.length > 1 ? "s" : ""}`
-          : "Save to list"}
+        {saved.length > 0 ? m.account.savedIn(saved.length) : m.lists.saveToList}
       </button>
       {open && (
         <ul className="absolute left-0 z-10 mt-2 w-56 space-y-1 rounded-2xl border border-line bg-surface p-2 shadow-lg">
@@ -82,7 +83,7 @@ export function SaveToLists({ entryId }: { entryId: number }) {
           ))}
           <li>
             <Link href="/lists" className="block px-2 py-1.5 text-sm text-accent hover:underline">
-              Manage lists
+              {m.lists.manage}
             </Link>
           </li>
         </ul>

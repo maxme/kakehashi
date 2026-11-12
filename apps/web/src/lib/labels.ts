@@ -1,4 +1,4 @@
-import type { Reason } from "@kakehashi/core";
+import type { Lang, Reason } from "@kakehashi/core";
 
 /** Readable names for the most common JMdict part-of-speech and usage tags. */
 const TAGS: Record<string, string> = {
@@ -79,7 +79,83 @@ const TAGS: Record<string, string> = {
   sK: "Search-only",
 };
 
-export const tagLabel = (tag: string) => TAGS[tag] ?? tag;
+const TAGS_FR: Record<string, string> = {
+  n: "Nom",
+  "n-suf": "Suffixe nominal",
+  "n-pref": "Préfixe nominal",
+  "n-adv": "Nom adverbial",
+  "n-t": "Nom temporel",
+  pn: "Pronom",
+  "adj-i": "Adjectif en -i",
+  "adj-ix": "Adjectif en -i (いい/よい)",
+  "adj-na": "Adjectif en -na",
+  "adj-no": "Adjectif en -no",
+  "adj-pn": "Adjectif prénominal",
+  "adj-t": "Adjectif en -taru",
+  "adj-f": "Prénominal",
+  adv: "Adverbe",
+  "adv-to": "Adverbe (と)",
+  aux: "Auxiliaire",
+  "aux-v": "Verbe auxiliaire",
+  "aux-adj": "Adjectif auxiliaire",
+  conj: "Conjonction",
+  cop: "Copule",
+  ctr: "Compteur",
+  exp: "Expression",
+  int: "Interjection",
+  num: "Numéral",
+  pref: "Préfixe",
+  prt: "Particule",
+  suf: "Suffixe",
+  v1: "Verbe ichidan",
+  "v1-s": "Verbe ichidan (くれる)",
+  v5aru: "Verbe godan (-aru)",
+  v5b: "Verbe godan (ぶ)",
+  v5g: "Verbe godan (ぐ)",
+  v5k: "Verbe godan (く)",
+  "v5k-s": "Verbe godan (行く)",
+  v5m: "Verbe godan (む)",
+  v5n: "Verbe godan (ぬ)",
+  v5r: "Verbe godan (る)",
+  "v5r-i": "Verbe godan (る, irrégulier)",
+  v5s: "Verbe godan (す)",
+  v5t: "Verbe godan (つ)",
+  v5u: "Verbe godan (う)",
+  "v5u-s": "Verbe godan (う, spécial)",
+  vk: "Verbe kuru",
+  vs: "Verbe suru",
+  "vs-i": "Verbe suru",
+  "vs-s": "Verbe suru (spécial)",
+  vz: "Verbe zuru",
+  vt: "Transitif",
+  vi: "Intransitif",
+  uk: "Généralement en kana",
+  abbr: "Abréviation",
+  col: "Familier (parlé)",
+  hon: "Honorifique",
+  hum: "Humble",
+  pol: "Poli",
+  fam: "Familier",
+  chn: "Langage enfantin",
+  sl: "Argot",
+  vulg: "Vulgaire",
+  arch: "Archaïque",
+  obs: "Obsolète",
+  dated: "Daté",
+  rare: "Rare",
+  id: "Expression idiomatique",
+  yoji: "Idiome en quatre caractères",
+  on_mim: "Onomatopée",
+  derog: "Péjoratif",
+  joc: "Plaisant",
+  fem: "Féminin",
+  male: "Masculin",
+  ateji: "Ateji",
+  iK: "Kanji irrégulier",
+  rK: "Kanji rare",
+  oK: "Kanji périmé",
+  sK: "Recherche uniquement",
+};
 
 const REASONS: Record<Reason, string> = {
   negative: "negative",
@@ -104,11 +180,38 @@ const REASONS: Record<Reason, string> = {
   "suru verb": "する",
 };
 
-/** Inflections in reading order: 食べなかった → "negative · past". */
-export const reasonsLabel = (reasons: Reason[]) =>
+const REASONS_FR: Record<Reason, string> = {
+  negative: "négatif",
+  past: "passé",
+  "te-form": "forme te",
+  polite: "poli",
+  desire: "envie de",
+  potential: "potentiel",
+  passive: "passif",
+  causative: "causatif",
+  "potential or passive": "potentiel / passif",
+  volitional: "volitif",
+  imperative: "impératif",
+  conditional: "conditionnel (ば)",
+  tara: "conditionnel (たら)",
+  tari: "énumération (たり)",
+  zu: "sans (ず)",
+  adverbial: "adverbe",
+  noun: "nom (さ)",
+  progressive: "progressif",
+  completion: "accompli (しまう)",
+  "suru verb": "verbe する",
+};
+
+/** Label of a tag in the interface language; unknown tags are shown as they are. */
+export const tagLabel = (tag: string, lang: Lang = "en") =>
+  (lang === "fr" ? TAGS_FR[tag] : undefined) ?? TAGS[tag] ?? tag;
+
+/** Inflections in reading order: 食べなかった → "negative · past" (or "négatif · passé"). */
+export const reasonsLabel = (reasons: Reason[], lang: Lang = "en") =>
   [...reasons]
     .reverse()
-    .map((r) => REASONS[r])
+    .map((r) => (lang === "fr" ? REASONS_FR : REASONS)[r])
     .join(" · ");
 
 /** JMdict rank ≤ 100 means the word is in one of the common-word lists. */

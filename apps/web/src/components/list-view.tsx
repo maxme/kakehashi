@@ -1,15 +1,18 @@
 "use client";
 
+import type { Lang } from "@kakehashi/core";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { SignInPrompt } from "@/components/sign-in-prompt";
 import { authClient } from "@/lib/auth-client";
+import { messages } from "@/lib/i18n";
 import { trpc } from "@/lib/trpc";
 
 type Word = { entryId: number; kanji: string | null; reading: string };
 
 /** The words in one list, with a link to each and a way to remove it. */
-export function ListView({ listId }: { listId: number }) {
+export function ListView({ listId, lang }: { listId: number; lang: Lang }) {
+  const m = messages(lang);
   const { data: session, isPending } = authClient.useSession();
   const signedIn = Boolean(session);
   const [name, setName] = useState<string | null>(null);
@@ -33,9 +36,9 @@ export function ListView({ listId }: { listId: number }) {
     if (signedIn && Number.isInteger(listId)) load();
   }, [signedIn, listId, load]);
 
-  if (isPending) return <p className="text-muted">Loading…</p>;
-  if (!signedIn) return <SignInPrompt message="Sign in to see your lists." />;
-  if (missing) return <p className="text-muted">This list does not exist.</p>;
+  if (isPending) return <p className="text-muted">{m.account.loading}</p>;
+  if (!signedIn) return <SignInPrompt message={m.account.signInSeeLists} lang={lang} />;
+  if (missing) return <p className="text-muted">{m.account.listMissing}</p>;
 
   async function remove(entryId: number) {
     await trpc.lists.remove.mutate({ listId, entryId });
@@ -46,14 +49,14 @@ export function ListView({ listId }: { listId: number }) {
     <div className="space-y-6">
       <div>
         <Link href="/lists" className="text-sm text-accent hover:underline">
-          ← All lists
+          {m.lists.allLists}
         </Link>
-        <h1 className="mt-2 text-3xl font-bold">{name ?? "List"}</h1>
+        <h1 className="mt-2 text-3xl font-bold">{name ?? m.account.listTitle}</h1>
       </div>
       {words === null ? (
-        <p className="text-muted">Loading…</p>
+        <p className="text-muted">{m.account.loading}</p>
       ) : words.length === 0 ? (
-        <p className="text-muted">No words yet. Open a word and choose “Save to list”.</p>
+        <p className="text-muted">{m.account.noWords}</p>
       ) : (
         <ul className="divide-y divide-line rounded-2xl border border-line bg-surface">
           {words.map((w) => (
@@ -76,7 +79,7 @@ export function ListView({ listId }: { listId: number }) {
                 onClick={() => remove(w.entryId)}
                 className="text-sm text-muted hover:text-red-600"
               >
-                Remove
+                {m.account.remove}
               </button>
             </li>
           ))}

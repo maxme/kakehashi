@@ -1,10 +1,11 @@
-import type { ComponentNode } from "@kakehashi/core";
+import type { ComponentNode, Lang } from "@kakehashi/core";
 import { strokePaths } from "@kakehashi/db";
 import Link from "next/link";
 import { SpeakButton } from "@/components/speak-button";
 import { StrokeOrder } from "@/components/stroke-order";
 import { Badge, SectionTitle } from "@/components/ui";
 import { kanji } from "@/lib/data";
+import { messages } from "@/lib/i18n";
 import { modelLabel } from "@/lib/labels";
 import { getLang } from "@/lib/lang";
 
@@ -17,6 +18,7 @@ export async function KanjiDetails({
   kanjiHref: (literal: string) => string;
 }) {
   const [k, lang] = await Promise.all([kanji(literal), getLang()]);
+  const m = messages(lang);
   if (!k) {
     return (
       <p className="rounded-2xl border border-dashed border-line p-8 text-center text-muted">
@@ -24,7 +26,7 @@ export async function KanjiDetails({
           {literal}
         </span>
         <br />
-        Not in the dictionary.
+        {m.kanjiPanel.notInDictionary}
       </p>
     );
   }
@@ -36,7 +38,7 @@ export async function KanjiDetails({
     <article className="space-y-12">
       <header className="grid items-start gap-8 xl:grid-cols-[minmax(0,20rem)_1fr]">
         {strokes.length > 0 ? (
-          <StrokeOrder strokes={strokes} label={literal} />
+          <StrokeOrder strokes={strokes} label={literal} lang={lang} />
         ) : (
           <div
             lang="ja"
@@ -53,27 +55,44 @@ export async function KanjiDetails({
             {meanings.join(", ")}
           </h1>
           {lang === "fr" && k.meanings.fr.length === 0 && (
-            <p className="mt-1 text-xs text-muted">No French meanings yet — showing English</p>
+            <p className="mt-1 text-xs text-muted">{m.kanjiPanel.noFrenchMeanings}</p>
           )}
           {lang === "fr" && k.meanings.fr.length > 0 && k.frModel && (
             <p className="mt-2">
-              <Badge title={`Machine-translated from English by ${k.frModel}`}>
-                Machine translation · {modelLabel(k.frModel)}
+              <Badge title={m.search.machineFrom(k.frModel)}>
+                {m.word.machineTranslation} · {modelLabel(k.frModel)}
               </Badge>
             </p>
           )}
           <dl className="mt-6 space-y-3">
-            <Readings label="On'yomi" hint="Chinese-derived" readings={k.onReadings} />
-            <Readings label="Kun'yomi" hint="native Japanese" readings={k.kunReadings} />
-            <Readings label="Nanori" hint="in names" readings={k.nanori} />
+            <Readings
+              label={m.kanjiPanel.onYomi}
+              hint={m.kanjiPanel.onYomiHint}
+              readings={k.onReadings}
+              lang={lang}
+            />
+            <Readings
+              label={m.kanjiPanel.kunYomi}
+              hint={m.kanjiPanel.kunYomiHint}
+              readings={k.kunReadings}
+              lang={lang}
+            />
+            <Readings
+              label={m.kanjiPanel.nanori}
+              hint={m.kanjiPanel.nanoriHint}
+              readings={k.nanori}
+              lang={lang}
+            />
           </dl>
           <div className="mt-6 flex flex-wrap gap-2">
-            <Badge>{k.strokeCount} strokes</Badge>
-            {k.grade && <Badge>{k.grade <= 6 ? `grade ${k.grade}` : "jōyō (secondary)"}</Badge>}
-            {k.jlpt && <Badge title="Pre-2010 JLPT level (1 is hardest)">old JLPT {k.jlpt}</Badge>}
+            <Badge>{m.kanjiPanel.strokes(k.strokeCount)}</Badge>
+            {k.grade && <Badge>{m.kanjiPanel.grade(k.grade)}</Badge>}
+            {k.jlpt && (
+              <Badge title={m.kanjiPanel.oldJlptTitle}>{m.kanjiPanel.oldJlpt(k.jlpt)}</Badge>
+            )}
             {k.frequency && (
-              <Badge title="Rank among the 2,500 most frequent kanji in newspapers">
-                #{k.frequency} in frequency
+              <Badge title={m.kanjiPanel.frequencyTitle}>
+                {m.kanjiPanel.frequency(k.frequency)}
               </Badge>
             )}
           </div>
@@ -82,18 +101,19 @@ export async function KanjiDetails({
 
       {k.componentTree && k.componentTree.children.length > 0 && (
         <section>
-          <SectionTitle>Components</SectionTitle>
+          <SectionTitle>{m.kanjiPanel.components}</SectionTitle>
           <ComponentTree
             node={k.componentTree}
             linked={new Set(k.linkedComponents)}
             kanjiHref={kanjiHref}
+            lang={lang}
           />
         </section>
       )}
 
       {k.words.length > 0 && (
         <section>
-          <SectionTitle>Common words</SectionTitle>
+          <SectionTitle>{m.kanjiPanel.commonWords}</SectionTitle>
           <ul className="grid grid-cols-2 gap-2 md:grid-cols-4 2xl:grid-cols-6">
             {k.words.map((w) => (
               <li key={w.id}>
@@ -117,7 +137,17 @@ export async function KanjiDetails({
   );
 }
 
-function Readings({ label, hint, readings }: { label: string; hint: string; readings: string[] }) {
+function Readings({
+  label,
+  hint,
+  readings,
+  lang,
+}: {
+  label: string;
+  hint: string;
+  readings: string[];
+  lang: Lang;
+}) {
   if (readings.length === 0) return null;
   return (
     <div className="flex gap-4">
@@ -128,7 +158,7 @@ function Readings({ label, hint, readings }: { label: string; hint: string; read
         {readings.map((r) => (
           // Okurigana are written after a dot in KANJIDIC (た.べる).
           <span key={r}>
-            <SpeakButton text={r.replace(/[.-]/g, "")}>
+            <SpeakButton text={r.replace(/[.-]/g, "")} lang={lang}>
               <span>
                 {r.split(".")[0]}
                 {r.includes(".") && <span className="text-muted">{r.split(".")[1]}</span>}
@@ -146,20 +176,22 @@ function ComponentTree({
   node,
   linked,
   kanjiHref,
+  lang,
 }: {
   node: ComponentNode;
   linked: Set<string>;
   kanjiHref: (literal: string) => string;
+  lang: Lang;
 }) {
   return (
     <ul className="flex flex-wrap gap-3">
       {node.children.map((c, i) => (
         // biome-ignore lint/suspicious/noArrayIndexKey: the same component can appear twice
         <li key={i} className="rounded-2xl border border-line bg-surface p-3">
-          <ComponentLabel node={c} linked={linked} kanjiHref={kanjiHref} />
+          <ComponentLabel node={c} linked={linked} kanjiHref={kanjiHref} lang={lang} />
           {c.children.length > 0 && (
             <div className="mt-3 border-t border-line pt-3">
-              <ComponentTree node={c} linked={linked} kanjiHref={kanjiHref} />
+              <ComponentTree node={c} linked={linked} kanjiHref={kanjiHref} lang={lang} />
             </div>
           )}
         </li>
@@ -172,10 +204,12 @@ function ComponentLabel({
   node,
   linked,
   kanjiHref,
+  lang,
 }: {
   node: ComponentNode;
   linked: Set<string>;
   kanjiHref: (literal: string) => string;
+  lang: Lang;
 }) {
   const target = linked.has(node.element)
     ? node.element
@@ -197,10 +231,12 @@ function ComponentLabel({
         char
       )}
       <span className="text-xs text-muted">
-        {node.position && <span className="block">{node.position}</span>}
+        {node.position && (
+          <span className="block">{messages(lang).positions[node.position] ?? node.position}</span>
+        )}
         {node.original && (
           <span lang="ja" className="block">
-            from {node.original}
+            {messages(lang).kanjiPanel.from(node.original)}
           </span>
         )}
       </span>
