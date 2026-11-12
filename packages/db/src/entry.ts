@@ -1,8 +1,9 @@
 import { type ComponentNode, distinctExamples, flattenComponents } from "@kakehashi/core";
-import { asc, desc, eq, inArray, sql } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, sql } from "drizzle-orm";
 import type { Db } from "./index";
 import {
   entries,
+  entryFrequencies,
   entryKanji,
   entryReadings,
   entrySentences,
@@ -42,9 +43,14 @@ export interface EntryDetails {
     meaningsModel: string | null;
   }[];
   sentences: { id: number; ja: string; en: string | null; fr: string | null }[];
+  /** How common the word is per corpus (e.g. newspapers); rank 1 is the most common. */
+  frequencies: { source: string; rank: number; usage: number }[];
+  /** Expressions (JMdict "exp") written with this word's kanji, most common first. */
+  expressions: { id: number; kanji: string | null; reading: string; gloss: string | null }[];
 }
 
 const SENTENCE_LIMIT = 10;
+const EXPRESSION_LIMIT = 10;
 
 export async function getEntry(
   db: Db,
@@ -54,7 +60,15 @@ export async function getEntry(
   const [entry] = await db.select().from(entries).where(eq(entries.id, id));
   if (!entry) return null;
 
-  const [kanjiRows, readingRows, glossRows, sentenceRows] = await Promise.all([
+  const mainKanji = (
+    await db
+      .select({ text: entryKanji.text })
+      .from(entryKanji)
+      .where(eq(entryKanji.entryId, id))
+      .orderBy(asc(entryKanji.position))
+      .limit(1)
+  )[0]?.text;
+  const [kanjiRows, readingRows, glossRows, sentenceRows, frequencyRows] = await Promise.all([
     db
       .select()
       .from(entryKanji)
@@ -96,7 +110,17 @@ export async function getEntry(
       )
       // Several rows more than shown: some are repeats of a translation (see distinctExamples).
       .limit(SENTENCE_LIMIT * 4),
+    db
+      .select({
+        source: entryFrequencies.source,
+        rank: entryFrequencies.rank,
+        usage: entryFrequencies.usage,
+      })
+      .from(entryFrequencies)
+      .where(eq(entryFrequencies.entryId, id))
+      .orderBy(asc(entryFrequencies.source)),
   ]);
+  const expressions = mainKanji ? await expressionsWith(db, id, mainKanji, lang) : [];
 
   // One sense per language: a sense with English and French glosses is listed twice.
   const bySense = new Map<string, { lang: GlossLang; sense: Sense }>();
@@ -175,7 +199,57 @@ export async function getEntry(
     senses: sensesByLang,
     kanjiInfo,
     sentences: distinctExamples(sentenceRows, SENTENCE_LIMIT),
+    frequencies: frequencyRows,
+    expressions,
   };
+}
+
+/** Expressions (part of speech "exp") that contain `kanji`, other than the entry itself. */
+async function expressionsWith(
+  db: Db,
+  id: number,
+  kanji: string,
+  lang: GlossLang,
+): Promise<EntryDetails["expressions"]> {
+  const found = await db.execute<{ id: number }>(sql`
+    SELECT e.id FROM ${entries} e
+    WHERE e.id <> ${id}
+      AND EXISTS (SELECT 1 FROM ${entryKanji} k
+        WHERE k.entry_id = e.id AND position(${kanji} in k.text) > 0)
+      AND EXISTS (SELECT 1 FROM ${senses} s
+        WHERE s.entry_id = e.id AND 'exp' = ANY(s.parts_of_speech))
+    ORDER BY e.rank, e.id
+    LIMIT ${EXPRESSION_LIMIT}`);
+  const ids = found.map((r) => r.id);
+  if (ids.length === 0) return [];
+  const [kanjiRows, readingRows, glossRows] = await Promise.all([
+    db
+      .select()
+      .from(entryKanji)
+      .where(inArray(entryKanji.entryId, ids))
+      .orderBy(asc(entryKanji.position)),
+    db
+      .select()
+      .from(entryReadings)
+      .where(inArray(entryReadings.entryId, ids))
+      .orderBy(asc(entryReadings.position)),
+    db
+      .select({ entryId: senses.entryId, lang: glosses.lang, text: glosses.text })
+      .from(senses)
+      .innerJoin(glosses, eq(glosses.senseId, senses.id))
+      .where(and(inArray(senses.entryId, ids), inArray(glosses.lang, [lang, "en"])))
+      .orderBy(asc(senses.position), asc(glosses.position)),
+  ]);
+  return ids.map((expressionId) => {
+    const own = glossRows.filter((g) => g.entryId === expressionId);
+    const gloss = own.find((g) => g.lang === lang)?.text ?? own[0]?.text ?? null;
+    return {
+      id: expressionId,
+      kanji: kanjiRows.find((k) => k.entryId === expressionId)?.text ?? null,
+      reading: readingRows.find((r) => r.entryId === expressionId)?.text ?? "",
+      gloss,
+    };
+  });
 }
 
 export interface KanjiDetails {
