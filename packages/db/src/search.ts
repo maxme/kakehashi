@@ -123,8 +123,19 @@ export async function searchEntries(
         .where(inArray(entries.id, ids))
     ).map((r) => [r.id, r.rank]),
   );
-  // Gloss results were inserted in relevance order; keep it, and otherwise break ties by
-  // commonness.
+  // Best frequency rank in any corpus (entries without one are missing from the map).
+  const frequencies = new Map(
+    (
+      await db
+        .select({ id: entryFrequencies.entryId, rank: sql<number>`min(${entryFrequencies.rank})` })
+        .from(entryFrequencies)
+        .where(inArray(entryFrequencies.entryId, ids))
+        .groupBy(entryFrequencies.entryId)
+    ).map((r) => [r.id, Number(r.rank)]),
+  );
+  const frequencyOf = (id: number) => frequencies.get(id) ?? Number.POSITIVE_INFINITY;
+  // Gloss results were inserted in relevance order; keep it. Otherwise the match comes first,
+  // then the most frequent word (commonness in the corpora), then JMdict's rank.
   const order = new Map(ids.map((id, i) => [id, i]));
   const sorted = ids
     .sort((a, b) => {
@@ -133,6 +144,7 @@ export async function searchEntries(
       return (
         priority(ma) - priority(mb) ||
         (ma.kind === "gloss" ? (order.get(a) ?? 0) - (order.get(b) ?? 0) : 0) ||
+        frequencyOf(a) - frequencyOf(b) ||
         fuzzyRank(ranks.get(a) ?? 1000, fuzzyDistance.get(a)) -
           fuzzyRank(ranks.get(b) ?? 1000, fuzzyDistance.get(b))
       );
@@ -324,8 +336,9 @@ async function findByGloss(
       JOIN ${entries} e ON e.id = h.entry_id
     WHERE ${hasFilters(sql.raw("h.entry_id"), filters)}
     GROUP BY h.entry_id, e.rank
-    ORDER BY min(h.inexact * 2 + (h.sense_position > f.position)::int), e.rank,
-      (SELECT min(ef.rank) FROM ${entryFrequencies} ef WHERE ef.entry_id = h.entry_id),
+    ORDER BY min(h.inexact * 2 + (h.sense_position > f.position)::int),
+      coalesce((SELECT min(ef.rank) FROM ${entryFrequencies} ef WHERE ef.entry_id = h.entry_id), 1000000000),
+      e.rank,
       h.entry_id
     LIMIT ${limit}`);
   return rows.map((r) => ({ id: r.entry_id, exact: r.exact }));

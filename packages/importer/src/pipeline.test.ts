@@ -531,3 +531,19 @@ describe("word frequencies and expressions", () => {
     expect((await getEntry(db, cat?.id ?? 0, "en"))?.expressions).toEqual([]);
   });
 });
+
+describe("ordering by frequency", () => {
+  it("puts the more frequent word first, even when JMdict ranks the other one higher", async () => {
+    // 猫 has the better JMdict rank here, but キャット is far more common in anime.
+    await loadFrequencies(db, "newspapers", []);
+    await loadFrequencies(db, "anime", [
+      { term: "キャット", reading: null, rank: 50, usage: null },
+      { term: "猫", reading: "ネコ", rank: 912, usage: null },
+    ]);
+    expect((await top("cat")).map((r) => r.kanji[0] ?? r.readings[0])).toEqual([
+      "キャット",
+      "猫",
+      "猫舌",
+    ]);
+  });
+});

@@ -206,6 +206,14 @@ export function buildDictionaryIndex(entries: StaticEntry[]): DictionaryIndex {
   return index;
 }
 
+/** The best frequency rank of an entry in any corpus; Infinity when it has none. */
+function bestFrequency(index: DictionaryIndex, entry: number): number {
+  return Math.min(
+    ...(index.entries[entry]?.frequencies ?? []).map((f) => f.rank),
+    Number.POSITIVE_INFINITY,
+  );
+}
+
 /** Entries matching a query (typed in romaji, kana, kanji, English or French), best first. */
 export function searchDictionary(
   index: DictionaryIndex,
@@ -264,6 +272,7 @@ export function searchDictionary(
         priority(ma) - priority(mb) ||
         reasonCount(ma) - reasonCount(mb) ||
         (ma.kind === "gloss" ? (order.get(a) ?? 0) - (order.get(b) ?? 0) : 0) ||
+        bestFrequency(index, a) - bestFrequency(index, b) ||
         fuzzyRank(rankOf(a), fuzzyDistance.get(a)) - fuzzyRank(rankOf(b), fuzzyDistance.get(b))
       );
     })
@@ -415,17 +424,13 @@ function findByGloss(
     );
     if (Number.isFinite(score)) scored.push({ entry, score });
   }
-  // Ties: JMdict commonness, then the best frequency rank in any corpus, then the id.
-  const bestFrequency = (entry: number) =>
-    Math.min(
-      ...(index.entries[entry]?.frequencies ?? []).map((f) => f.rank),
-      Number.POSITIVE_INFINITY,
-    );
+  // Ordering: the match, then the best frequency rank in any corpus (entries without one last),
+  // then JMdict commonness, then the id.
   scored.sort(
     (a, b) =>
       a.score - b.score ||
+      bestFrequency(index, a.entry) - bestFrequency(index, b.entry) ||
       (index.entries[a.entry]?.rank ?? 0) - (index.entries[b.entry]?.rank ?? 0) ||
-      bestFrequency(a.entry) - bestFrequency(b.entry) ||
       (index.entries[a.entry]?.id ?? 0) - (index.entries[b.entry]?.id ?? 0),
   );
   return scored.slice(0, limit).map(({ entry, score }) => ({ entry, exact: score < 2 }));
