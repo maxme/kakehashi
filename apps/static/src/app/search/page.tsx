@@ -11,9 +11,10 @@ import {
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { type ReactNode, Suspense, useMemo } from "react";
+import { KanjiPanel } from "@/components/kanji-panel";
 import { SplitView } from "@/components/split-view";
 import { Badge } from "@/components/ui";
-import { Guide, Welcome } from "@/components/welcome";
+import { Examples, Guide } from "@/components/welcome";
 import { WordDetails } from "@/components/word-details";
 import { useDictionary, useKanji } from "@/lib/dictionary";
 import { isCommon, modelLabel, reasonsLabel, tagLabel } from "@/lib/labels";
@@ -28,12 +29,13 @@ export default function SearchPage() {
 }
 
 /**
- * Results list with the selected word beside it on wide screens (?id=…, the first result
- * by default). On small screens the list and the selected word are shown one at a time.
+ * The search results sit in a sidebar that is always shown. The detail pane beside it shows
+ * the selected word (?id=…, the first result by default) or a kanji (?k=…).
  */
 function Results() {
   const params = useSearchParams();
   const input = (params.get("q") ?? "").trim();
+  const literal = (params.get("k") ?? "").trim();
   const requested = Number(params.get("id"));
   const lang = useLang();
   const dictionary = useDictionary();
@@ -43,113 +45,144 @@ function Results() {
     [dictionary.value, input, lang],
   );
 
-  if (!input) return <Welcome />;
-  if (dictionary.error) return <Message>Could not load the dictionary: {dictionary.error}</Message>;
-  if (!search) return <ResultsSkeleton />;
-
-  const { query, results } = search;
+  const results = search?.results ?? [];
   const selected = results.find((r) => r.id === requested) ?? results[0];
+  const kanjiHref = (k: string) => searchHref(input, { id: selected?.id, k });
 
-  const summary = (
-    <p className="mb-4 text-sm text-muted">
-      {results.length === 0
-        ? "No results for "
-        : `${results.length} result${results.length > 1 ? "s" : ""} for `}
-      <span className="font-medium text-ink">{query.raw}</span>
-      {query.script === "romaji" && query.japanese[0] && (
-        <>
-          {" "}
-          · read as{" "}
-          <span lang="ja" className="font-medium text-ink">
-            {query.japanese[0]}
-          </span>
-        </>
-      )}
-    </p>
-  );
-
-  if (!selected) {
-    return (
-      <SplitView
-        list={
-          <>
-            {summary}
-            <NoResults />
-          </>
-        }
-        detail={<Guide />}
-      />
+  let detail: ReactNode;
+  if (literal) {
+    detail = (
+      <>
+        <Link
+          href={searchHref(input, { id: selected?.id })}
+          className="mb-6 inline-block text-sm text-accent hover:underline"
+        >
+          ← Back
+        </Link>
+        <KanjiPanel literal={literal} kanjiHref={kanjiHref} />
+      </>
     );
+  } else if (selected) {
+    detail = (
+      <SelectedWord id={selected.id} lang={lang} entries={dictionary.value} kanjiHref={kanjiHref} />
+    );
+  } else if (input && !search) {
+    detail = <div className="h-64 animate-pulse rounded-2xl bg-paper" />;
+  } else {
+    detail = <Guide />;
   }
 
-  const listHref = `/search?q=${encodeURIComponent(input)}`;
   return (
     <SplitView
-      detailKey={selected.id}
-      detailOnMobile={selected.id === requested}
-      list={
-        <>
-          {summary}
-          <ul className="space-y-2">
-            {results.map((r) => (
-              <li key={r.id}>
-                <ResultLink selected={r.id === selected.id} href={`${listHref}&id=${r.id}`}>
-                  <ResultCard result={r} query={query.raw} lang={lang} />
-                </ResultLink>
-              </li>
-            ))}
-          </ul>
-        </>
+      detailKey={literal ? `k-${literal}` : selected?.id}
+      sidebar={
+        <Sidebar
+          input={input}
+          search={search}
+          error={dictionary.error}
+          lang={lang}
+          selectedId={selected?.id}
+        />
       }
-      detail={
-        <SelectedWord id={selected.id} lang={lang} listHref={listHref} entries={dictionary.value} />
-      }
+      detail={detail}
     />
   );
+}
+
+function Sidebar({
+  input,
+  search,
+  error,
+  lang,
+  selectedId,
+}: {
+  input: string;
+  search: ReturnType<typeof searchDictionary> | null;
+  error: string | null;
+  lang: Lang;
+  selectedId: number | undefined;
+}) {
+  if (!input) return <Examples />;
+  if (error) return <Message>Could not load the dictionary: {error}</Message>;
+  if (!search) return <ListSkeleton />;
+
+  const { query, results } = search;
+  return (
+    <>
+      <p className="mb-4 text-sm text-muted">
+        {results.length === 0
+          ? "No results for "
+          : `${results.length} result${results.length > 1 ? "s" : ""} for `}
+        <span className="font-medium text-ink">{query.raw}</span>
+        {query.script === "romaji" && query.japanese[0] && (
+          <>
+            {" "}
+            · read as{" "}
+            <span lang="ja" className="font-medium text-ink">
+              {query.japanese[0]}
+            </span>
+          </>
+        )}
+      </p>
+      {results.length === 0 ? (
+        <NoResults />
+      ) : (
+        <ul className="space-y-2">
+          {results.map((r) => (
+            <li key={r.id}>
+              <ResultLink selected={r.id === selectedId} href={searchHref(input, { id: r.id })}>
+                <ResultCard result={r} query={query.raw} lang={lang} />
+              </ResultLink>
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
+  );
+}
+
+/** The search page's URL: the query, a selected word (`id`) and a kanji shown beside it (`k`). */
+function searchHref(query: string, { id, k }: { id?: number; k?: string } = {}) {
+  const params = new URLSearchParams();
+  if (query) params.set("q", query);
+  if (id !== undefined) params.set("id", String(id));
+  if (k) params.set("k", k);
+  const qs = params.toString();
+  return qs ? `/search?${qs}` : "/search";
 }
 
 function SelectedWord({
   id,
   lang,
-  listHref,
   entries,
+  kanjiHref,
 }: {
   id: number;
   lang: Lang;
-  listHref: string;
   entries: DictionaryIndex | null;
+  kanjiHref: (literal: string) => string;
 }) {
   const i = entries?.byId.get(id);
   const entry = entries && i !== undefined ? entries.entries[i] : undefined;
   if (!entry) return <div className="h-64 animate-pulse rounded-2xl bg-paper" />;
-  return <WordDetailsWithKanji entry={entry} lang={lang} listHref={listHref} />;
+  return <WordDetailsWithKanji entry={entry} lang={lang} kanjiHref={kanjiHref} />;
 }
 
 function WordDetailsWithKanji({
   entry,
   lang,
-  listHref,
+  kanjiHref,
 }: {
   entry: StaticEntry;
   lang: Lang;
-  listHref: string;
+  kanjiHref: (literal: string) => string;
 }) {
   const kanji = useKanji(entry.kanji.length > 0);
   const map: Map<string, StaticKanji> = kanji.value ?? new Map();
-  return (
-    <>
-      <Link
-        href={listHref}
-        className="mb-6 inline-block text-sm text-accent hover:underline lg:hidden"
-      >
-        ← All results
-      </Link>
-      <WordDetails entry={entry} lang={lang} kanji={map} />
-    </>
-  );
+  return <WordDetails entry={entry} lang={lang} kanji={map} kanjiHref={kanjiHref} />;
 }
 
-/** Selects a result: shown beside the list on wide screens, instead of it on phones. */
+/** Selects a result: the highlighted card in the sidebar. */
 function ResultLink({
   selected,
   href,
@@ -257,16 +290,20 @@ function NoResults() {
   );
 }
 
+function ListSkeleton() {
+  return (
+    <ul className="space-y-2" aria-busy>
+      {[0, 1, 2, 3].map((i) => (
+        <li key={i} className="h-24 animate-pulse rounded-2xl border border-line bg-surface" />
+      ))}
+    </ul>
+  );
+}
+
 function ResultsSkeleton() {
   return (
     <SplitView
-      list={
-        <ul className="space-y-2 pt-9" aria-busy>
-          {[0, 1, 2, 3].map((i) => (
-            <li key={i} className="h-24 animate-pulse rounded-2xl border border-line bg-surface" />
-          ))}
-        </ul>
-      }
+      sidebar={<ListSkeleton />}
       detail={<div className="h-64 animate-pulse rounded-2xl bg-paper" />}
     />
   );
