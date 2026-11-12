@@ -217,7 +217,7 @@ describe("hashtag filters", () => {
   });
 });
 
-describe("ties on commonness", () => {
+describe("ordering by frequency", () => {
   const tied = (
     id: number,
     kanji: string,
@@ -239,5 +239,39 @@ describe("ties on commonness", () => {
       tied(2, "乙", [{ source: "anime", rank: 124, usage: null }]),
     ]);
     expect(searchDictionary(idx, "quickly").results.map((r) => r.id)).toEqual([2, 1]);
+  });
+
+  it("puts a more frequent word first even when its JMdict rank is worse", () => {
+    const idx = buildDictionaryIndex([
+      { ...tied(1, "急いで", [{ source: "anime", rank: 1189, usage: null }]), rank: 6 },
+      { ...tied(2, "早く", [{ source: "anime", rank: 124, usage: null }]), rank: 50 },
+    ]);
+    expect(searchDictionary(idx, "quickly").results.map((r) => r.id)).toEqual([2, 1]);
+  });
+
+  it("puts a word with a frequency before one without, whatever its JMdict rank", () => {
+    const idx = buildDictionaryIndex([
+      { ...tied(1, "甲", []), rank: 1 },
+      { ...tied(2, "乙", [{ source: "novel", rank: 9000, usage: null }]), rank: 900 },
+    ]);
+    expect(searchDictionary(idx, "quickly").results.map((r) => r.id)).toEqual([2, 1]);
+  });
+
+  it("orders exact reading matches by frequency too", () => {
+    const withReading = (
+      id: number,
+      kanji: string,
+      rank: number,
+      frequencies: StaticEntry["frequencies"],
+    ) => ({
+      ...tied(id, kanji, frequencies),
+      rank,
+      readings: [reading("はやく", "はやく", "hayaku", looseKana("はやく"))],
+    });
+    const idx = buildDictionaryIndex([
+      withReading(1, "端役", 43, [{ source: "anime", rank: 45704, usage: null }]),
+      withReading(2, "早く", 50, [{ source: "anime", rank: 124, usage: null }]),
+    ]);
+    expect(searchDictionary(idx, "hayaku").results.map((r) => r.id)).toEqual([2, 1]);
   });
 });
