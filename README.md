@@ -43,6 +43,7 @@ pnpm translate --dry-run                                  # how many entries
 pnpm translate --model <model> --limit 30                 # try a small sample
 pnpm translate --model <model>                            # all common words without French
 pnpm translate --model <model> --base-url http://localhost:11434/v1   # with Ollama instead
+pnpm translate --japanese --model <model>                 # English for the Wiktionary idioms (from their Japanese definitions)
 ```
 
 Translations are saved in `data/translations/` (versioned): `pnpm translations:save` writes them from the database, and `pnpm import:all` (or `pnpm import:translations`) loads them back, so a new machine gets them without translating again.
@@ -170,7 +171,7 @@ flowchart LR
 | KANJIDIC2 | Kanji readings, meanings, grade, JLPT, frequency | Kanji pages, word pages | CC BY-SA 4.0 |
 | KanjiVG | Stroke order, component trees | Kanji pages, stroke animation, similar kanji | CC BY-SA 3.0 |
 | Tatoeba | Example sentences with English and French translations | Word pages | CC BY 2.0 FR |
-| ja.wiktionary | About 1 000 Japanese idioms and proverbs: reading, Japanese definition, English and French where the page gives them | Search, word pages (the Japanese definition is shown as a note) | CC BY-SA (see ja.wiktionary.org) |
+| ja.wiktionary | Japanese idioms and proverbs that JMdict does not have (about 260): reading, Japanese definition, English and French from the page or the local model | Search, word pages (the Japanese definition is shown as a note) | CC BY-SA (see ja.wiktionary.org) |
 | Local model | French machine translations of entries and kanji meanings, labelled as such | Both apps, when JMdict has no French | Model output, see the model's licence |
 | WaniKani | Learning progress (read-only, planned for the account page) | Not connected to the UI yet | Service terms |
 

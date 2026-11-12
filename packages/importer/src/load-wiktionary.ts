@@ -3,7 +3,7 @@ import { type Db, schema } from "@kakehashi/db";
 import { sql } from "drizzle-orm";
 import { chunks } from "./chunks";
 import { WIKTIONARY_ID_BASE } from "./paths";
-import type { WiktionaryEntry } from "./wiktionary";
+import { duplicatesJmdict, type WiktionaryEntry } from "./wiktionary";
 
 const BATCH_SIZE = 500;
 
@@ -16,9 +16,18 @@ export async function loadWiktionary(
   entries: AsyncIterable<WiktionaryEntry>,
 ): Promise<number> {
   await deleteOwnRows(db);
+  const known = await jmdictForms(db);
+  const seen = new Set<string>();
   let count = 0;
+  let skipped = 0;
   let batch: (WiktionaryEntry & { id: number })[] = [];
   for await (const entry of entries) {
+    const key = `${entry.title}|${entry.reading}`;
+    if (seen.has(key) || duplicatesJmdict(entry, known)) {
+      skipped++;
+      continue;
+    }
+    seen.add(key);
     batch.push({ ...entry, id: WIKTIONARY_ID_BASE + count });
     count++;
     if (batch.length >= BATCH_SIZE) {
@@ -27,7 +36,24 @@ export async function loadWiktionary(
     }
   }
   if (batch.length > 0) await insertBatch(db, batch);
+  if (skipped > 0) console.log(`wiktionary: ${skipped} skipped, already in JMdict or repeated`);
   return count;
+}
+
+/** Written forms and kana readings of the JMdict entries. */
+async function jmdictForms(db: Db): Promise<{ kanji: Set<string>; kana: Set<string> }> {
+  const [kanji, kana] = await Promise.all([
+    db.execute<{ text: string }>(
+      sql`SELECT DISTINCT text FROM entry_kanji WHERE entry_id < ${WIKTIONARY_ID_BASE}`,
+    ),
+    db.execute<{ hiragana: string }>(
+      sql`SELECT DISTINCT hiragana FROM entry_readings WHERE entry_id < ${WIKTIONARY_ID_BASE}`,
+    ),
+  ]);
+  return {
+    kanji: new Set(kanji.map((r) => r.text)),
+    kana: new Set(kana.map((r) => r.hiragana)),
+  };
 }
 
 /** Removes the Wiktionary rows, children first. */

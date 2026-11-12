@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { dumpPages, parseWiktionaryPage, plainText, translationsOf } from "./wiktionary";
+import {
+  dumpPages,
+  duplicatesJmdict,
+  parseWiktionaryPage,
+  plainText,
+  translationsOf,
+} from "./wiktionary";
 
 const ISHI = `=={{ja}}==
 [[category:{{ja}}|いしのうえにもさんねん]]
@@ -102,5 +108,25 @@ describe("dumpPages", () => {
     const pages: { title: string; text: string }[] = [];
     for await (const p of dumpPages(chunks())) pages.push(p);
     expect(pages).toEqual([{ title: "急がば回れ", text: "a < b" }]);
+  });
+});
+
+describe("duplicatesJmdict", () => {
+  const known = { kanji: new Set(["雨後の筍"]), kana: new Set(["いそがばまわれ"]) };
+
+  it("matches a JMdict written form", () => {
+    expect(duplicatesJmdict({ title: "雨後の筍", reading: "うごのたけのこ" }, known)).toBe(true);
+  });
+
+  it("matches a kana-only title by reading", () => {
+    expect(duplicatesJmdict({ title: "いそがばまわれ", reading: "いそがばまわれ" }, known)).toBe(
+      true,
+    );
+  });
+
+  it("keeps other idioms", () => {
+    expect(
+      duplicatesJmdict({ title: "石の上にも三年", reading: "いしのうえにもさんねん" }, known),
+    ).toBe(false);
   });
 });

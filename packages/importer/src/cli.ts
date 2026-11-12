@@ -65,7 +65,13 @@ const COMMANDS: Record<string, (db: Db) => Promise<number>> = {
     if (machine > 0) console.log(`jmdict: ${machine} machine translations re-applied`);
     return count;
   },
-  wiktionary: (db) => loadWiktionary(db, parseWiktionaryDump(read("jawiktionary"))),
+  wiktionary: async (db) => {
+    const count = await loadWiktionary(db, parseWiktionaryDump(read("jawiktionary")));
+    // The import keeps the Japanese notes; the stored machine translations go back on top.
+    const machine = await applyMachineTranslations(db);
+    if (machine > 0) console.log(`wiktionary: ${machine} machine translations re-applied`);
+    return count;
+  },
   kanji: async (db) => {
     const count = await loadKanji(
       db,

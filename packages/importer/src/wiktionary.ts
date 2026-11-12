@@ -176,3 +176,16 @@ export async function* parseWiktionaryDump(
     if (entry) yield entry;
   }
 }
+
+/**
+ * Whether a Wiktionary entry is a word JMdict already has: the same written form, or, for a
+ * kana-only title, the same reading. JMdict's entry (with its English meanings) is kept instead.
+ */
+export function duplicatesJmdict(
+  entry: Pick<WiktionaryEntry, "title" | "reading">,
+  known: { kanji: Set<string>; kana: Set<string> },
+): boolean {
+  if (known.kanji.has(entry.title)) return true;
+  const kanaOnly = !/[一-鿿々〆ヵヶ]/.test(entry.title);
+  return kanaOnly && known.kana.has(entry.reading);
+}
