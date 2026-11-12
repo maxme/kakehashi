@@ -1,3 +1,4 @@
+import { furiganaSegments } from "@kakehashi/core";
 import type { EntryDetails, GlossLang, Sense } from "@kakehashi/db";
 import Link from "next/link";
 import { SaveToLists } from "@/components/save-to-lists";
@@ -182,14 +183,7 @@ function Headword({
   return (
     <header>
       <h1 lang="ja" className="font-serif-jp text-5xl font-bold leading-tight">
-        {main ? (
-          <ruby>
-            {main}
-            <rt>{reading?.text}</rt>
-          </ruby>
-        ) : (
-          reading?.text
-        )}
+        {main ? reading ? <Ruby form={main} reading={reading.text} /> : main : reading?.text}
       </h1>
       <div className="mt-4 flex flex-wrap items-center gap-2">
         {reading && <span className="text-muted italic">{reading.romaji}</span>}
@@ -278,5 +272,22 @@ function Senses({ senses, lang }: { senses: Sense[]; lang: GlossLang }) {
         );
       })}
     </ol>
+  );
+}
+
+/** A written word with the reading above each kanji group only (see furiganaSegments). */
+function Ruby({ form, reading }: { form: string; reading: string }) {
+  const segments = furiganaSegments(form, reading) ?? [{ text: form, reading }];
+  return segments.map((s, i) =>
+    s.reading ? (
+      // biome-ignore lint/suspicious/noArrayIndexKey: segments have no id
+      <ruby key={i}>
+        {s.text}
+        <rt>{s.reading}</rt>
+      </ruby>
+    ) : (
+      // biome-ignore lint/suspicious/noArrayIndexKey: segments have no id
+      <span key={i}>{s.text}</span>
+    ),
   );
 }
