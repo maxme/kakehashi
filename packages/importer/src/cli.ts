@@ -121,7 +121,10 @@ const COMMANDS: Record<string, (db: Db) => Promise<number>> = {
 };
 
 const [command] = process.argv.slice(2);
-const names = command === "all" ? Object.keys(COMMANDS) : [command ?? ""];
+// "all" loads the dictionary sources; word frequency has its own step (import:frequency), run
+// after its lists are downloaded.
+const names =
+  command === "all" ? Object.keys(COMMANDS).filter((n) => n !== "frequency") : [command ?? ""];
 if (!names.every((n) => n in COMMANDS)) {
   console.error(`Usage: cli.ts <${[...Object.keys(COMMANDS), "all"].join("|")}>`);
   process.exit(1);
