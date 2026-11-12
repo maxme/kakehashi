@@ -301,7 +301,11 @@ export const lists = pgTable(
     isDefault: boolean("is_default").notNull().default(false),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
-  (t) => [index("lists_user_idx").on(t.userId)],
+  (t) => [
+    index("lists_user_idx").on(t.userId),
+    // One default list per user, even when two requests create it at the same time.
+    uniqueIndex("lists_default_uq").on(t.userId).where(sql`${t.isDefault}`),
+  ],
 );
 
 export const listItems = pgTable(

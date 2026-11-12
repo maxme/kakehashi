@@ -1,5 +1,6 @@
 # Production-style stack for a home server: PostgreSQL + the web app.
-# Put POSTGRES_PASSWORD in a .env file next to this file (not in git), then:
+# Put POSTGRES_PASSWORD and BETTER_AUTH_SECRET (and BETTER_AUTH_URL) in a .env file next to
+# this file (not in git), then:
 #   docker compose -f docker/server.compose.yml up -d --build
 # Import the dictionary once (data/raw must hold the downloaded files, see README):
 #   docker compose -f docker/server.compose.yml run --rm -v ../data:/app/data web pnpm import:all
@@ -29,6 +30,8 @@ services:
         condition: service_healthy
     environment:
       DATABASE_URL: postgres://kakehashi:${POSTGRES_PASSWORD}@db:5432/kakehashi
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?set BETTER_AUTH_SECRET in .env}
+      BETTER_AUTH_URL: ${BETTER_AUTH_URL:-http://localhost:3000}
     ports:
       - "3000:3000"
 

@@ -14,3 +14,4 @@ export type Db = ReturnType<typeof createDb>;
 export * from "./entry";
 export * as schema from "./schema";
 export * from "./search";
+export * from "./user-data";
