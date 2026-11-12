@@ -77,4 +77,13 @@ describe("dashes in a query", () => {
   it("keeps a dash inside an English gloss", () => {
     expect(normalizeQuery("well-known")).toMatchObject({ gloss: "well-known" });
   });
+
+  it.each([
+    ["se-ta-", "せえたあ"],
+    ["se-ta-", "せた"],
+    ["ni-hon", "にほん"],
+    ["ni-hon", "にいほん"],
+  ])("romaji %j can be the reading %j", (input, reading) => {
+    expect(normalizeQuery(input).japanese).toContain(reading);
+  });
 });
