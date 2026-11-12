@@ -65,7 +65,7 @@ const EN = {
     kanji: "Kanji",
     examples: "Examples",
     expressions: "Common expressions",
-    frequency: (source: string, rank: number) => `${frequencySource(source, "en")} · #${rank}`,
+    frequency: (source: string, rank: number) => `${frequencySource(source, "en")} #${rank}`,
     frequencyHint: "How common this word is in that kind of text. #1 is the most common.",
     partsOfSpeech: "Parts of speech",
     englishMeanings: "English meanings",
@@ -188,7 +188,7 @@ const FR: Messages = {
     kanji: "Kanji",
     examples: "Exemples",
     expressions: "Expressions courantes",
-    frequency: (source: string, rank: number) => `${frequencySource(source, "fr")} · n° ${rank}`,
+    frequency: (source: string, rank: number) => `${frequencySource(source, "fr")} n° ${rank}`,
     frequencyHint: "Rang de ce mot dans ce type de texte. n° 1 est le plus courant.",
     partsOfSpeech: "Natures",
     englishMeanings: "Sens en anglais",
@@ -258,6 +258,7 @@ function frequencySource(source: string, lang: "en" | "fr"): string {
   const names: Record<string, [string, string]> = {
     newspapers: ["Newspapers", "Journaux"],
     anime: ["Anime", "Anime"],
+    novel: ["Novels", "Romans"],
     novels: ["Novels", "Romans"],
   };
   const pair = names[source];

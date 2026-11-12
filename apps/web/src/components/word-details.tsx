@@ -200,11 +200,11 @@ function Headword({
             {tagLabel(t, lang)}
           </Badge>
         ))}
-        {e.frequencies.map((f) => (
-          <Badge key={f.source} title={m.word.frequencyHint}>
-            {m.word.frequency(f.source, f.rank)}
-          </Badge>
-        ))}
+        {e.frequencies.length > 0 && (
+          <span title={m.word.frequencyHint} className="text-xs text-muted tabular-nums">
+            {e.frequencies.map((f) => m.word.frequency(f.source, f.rank)).join("  ·  ")}
+          </span>
+        )}
         <div className="ml-auto">
           <SaveToLists entryId={e.id} lang={lang} />
         </div>
