@@ -15,9 +15,28 @@ export const TRANSLATIONS_DIR = fileURLToPath(
 export const BCCWJ_FILE = "bccwj/main_goihyo/2_BCCWJ/BCCWJ.txt";
 
 /**
- * Jiten frequency lists (CC BY-SA 4.0), downloaded as Yomitan dictionaries and extracted into
- * data/raw/jiten/<list>/. Anime and novels are separate lists.
+ * Word frequency lists, downloaded as zip archives (see download-frequency.ts) and extracted
+ * into `dir` under data/raw. BCCWJ: NINJAL, free for research and education. Jiten: CC BY-SA 4.0.
  */
+export const FREQUENCY_SOURCES = {
+  bccwj: {
+    url: "https://clrd.ninjal.ac.jp/bccwj/data-files/frequency-list/BCCWJ-main_goihyo.zip",
+    zip: "bccwj/BCCWJ-main_goihyo.zip",
+    dir: "bccwj/main_goihyo",
+  },
+  anime: {
+    url: "https://api.jiten.moe/api/frequency-list/download?downloadType=yomitan&mediaType=1",
+    zip: "jiten/anime.zip",
+    dir: "jiten/anime",
+  },
+  novel: {
+    url: "https://api.jiten.moe/api/frequency-list/download?downloadType=yomitan&mediaType=4",
+    zip: "jiten/novel.zip",
+    dir: "jiten/novel",
+  },
+} as const;
+
+/** Jiten's Yomitan lists (extracted from the anime and novel zips). */
 export const JITEN_FILES = {
   anime: "jiten/anime/term_meta_bank_1.json",
   novel: "jiten/novel/term_meta_bank_1.json",
