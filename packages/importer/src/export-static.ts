@@ -2,6 +2,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import {
   type DictionaryFile,
+  distinctExamples,
   encodeEntry,
   flattenComponents,
   type KanjiFile,
@@ -61,13 +62,14 @@ export async function buildStaticData(
         ) AS rn
       FROM ${schema.entrySentences} es JOIN ${schema.sentences} s ON s.id = es.sentence_id
     ) t
-    WHERE rn <= ${sentencesPerEntry}
+    WHERE rn <= ${sentencesPerEntry * 4}
     ORDER BY entry_id, rn`);
 
   const kanjiByEntry = groupBy(kanjiRows, (k) => k.entryId);
   const readingsByEntry = groupBy(readingRows, (r) => r.entryId);
   const sensesByEntry = groupBy(senseRows, (s) => s.entryId);
   const glossesBySense = groupBy(glossRows, (g) => g.senseId);
+  // Several rows per entry are fetched: some repeat a translation, and are dropped here.
   const sentencesByEntry = groupBy(sentenceRows, (s) => s.entry_id);
 
   const entries: StaticEntry[] = entryRows.map((row) => {
@@ -118,7 +120,7 @@ export async function buildStaticData(
         restrictTo: r.restrictTo,
       })),
       senses,
-      sentences: (sentencesByEntry.get(row.id) ?? []).map(
+      sentences: distinctExamples(sentencesByEntry.get(row.id) ?? [], sentencesPerEntry).map(
         (s): StaticSentence => ({ id: s.id, ja: s.ja, en: s.en, fr: s.fr }),
       ),
     };

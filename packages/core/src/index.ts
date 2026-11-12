@@ -1,5 +1,6 @@
 export * from "./conjugate";
 export * from "./deinflect";
+export * from "./examples";
 export * from "./kana";
 export * from "./kanji";
 export * from "./kanji-query";
