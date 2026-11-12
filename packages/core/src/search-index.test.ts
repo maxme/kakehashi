@@ -216,3 +216,28 @@ describe("hashtag filters", () => {
     expect(searchDictionary(index, "cat #exp").results).toEqual([]);
   });
 });
+
+describe("ties on commonness", () => {
+  const tied = (
+    id: number,
+    kanji: string,
+    frequencies: StaticEntry["frequencies"],
+  ): StaticEntry => ({
+    id,
+    rank: 50,
+    kanji: [{ text: kanji, info: [] }],
+    readings: [reading(kanji, kanji, kanji, looseKana(kanji))],
+    senses: { en: [sense(["quickly"], ["adv"])], fr: [] },
+    sentences: [],
+    frequencies,
+    expressions: [],
+  });
+
+  it("puts the more frequent word first when JMdict rank is the same", () => {
+    const idx = buildDictionaryIndex([
+      tied(1, "甲", []),
+      tied(2, "乙", [{ source: "anime", rank: 124, usage: null }]),
+    ]);
+    expect(searchDictionary(idx, "quickly").results.map((r) => r.id)).toEqual([2, 1]);
+  });
+});

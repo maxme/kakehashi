@@ -15,7 +15,7 @@ import {
 import { and, asc, type Column, eq, inArray, like, or, type SQL, sql } from "drizzle-orm";
 import { union } from "drizzle-orm/pg-core";
 import type { Db } from "./index";
-import { entries, entryKanji, entryReadings, glosses, senses } from "./schema";
+import { entries, entryFrequencies, entryKanji, entryReadings, glosses, senses } from "./schema";
 
 export type GlossLang = "en" | "fr";
 
@@ -324,7 +324,9 @@ async function findByGloss(
       JOIN ${entries} e ON e.id = h.entry_id
     WHERE ${hasFilters(sql.raw("h.entry_id"), filters)}
     GROUP BY h.entry_id, e.rank
-    ORDER BY min(h.inexact * 2 + (h.sense_position > f.position)::int), e.rank, h.entry_id
+    ORDER BY min(h.inexact * 2 + (h.sense_position > f.position)::int), e.rank,
+      (SELECT min(ef.rank) FROM ${entryFrequencies} ef WHERE ef.entry_id = h.entry_id),
+      h.entry_id
     LIMIT ${limit}`);
   return rows.map((r) => ({ id: r.entry_id, exact: r.exact }));
 }
