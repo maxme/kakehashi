@@ -12,31 +12,64 @@ import { useEffect, useState } from "react";
 
 // The JSON files are written by `pnpm export:static` into public/data (see packages/importer).
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-const DICTIONARY_URL = `${BASE_PATH}/data/dictionary.json`;
-const KANJI_URL = `${BASE_PATH}/data/kanji.json`;
+// Set at build time to a new value on every deploy (see .github/workflows/pages.yml).
+const DATA_VERSION = process.env.NEXT_PUBLIC_DATA_VERSION ?? "dev";
+const CACHE_NAME = "kakehashi-data";
 
 let dictionary: Promise<DictionaryIndex> | null = null;
 let kanji: Promise<Map<string, StaticKanji>> | null = null;
 
+async function openCache(): Promise<Cache | null> {
+  try {
+    // Asks the browser not to evict the cache when storage runs low.
+    void navigator.storage?.persist?.();
+    return await caches.open(CACHE_NAME);
+  } catch {
+    // No Cache Storage here (e.g. some private modes): the files are downloaded every time.
+    return null;
+  }
+}
+
+/**
+ * Downloads a data file and keeps it in the browser until the next deploy. The URL carries the
+ * deploy version; once a new version is stored, the files of earlier deploys are removed.
+ */
+async function fetchDataFile<T>(name: string): Promise<T> {
+  const key = new URL(`${BASE_PATH}/data/${name}?v=${DATA_VERSION}`, location.href).href;
+  const cache = DATA_VERSION === "dev" ? null : await openCache();
+  const cached = await cache?.match(key);
+  if (cached) return cached.json() as Promise<T>;
+
+  const response = await fetch(key);
+  if (!response.ok) throw new Error(`${key}: ${response.status}`);
+  if (cache) {
+    try {
+      await cache.put(key, response.clone());
+      for (const request of await cache.keys()) {
+        if (request.url !== key && request.url.includes(`/data/${name}?`)) {
+          await cache.delete(request);
+        }
+      }
+    } catch {
+      // Storage full or blocked: the file still loads, it is just downloaded again next time.
+    }
+  }
+  return response.json() as Promise<T>;
+}
+
 /** Downloads and indexes the dictionary once per page load. */
 export function loadDictionary(): Promise<DictionaryIndex> {
-  dictionary ??= fetch(DICTIONARY_URL)
-    .then((r) => {
-      if (!r.ok) throw new Error(`${DICTIONARY_URL}: ${r.status}`);
-      return r.json() as Promise<DictionaryFile>;
-    })
-    .then((file) => buildDictionaryIndex(file.entries.map(decodeEntry)));
+  dictionary ??= fetchDataFile<DictionaryFile>("dictionary.json").then((file) =>
+    buildDictionaryIndex(file.entries.map(decodeEntry)),
+  );
   return dictionary;
 }
 
 /** Downloads the kanji once per page load, keyed by character. */
 export function loadKanji(): Promise<Map<string, StaticKanji>> {
-  kanji ??= fetch(KANJI_URL)
-    .then((r) => {
-      if (!r.ok) throw new Error(`${KANJI_URL}: ${r.status}`);
-      return r.json() as Promise<KanjiFile>;
-    })
-    .then((file) => new Map(file.kanji.map((k) => [k.literal, k])));
+  kanji ??= fetchDataFile<KanjiFile>("kanji.json").then(
+    (file) => new Map(file.kanji.map((k) => [k.literal, k])),
+  );
   return kanji;
 }
 
