@@ -611,3 +611,46 @@ function scoreGloss(
   });
   return best;
 }
+
+/**
+ * The index without its entries, as text: building it from the entries is the slow part of
+ * loading the static site, so the browser keeps this text and restores it on the next visit
+ * (see restoreDictionaryIndex).
+ */
+export function serializeDictionaryIndex(index: DictionaryIndex): string {
+  return JSON.stringify({
+    byId: [...index.byId],
+    partsOfSpeech: index.partsOfSpeech,
+    misc: index.misc,
+    kanji: [...index.kanji],
+    readings: [...index.readings],
+    loose: [...index.loose],
+    glossWords: { en: [...index.glossWords.en], fr: [...index.glossWords.fr] },
+    surfaceForm: [...index.surfaceForm],
+  });
+}
+
+/** Rebuilds an index from serializeDictionaryIndex, for the entries it was built from. */
+export function restoreDictionaryIndex(text: string, entries: StaticEntry[]): DictionaryIndex {
+  const p = JSON.parse(text) as {
+    byId: [number, number][];
+    partsOfSpeech: string[][];
+    misc: string[][];
+    kanji: [string, number[]][];
+    readings: [string, number[]][];
+    loose: [string, LooseHit[]][];
+    glossWords: { en: [string, number[]][]; fr: [string, number[]][] };
+    surfaceForm: [string, string][];
+  };
+  return {
+    entries,
+    byId: new Map(p.byId),
+    partsOfSpeech: p.partsOfSpeech,
+    misc: p.misc,
+    kanji: new Map(p.kanji),
+    readings: new Map(p.readings),
+    loose: new Map(p.loose),
+    glossWords: { en: new Map(p.glossWords.en), fr: new Map(p.glossWords.fr) },
+    surfaceForm: new Map(p.surfaceForm),
+  };
+}
