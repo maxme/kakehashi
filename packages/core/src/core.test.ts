@@ -62,3 +62,19 @@ describe("normalizeQuery", () => {
     expect(normalizeQuery("ｎｅｋｏ").japanese).toEqual(["ねこ"]);
   });
 });
+
+describe("dashes in a query", () => {
+  it.each([
+    ["せ−た−", "せた"],
+    ["せ-た-", "せた"],
+    ["se−ta−", "せた"],
+    ["se-ta-", "せた"],
+    ["ネ-コ", "ねこ"],
+  ])("reads %j as the reading %j", (input, reading) => {
+    expect(normalizeQuery(input).japanese).toContain(reading);
+  });
+
+  it("keeps a dash inside an English gloss", () => {
+    expect(normalizeQuery("well-known")).toMatchObject({ gloss: "well-known" });
+  });
+});
