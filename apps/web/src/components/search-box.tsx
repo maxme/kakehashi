@@ -1,8 +1,9 @@
 "use client";
 
-import { kanjiQueryLiteral, type Lang } from "@kakehashi/core";
+import { kanjiQueryLiteral, type Lang, parseFilters } from "@kakehashi/core";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { FilterMenu } from "@/components/filter-menu";
 import { messages } from "@/lib/i18n";
 
 const DEBOUNCE_MS = 200;
@@ -34,7 +35,8 @@ export function SearchBox({ lang }: { lang: Lang }) {
 
   const go = (q: string) => {
     const query = q.trim();
-    if (!query || query === lastSent.current) return;
+    // A filter alone ("#exp") has nothing to look up: keep it in the box until words follow.
+    if (!parseFilters(query).text || query === lastSent.current) return;
     const kanji = kanjiQueryLiteral(query);
     // "猫 #kanji" opens the kanji's details, the same page as a kanji link. Nothing is searched,
     // so the URL has no query to follow and the box keeps what was typed.
@@ -67,13 +69,13 @@ export function SearchBox({ lang }: { lang: Lang }) {
   }, []);
 
   return (
-    <search className="block w-full">
+    <search className="flex w-full items-center gap-2">
       <form
         onSubmit={(e) => {
           e.preventDefault();
           go(value);
         }}
-        className="relative w-full"
+        className="relative min-w-0 flex-1"
       >
         <svg
           aria-hidden
@@ -108,6 +110,13 @@ export function SearchBox({ lang }: { lang: Lang }) {
           /
         </kbd>
       </form>
+      <FilterMenu
+        lang={lang}
+        onPick={(hashtag) => {
+          setValue((current) => `${current.trimEnd()}${current.trim() ? " " : ""}${hashtag} `);
+          input.current?.focus();
+        }}
+      />
     </search>
   );
 }

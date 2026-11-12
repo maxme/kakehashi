@@ -113,13 +113,11 @@ describe("searchEntries", () => {
     ]);
   });
 
-  it("keeps only the entries of the filter's part of speech (#expression)", async () => {
-    expect((await top("ground hardens #expression")).map((r) => r.kanji[0])).toEqual([
-      "雨降って地固まる",
-    ]);
+  it("keeps only the entries of the filter's part of speech (#exp)", async () => {
+    expect((await top("ground hardens #exp")).map((r) => r.kanji[0])).toEqual(["雨降って地固まる"]);
     expect(await top("ground hardens #noun")).toEqual([]);
     expect((await top("cat #noun")).map((r) => r.kanji[0])).toContain("猫");
-    expect(await top("cat #expression")).toEqual([]);
+    expect(await top("cat #exp")).toEqual([]);
   });
 
   it("ranks a word in the user's language above the same letters read as romaji", async () => {

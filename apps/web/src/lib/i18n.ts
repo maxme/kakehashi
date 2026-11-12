@@ -32,6 +32,19 @@ const EN = {
     macrons: "macrons",
     english: "English",
     french: "French (switch to FR)",
+    filter: "part-of-speech filter",
+  },
+  filter: {
+    button: "Filters",
+    hint: "Add a part-of-speech filter to your search",
+    names: {
+      expression: "Expression",
+      noun: "Noun",
+      verb: "Verb",
+      adj: "Adjective",
+      adv: "Adverb",
+      yoji: "Four-character idiom",
+    },
   },
   search: {
     noResultsFor: "No results for",
@@ -193,6 +206,19 @@ const FR: Messages = {
     macrons: "macrons",
     english: "anglais",
     french: "français (passer en FR)",
+    filter: "filtre de nature",
+  },
+  filter: {
+    button: "Filtres",
+    hint: "Ajouter un filtre de nature à la recherche",
+    names: {
+      expression: "Expression",
+      noun: "Nom",
+      verb: "Verbe",
+      adj: "Adjectif",
+      adv: "Adverbe",
+      yoji: "Idiome en quatre caractères",
+    },
   },
   search: {
     noResultsFor: "Aucun résultat pour",

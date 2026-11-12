@@ -3,13 +3,17 @@ import { matchesFilters, parseFilters } from "./filters";
 
 describe("parseFilters", () => {
   it.each([
-    ["neko #expression", "neko", ["expression"]],
+    ["neko #exp", "neko", ["expression"]],
     ["#Noun neko", "neko", ["noun"]],
     ["#verb #adj", "", ["verb", "adj"]],
-    ["hello #exp #expression", "hello", ["expression"]],
+    ["hello #exp #exp", "hello", ["expression"]],
     ["猫#noun", "猫", ["noun"]],
   ])("reads %j as text %j with filters %j", (input, text, filters) => {
     expect(parseFilters(input)).toEqual({ text, filters });
+  });
+
+  it("no longer knows #expression, which stays in the text", () => {
+    expect(parseFilters("neko #expression")).toEqual({ text: "neko #expression", filters: [] });
   });
 
   it("keeps unknown hashtags and #kanji in the text", () => {
