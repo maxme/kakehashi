@@ -71,8 +71,22 @@ if (values.kanji) {
 // Wiktionary idioms: English from their Japanese definitions (French then follows as usual).
 // pnpm translate --japanese --model <name> [--limit N] [--redo] [--dry-run]
 if (values.japanese) {
+  if (values.import) {
+    if (!values.model) throw new Error("--import needs --model (the translator's name)");
+    const { saved, rejected, missing } = await importBatches(db, values.import, values.model, "en");
+    console.log(`${saved} saved, ${rejected} rejected, ${missing} without output yet`);
+    console.log(`${await applyMachineTranslations(db)} machine translations applied`);
+    await db.$client.end();
+    process.exit(0);
+  }
   const candidates = await findJapaneseCandidates(db, { limit, redo: values.redo });
   console.log(`${candidates.length} Wiktionary entries to translate from Japanese`);
+  if (values.export) {
+    const batches = await exportBatches(values.export, candidates, 100, JAPANESE_TARGET.system);
+    console.log(`${batches} batches written to ${values.export}`);
+    await db.$client.end();
+    process.exit(0);
+  }
   if (!values["dry-run"] && candidates.length > 0) {
     if (!values.model) {
       console.error("Pass the model to use with --model (as the server names it, see /v1/models).");

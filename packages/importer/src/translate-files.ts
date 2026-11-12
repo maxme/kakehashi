@@ -9,9 +9,14 @@ import { type Candidate, entryInput, parseResponse, SYSTEM, save } from "./trans
  * of entries; the translator writes `out-NNN.json` next to each `batch-NNN.json`, in the
  * same JSON shape a model returns; `importBatches` validates and saves them.
  */
-export async function exportBatches(dir: string, entries: Candidate[], size = 100) {
+export async function exportBatches(
+  dir: string,
+  entries: Candidate[],
+  size = 100,
+  system = SYSTEM,
+) {
   await mkdir(dir, { recursive: true });
-  await writeFile(join(dir, "INSTRUCTIONS.md"), `${SYSTEM}\n`);
+  await writeFile(join(dir, "INSTRUCTIONS.md"), `${system}\n`);
   let count = 0;
   for (let i = 0; i < entries.length; i += size) {
     const group = entries.slice(i, i + size);
@@ -24,7 +29,7 @@ export async function exportBatches(dir: string, entries: Candidate[], size = 10
   return count;
 }
 
-export async function importBatches(db: Db, dir: string, model: string) {
+export async function importBatches(db: Db, dir: string, model: string, lang: "en" | "fr" = "fr") {
   let saved = 0;
   let rejected = 0;
   let missing = 0;
@@ -41,7 +46,7 @@ export async function importBatches(db: Db, dir: string, model: string) {
       continue;
     }
     const result = parseResponse(output, candidates);
-    await save(db, model, result.translations);
+    await save(db, model, result.translations, lang);
     saved += result.translations.length;
     rejected += result.rejected.length;
   }
