@@ -105,6 +105,7 @@ const EN = {
     Imperative: "Imperative",
     Conditional: "Conditional",
   },
+  theme: { toDark: "Dark mode", toLight: "Light mode" },
 };
 
 export type Messages = typeof EN;
@@ -210,6 +211,7 @@ const FR: Messages = {
     Imperative: "Impérative",
     Conditional: "Conditionnelle",
   },
+  theme: { toDark: "Mode sombre", toLight: "Mode clair" },
 };
 
 /** The interface texts for a language. */

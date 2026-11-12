@@ -5,7 +5,9 @@ import { AccountMenu } from "@/components/account-menu";
 import { LangToggle } from "@/components/lang-toggle";
 import { SearchBox } from "@/components/search-box";
 import { HomeLink, SiteFooter } from "@/components/site-chrome";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { getLang } from "@/lib/lang";
+import { themeScript } from "@/lib/theme-script";
 import "./globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
@@ -36,6 +38,9 @@ async function CurrentSearchBox() {
 async function CurrentAccountMenu() {
   return <AccountMenu lang={await getLang()} />;
 }
+async function CurrentThemeToggle() {
+  return <ThemeToggle lang={await getLang()} />;
+}
 async function CurrentHomeLink() {
   return <HomeLink lang={await getLang()} />;
 }
@@ -49,6 +54,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${inter.variable} ${notoSans.variable} ${notoSerif.variable} h-full antialiased`}
     >
+      <head>
+        {/* biome-ignore lint/security/noDangerouslySetInnerHtml: a constant script, no user input */}
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="flex min-h-full flex-col font-sans">
         <header className="sticky top-0 z-10 border-b border-line/70 bg-paper/85 backdrop-blur">
           <div className="mx-auto flex h-16 max-w-none items-center gap-4 px-4 sm:px-6 lg:px-10">
@@ -62,6 +71,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </div>
             <Suspense fallback={<LangToggle lang="en" />}>
               <CurrentLangToggle />
+            </Suspense>
+            <Suspense fallback={<ThemeToggle lang="en" />}>
+              <CurrentThemeToggle />
             </Suspense>
             <Suspense fallback={<AccountMenu lang="en" />}>
               <CurrentAccountMenu />
