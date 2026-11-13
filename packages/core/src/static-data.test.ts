@@ -35,6 +35,7 @@ const word = (
   sentences: [],
   frequencies: [],
   expressions: [],
+  kanjiReadings: [],
 });
 
 const entries = [
@@ -91,6 +92,7 @@ describe("encodeEntry / decodeEntry", () => {
         },
       ],
     };
-    expect(decodeEntry(encodeEntry(e))).toEqual(e);
+    const readings = new Map([["猫", ["ねこ", "びょう"]]]);
+    expect(decodeEntry(encodeEntry(e), readings)).toEqual(e);
   });
 });

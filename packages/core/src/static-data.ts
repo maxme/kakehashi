@@ -37,6 +37,11 @@ export interface StaticEntry {
   senses: Record<Lang, StaticSense[]>;
   /** Example sentences (Tatoeba), best first. */
   sentences: StaticSentence[];
+  /**
+   * Readings of the kanji of written words that have several kanji together (手招く), so that
+   * each kanji can get its own reading above it. Empty for other words.
+   */
+  kanjiReadings: [literal: string, readings: string[]][];
   /** How common the word is per corpus (newspapers, anime, novels); rank 1 is the most common. */
   frequencies: StaticFrequency[];
   /** Expressions written with this word's kanji, most common first (see expressionsByWord). */
@@ -90,7 +95,9 @@ export interface StaticKanji {
 
 /** Shape of data/dictionary.json: entries in compact form, ordered by id. */
 export interface DictionaryFile {
-  version: 3;
+  version: 4;
+  /** Readings of each kanji (once per kanji, not per word); see StaticEntry.kanjiReadings. */
+  kanjiReadings: [literal: string, readings: string[]][];
   entries: CompactEntry[];
 }
 
@@ -138,6 +145,8 @@ export type CompactEntry = [
   sentences: CompactSentence[],
   frequencies: CompactFrequency[],
   expressions: CompactExpression[],
+  /** The kanji whose readings the entry shows (see StaticEntry.kanjiReadings). */
+  kanjiLiterals: string[],
 ];
 
 const compactSense = (s: StaticSense): CompactSense => [
@@ -159,19 +168,24 @@ export function encodeEntry(e: StaticEntry): CompactEntry {
     e.sentences.map((s) => [s.id, s.ja, s.en, s.fr]),
     e.frequencies.map((f) => [f.source, f.rank, f.usage]),
     e.expressions.map((x) => [x.id, x.kanji, x.reading, x.gloss.en, x.gloss.fr]),
+    e.kanjiReadings.map(([literal]) => literal),
   ];
 }
 
-export function decodeEntry([
-  id,
-  rank,
-  kanji,
-  readings,
-  senses,
-  sentences,
-  frequencies,
-  expressions,
-]: CompactEntry): StaticEntry {
+export function decodeEntry(
+  [
+    id,
+    rank,
+    kanji,
+    readings,
+    senses,
+    sentences,
+    frequencies,
+    expressions,
+    kanjiLiterals,
+  ]: CompactEntry,
+  readingsByLiteral: Map<string, string[]>,
+): StaticEntry {
   const sense = ([partsOfSpeech, glosses, misc, fields, info, machineModel]: CompactSense) => ({
     partsOfSpeech,
     glosses,
@@ -201,6 +215,7 @@ export function decodeEntry([
       reading,
       gloss: { en, fr },
     })),
+    kanjiReadings: kanjiLiterals.map((literal) => [literal, readingsByLiteral.get(literal) ?? []]),
   };
 }
 

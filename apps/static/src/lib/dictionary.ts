@@ -125,7 +125,8 @@ async function saveIndex(text: string): Promise<void> {
 export function loadDictionary(): Promise<DictionaryIndex> {
   dictionary ??= (async () => {
     const file = await fetchDataFile<DictionaryFile>("dictionary.json");
-    const entries = file.entries.map(decodeEntry);
+    const readings = new Map(file.kanjiReadings);
+    const entries = file.entries.map((e) => decodeEntry(e, readings));
     const keep = DATA_VERSION !== "dev";
     const saved = keep ? await readSavedIndex() : null;
     if (saved !== null) return restoreDictionaryIndex(saved, entries);
