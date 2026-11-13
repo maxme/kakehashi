@@ -617,40 +617,94 @@ function scoreGloss(
  * loading the static site, so the browser keeps this text and restores it on the next visit
  * (see restoreDictionaryIndex).
  */
+/**
+ * Entry numbers in a list are ascending: stored as differences from the previous one, they take
+ * far less space once compressed.
+ */
+const deltas = (list: number[]): number[] => {
+  let previous = 0;
+  return list.map((n) => {
+    const d = n - previous;
+    previous = n;
+    return d;
+  });
+};
+const undeltas = (list: number[]): number[] => {
+  let current = 0;
+  return list.map((d) => {
+    current += d;
+    return current;
+  });
+};
+const deltaMap = (m: Map<string, number[]>): [string, number[]][] =>
+  [...m].map(([key, list]) => [key, deltas(list)]);
+
 export function serializeDictionaryIndex(index: DictionaryIndex): string {
   return JSON.stringify({
-    byId: [...index.byId],
-    partsOfSpeech: index.partsOfSpeech,
-    misc: index.misc,
-    kanji: [...index.kanji],
-    readings: [...index.readings],
-    loose: [...index.loose],
-    glossWords: { en: [...index.glossWords.en], fr: [...index.glossWords.fr] },
+    kanji: deltaMap(index.kanji),
+    readings: deltaMap(index.readings),
+    // Only where each hit is: its text comes from the entry itself.
+    loose: [...index.loose].map(([key, hits]) => [key, hits.map((h) => [h.entry, h.position])]),
+    glossWords: { en: deltaMap(index.glossWords.en), fr: deltaMap(index.glossWords.fr) },
     surfaceForm: [...index.surfaceForm],
   });
 }
 
-/** Rebuilds an index from serializeDictionaryIndex, for the entries it was built from. */
+/**
+ * Rebuilds an index from serializeDictionaryIndex, for the entries it was built from. The small
+ * tables that follow from the entries (ids, parts of speech, misc tags) are rebuilt here.
+ */
 export function restoreDictionaryIndex(text: string, entries: StaticEntry[]): DictionaryIndex {
   const p = JSON.parse(text) as {
-    byId: [number, number][];
-    partsOfSpeech: string[][];
-    misc: string[][];
     kanji: [string, number[]][];
     readings: [string, number[]][];
-    loose: [string, LooseHit[]][];
+    loose: [string, [number, number][]][];
     glossWords: { en: [string, number[]][]; fr: [string, number[]][] };
     surfaceForm: [string, string][];
   };
+  const byId = new Map<number, number>();
+  const partsOfSpeech: string[][] = [];
+  const misc: string[][] = [];
+  entries.forEach((e, i) => {
+    byId.set(e.id, i);
+    const pos = new Set<string>();
+    const tags = new Set<string>();
+    for (const lang of ["en", "fr"] as const) {
+      for (const sense of e.senses[lang]) {
+        for (const t of sense.partsOfSpeech) pos.add(t);
+        for (const t of sense.misc) tags.add(t);
+      }
+    }
+    partsOfSpeech.push([...pos]);
+    misc.push([...tags]);
+  });
+  const loose = new Map<string, LooseHit[]>(
+    p.loose.map(([key, hits]) => [
+      key,
+      hits.map(([entry, position]) => {
+        const reading = entries[entry]?.readings[position];
+        return {
+          entry,
+          position,
+          text: reading?.text ?? "",
+          hiragana: reading?.hiragana ?? "",
+          loose: key,
+        };
+      }),
+    ]),
+  );
   return {
     entries,
-    byId: new Map(p.byId),
-    partsOfSpeech: p.partsOfSpeech,
-    misc: p.misc,
-    kanji: new Map(p.kanji),
-    readings: new Map(p.readings),
-    loose: new Map(p.loose),
-    glossWords: { en: new Map(p.glossWords.en), fr: new Map(p.glossWords.fr) },
+    byId,
+    partsOfSpeech,
+    misc,
+    kanji: new Map(p.kanji.map(([k, list]) => [k, undeltas(list)])),
+    readings: new Map(p.readings.map(([k, list]) => [k, undeltas(list)])),
+    loose,
+    glossWords: {
+      en: new Map(p.glossWords.en.map(([k, list]) => [k, undeltas(list)])),
+      fr: new Map(p.glossWords.fr.map(([k, list]) => [k, undeltas(list)])),
+    },
     surfaceForm: new Map(p.surfaceForm),
   };
 }

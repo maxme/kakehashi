@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { decodeEntry, encodeEntry, expressionsByWord, type StaticEntry } from "./static-data";
+import {
+  decodeEntry,
+  encodeDetails,
+  encodeEntry,
+  expressionsByWord,
+  type StaticEntry,
+  withDetails,
+} from "./static-data";
 
 const sense = (glosses: string[], partsOfSpeech: string[] = []) => ({
   partsOfSpeech,
@@ -92,8 +99,18 @@ describe("encodeEntry / decodeEntry", () => {
           gloss: { en: "after the rain", fr: null },
         },
       ],
+      kanjiReadings: [["雨", ["あめ", "う"]]],
+      furigana: [{ text: "雨", reading: "あめ" }, { text: "降" }],
     };
-    const readings = new Map([["猫", ["ねこ", "びょう"]]]);
-    expect(decodeEntry(encodeEntry(e), readings)).toEqual(e);
+    // The search part holds the words and senses; the details come back with withDetails.
+    const search = decodeEntry(encodeEntry(e));
+    expect(search).toEqual({
+      ...e,
+      expressions: [],
+      kanjiReadings: [],
+      furigana: null,
+      sentences: [],
+    });
+    expect(withDetails(search, encodeDetails(e))).toEqual(e);
   });
 });

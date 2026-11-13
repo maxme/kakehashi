@@ -1,8 +1,13 @@
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import {
+  buildDictionaryIndex,
+  type CompactDetails,
   type DictionaryFile,
+  decodeEntry,
   distinctExamples,
+  ENTRIES_PER_DETAILS_FILE,
+  encodeDetails,
   encodeEntry,
   expressionsByWord,
   type FuriganaSegment,
@@ -16,6 +21,7 @@ import {
   type StaticKanjiWord,
   type StaticSense,
   type StaticSentence,
+  serializeDictionaryIndex,
 } from "@kakehashi/core";
 import { type Db, schema, strokePaths } from "@kakehashi/db";
 import { asc, sql } from "drizzle-orm";
@@ -32,7 +38,12 @@ const EXPRESSION_LIMIT = 10;
 export async function buildStaticData(
   db: Db,
   { sentencesPerEntry }: { sentencesPerEntry: number },
-): Promise<{ dictionary: DictionaryFile; kanji: KanjiFile }> {
+): Promise<{
+  dictionary: DictionaryFile;
+  index: string;
+  details: CompactDetails[];
+  kanji: KanjiFile;
+}> {
   const entryRows = await db
     .select({ id: schema.entries.id, rank: schema.entries.rank })
     .from(schema.entries)
@@ -173,12 +184,13 @@ export async function buildStaticData(
   const expressions = expressionsByWord(partial, EXPRESSION_LIMIT);
   const entries = partial.map((e) => ({ ...e, expressions: expressions.get(e.id) ?? [] }));
 
+  const dictionary = { version: 6 as const, entries: entries.map(encodeEntry) };
+  // The search index, built once here: the browser restores it instead of building it.
+  const index = serializeDictionaryIndex(buildDictionaryIndex(dictionary.entries.map(decodeEntry)));
   return {
-    dictionary: {
-      version: 5,
-      kanjiReadings: [...readingsByLiteral].map(([l, r]) => [l, [...r]] as [string, string[]]),
-      entries: entries.map(encodeEntry),
-    },
+    dictionary,
+    index,
+    details: entries.map(encodeDetails),
     kanji: { version: 1, kanji: await buildKanji(db, entries) },
   };
 }
@@ -282,16 +294,28 @@ function groupBy<T, K>(rows: T[], key: (row: T) => K): Map<K, T[]> {
 
 /** Writes dictionary.json and kanji.json to `outDir`, reading the dictionary from `db`. */
 export async function writeStaticFiles(db: Db, outDir: string, sentencesPerEntry: number) {
-  const { dictionary, kanji } = await buildStaticData(db, { sentencesPerEntry });
+  const { dictionary, index, details, kanji } = await buildStaticData(db, { sentencesPerEntry });
   await mkdir(outDir, { recursive: true });
+  // Details are written in files of ENTRIES_PER_DETAILS_FILE entries; rebuilt each time.
+  await rm(join(outDir, "details"), { recursive: true, force: true });
+  await mkdir(join(outDir, "details"), { recursive: true });
   const dictionaryJson = JSON.stringify(dictionary);
   const kanjiJson = JSON.stringify(kanji);
   await writeFile(join(outDir, "dictionary.json"), dictionaryJson);
+  await writeFile(join(outDir, "index.json"), index);
   await writeFile(join(outDir, "kanji.json"), kanjiJson);
+  let detailsBytes = 0;
+  for (let i = 0, file = 0; i < details.length; i += ENTRIES_PER_DETAILS_FILE, file++) {
+    const json = JSON.stringify(details.slice(i, i + ENTRIES_PER_DETAILS_FILE));
+    detailsBytes += Buffer.byteLength(json);
+    await writeFile(join(outDir, "details", `${file}.json`), json);
+  }
   return {
     entries: dictionary.entries.length,
     kanji: kanji.kanji.length,
     dictionaryBytes: Buffer.byteLength(dictionaryJson),
+    indexBytes: Buffer.byteLength(index),
+    detailsBytes,
     kanjiBytes: Buffer.byteLength(kanjiJson),
   };
 }

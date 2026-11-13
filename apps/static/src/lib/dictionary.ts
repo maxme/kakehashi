@@ -1,169 +1,140 @@
 "use client";
 
-import {
-  buildDictionaryIndex,
-  type DictionaryFile,
-  type DictionaryIndex,
-  decodeEntry,
-  type KanjiFile,
-  restoreDictionaryIndex,
-  type StaticKanji,
-  serializeDictionaryIndex,
-} from "@kakehashi/core";
+import type { DictionaryFile, KanjiFile, Lang, StaticEntry, StaticKanji } from "@kakehashi/core";
 import { useEffect, useState } from "react";
+import { fetchDataText } from "./data-files";
 
-// The JSON files are written by `pnpm export:static` into public/data (see packages/importer).
+// The data files are written by `pnpm export:static` into public/data (see packages/importer).
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 // Set at build time to a new value on every deploy (see .github/workflows/pages.yml).
 const DATA_VERSION = process.env.NEXT_PUBLIC_DATA_VERSION ?? "dev";
-const CACHE_NAME = "kakehashi-data";
+const SITE = { basePath: BASE_PATH, version: DATA_VERSION };
 
-let dictionary: Promise<DictionaryIndex> | null = null;
-let kanji: Promise<Map<string, StaticKanji>> | null = null;
+/** The page's side of the search worker (dictionary.worker.ts): requests and their answers. */
+type Answer = { rid: number; ok: boolean; result?: unknown; error?: string };
+let worker: Worker | null = null;
+let nextRequest = 1;
+const waiting = new Map<
+  number,
+  { resolve: (value: unknown) => void; reject: (e: Error) => void }
+>();
 
-async function openCache(): Promise<Cache | null> {
-  try {
-    // Asks the browser not to evict the cache when storage runs low.
-    void navigator.storage?.persist?.();
-    return await caches.open(CACHE_NAME);
-  } catch {
-    // No Cache Storage here (e.g. some private modes): the files are downloaded every time.
-    return null;
+function getWorker(): Worker {
+  if (!worker) {
+    worker = new Worker(new URL("./dictionary.worker.ts", import.meta.url), { type: "module" });
+    worker.onmessage = (event: MessageEvent<Answer>) => {
+      const answer = event.data;
+      const pending = waiting.get(answer.rid);
+      if (!pending) return;
+      waiting.delete(answer.rid);
+      if (answer.ok) pending.resolve(answer.result);
+      else pending.reject(new Error(answer.error ?? "the search failed"));
+    };
+    worker.postMessage({ rid: 0, op: "init", site: SITE });
   }
+  return worker;
 }
 
-/**
- * Downloads a data file and keeps it in the browser until the next deploy. The URL carries the
- * deploy version; once a new version is stored, the files of earlier deploys are removed.
- */
-async function fetchDataFile<T>(name: string): Promise<T> {
-  const key = new URL(`${BASE_PATH}/data/${name}?v=${DATA_VERSION}`, location.href).href;
-  const cache = DATA_VERSION === "dev" ? null : await openCache();
-  const cached = await cache?.match(key);
-  if (cached) return cached.json() as Promise<T>;
-
-  const response = await fetch(key);
-  if (!response.ok) throw new Error(`${key}: ${response.status}`);
-  if (cache) {
-    try {
-      await cache.put(key, response.clone());
-      for (const request of await cache.keys()) {
-        if (request.url !== key && request.url.includes(`/data/${name}?`)) {
-          await cache.delete(request);
-        }
-      }
-    } catch {
-      // Storage full or blocked: the file still loads, it is just downloaded again next time.
-    }
-  }
-  return response.json() as Promise<T>;
-}
-
-const INDEX_DB = "kakehashi-index";
-const INDEX_STORE = "index";
-
-/** Opens the IndexedDB where the built search index is kept; null when unavailable. */
-function openIndexDb(): Promise<IDBDatabase | null> {
-  return new Promise((resolve) => {
-    try {
-      const request = indexedDB.open(INDEX_DB, 1);
-      request.onupgradeneeded = () => request.result.createObjectStore(INDEX_STORE);
-      request.onsuccess = () => resolve(request.result);
-      request.onerror = () => resolve(null);
-    } catch {
-      resolve(null);
-    }
+function ask<T>(request: { op: string } & Record<string, unknown>): Promise<T> {
+  const w = getWorker();
+  const rid = nextRequest++;
+  return new Promise<T>((resolve, reject) => {
+    waiting.set(rid, { resolve: (v) => resolve(v as T), reject });
+    w.postMessage({ ...request, rid });
   });
 }
 
-/** The saved index text, when it was built from this deploy's data. */
-async function readSavedIndex(): Promise<string | null> {
-  const db = await openIndexDb();
-  if (!db) return null;
-  return new Promise((resolve) => {
-    try {
-      const request = db.transaction(INDEX_STORE).objectStore(INDEX_STORE).get("index");
-      request.onsuccess = () => {
-        const saved = request.result as { version: string; text: string } | undefined;
-        resolve(saved?.version === DATA_VERSION ? saved.text : null);
-        db.close();
-      };
-      request.onerror = () => {
-        db.close();
-        resolve(null);
-      };
-    } catch {
-      db.close();
-      resolve(null);
-    }
-  });
+/** Starts loading the dictionary now, so the first search does not wait for it. */
+export function prefetchDictionary(): void {
+  if (typeof window === "undefined") return;
+  const start = () => void ask({ op: "load" }).catch(() => undefined);
+  if ("requestIdleCallback" in window) window.requestIdleCallback(start);
+  else setTimeout(start, 0);
 }
 
-/** Keeps the index text for the next visit; a failure only means building it again. */
-async function saveIndex(text: string): Promise<void> {
-  const db = await openIndexDb();
-  if (!db) return;
-  await new Promise<void>((resolve) => {
-    try {
-      const tx = db.transaction(INDEX_STORE, "readwrite");
-      tx.objectStore(INDEX_STORE).put({ version: DATA_VERSION, text }, "index");
-      tx.oncomplete = () => resolve();
-      tx.onerror = () => resolve();
-      tx.onabort = () => resolve();
-    } catch {
-      resolve();
-    }
-  });
-  db.close();
+export type SearchOutcome = Awaited<ReturnType<typeof runSearch>>;
+
+/** Searches the dictionary (in the worker). */
+export function runSearch(q: string, lang: Lang) {
+  return ask<{
+    query: import("@kakehashi/core").NormalizedQuery;
+    results: import("@kakehashi/core").SearchResult[];
+  }>({ op: "search", q, lang });
 }
 
-/**
- * Loads the dictionary once per page load. The search index is built from the entries (slow),
- * so it is kept in IndexedDB for this deploy's data and restored on later visits; the data file
- * itself is still read, since the entries are needed to show results.
- */
-export function loadDictionary(): Promise<DictionaryIndex> {
-  dictionary ??= (async () => {
-    const file = await fetchDataFile<DictionaryFile>("dictionary.json");
-    const readings = new Map(file.kanjiReadings);
-    const entries = file.entries.map((e) => decodeEntry(e, readings));
-    const keep = DATA_VERSION !== "dev";
-    const saved = keep ? await readSavedIndex() : null;
-    if (saved !== null) return restoreDictionaryIndex(saved, entries);
-    const index = buildDictionaryIndex(entries);
-    if (keep) setTimeout(() => void saveIndex(serializeDictionaryIndex(index)), 0);
-    return index;
-  })();
-  return dictionary;
-}
-
-/** Downloads the kanji once per page load, keyed by character. */
-export function loadKanji(): Promise<Map<string, StaticKanji>> {
-  kanji ??= fetchDataFile<KanjiFile>("kanji.json").then(
-    (file) => new Map(file.kanji.map((k) => [k.literal, k])),
-  );
-  return kanji;
+/** A word with its details (sentences, expressions, furigana), or null when it is unknown. */
+export function loadEntry(id: number): Promise<StaticEntry | null> {
+  return ask<StaticEntry | null>({ op: "entry", id });
 }
 
 type Loaded<T> = { value: T | null; error: string | null };
 
-/** Loads once `load` is given (null: nothing to load yet). */
-function useLoaded<T>(load: (() => Promise<T>) | null): Loaded<T> {
-  const [state, setState] = useState<Loaded<T>>({ value: null, error: null });
+/** The search for `input`; `value` is null while there is nothing to search or no answer yet. */
+export function useSearch(input: string, lang: Lang): Loaded<SearchOutcome> {
+  const [state, setState] = useState<Loaded<SearchOutcome>>({ value: null, error: null });
   useEffect(() => {
-    if (!load) return;
+    if (!input) {
+      setState({ value: null, error: null });
+      return;
+    }
     let alive = true;
-    load().then(
+    runSearch(input, lang).then(
       (value) => alive && setState({ value, error: null }),
       (e: unknown) => alive && setState({ value: null, error: String(e) }),
     );
     return () => {
       alive = false;
     };
-  }, [load]);
+  }, [input, lang]);
   return state;
 }
 
-export const useDictionary = () => useLoaded(loadDictionary);
+/** A word with its details, loaded when `id` is known. */
+export function useEntry(id: number | undefined): Loaded<StaticEntry> {
+  const [state, setState] = useState<Loaded<StaticEntry>>({ value: null, error: null });
+  useEffect(() => {
+    if (id === undefined) return;
+    let alive = true;
+    loadEntry(id).then(
+      (value) => alive && setState({ value, error: null }),
+      (e: unknown) => alive && setState({ value: null, error: String(e) }),
+    );
+    return () => {
+      alive = false;
+    };
+  }, [id]);
+  return state;
+}
+
+let kanji: Promise<Map<string, StaticKanji>> | null = null;
+
+/** Downloads the kanji once per page load, keyed by character. */
+export function loadKanji(): Promise<Map<string, StaticKanji>> {
+  kanji ??= fetchDataText("kanji.json", SITE).then((text) => {
+    const file = JSON.parse(text) as KanjiFile;
+    return new Map(file.kanji.map((k) => [k.literal, k]));
+  });
+  return kanji;
+}
+
 /** The kanji file is large, so it is only downloaded when `needed`. */
-export const useKanji = (needed: boolean) => useLoaded(needed ? loadKanji : null);
+export function useKanji(needed: boolean): Loaded<Map<string, StaticKanji>> {
+  const [state, setState] = useState<Loaded<Map<string, StaticKanji>>>({
+    value: null,
+    error: null,
+  });
+  useEffect(() => {
+    if (!needed) return;
+    let alive = true;
+    loadKanji().then(
+      (value) => alive && setState({ value, error: null }),
+      (e: unknown) => alive && setState({ value: null, error: String(e) }),
+    );
+    return () => {
+      alive = false;
+    };
+  }, [needed]);
+  return state;
+}
+
+export type { DictionaryFile };

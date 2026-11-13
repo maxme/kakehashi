@@ -1,22 +1,15 @@
 "use client";
 
-import {
-  type DictionaryIndex,
-  type Lang,
-  type SearchResult,
-  type StaticEntry,
-  type StaticKanji,
-  searchDictionary,
-} from "@kakehashi/core";
+import type { Lang, SearchResult, StaticEntry, StaticKanji } from "@kakehashi/core";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { type ReactNode, Suspense, useMemo } from "react";
+import { type ReactNode, Suspense } from "react";
 import { KanjiPanel } from "@/components/kanji-panel";
 import { SplitView } from "@/components/split-view";
 import { Badge } from "@/components/ui";
 import { Examples, Guide } from "@/components/welcome";
 import { WordDetails } from "@/components/word-details";
-import { useDictionary, useKanji } from "@/lib/dictionary";
+import { type SearchOutcome, useEntry, useKanji, useSearch } from "@/lib/dictionary";
 import { messages } from "@/lib/i18n";
 import { isCommon, modelLabel, reasonsLabel, tagLabel } from "@/lib/labels";
 import { useLang } from "@/lib/lang";
@@ -39,12 +32,8 @@ function Results() {
   const literal = (params.get("k") ?? "").trim();
   const requested = Number(params.get("id"));
   const lang = useLang();
-  const dictionary = useDictionary();
-
-  const search = useMemo(
-    () => (dictionary.value && input ? searchDictionary(dictionary.value, input, { lang }) : null),
-    [dictionary.value, input, lang],
-  );
+  const searched = useSearch(input, lang);
+  const search = searched.value;
 
   const results = search?.results ?? [];
   const selected = results.find((r) => r.id === requested) ?? results[0];
@@ -78,12 +67,7 @@ function Results() {
     detail = (
       <>
         {backToList}
-        <SelectedWord
-          id={selected.id}
-          lang={lang}
-          entries={dictionary.value}
-          kanjiHref={kanjiHref}
-        />
+        <SelectedWord id={selected.id} lang={lang} kanjiHref={kanjiHref} />
       </>
     );
   } else if (input && !search) {
@@ -100,7 +84,7 @@ function Results() {
         <Sidebar
           input={input}
           search={search}
-          error={dictionary.error}
+          error={searched.error}
           lang={lang}
           selectedId={selected?.id}
         />
@@ -118,7 +102,7 @@ function Sidebar({
   selectedId,
 }: {
   input: string;
-  search: ReturnType<typeof searchDictionary> | null;
+  search: SearchOutcome | null;
   error: string | null;
   lang: Lang;
   selectedId: number | undefined;
@@ -176,18 +160,15 @@ function searchHref(query: string, { id, k }: { id?: number; k?: string } = {}) 
 function SelectedWord({
   id,
   lang,
-  entries,
   kanjiHref,
 }: {
   id: number;
   lang: Lang;
-  entries: DictionaryIndex | null;
   kanjiHref: (literal: string) => string;
 }) {
-  const i = entries?.byId.get(id);
-  const entry = entries && i !== undefined ? entries.entries[i] : undefined;
-  if (!entry) return <div className="h-64 animate-pulse rounded-2xl bg-paper" />;
-  return <WordDetailsWithKanji entry={entry} lang={lang} kanjiHref={kanjiHref} />;
+  const word = useEntry(id);
+  if (!word.value) return <div className="h-64 animate-pulse rounded-2xl bg-paper" />;
+  return <WordDetailsWithKanji entry={word.value} lang={lang} kanjiHref={kanjiHref} />;
 }
 
 function WordDetailsWithKanji({
