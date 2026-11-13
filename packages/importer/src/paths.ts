@@ -52,6 +52,11 @@ export const SOURCES = {
     url: "https://dumps.wikimedia.org/jawiktionary/latest/jawiktionary-latest-pages-articles.xml.bz2",
   },
   jmdict: { file: "JMdict.gz", url: "http://ftp.edrdg.org/pub/Nihongo/JMdict.gz" },
+  // Furigana per word (CC BY-SA, same licence as JMdict): where each kanji's reading is.
+  jmdictFurigana: {
+    file: "JmdictFurigana.txt",
+    url: "https://github.com/Doublevil/JmdictFurigana/releases/download/2.3.1%2B2026-10-25/JmdictFurigana.txt",
+  },
   kanjidic: { file: "kanjidic2.xml.gz", url: "http://www.edrdg.org/kanjidic/kanjidic2.xml.gz" },
   kanjivg: {
     file: "kanjivg.xml.gz",

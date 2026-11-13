@@ -186,6 +186,7 @@ flowchart LR
 | ja.wiktionary | Japanese idioms and proverbs that JMdict does not have (about 260): reading, Japanese definition, English and French from the page or the local model | Search, word pages (the Japanese definition is shown as a note) | CC BY-SA (see ja.wiktionary.org) |
 | BCCWJ word list (NINJAL) | Newspaper word frequency (normalised share of the newspaper sample) | Word pages | Free for research and education (see clrd.ninjal.ac.jp/bccwj) |
 | Jiten frequency lists | Anime and novel word frequency (rank) | Word pages | CC BY-SA 4.0 (see jiten.moe) |
+| JmdictFurigana | Where each kanji reading is in a word (e.g. 手招く, 今日) | Word pages, both apps | CC BY-SA 4.0 (see github.com/Doublevil/JmdictFurigana) |
 | Local model | French machine translations of entries and kanji meanings, labelled as such | Both apps, when JMdict has no French | Model output, see the model's licence |
 | WaniKani | Learning progress (read-only, planned for the account page) | Not connected to the UI yet | Service terms |
 

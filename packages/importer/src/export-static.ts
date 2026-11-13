@@ -5,8 +5,11 @@ import {
   distinctExamples,
   encodeEntry,
   expressionsByWord,
+  type FuriganaSegment,
   flattenComponents,
+  furiganaSegments,
   type KanjiFile,
+  katakanaToHiragana,
   type Lang,
   type StaticEntry,
   type StaticKanji,
@@ -85,6 +88,12 @@ export async function buildStaticData(
     kanjiReadingRows.map((r) => [r.literal, [...r.on, ...r.kun]] as const),
   );
 
+  // Where each kanji group's reading is, per written word and reading (JmdictFurigana).
+  const furiganaRows = await db.select().from(schema.wordFurigana);
+  const furiganaByWord = new Map(
+    furiganaRows.map((r) => [`${r.kanji}|${r.reading}`, r.segments as FuriganaSegment[]] as const),
+  );
+
   const kanjiByEntry = groupBy(kanjiRows, (k) => k.entryId);
   const frequenciesByEntry = groupBy(frequencyRows, (f) => f.entryId);
   const readingsByEntry = groupBy(readingRows, (r) => r.entryId);
@@ -144,6 +153,12 @@ export async function buildStaticData(
       sentences: distinctExamples(sentencesByEntry.get(row.id) ?? [], sentencesPerEntry).map(
         (s): StaticSentence => ({ id: s.id, ja: s.ja, en: s.en, fr: s.fr }),
       ),
+      furigana: furiganaFor(
+        kanjiByEntry.get(row.id) ?? [],
+        readingsByEntry.get(row.id) ?? [],
+        furiganaByWord,
+        readingsByLiteral,
+      ),
       kanjiReadings: multiKanjiReadings(kanjiByEntry.get(row.id) ?? [], readingsByLiteral).map(
         (literal) => [literal, readingsByLiteral.get(literal) ?? []] as [string, string[]],
       ),
@@ -160,12 +175,42 @@ export async function buildStaticData(
 
   return {
     dictionary: {
-      version: 4,
+      version: 5,
       kanjiReadings: [...readingsByLiteral].map(([l, r]) => [l, [...r]] as [string, string[]]),
       entries: entries.map(encodeEntry),
     },
     kanji: { version: 1, kanji: await buildKanji(db, entries) },
   };
+}
+
+/**
+ * The furigana split of a word's headword when it has a group of several kanji (the only case the
+ * split is needed for); null otherwise.
+ */
+function furiganaFor(
+  kanjiRows: { text: string }[],
+  readingRows: { text: string; hiragana: string; restrictTo: string[] }[],
+  furiganaByWord: Map<string, FuriganaSegment[]>,
+  readingsByLiteral: Map<string, readonly string[]>,
+): FuriganaSegment[] | null {
+  const main = kanjiRows[0]?.text;
+  const shown = readingRows.find(
+    (r) => r.restrictTo.length === 0 || (main !== undefined && r.restrictTo.includes(main)),
+  );
+  // Only written words with several kanji together can need the source: a single kanji, or kanji
+  // separated by kana, already get their readings from their own readings.
+  if (!main || !shown || !/[\p{Script=Han}々〆ヵヶ]{2}/u.test(main)) return null;
+  const source = furiganaByWord.get(`${main}|${shown.hiragana}`);
+  if (!source) return null;
+  // The source is only stored where our own split (the one the web app shows without it) is
+  // different.
+  const ours = furiganaSegments(main, shown.text, (c) => readingsByLiteral.get(c) ?? []);
+  const hiragana = (segments: FuriganaSegment[]) =>
+    JSON.stringify(
+      segments.map((x) => ({ text: x.text, reading: x.reading && katakanaToHiragana(x.reading) })),
+    );
+  const same = ours !== null && hiragana(ours) === hiragana(source);
+  return same ? null : source;
 }
 
 /**

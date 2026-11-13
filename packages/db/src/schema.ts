@@ -236,6 +236,21 @@ export const entrySentences = pgTable(
 );
 
 /**
+ * How a written word splits its reading between its kanji (JmdictFurigana): 手招く / てまねく is
+ * 手 (て) and 招 (まね); 大人 / おとな is one group. `segments` is a list of
+ * { text, reading? } pieces, a reading only where a group of kanji has one. `reading` is hiragana.
+ */
+export const wordFurigana = pgTable(
+  "word_furigana",
+  {
+    kanji: text("kanji").notNull(),
+    reading: text("reading").notNull(),
+    segments: jsonb("segments").notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.kanji, t.reading] })],
+);
+
+/**
  * How common a word is in one kind of text. `source` names the corpus (e.g. "newspapers",
  * BCCWJ); `rank` 1 is the most common; `usage` is the normalised share of that corpus.
  */

@@ -83,6 +83,12 @@ const EN = {
         url: "https://clrd.ninjal.ac.jp/bccwj/",
       },
       {
+        name: "JmdictFurigana",
+        use: "Where each kanji's reading is in a word (e.g. 手招く)",
+        licence: "CC BY-SA 4.0",
+        url: "https://github.com/Doublevil/JmdictFurigana",
+      },
+      {
         name: "Jiten frequency lists",
         use: "Word frequency in anime and novels",
         licence: "CC BY-SA 4.0",
@@ -301,6 +307,12 @@ const FR: Messages = {
         use: "Fréquence des mots dans les journaux",
         licence: "Libre pour la recherche et l'éducation",
         url: "https://clrd.ninjal.ac.jp/bccwj/",
+      },
+      {
+        name: "JmdictFurigana",
+        use: "Découpage des lectures par kanji (ex. 手招く)",
+        licence: "CC BY-SA 4.0",
+        url: "https://github.com/Doublevil/JmdictFurigana",
       },
       {
         name: "Jiten frequency lists",

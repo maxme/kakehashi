@@ -1,4 +1,9 @@
-import { type ComponentNode, distinctExamples, flattenComponents } from "@kakehashi/core";
+import {
+  type ComponentNode,
+  distinctExamples,
+  type FuriganaSegment,
+  flattenComponents,
+} from "@kakehashi/core";
 import { and, asc, desc, eq, inArray, sql } from "drizzle-orm";
 import type { Db } from "./index";
 import {
@@ -11,6 +16,7 @@ import {
   kanji,
   senses,
   sentences,
+  wordFurigana,
 } from "./schema";
 import type { GlossLang } from "./search";
 
@@ -47,6 +53,8 @@ export interface EntryDetails {
   frequencies: { source: string; rank: number; usage: number | null }[];
   /** Expressions (JMdict "exp") written with this word's kanji, most common first. */
   expressions: { id: number; kanji: string | null; reading: string; gloss: string | null }[];
+  /** Where the reading of each kanji group is (JmdictFurigana); null when the word has none. */
+  furigana: FuriganaSegment[] | null;
 }
 
 const SENTENCE_LIMIT = 10;
@@ -121,6 +129,25 @@ export async function getEntry(
       .orderBy(asc(entryFrequencies.source)),
   ]);
   const expressions = mainKanji ? await expressionsWith(db, id, mainKanji, lang) : [];
+  // The reading shown for the headword, and how its kanji group divides it.
+  const shownReading = readingRows.find(
+    (r) => r.restrictTo.length === 0 || (mainKanji && r.restrictTo.includes(mainKanji)),
+  );
+  const furigana =
+    mainKanji && shownReading
+      ? (((
+          await db
+            .select({ segments: wordFurigana.segments })
+            .from(wordFurigana)
+            .where(
+              and(
+                eq(wordFurigana.kanji, mainKanji),
+                eq(wordFurigana.reading, shownReading.hiragana),
+              ),
+            )
+            .limit(1)
+        )[0]?.segments as FuriganaSegment[] | undefined) ?? null)
+      : null;
 
   // One sense per language: a sense with English and French glosses is listed twice.
   const bySense = new Map<string, { lang: GlossLang; sense: Sense }>();
@@ -201,6 +228,7 @@ export async function getEntry(
     sentences: distinctExamples(sentenceRows, SENTENCE_LIMIT),
     frequencies: frequencyRows,
     expressions,
+    furigana,
   };
 }
 
