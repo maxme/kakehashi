@@ -28,4 +28,24 @@ describe("furiganaSegments", () => {
   it("gives up when the reading does not match the written word", () => {
     expect(furiganaSegments("食べる", "のむ")).toBeNull();
   });
+
+  it("gives each kanji of a run its own reading when the readings are known", () => {
+    const readings: Record<string, string[]> = {
+      手: ["て", "シュ", "ズ"],
+      招: ["まね.く", "ショウ"],
+    };
+    const readingsOf = (c: string) => readings[c] ?? [];
+    expect(furiganaSegments("手招く", "てまねく", readingsOf)).toEqual([
+      { text: "手", reading: "て" },
+      { text: "招", reading: "まね" },
+      { text: "く" },
+    ]);
+  });
+
+  it("keeps a run together when its readings do not split the reading", () => {
+    expect(furiganaSegments("手招く", "てまねく", () => [])).toEqual([
+      { text: "手招", reading: "てまね" },
+      { text: "く" },
+    ]);
+  });
 });

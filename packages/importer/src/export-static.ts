@@ -73,6 +73,18 @@ export async function buildStaticData(
     .from(schema.entryFrequencies)
     .orderBy(asc(schema.entryFrequencies.entryId), asc(schema.entryFrequencies.source));
 
+  // Readings of each kanji, for the words written with several kanji together.
+  const kanjiReadingRows = await db
+    .select({
+      literal: schema.kanji.literal,
+      on: schema.kanji.onReadings,
+      kun: schema.kanji.kunReadings,
+    })
+    .from(schema.kanji);
+  const readingsByLiteral = new Map(
+    kanjiReadingRows.map((r) => [r.literal, [...r.on, ...r.kun]] as const),
+  );
+
   const kanjiByEntry = groupBy(kanjiRows, (k) => k.entryId);
   const frequenciesByEntry = groupBy(frequencyRows, (f) => f.entryId);
   const readingsByEntry = groupBy(readingRows, (r) => r.entryId);
@@ -132,6 +144,9 @@ export async function buildStaticData(
       sentences: distinctExamples(sentencesByEntry.get(row.id) ?? [], sentencesPerEntry).map(
         (s): StaticSentence => ({ id: s.id, ja: s.ja, en: s.en, fr: s.fr }),
       ),
+      kanjiReadings: multiKanjiReadings(kanjiByEntry.get(row.id) ?? [], readingsByLiteral).map(
+        (literal) => [literal, readingsByLiteral.get(literal) ?? []] as [string, string[]],
+      ),
       frequencies: (frequenciesByEntry.get(row.id) ?? []).map((f) => ({
         source: f.source,
         rank: f.rank,
@@ -144,9 +159,29 @@ export async function buildStaticData(
   const entries = partial.map((e) => ({ ...e, expressions: expressions.get(e.id) ?? [] }));
 
   return {
-    dictionary: { version: 3, entries: entries.map(encodeEntry) },
+    dictionary: {
+      version: 4,
+      kanjiReadings: [...readingsByLiteral].map(([l, r]) => [l, [...r]] as [string, string[]]),
+      entries: entries.map(encodeEntry),
+    },
     kanji: { version: 1, kanji: await buildKanji(db, entries) },
   };
+}
+
+/**
+ * The readings of the kanji in a word written with several kanji together (手招く), so the web
+ * app can give each kanji its own reading. Empty for other words.
+ */
+function multiKanjiReadings(
+  kanjiRows: { text: string }[],
+  readingsByLiteral: Map<string, readonly string[]>,
+): string[] {
+  const texts = kanjiRows.map((k) => k.text);
+  if (!texts.some((t) => /[\p{Script=Han}々〆ヵヶ]{2,}/u.test(t))) return [];
+  const literals = new Set(
+    texts.flatMap((t) => [...t]).filter((c) => /[\p{Script=Han}々〆ヵヶ]/u.test(c)),
+  );
+  return [...literals].filter((c) => (readingsByLiteral.get(c)?.length ?? 0) > 0);
 }
 
 /** Kanji with their stroke order, components and the common words that use them. */
