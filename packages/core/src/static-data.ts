@@ -1,3 +1,4 @@
+import type { FuriganaSegment } from "./furigana";
 import type { ComponentNode } from "./kanji";
 
 /**
@@ -42,6 +43,8 @@ export interface StaticEntry {
    * each kanji can get its own reading above it. Empty for other words.
    */
   kanjiReadings: [literal: string, readings: string[]][];
+  /** Where each kanji group's reading is (JmdictFurigana); null when the word has none. */
+  furigana: FuriganaSegment[] | null;
   /** How common the word is per corpus (newspapers, anime, novels); rank 1 is the most common. */
   frequencies: StaticFrequency[];
   /** Expressions written with this word's kanji, most common first (see expressionsByWord). */
@@ -95,7 +98,7 @@ export interface StaticKanji {
 
 /** Shape of data/dictionary.json: entries in compact form, ordered by id. */
 export interface DictionaryFile {
-  version: 4;
+  version: 5;
   /** Readings of each kanji (once per kanji, not per word); see StaticEntry.kanjiReadings. */
   kanjiReadings: [literal: string, readings: string[]][];
   entries: CompactEntry[];
@@ -147,6 +150,7 @@ export type CompactEntry = [
   expressions: CompactExpression[],
   /** The kanji whose readings the entry shows (see StaticEntry.kanjiReadings). */
   kanjiLiterals: string[],
+  furigana: [text: string, reading?: string][] | null,
 ];
 
 const compactSense = (s: StaticSense): CompactSense => [
@@ -169,6 +173,7 @@ export function encodeEntry(e: StaticEntry): CompactEntry {
     e.frequencies.map((f) => [f.source, f.rank, f.usage]),
     e.expressions.map((x) => [x.id, x.kanji, x.reading, x.gloss.en, x.gloss.fr]),
     e.kanjiReadings.map(([literal]) => literal),
+    e.furigana?.map((s) => (s.reading === undefined ? [s.text] : [s.text, s.reading])) ?? null,
   ];
 }
 
@@ -183,6 +188,7 @@ export function decodeEntry(
     frequencies,
     expressions,
     kanjiLiterals,
+    furigana,
   ]: CompactEntry,
   readingsByLiteral: Map<string, string[]>,
 ): StaticEntry {
@@ -216,6 +222,9 @@ export function decodeEntry(
       gloss: { en, fr },
     })),
     kanjiReadings: kanjiLiterals.map((literal) => [literal, readingsByLiteral.get(literal) ?? []]),
+    furigana:
+      furigana?.map(([text, reading]) => (reading === undefined ? { text } : { text, reading })) ??
+      null,
   };
 }
 

@@ -40,6 +40,7 @@ const entries: StaticEntry[] = [
     frequencies: [],
     expressions: [],
     kanjiReadings: [],
+    furigana: null,
   },
   {
     id: 1358280,
@@ -51,6 +52,7 @@ const entries: StaticEntry[] = [
     frequencies: [],
     expressions: [],
     kanjiReadings: [],
+    furigana: null,
   },
   {
     id: 1157170,
@@ -62,6 +64,7 @@ const entries: StaticEntry[] = [
     frequencies: [],
     expressions: [],
     kanjiReadings: [],
+    furigana: null,
   },
   {
     id: 1167670,
@@ -76,6 +79,7 @@ const entries: StaticEntry[] = [
     frequencies: [],
     expressions: [],
     kanjiReadings: [],
+    furigana: null,
   },
   {
     id: 1600001,
@@ -90,6 +94,7 @@ const entries: StaticEntry[] = [
     frequencies: [],
     expressions: [],
     kanjiReadings: [],
+    furigana: null,
   },
   {
     id: 1384830,
@@ -101,6 +106,7 @@ const entries: StaticEntry[] = [
     frequencies: [],
     expressions: [],
     kanjiReadings: [],
+    furigana: null,
   },
   {
     id: 1384860,
@@ -112,6 +118,7 @@ const entries: StaticEntry[] = [
     frequencies: [],
     expressions: [],
     kanjiReadings: [],
+    furigana: null,
   },
 ];
 
@@ -246,6 +253,7 @@ describe("ordering by frequency", () => {
     frequencies,
     expressions: [],
     kanjiReadings: [],
+    furigana: null,
   });
 
   it("puts the more frequent word first when JMdict rank is the same", () => {

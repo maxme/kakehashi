@@ -36,6 +36,7 @@ const word = (
   frequencies: [],
   expressions: [],
   kanjiReadings: [],
+  furigana: null,
 });
 
 const entries = [

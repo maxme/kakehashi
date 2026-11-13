@@ -16,6 +16,7 @@ import {
   parseBccwjNewspapers,
   parseYomitanFrequency,
 } from "./load-frequency";
+import { loadFurigana } from "./load-furigana";
 import { loadJmdict } from "./load-jmdict";
 import { loadKanji } from "./load-kanji";
 import { loadSentences } from "./load-sentences";
@@ -104,6 +105,8 @@ const COMMANDS: Record<string, (db: Db) => Promise<number>> = {
     }
     return count;
   },
+  // Where each kanji's reading is, per word (JmdictFurigana, CC BY-SA).
+  furigana: (db) => loadFurigana(db, lines("jmdictFurigana")),
   sentences: (db) =>
     loadSentences(db, {
       index: lines("tatoebaIndex"),

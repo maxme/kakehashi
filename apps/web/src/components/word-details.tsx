@@ -1,4 +1,4 @@
-import { furiganaSegments } from "@kakehashi/core";
+import { type FuriganaSegment, furiganaSegments } from "@kakehashi/core";
 import type { EntryDetails, GlossLang, Sense } from "@kakehashi/db";
 import Link from "next/link";
 import { SaveToLists } from "@/components/save-to-lists";
@@ -179,26 +179,20 @@ function Headword({
   );
   const otherForms = e.kanji.slice(1);
   const otherReadings = e.readings.filter((r) => r !== reading);
+  // The reading of each kanji group: JmdictFurigana's split when the word has one, else our own.
+  const segments =
+    main && reading
+      ? (e.furigana ??
+        furiganaSegments(main, reading.text, (c) => {
+          const k = e.kanjiInfo.find((x) => x.literal === c);
+          return k ? [...k.onReadings, ...k.kunReadings] : [];
+        }) ?? [{ text: main, reading: reading.text }])
+      : null;
 
   return (
     <header>
       <h1 lang="ja" className="font-serif-jp text-5xl font-bold leading-tight">
-        {main ? (
-          reading ? (
-            <Ruby
-              form={main}
-              reading={reading.text}
-              readingsOf={(c) => {
-                const k = e.kanjiInfo.find((x) => x.literal === c);
-                return k ? [...k.onReadings, ...k.kunReadings] : [];
-              }}
-            />
-          ) : (
-            main
-          )
-        ) : (
-          reading?.text
-        )}
+        {segments ? <Ruby segments={segments} /> : main || reading?.text}
       </h1>
       <div className="mt-4 flex flex-wrap items-center gap-2">
         {reading && <span className="text-muted italic">{reading.romaji}</span>}
@@ -291,16 +285,7 @@ function Senses({ senses, lang }: { senses: Sense[]; lang: GlossLang }) {
 }
 
 /** A written word with the reading above each kanji group only (see furiganaSegments). */
-function Ruby({
-  form,
-  reading,
-  readingsOf,
-}: {
-  form: string;
-  reading: string;
-  readingsOf: (char: string) => readonly string[];
-}) {
-  const segments = furiganaSegments(form, reading, readingsOf) ?? [{ text: form, reading }];
+function Ruby({ segments }: { segments: FuriganaSegment[] }) {
   return segments.map((s, i) => {
     if (!s.reading) {
       // biome-ignore lint/suspicious/noArrayIndexKey: segments have no id

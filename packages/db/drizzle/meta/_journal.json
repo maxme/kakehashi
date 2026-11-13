@@ -57,6 +57,13 @@
       "when": 1794497610068,
       "tag": "0007_melodic_hex",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1794551647857,
+      "tag": "0008_parallel_hex",
+      "breakpoints": true
     }
   ]
 }

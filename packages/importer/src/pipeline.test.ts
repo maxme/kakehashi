@@ -17,6 +17,7 @@ import {
 import { parseKanjidic } from "./kanjidic";
 import { parseKanjiVg } from "./kanjivg";
 import { loadFrequencies } from "./load-frequency";
+import { loadFurigana } from "./load-furigana";
 import { loadJmdict } from "./load-jmdict";
 import { loadKanji } from "./load-kanji";
 import { loadSentences } from "./load-sentences";
@@ -563,5 +564,25 @@ describe("the yoji filter", () => {
     expect(results.map((r) => r.kanji[0])).toEqual(["一石二鳥"]);
     expect(await top("two birds #yoji")).toHaveLength(1);
     expect(await top("two birds #verb")).toEqual([]);
+  });
+});
+
+describe("furigana per word", () => {
+  it("gives the entry the split of its reading into kanji groups", async () => {
+    await loadFurigana(
+      db,
+      (async function* () {
+        yield "雨降って地固まる|あめふってじかたまる|0:あめ;1:ふ;4:じ;5:かた";
+      })(),
+    );
+    const id = (await top("#exp")).find((r) => r.kanji[0] === "雨降って地固まる")?.id ?? 0;
+    expect((await getEntry(db, id, "en"))?.furigana).toEqual([
+      { text: "雨", reading: "あめ" },
+      { text: "降", reading: "ふ" },
+      { text: "って" },
+      { text: "地", reading: "じ" },
+      { text: "固", reading: "かた" },
+      { text: "まる" },
+    ]);
   });
 });
