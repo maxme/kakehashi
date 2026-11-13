@@ -301,16 +301,32 @@ function Ruby({
   readingsOf: (char: string) => readonly string[];
 }) {
   const segments = furiganaSegments(form, reading, readingsOf) ?? [{ text: form, reading }];
-  return segments.map((s, i) =>
-    s.reading ? (
+  return segments.map((s, i) => {
+    if (!s.reading) {
+      // biome-ignore lint/suspicious/noArrayIndexKey: segments have no id
+      return <span key={i}>{s.text}</span>;
+    }
+    // A group of several kanji that could not be split: its reading is spread over the whole word.
+    if ([...s.text].length > 1) {
+      return (
+        // biome-ignore lint/suspicious/noArrayIndexKey: segments have no id
+        <span key={i} className="inline-flex flex-col">
+          <span aria-hidden className="flex justify-between text-[0.42em] leading-none text-muted">
+            {[...s.reading].map((c, j) => (
+              // biome-ignore lint/suspicious/noArrayIndexKey: characters have no id
+              <span key={j}>{c}</span>
+            ))}
+          </span>
+          <span>{s.text}</span>
+        </span>
+      );
+    }
+    return (
       // biome-ignore lint/suspicious/noArrayIndexKey: segments have no id
       <ruby key={i}>
         {s.text}
         <rt>{s.reading}</rt>
       </ruby>
-    ) : (
-      // biome-ignore lint/suspicious/noArrayIndexKey: segments have no id
-      <span key={i}>{s.text}</span>
-    ),
-  );
+    );
+  });
 }
