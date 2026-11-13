@@ -29,7 +29,7 @@ function rendakuForms(stem: string): string[] {
   // NFC: the voiced and half-voiced kana are single characters in the reading.
   return [
     ...new Set(
-      [stem, base + rest, base + "\u3099" + rest, base + "\u309a" + rest].map((f) =>
+      [stem, `${base}${rest}`, `${base}\u3099${rest}`, `${base}\u309a${rest}`].map((f) =>
         f.normalize("NFC"),
       ),
     ),
