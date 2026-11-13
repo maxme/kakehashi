@@ -48,4 +48,20 @@ describe("furiganaSegments", () => {
       { text: "く" },
     ]);
   });
+
+  it("reads a kanji with rendaku in a compound (半端 is はんぱ, 端 gives ぱ)", () => {
+    const readings: Record<string, string[]> = {
+      中: ["チュウ", "なか", "うち", "あた.る"],
+      途: ["ト", "みち"],
+      半: ["ハン", "なか.ば"],
+      端: ["タン", "はし", "は", "はた", "-ばた", "はな"],
+    };
+    const readingsOf = (c: string) => readings[c] ?? [];
+    expect(furiganaSegments("中途半端", "ちゅうとはんぱ", readingsOf)).toEqual([
+      { text: "中", reading: "ちゅう" },
+      { text: "途", reading: "と" },
+      { text: "半", reading: "はん" },
+      { text: "端", reading: "ぱ" },
+    ]);
+  });
 });

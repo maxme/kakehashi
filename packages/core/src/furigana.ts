@@ -18,6 +18,25 @@ function readingStem(reading: string): string {
 }
 
 /**
+ * The stem with its first kana also voiced or half-voiced: a kanji read with rendaku (端 は in
+ * 半端 becomes ぱ, はんぱ) is written with the changed kana in the reading.
+ */
+function rendakuForms(stem: string): string[] {
+  const first = stem.charAt(0);
+  const rest = stem.slice(first.length);
+  const base = first.normalize("NFD").charAt(0);
+  if (!base) return [];
+  // NFC: the voiced and half-voiced kana are single characters in the reading.
+  return [
+    ...new Set(
+      [stem, base + rest, base + "\u3099" + rest, base + "\u309a" + rest].map((f) =>
+        f.normalize("NFC"),
+      ),
+    ),
+  ];
+}
+
+/**
  * Gives each kanji of a run its own part of the reading, using the readings of each kanji.
  * 手招 read てまね: 手 takes て and 招 takes まね. Null when no split fits.
  */
@@ -29,7 +48,7 @@ function splitRun(
   const chars = [...run];
   const hira = katakanaToHiragana(reading);
   const candidates = chars.map((c) =>
-    [...new Set(readingsOf(c).map(readingStem))]
+    [...new Set(readingsOf(c).map(readingStem).flatMap(rendakuForms))]
       .filter(Boolean)
       .sort((a, b) => b.length - a.length),
   );
