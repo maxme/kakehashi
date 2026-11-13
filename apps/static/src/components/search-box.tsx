@@ -4,6 +4,7 @@ import { kanjiQueryLiteral } from "@kakehashi/core";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { FilterMenu } from "@/components/filter-menu";
+import { prefetchDictionary } from "@/lib/dictionary";
 import { messages } from "@/lib/i18n";
 import { useLang } from "@/lib/lang";
 
@@ -23,6 +24,11 @@ export function SearchBox() {
   // The static build has trailing slashes ("/search/"), so compare without them.
   const onSearch = pathname.replace(/\/$/, "") === "/search";
   const urlQuery = onSearch ? (params.get("q") ?? "") : "";
+
+  // The dictionary starts loading as soon as the search box is shown, so the first search is quick.
+  useEffect(() => {
+    prefetchDictionary();
+  }, []);
 
   const [value, setValue] = useState(urlQuery);
   const [composing, setComposing] = useState(false);

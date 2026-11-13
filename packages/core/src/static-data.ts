@@ -96,11 +96,12 @@ export interface StaticKanji {
   words: StaticKanjiWord[];
 }
 
-/** Shape of data/dictionary.json: entries in compact form, ordered by id. */
+/**
+ * Shape of data/dictionary.json: the entries a search needs (what it matches and what a result
+ * shows), in compact form, ordered by id. The rest of each word is in data/details (see below).
+ */
 export interface DictionaryFile {
-  version: 5;
-  /** Readings of each kanji (once per kanji, not per word); see StaticEntry.kanjiReadings. */
-  kanjiReadings: [literal: string, readings: string[]][];
+  version: 6;
   entries: CompactEntry[];
 }
 
@@ -145,13 +146,22 @@ export type CompactEntry = [
   kanji: [text: string, info: string[]][],
   readings: CompactReading[],
   senses: [en: CompactSense[], fr: CompactSense[]],
-  sentences: CompactSentence[],
   frequencies: CompactFrequency[],
+];
+
+/**
+ * The details of a word, shown only on its own page: example sentences, expressions, the
+ * furigana split and the readings of its kanji. Stored in data/details, in files of
+ * ENTRIES_PER_DETAILS_FILE consecutive entries each (by their position in dictionary.json).
+ */
+export type CompactDetails = [
+  id: number,
+  sentences: CompactSentence[],
   expressions: CompactExpression[],
-  /** The kanji whose readings the entry shows (see StaticEntry.kanjiReadings). */
-  kanjiLiterals: string[],
+  kanjiReadings: [literal: string, readings: string[]][],
   furigana: [text: string, reading?: string][] | null,
 ];
+export const ENTRIES_PER_DETAILS_FILE = 1000;
 
 const compactSense = (s: StaticSense): CompactSense => [
   s.partsOfSpeech,
@@ -162,6 +172,7 @@ const compactSense = (s: StaticSense): CompactSense => [
   s.machineModel,
 ];
 
+/** The part of a word that a search needs. */
 export function encodeEntry(e: StaticEntry): CompactEntry {
   return [
     e.id,
@@ -169,29 +180,19 @@ export function encodeEntry(e: StaticEntry): CompactEntry {
     e.kanji.map((k) => [k.text, k.info]),
     e.readings.map((r) => [r.text, r.hiragana, r.romaji, r.loose, r.noKanji ? 1 : 0, r.restrictTo]),
     [e.senses.en.map(compactSense), e.senses.fr.map(compactSense)],
-    e.sentences.map((s) => [s.id, s.ja, s.en, s.fr]),
     e.frequencies.map((f) => [f.source, f.rank, f.usage]),
-    e.expressions.map((x) => [x.id, x.kanji, x.reading, x.gloss.en, x.gloss.fr]),
-    e.kanjiReadings.map(([literal]) => literal),
-    e.furigana?.map((s) => (s.reading === undefined ? [s.text] : [s.text, s.reading])) ?? null,
   ];
 }
 
-export function decodeEntry(
-  [
-    id,
-    rank,
-    kanji,
-    readings,
-    senses,
-    sentences,
-    frequencies,
-    expressions,
-    kanjiLiterals,
-    furigana,
-  ]: CompactEntry,
-  readingsByLiteral: Map<string, string[]>,
-): StaticEntry {
+/** A StaticEntry with the search part only; its details are empty until withDetails. */
+export function decodeEntry([
+  id,
+  rank,
+  kanji,
+  readings,
+  senses,
+  frequencies,
+]: CompactEntry): StaticEntry {
   const sense = ([partsOfSpeech, glosses, misc, fields, info, machineModel]: CompactSense) => ({
     partsOfSpeech,
     glosses,
@@ -213,15 +214,40 @@ export function decodeEntry(
       restrictTo,
     })),
     senses: { en: senses[0].map(sense), fr: senses[1].map(sense) },
-    sentences: sentences.map(([id, ja, en, fr]) => ({ id, ja, en, fr })),
     frequencies: frequencies.map(([source, rank, usage]) => ({ source, rank, usage })),
+    sentences: [],
+    expressions: [],
+    kanjiReadings: [],
+    furigana: null,
+  };
+}
+
+/** The details of a word, in compact form. */
+export function encodeDetails(e: StaticEntry): CompactDetails {
+  return [
+    e.id,
+    e.sentences.map((s) => [s.id, s.ja, s.en, s.fr]),
+    e.expressions.map((x) => [x.id, x.kanji, x.reading, x.gloss.en, x.gloss.fr]),
+    e.kanjiReadings,
+    e.furigana?.map((s) => (s.reading === undefined ? [s.text] : [s.text, s.reading])) ?? null,
+  ];
+}
+
+/** Adds the details of a word to its search part. */
+export function withDetails(
+  entry: StaticEntry,
+  [, sentences, expressions, kanjiReadings, furigana]: CompactDetails,
+): StaticEntry {
+  return {
+    ...entry,
+    sentences: sentences.map(([id, ja, en, fr]) => ({ id, ja, en, fr })),
     expressions: expressions.map(([id, kanji, reading, en, fr]) => ({
       id,
       kanji,
       reading,
       gloss: { en, fr },
     })),
-    kanjiReadings: kanjiLiterals.map((literal) => [literal, readingsByLiteral.get(literal) ?? []]),
+    kanjiReadings,
     furigana:
       furigana?.map(([text, reading]) => (reading === undefined ? { text } : { text, reading })) ??
       null,
