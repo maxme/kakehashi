@@ -1,3 +1,4 @@
+export * from "./binary";
 export * from "./conjugate";
 export * from "./deinflect";
 export * from "./examples";

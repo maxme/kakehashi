@@ -16,14 +16,15 @@ async function openCache(): Promise<Cache | null> {
   }
 }
 
-export async function fetchDataText(
+/** The response for a data file: from the browser's cache when this deploy stored it. */
+async function fetchDataResponse(
   name: string,
   { basePath, version }: { basePath: string; version: string },
-): Promise<string> {
+) {
   const key = new URL(`${basePath}/data/${name}?v=${version}`, location.href).href;
   const cache = version === "dev" ? null : await openCache();
   const cached = await cache?.match(key);
-  if (cached) return cached.text();
+  if (cached) return cached;
 
   const response = await fetch(key);
   if (!response.ok) throw new Error(`${key}: ${response.status}`);
@@ -39,5 +40,21 @@ export async function fetchDataText(
       // Storage full or blocked: the file still loads, it is just downloaded again next time.
     }
   }
-  return response.text();
+  return response;
+}
+
+/** A binary data file (see core/binary), as bytes. */
+export async function fetchDataBytes(
+  name: string,
+  site: { basePath: string; version: string },
+): Promise<ArrayBuffer> {
+  return (await fetchDataResponse(name, site)).arrayBuffer();
+}
+
+/** A JSON data file, as text. */
+export async function fetchDataText(
+  name: string,
+  site: { basePath: string; version: string },
+): Promise<string> {
+  return (await fetchDataResponse(name, site)).text();
 }

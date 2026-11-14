@@ -8,6 +8,7 @@ import {
   type CompactDetails,
   type DictionaryFile,
   type DictionaryIndex,
+  decodeBinary,
   decodeEntry,
   ENTRIES_PER_DETAILS_FILE,
   type Lang,
@@ -16,7 +17,7 @@ import {
   searchDictionary,
   withDetails,
 } from "@kakehashi/core";
-import { fetchDataText } from "./data-files";
+import { fetchDataBytes } from "./data-files";
 
 type Site = { basePath: string; version: string };
 type Request =
@@ -33,11 +34,11 @@ function load(): Promise<DictionaryIndex> {
   if (!site) throw new Error("the dictionary was not initialised");
   const { basePath, version } = site;
   index ??= Promise.all([
-    fetchDataText("dictionary.json", { basePath, version }),
-    fetchDataText("index.json", { basePath, version }),
-  ]).then(([dictionaryText, indexText]) => {
-    const file = JSON.parse(dictionaryText) as DictionaryFile;
-    return restoreDictionaryIndex(indexText, file.entries.map(decodeEntry));
+    fetchDataBytes("dictionary.bin", { basePath, version }),
+    fetchDataBytes("index.bin", { basePath, version }),
+  ]).then(([dictionaryBytes, indexBytes]) => {
+    const file = decodeBinary(dictionaryBytes) as DictionaryFile;
+    return restoreDictionaryIndex(decodeBinary(indexBytes), file.entries.map(decodeEntry));
   });
   return index;
 }
@@ -47,8 +48,8 @@ function details(bucket: number): Promise<CompactDetails[]> {
   const { basePath, version } = site;
   let file = detailFiles.get(bucket);
   if (!file) {
-    file = fetchDataText(`details/${bucket}.json`, { basePath, version }).then(
-      (text) => JSON.parse(text) as CompactDetails[],
+    file = fetchDataBytes(`details/${bucket}.bin`, { basePath, version }).then(
+      (bytes) => decodeBinary(bytes) as CompactDetails[],
     );
     detailFiles.set(bucket, file);
   }
