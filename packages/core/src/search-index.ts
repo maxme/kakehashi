@@ -639,23 +639,23 @@ const undeltas = (list: number[]): number[] => {
 const deltaMap = (m: Map<string, number[]>): [string, number[]][] =>
   [...m].map(([key, list]) => [key, deltas(list)]);
 
-export function serializeDictionaryIndex(index: DictionaryIndex): string {
-  return JSON.stringify({
+export function serializeDictionaryIndex(index: DictionaryIndex): unknown {
+  return {
     kanji: deltaMap(index.kanji),
     readings: deltaMap(index.readings),
     // Only where each hit is: its text comes from the entry itself.
     loose: [...index.loose].map(([key, hits]) => [key, hits.map((h) => [h.entry, h.position])]),
     glossWords: { en: deltaMap(index.glossWords.en), fr: deltaMap(index.glossWords.fr) },
     surfaceForm: [...index.surfaceForm],
-  });
+  };
 }
 
 /**
  * Rebuilds an index from serializeDictionaryIndex, for the entries it was built from. The small
  * tables that follow from the entries (ids, parts of speech, misc tags) are rebuilt here.
  */
-export function restoreDictionaryIndex(text: string, entries: StaticEntry[]): DictionaryIndex {
-  const p = JSON.parse(text) as {
+export function restoreDictionaryIndex(data: unknown, entries: StaticEntry[]): DictionaryIndex {
+  const p = data as {
     kanji: [string, number[]][];
     readings: [string, number[]][];
     loose: [string, [number, number][]][];

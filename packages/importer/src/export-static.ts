@@ -7,6 +7,7 @@ import {
   decodeEntry,
   distinctExamples,
   ENTRIES_PER_DETAILS_FILE,
+  encodeBinary,
   encodeDetails,
   encodeEntry,
   expressionsByWord,
@@ -40,7 +41,7 @@ export async function buildStaticData(
   { sentencesPerEntry }: { sentencesPerEntry: number },
 ): Promise<{
   dictionary: DictionaryFile;
-  index: string;
+  index: ArrayBuffer;
   details: CompactDetails[];
   kanji: KanjiFile;
 }> {
@@ -186,7 +187,9 @@ export async function buildStaticData(
 
   const dictionary = { version: 6 as const, entries: entries.map(encodeEntry) };
   // The search index, built once here: the browser restores it instead of building it.
-  const index = serializeDictionaryIndex(buildDictionaryIndex(dictionary.entries.map(decodeEntry)));
+  const index = encodeBinary(
+    serializeDictionaryIndex(buildDictionaryIndex(dictionary.entries.map(decodeEntry))),
+  );
   return {
     dictionary,
     index,
@@ -299,22 +302,25 @@ export async function writeStaticFiles(db: Db, outDir: string, sentencesPerEntry
   // Details are written in files of ENTRIES_PER_DETAILS_FILE entries; rebuilt each time.
   await rm(join(outDir, "details"), { recursive: true, force: true });
   await mkdir(join(outDir, "details"), { recursive: true });
-  const dictionaryJson = JSON.stringify(dictionary);
+  // The dictionary, index and details are binary (see core/binary); the kanji stay JSON.
+  const dictionaryBytes = encodeBinary(dictionary);
   const kanjiJson = JSON.stringify(kanji);
-  await writeFile(join(outDir, "dictionary.json"), dictionaryJson);
-  await writeFile(join(outDir, "index.json"), index);
+  await rm(join(outDir, "dictionary.json"), { force: true });
+  await rm(join(outDir, "index.json"), { force: true });
+  await writeFile(join(outDir, "dictionary.bin"), Buffer.from(dictionaryBytes));
+  await writeFile(join(outDir, "index.bin"), Buffer.from(index));
   await writeFile(join(outDir, "kanji.json"), kanjiJson);
   let detailsBytes = 0;
   for (let i = 0, file = 0; i < details.length; i += ENTRIES_PER_DETAILS_FILE, file++) {
-    const json = JSON.stringify(details.slice(i, i + ENTRIES_PER_DETAILS_FILE));
-    detailsBytes += Buffer.byteLength(json);
-    await writeFile(join(outDir, "details", `${file}.json`), json);
+    const bytes = encodeBinary(details.slice(i, i + ENTRIES_PER_DETAILS_FILE));
+    detailsBytes += bytes.byteLength;
+    await writeFile(join(outDir, "details", `${file}.bin`), Buffer.from(bytes));
   }
   return {
     entries: dictionary.entries.length,
     kanji: kanji.kanji.length,
-    dictionaryBytes: Buffer.byteLength(dictionaryJson),
-    indexBytes: Buffer.byteLength(index),
+    dictionaryBytes: dictionaryBytes.byteLength,
+    indexBytes: index.byteLength,
     detailsBytes,
     kanjiBytes: Buffer.byteLength(kanjiJson),
   };
