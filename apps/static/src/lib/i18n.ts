@@ -127,6 +127,7 @@ const EN = {
     conjugation: "Conjugation",
     conjugationLabel: "Conjugation",
     details: "details →",
+    commons: "Listen on Wikimedia Commons",
   },
   kanjiPanel: {
     notInDictionary: "Not in the dictionary.",
@@ -302,6 +303,7 @@ const FR: Messages = {
     conjugation: "Conjugaison",
     conjugationLabel: "Conjugaison",
     details: "détails →",
+    commons: "Écouter sur Wikimedia Commons",
   },
   kanjiPanel: {
     notInDictionary: "Absent du dictionnaire.",

@@ -1,6 +1,7 @@
 import { type FuriganaSegment, furiganaSegments } from "@kakehashi/core";
 import type { EntryDetails, GlossLang, Sense } from "@kakehashi/db";
 import Link from "next/link";
+import { CommonsAudio } from "@/components/commons-link";
 import { SaveToLists } from "@/components/save-to-lists";
 import { SpeakButton } from "@/components/speak-button";
 import { StrokeOrder } from "@/components/stroke-order";
@@ -202,6 +203,7 @@ function Headword({
       <div className="mt-4 flex flex-wrap items-center gap-2">
         {reading && <span className="text-muted italic">{reading.romaji}</span>}
         {reading && <SpeakButton text={reading.text} lang={lang} />}
+        {main && <CommonsAudio words={[main, reading?.text ?? ""]} lang={lang} />}
         {isCommon(e.rank) && <Badge tone="accent">{m.search.common}</Badge>}
         {partsOfSpeech.map((t) => (
           <Badge key={t} title={m.word.partsOfSpeech}>
