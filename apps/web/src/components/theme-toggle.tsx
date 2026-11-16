@@ -15,7 +15,7 @@ export function ThemeToggle({ lang }: { lang: Lang }) {
       onClick={toggle}
       aria-label={text}
       title={text}
-      className="flex size-8 shrink-0 items-center justify-center rounded-full border border-line bg-surface text-muted transition hover:text-ink after:absolute after:-inset-1.5"
+      className="relative flex size-8 shrink-0 items-center justify-center rounded-full border border-line bg-surface text-muted transition hover:text-ink after:absolute after:-inset-1.5"
     >
       <svg
         aria-hidden
