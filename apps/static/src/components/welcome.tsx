@@ -14,10 +14,6 @@ const EXAMPLES = [
   { q: "cat", note: "english" },
   { q: "chat", note: "french" },
   { q: "cat #noun", note: "filter" },
-  { q: "to eat #verb", note: "filter" },
-  { q: "good #adj", note: "filter" },
-  { q: "quickly #adv", note: "filter" },
-  { q: "rain #exp", note: "filter" },
 ] as const;
 
 /** What the app shows before anything is searched: example searches and a short guide. */
@@ -59,7 +55,7 @@ export function Guide() {
         </p>
         <p className="mt-3 max-w-prose text-lg">{m.guideTagline}</p>
       </div>
-      <ul className="max-w-prose space-y-3 text-muted">
+      <ul className="max-w-prose space-y-3 break-keep text-muted">
         <li>
           <span className="font-medium text-ink">{m.guideType}</span> {m.guideTypeText}
         </li>

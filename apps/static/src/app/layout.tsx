@@ -38,7 +38,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="flex min-h-full flex-col font-sans">
-        <header className="sticky top-0 z-10 border-b border-line/70 bg-paper/85 backdrop-blur">
+        <header className="sticky -top-11 z-10 sm:top-0 border-b border-line/70 bg-paper/85 backdrop-blur">
           <div className="mx-auto flex max-w-none flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3 sm:h-16 sm:flex-nowrap sm:px-6 sm:py-0 lg:px-10">
             <HomeLink />
             <div className="order-last min-w-0 flex-1 basis-full sm:order-none sm:basis-auto">

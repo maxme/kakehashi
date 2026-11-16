@@ -12,7 +12,7 @@ export function Badge({
   return (
     <span
       title={title}
-      className={`inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold tracking-wide whitespace-nowrap ${
+      className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold tracking-wide whitespace-nowrap ${
         tone === "accent" ? "bg-accent-soft text-accent" : "bg-line/60 text-muted"
       }`}
     >
