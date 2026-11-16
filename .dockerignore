@@ -2,7 +2,7 @@
 .git
 .next
 .turbo
-data
+data/raw
 apps/web/.next
 apps/web/out
 *.tsbuildinfo
