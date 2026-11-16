@@ -64,6 +64,13 @@
       "when": 1794551647857,
       "tag": "0008_parallel_hex",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1794823784041,
+      "tag": "0009_red_dorian_gray",
+      "breakpoints": true
     }
   ]
 }

@@ -1531,7 +1531,7 @@
 {"entryId":1070020,"sourceHash":"cf66a09f59f1216d","senses":[["Stanford"]],"model":"claude-haiku-5-5"}
 {"entryId":1070030,"sourceHash":"ab68c9d17c87c2ed","senses":[["tampon"],["autocollant (messagerie)","émoji géant"]],"model":"claude-haiku-5-5"}
 {"entryId":1070050,"sourceHash":"c4a903ca3af05fa3","senses":[["vapeur"]],"model":"claude-haiku-5-5"}
-{"entryId":1070120,"sourceHash":"18ebf6449bc4d67a","senses":[["acier"]],"model":"claude-haiku-5-5"}
+{"entryId":1070120,"sourceHash":"f40d8bd042a6895b","senses":[["acier"],["guitare hawaïenne"]],"model":"claude-haiku-5-5"}
 {"entryId":1070300,"sourceHash":"f4002817240f49db","senses":[["station"]],"model":"claude-haiku-5-5"}
 {"entryId":1070330,"sourceHash":"a46cf121f1b083a3","senses":[["statut"]],"model":"claude-haiku-5-5"}
 {"entryId":1070380,"sourceHash":"0ebed51d52af9b1e","senses":[["état"]],"model":"claude-haiku-5-5"}
@@ -1959,7 +1959,7 @@
 {"entryId":1084620,"sourceHash":"1b43a4900a973fbd","senses":[["torche"],["lampe de poche"]],"model":"claude-haiku-5-5"}
 {"entryId":1084700,"sourceHash":"47de19868e2431b0","senses":[["tournoi"],["tournoi à élimination directe","tournoi par élimination"]],"model":"claude-haiku-5-5"}
 {"entryId":1084750,"sourceHash":"51a0dc072b510627","senses":[["péage"]],"model":"claude-haiku-5-5"}
-{"entryId":1084780,"sourceHash":"3e6a5d2ea8c4c959","senses":[["ton"]],"model":"claude-haiku-5-5"}
+{"entryId":1084780,"sourceHash":"7ad1828e288f7214","senses":[["ton"],["ton (couleur)"],["son (p. ex. tonalité)","bip"],["trame"]],"model":"claude-haiku-5-5"}
 {"entryId":1084830,"sourceHash":"3a929f905fd5833c","senses":[["toilettes"]],"model":"claude-haiku-5-5"}
 {"entryId":1084970,"sourceHash":"36aea4e04d8b43d9","senses":[["lancer","passe"],["tirage à pile ou face"]],"model":"claude-haiku-5-5"}
 {"entryId":1084990,"sourceHash":"359bd1945b2c5ef8","senses":[["tôle ondulée","tôle galvanisée"]],"model":"claude-haiku-5-5"}
@@ -3065,7 +3065,7 @@
 {"entryId":1125460,"sourceHash":"cd37fb95c05b362b","senses":[["pot-au-feu"]],"model":"claude-haiku-5-5"}
 {"entryId":1125470,"sourceHash":"1b2a614465e97491","senses":[["queue de cheval"]],"model":"claude-haiku-5-5"}
 {"entryId":1125490,"sourceHash":"b6127219c2818d5f","senses":[["populaire","apprécié"],["courant","fréquent"],["musique populaire"]],"model":"claude-haiku-5-5"}
-{"entryId":1125540,"sourceHash":"45da60c377f48547","senses":[["pot-pourri"]],"model":"claude-haiku-5-5"}
+{"entryId":1125540,"sourceHash":"5005194af4bbbe9d","senses":[["pot-pourri (mélange)","mélange de végétaux séchés et parfumés"],["pot-pourri (récipient)"],["pot-pourri","miscellanées"]],"model":"claude-haiku-5-5"}
 {"entryId":1125610,"sourceHash":"ae2347ddcb3515e6","senses":[["poly-"],["polyéthylène"],["polyphonie"]],"model":"claude-haiku-5-5"}
 {"entryId":1125620,"sourceHash":"ae046b44250712d0","senses":[["polype"],["polype (cnidaire)"]],"model":"claude-haiku-5-5"}
 {"entryId":1125650,"sourceHash":"b48411c9aded1da1","senses":[["polyéthylène"]],"model":"claude-haiku-5-5"}
@@ -8045,6 +8045,7 @@
 {"entryId":1381830,"sourceHash":"0e97ee955fb97092","senses":[["calme","silence","tranquillité","immobilité","sérénité"]],"model":"claude-haiku-5-5"}
 {"entryId":1381850,"sourceHash":"836861a11a1596f8","senses":[["tranquillité","calme","sérénité","quiétude"]],"model":"claude-haiku-5-5"}
 {"entryId":1381860,"sourceHash":"1bc913246b1dafd7","senses":[["attentisme","surveillance attentive"]],"model":"claude-haiku-5-5"}
+{"entryId":1381890,"sourceHash":"f89fc79f16de2df9","senses":[["image fixe","photographie","image figée"]],"model":"claude-haiku-5-5"}
 {"entryId":1381940,"sourceHash":"30f6ed11cb14b94e","senses":[["statique"]],"model":"claude-haiku-5-5"}
 {"entryId":1381950,"sourceHash":"7ad1a37562fdc00a","senses":[["électricité statique"]],"model":"claude-haiku-5-5"}
 {"entryId":1382030,"sourceHash":"3ba0157ce3185203","senses":[["chant à l'unisson","psalmodie à l'unisson"]],"model":"claude-haiku-5-5"}
@@ -13329,7 +13330,7 @@
 {"entryId":1660420,"sourceHash":"ae269abf2491756e","senses":[["économie de main-d'œuvre","réduction de la main-d'œuvre"]],"model":"claude-haiku-5-5"}
 {"entryId":1660440,"sourceHash":"66df9b23cb8269ae","senses":[["brochure","livret"]],"model":"claude-haiku-5-5"}
 {"entryId":1660480,"sourceHash":"278fa60f38077242","senses":[["petit bourgeois","classe moyenne inférieure"]],"model":"claude-haiku-5-5"}
-{"entryId":1660540,"sourceHash":"ba49042177d8599e","senses":[["possession","collection"]],"model":"claude-haiku-5-5"}
+{"entryId":1660540,"sourceHash":"eeace2fcf8f832ce","senses":[["possession (de quelqu'un)"],["posséder"]],"model":"claude-haiku-5-5"}
 {"entryId":1660590,"sourceHash":"2a5984b01fff4c95","senses":[["mœurs et coutumes","coutumes","usages"]],"model":"claude-haiku-5-5"}
 {"entryId":1660680,"sourceHash":"7c14f48e4e822d64","senses":[["acier brut"]],"model":"claude-haiku-5-5"}
 {"entryId":1660690,"sourceHash":"d9199ad009a256c2","senses":[["ferme","stable après un creux"]],"model":"claude-haiku-5-5"}
@@ -15830,7 +15831,7 @@
 {"entryId":1923480,"sourceHash":"e50f44f9c3497b26","senses":[["personnage"],["personnalité","caractère"]],"model":"claude-haiku-5-5"}
 {"entryId":1925750,"sourceHash":"bd32fae0be0f27e0","senses":[["faire un rapport à l'empereur"],["jouer (d'un instrument de musique)"],["accomplir","réaliser"]],"model":"claude-haiku-5-5"}
 {"entryId":1928570,"sourceHash":"01d8475e51278c50","senses":[["bon travail d'équipe","jeu d'équipe"],["coopération étroite","coordination","collaboration"]],"model":"claude-haiku-5-5"}
-{"entryId":1928670,"sourceHash":"501392fa77c9aa27","senses":[["sans doute","probablement","je pense","je suppose"],["n'est-ce pas","tu ne trouves pas ?","je m'en doutais !"]],"model":"claude-haiku-5-5"}
+{"entryId":1928670,"sourceHash":"c94c30da4a6def15","senses":[["probablement","vraisemblablement","je pense","je suppose","je crois","je présume"],["n'est-ce pas ?","pas vrai ?","non ?"],["je me demande","serait-ce que ... ?","je ne sais pas trop (si, etc.)"],["comment pourrait-il ... ?","comme si","pourrait-on jamais ... ?"],["comme ... !","quel ... !","que ... !","comme ... pourrait ... !"],["même si","que ... ou que ...","peu importe (si)"],["aurait ... (si seulement)","a dû ... (et pourtant)"],["je parie","ouais","je pense bien","tu vois ?","je te l'avais dit"]],"model":"claude-haiku-5-5"}
 {"entryId":1929040,"sourceHash":"69a9a81fd6479df6","senses":[["anhydride sulfureux","dioxyde de soufre","gaz sulfureux"]],"model":"claude-haiku-5-5"}
 {"entryId":1929820,"sourceHash":"e107245f4ffec6fc","senses":[["tissage","tissu"]],"model":"claude-haiku-5-5"}
 {"entryId":1929940,"sourceHash":"823201251437ec86","senses":[["citoyen japonais","Japonais"]],"model":"claude-haiku-5-5"}
@@ -16249,6 +16250,7 @@
 {"entryId":2026610,"sourceHash":"426b6e0b111d15da","senses":[["puisque","du moment que","dès lors que"]],"model":"claude-haiku-5-5"}
 {"entryId":2026640,"sourceHash":"66b3a07e466996c9","senses":[["même si","quand bien même"],["même","aussi"],["que ... ou ...","soit ... soit ..."],["quel que soit","peu importe"]],"model":"claude-haiku-5-5"}
 {"entryId":2026790,"sourceHash":"d14e32f1ee4f9594","senses":[["ne pouvoir que","n'avoir d'autre choix que"],["ne ... que","il n'y a que"]],"model":"claude-haiku-5-5"}
+{"entryId":2026830,"sourceHash":"4eee40d13bd7b171","senses":[["traction","patronage","influence"],["secousse"],["marge de recul (pour la caméra)"],["retrait","recul","repli"],["accroche","élément accrocheur (p. ex. dans un récit)"],["chance (au tirage, à la loterie, etc.)"]],"model":"claude-haiku-5-5"}
 {"entryId":2026850,"sourceHash":"9457a78dcadd966e","senses":[["tout de suite","immédiatement","maintenant"]],"model":"claude-haiku-5-5"}
 {"entryId":2027020,"sourceHash":"256e67116c75e657","senses":[["n'est-ce pas ?"],["et si nous","ne ferions-nous pas"]],"model":"claude-haiku-5-5"}
 {"entryId":2027080,"sourceHash":"8a084d7ec5879771","senses":[["ne devrait pas","ne doit pas"]],"model":"claude-haiku-5-5"}
@@ -16292,6 +16294,7 @@
 {"entryId":2039750,"sourceHash":"0ee3a6d2791566a0","senses":[["match des étoiles"],["casting de stars","distribution de stars"]],"model":"claude-haiku-5-5"}
 {"entryId":2040040,"sourceHash":"ca0317f348bf205c","senses":[["festin somptueux","banquet fastueux"],["largesses (d'entreprise)","hospitalité fastueuse"]],"model":"claude-haiku-5-5"}
 {"entryId":2043010,"sourceHash":"5519c6a4a76dd754","senses":[["capricieux","égoïste","sans égard pour autrui"]],"model":"claude-haiku-5-5"}
+{"entryId":2052500,"sourceHash":"7efc79eaaac799f4","senses":[["diffamation orale","calomnie","diffamation","diffamation écrite"]],"model":"claude-haiku-5-5"}
 {"entryId":2055490,"sourceHash":"93ba2e0a3df10518","senses":[["ministère de la Santé, du Travail et des Affaires sociales","MHLW"]],"model":"claude-haiku-5-5"}
 {"entryId":2055960,"sourceHash":"3544ce859858c063","senses":[["implant (dentaire)"]],"model":"claude-haiku-5-5"}
 {"entryId":2056560,"sourceHash":"0e6852ba2d346ad0","senses":[["pourvu que","si seulement","à condition d'avoir"]],"model":"claude-haiku-5-5"}
@@ -16415,6 +16418,7 @@
 {"entryId":2129150,"sourceHash":"31809745038f046a","senses":[["traitement précoce"]],"model":"claude-haiku-5-5"}
 {"entryId":2129550,"sourceHash":"aedf2588d85acb47","senses":[["merveilleux"]],"model":"claude-haiku-5-5"}
 {"entryId":2130230,"sourceHash":"7b9e49038bbec80a","senses":[["sentiment d'impuissance"]],"model":"claude-haiku-5-5"}
+{"entryId":2130460,"sourceHash":"e8f39656e27c751f","senses":[["le moment de","le lieu de","le niveau de"]],"model":"claude-haiku-5-5"}
 {"entryId":2131200,"sourceHash":"bc85e5064895794b","senses":[["c'était ça ?","si je ne me trompe pas"],["je me souviens que","il me semble que"]],"model":"claude-haiku-5-5"}
 {"entryId":2131210,"sourceHash":"0fc362a64f2c9c5f","senses":[["vente du Nouvel An","premières ventes de l'année"]],"model":"claude-haiku-5-5"}
 {"entryId":2131280,"sourceHash":"a0c31541923652aa","senses":[["dernières informations","actualité"]],"model":"claude-haiku-5-5"}
@@ -16551,8 +16555,10 @@
 {"entryId":2179800,"sourceHash":"f390488404315165","senses":[["affreux","épouvantable"],["incroyable","super","formidable"],["énorme","considérable"]],"model":"claude-haiku-5-5"}
 {"entryId":2182740,"sourceHash":"0ffbf1a5160ac6a8","senses":[["quelques heures","plusieurs heures"]],"model":"claude-haiku-5-5"}
 {"entryId":2182750,"sourceHash":"2cc6a32b0d7f627e","senses":[["quelques minutes","plusieurs minutes"]],"model":"claude-haiku-5-5"}
+{"entryId":2183440,"sourceHash":"c8e398ea4b981828","senses":[["extrêmement","très","vraiment","super","tellement"]],"model":"claude-haiku-5-5"}
 {"entryId":2184610,"sourceHash":"3e152397782cf008","senses":[["complément alimentaire"]],"model":"claude-haiku-5-5"}
 {"entryId":2185820,"sourceHash":"8bb1ea4d5d28b666","senses":[["non retouché","non censuré","non expurgé"]],"model":"claude-haiku-5-5"}
+{"entryId":2186050,"sourceHash":"7c3a5c881e9a2d2b","senses":[["margose (Momordica charantia)","gourde amère","goya"]],"model":"claude-haiku-5-5"}
 {"entryId":2187000,"sourceHash":"9169b0944ad14bc3","senses":[["GPS","navigation"],["copilote","navigateur"]],"model":"claude-haiku-5-5"}
 {"entryId":2187310,"sourceHash":"daa30689e6285ade","senses":[["pendule à poser (par opposition à la montre)"]],"model":"claude-haiku-5-5"}
 {"entryId":2188800,"sourceHash":"b8364bb47901ee6d","senses":[["premier essai","première tentative"]],"model":"claude-haiku-5-5"}
@@ -16720,6 +16726,7 @@
 {"entryId":2582370,"sourceHash":"fda570707fe978af","senses":[["arme chargée à blanc","tir à blanc"]],"model":"claude-haiku-5-5"}
 {"entryId":2585220,"sourceHash":"888b897082dc34f0","senses":[["n'avoir jamais fait","ne jamais"],["ne jamais arriver","n'arriver jamais"]],"model":"claude-haiku-5-5"}
 {"entryId":2592740,"sourceHash":"9c0183e4edf0d069","senses":[["devoir","falloir"],["indispensable","essentiel"]],"model":"claude-haiku-5-5"}
+{"entryId":2594200,"sourceHash":"dcd3e8513fe68280","senses":[["W","w"],["femme"],["watt"],["tour de taille (mesure)"],["monde"],["double"],["mdr","ptdr","ha ha"]],"model":"claude-haiku-5-5"}
 {"entryId":2597990,"sourceHash":"74c81dd03a4d1b47","senses":[["se vexer","s'agacer"],["être étouffant","être lourd"],["d'un air renfrogné","fermement"]],"model":"claude-haiku-5-5"}
 {"entryId":2600500,"sourceHash":"34500c9bf9da5e86","senses":[["par là","dans les environs"],["environ","à peu près"],["ce genre de chose"]],"model":"claude-haiku-5-5"}
 {"entryId":2607690,"sourceHash":"99247c904e0d9847","senses":[["bon","d'accord","parfait"]],"model":"claude-haiku-5-5"}
@@ -16767,6 +16774,7 @@
 {"entryId":2727830,"sourceHash":"bb777e97aedcb56f","senses":[["participer","prendre part à","s'engager dans"]],"model":"claude-haiku-5-5"}
 {"entryId":2728330,"sourceHash":"576c8ac928b12cf1","senses":[["que","plus que"],["plutôt que","au-dessus de"]],"model":"claude-haiku-5-5"}
 {"entryId":2729610,"sourceHash":"aed57e55ebcc63d7","senses":[["c'est bien cela","précisément ceci"]],"model":"claude-haiku-5-5"}
+{"entryId":2730780,"sourceHash":"eec9c144d62ea5c4","senses":[["samedis, dimanches et jours fériés","week-ends et jours fériés"]],"model":"claude-haiku-5-5"}
 {"entryId":2731460,"sourceHash":"a7be2b67eed8fba6","senses":[["Ryūkyū"]],"model":"claude-haiku-5-5"}
 {"entryId":2735320,"sourceHash":"4d63ef267ea4e13a","senses":[["à propos","d'ailleurs","en y repensant"]],"model":"claude-haiku-5-5"}
 {"entryId":2736890,"sourceHash":"0b02bd14866ade3b","senses":[["le 12","12e jour du mois"],["douze jours"]],"model":"claude-haiku-5-5"}
@@ -16785,6 +16793,7 @@
 {"entryId":2738480,"sourceHash":"377b2313ae6d59f7","senses":[["le 31","31e jour du mois"],["trente et un jours"]],"model":"claude-haiku-5-5"}
 {"entryId":2740510,"sourceHash":"16fa4e33db1a1143","senses":[["habitant du Kansai"]],"model":"claude-haiku-5-5"}
 {"entryId":2742080,"sourceHash":"e1fabea509ce7726","senses":[["cogner","heurter"],["lancer sur","jeter contre"],["laisser éclater","exprimer"],["opposer","confronter"]],"model":"claude-haiku-5-5"}
+{"entryId":2744730,"sourceHash":"09c523283c642a62","senses":[["de façon routinière","régulièrement","habituellement"]],"model":"claude-haiku-5-5"}
 {"entryId":2746180,"sourceHash":"39f106e11a2d7f71","senses":[["site touristique","lieu touristique"]],"model":"claude-haiku-5-5"}
 {"entryId":2746830,"sourceHash":"412eca6d6452f161","senses":[["Australie"]],"model":"claude-haiku-5-5"}
 {"entryId":2748190,"sourceHash":"0b7a65ae224dba0b","senses":[["comment","de quelle manière"]],"model":"claude-haiku-5-5"}
@@ -17073,3 +17082,4 @@
 {"entryId":2873071,"sourceHash":"7b88a534c4c661bc","senses":[["cour","chantier"],["casse","cimetière de voitures"],["gare de triage","voie de triage"]],"model":"claude-haiku-5-5"}
 {"entryId":2873098,"sourceHash":"abbcd8129c1f3869","senses":[["vol à la tire","chapardage"],["plagiat","copie"]],"model":"claude-haiku-5-5"}
 {"entryId":2873249,"sourceHash":"b5e7f668400d07bb","senses":[["bazar"],["solde","vente spéciale"]],"model":"claude-haiku-5-5"}
+{"entryId":2873305,"sourceHash":"5d3d48d5781ee244","senses":[["invité","visiteur","client"],["réception d'invités","invitation"],["dupe","pigeon"],["fête","banquet","réception","festin","dîner"]],"model":"claude-haiku-5-5"}

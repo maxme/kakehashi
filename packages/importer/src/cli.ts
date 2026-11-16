@@ -24,6 +24,7 @@ import { loadWiktionary } from "./load-wiktionary";
 import { applyMachineTranslations } from "./machine-translations";
 import { BCCWJ_FILE, JITEN_FILES, RAW_DIR, SOURCES, TRANSLATIONS_DIR } from "./paths";
 import { loadTranslations } from "./saved-translations";
+import { applySentenceTranslations } from "./sentence-translations";
 import { parseWiktionaryDump } from "./wiktionary";
 
 type Source = keyof typeof SOURCES;
@@ -107,19 +108,24 @@ const COMMANDS: Record<string, (db: Db) => Promise<number>> = {
   },
   // Where each kanji's reading is, per word (JmdictFurigana, CC BY-SA).
   furigana: (db) => loadFurigana(db, lines("jmdictFurigana")),
-  sentences: (db) =>
-    loadSentences(db, {
+  sentences: async (db) => {
+    const count = await loadSentences(db, {
       index: lines("tatoebaIndex"),
       jpn: lines("tatoebaJpn"),
       eng: lines("tatoebaEng"),
       fra: lines("tatoebaFra"),
       jpnFraLinks: lines("tatoebaJpnFraLinks"),
       engFraLinks: lines("tatoebaEngFraLinks"),
-    }),
+    });
+    // The import rebuilds the sentences; put the machine translations back.
+    const machine = await applySentenceTranslations(db);
+    if (machine > 0) console.log(`sentences: ${machine} machine translations re-applied`);
+    return count;
+  },
   // Saved machine translations (after jmdict and kanji, whose rows they refer to).
   translations: async (db) => {
     const applied = await loadTranslations(db, TRANSLATIONS_DIR);
-    return applied.entries + applied.kanji;
+    return applied.entries + applied.kanji + applied.sentences;
   },
 };
 

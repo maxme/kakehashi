@@ -125,6 +125,11 @@ export function WordDetails({
                     <p className="mt-1 text-muted">
                       {translation}
                       {lang === "fr" && !s.fr && <span className="ml-2 text-xs">(EN)</span>}
+                      {lang === "fr" && s.fr && s.frModel && (
+                        <span className="ml-2 text-xs" title={`Machine-translated by ${s.frModel}`}>
+                          (auto)
+                        </span>
+                      )}
                     </p>
                   )}
                 </li>

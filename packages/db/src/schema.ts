@@ -215,7 +215,29 @@ export const sentences = pgTable("sentences", {
   furigana: jsonb("furigana"),
   en: text("en"),
   fr: text("fr"),
+  /** Model that machine-translated `fr` (see sentenceTranslations); null when from Tatoeba. */
+  frModel: text("fr_model"),
 });
+
+/**
+ * Machine translations of example sentences, kept apart from `sentences` (which is rebuilt
+ * on each import). `sourceHash` is computed in SQL from the Japanese and English text
+ * (left(md5(ja || E'\n' || coalesce(en, '')), 16)): when Tatoeba changes either, the
+ * translation is stale. Copied into sentences.fr (with frModel) when Tatoeba has no French.
+ * No foreign key: sentences are truncated and reloaded on import.
+ */
+export const sentenceTranslations = pgTable(
+  "sentence_translations",
+  {
+    sentenceId: integer("sentence_id").notNull(),
+    lang: glossLang("lang").notNull(),
+    sourceHash: text("source_hash").notNull(),
+    text: text("text").notNull(),
+    model: text("model").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.sentenceId, t.lang] })],
+);
 
 export const entrySentences = pgTable(
   "entry_sentences",

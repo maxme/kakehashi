@@ -69,6 +69,8 @@ export interface StaticSentence {
   ja: string;
   en: string | null;
   fr: string | null;
+  /** Model that machine-translated `fr`; null when it comes from Tatoeba. */
+  frModel: string | null;
 }
 
 export interface StaticKanjiWord {
@@ -131,7 +133,13 @@ export type CompactReading = [
   noKanji: 0 | 1,
   restrictTo: string[],
 ];
-export type CompactSentence = [id: number, ja: string, en: string | null, fr: string | null];
+export type CompactSentence = [
+  id: number,
+  ja: string,
+  en: string | null,
+  fr: string | null,
+  frModel?: string | null,
+];
 export type CompactFrequency = [source: string, rank: number, usage: number | null];
 export type CompactExpression = [
   id: number,
@@ -226,7 +234,7 @@ export function decodeEntry([
 export function encodeDetails(e: StaticEntry): CompactDetails {
   return [
     e.id,
-    e.sentences.map((s) => [s.id, s.ja, s.en, s.fr]),
+    e.sentences.map((s) => [s.id, s.ja, s.en, s.fr, s.frModel]),
     e.expressions.map((x) => [x.id, x.kanji, x.reading, x.gloss.en, x.gloss.fr]),
     e.kanjiReadings,
     e.furigana?.map((s) => (s.reading === undefined ? [s.text] : [s.text, s.reading])) ?? null,
@@ -240,7 +248,13 @@ export function withDetails(
 ): StaticEntry {
   return {
     ...entry,
-    sentences: sentences.map(([id, ja, en, fr]) => ({ id, ja, en, fr })),
+    sentences: sentences.map(([id, ja, en, fr, frModel]) => ({
+      id,
+      ja,
+      en,
+      fr,
+      frModel: frModel ?? null,
+    })),
     expressions: expressions.map(([id, kanji, reading, en, fr]) => ({
       id,
       kanji,
