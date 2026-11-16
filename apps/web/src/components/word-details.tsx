@@ -1,4 +1,10 @@
-import { type FuriganaSegment, furiganaSegments } from "@kakehashi/core";
+import {
+  type ConjugatedForm,
+  conjugationTable,
+  type FuriganaSegment,
+  frequencyLevel,
+  furiganaSegments,
+} from "@kakehashi/core";
 import type { EntryDetails, GlossLang, Sense } from "@kakehashi/db";
 import Link from "next/link";
 import { CommonsAudio } from "@/components/commons-link";
@@ -25,11 +31,15 @@ export function WordDetails({
   const fellBack = lang === "fr" && e.senses.fr.length === 0;
   const machineModel = fellBack ? null : (senses.find((s) => s.machineModel)?.machineModel ?? null);
   const forms = [...e.kanji.map((k) => k.text), ...e.readings.map((r) => r.text)];
-  const partsOfSpeech = [...new Set(senses.flatMap((s) => s.partsOfSpeech))];
+  const table = conjugationTable(
+    mainReading(e)?.text ?? "",
+    senses.flatMap((s) => s.partsOfSpeech),
+    e.kanji[0]?.text,
+  );
 
   return (
     <article className="space-y-10">
-      <Headword entry={e} lang={lang} partsOfSpeech={partsOfSpeech} />
+      <Headword entry={e} lang={lang} />
 
       <div className="grid gap-10 xl:grid-cols-2 xl:items-start xl:gap-x-12">
         <section>
@@ -89,12 +99,12 @@ export function WordDetails({
                           </span>
                         )}
                       </p>
-                      <p lang="ja" className="mt-1 text-muted">
-                        {[...k.onReadings, ...k.kunReadings].slice(0, 5).join("、")}
+                      <p lang="ja" className="mt-1">
+                        <KanjiReadings readings={[...k.onReadings, ...k.kunReadings].slice(0, 5)} />
                       </p>
                       <Link
                         href={kanjiHref(k.literal)}
-                        className="mt-2 inline-block text-accent hover:underline"
+                        className="relative mt-2 inline-block text-accent after:absolute after:-inset-3 hover:underline"
                       >
                         <span lang="ja">{k.literal}</span> {m.word.details}
                       </Link>
@@ -165,25 +175,28 @@ export function WordDetails({
           </ul>
         </section>
       )}
+      {table && (
+        <section>
+          <SectionTitle>{m.word.conjugation}</SectionTitle>
+          <ConjugationTable forms={table} lang={lang} />
+        </section>
+      )}
     </article>
   );
 }
 
-function Headword({
-  entry: e,
-  lang,
-  partsOfSpeech,
-}: {
-  entry: EntryDetails;
-  lang: GlossLang;
-  partsOfSpeech: string[];
-}) {
+/** The reading that applies to the main written form (the first one, when all do). */
+function mainReading(e: EntryDetails) {
+  const main = e.kanji[0]?.text;
+  return e.readings.find((r) => r.restrictTo.length === 0 || (main && r.restrictTo.includes(main)));
+}
+
+function Headword({ entry: e, lang }: { entry: EntryDetails; lang: GlossLang }) {
   const m = messages(lang);
   const main = e.kanji[0]?.text;
-  const reading = e.readings.find(
-    (r) => r.restrictTo.length === 0 || (main && r.restrictTo.includes(main)),
-  );
-  const otherForms = e.kanji.slice(1);
+  const reading = mainReading(e);
+  // Search-only forms (JMdict "sK") find the word but are not shown.
+  const otherForms = e.kanji.slice(1).filter((k) => !k.info.includes("sK"));
   const otherReadings = e.readings.filter((r) => r !== reading);
   // The reading of each kanji group: JmdictFurigana's split when the word has one, else our own.
   const segments =
@@ -205,16 +218,7 @@ function Headword({
         {reading && <SpeakButton text={reading.text} lang={lang} />}
         {main && <CommonsAudio words={[main, reading?.text ?? ""]} lang={lang} />}
         {isCommon(e.rank) && <Badge tone="accent">{m.search.common}</Badge>}
-        {partsOfSpeech.map((t) => (
-          <Badge key={t} title={m.word.partsOfSpeech}>
-            {tagLabel(t, lang)}
-          </Badge>
-        ))}
-        {e.frequencies.length > 0 && (
-          <span title={m.word.frequencyHint} className="text-xs text-muted tabular-nums">
-            {e.frequencies.map((f) => m.word.frequency(f.source, f.rank)).join("  ·  ")}
-          </span>
-        )}
+        {e.frequencies.length > 0 && <FrequencyMeter frequencies={e.frequencies} lang={lang} />}
         <div className="ml-auto">
           <SaveToLists entryId={e.id} lang={lang} />
         </div>
@@ -247,6 +251,74 @@ function Headword({
         </dl>
       )}
     </header>
+  );
+}
+
+/** The common inflections of a verb: a compact grid of label and form, with its kana reading. */
+function ConjugationTable({ forms, lang }: { forms: ConjugatedForm[]; lang: GlossLang }) {
+  const labels = messages(lang).conjugation;
+  return (
+    <dl className="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
+      {forms.map((f) => (
+        <div key={f.label}>
+          <dt className="text-xs text-muted">
+            {labels[f.label as keyof typeof labels] ?? f.label}
+          </dt>
+          <dd lang="ja" className="font-serif-jp text-base">
+            {f.written ?? f.form}
+            {f.written && <span className="block font-sans text-xs text-muted">{f.form}</span>}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+/** Readings of a kanji. KANJIDIC writes okurigana after a dot (た.べる): shown lighter, no dot. */
+function KanjiReadings({ readings }: { readings: string[] }) {
+  return readings.map((r, i) => {
+    const [stem, okurigana] = r.split(".");
+    return (
+      <span key={r}>
+        {i > 0 && <span className="text-muted">、</span>}
+        {stem}
+        {okurigana && <span className="text-muted">{okurigana}</span>}
+      </span>
+    );
+  });
+}
+
+/**
+ * How common the word is: five bars for its best rank in any frequency list. Its rank in each
+ * list is in the tooltip (and read by screen readers).
+ */
+function FrequencyMeter({
+  frequencies,
+  lang,
+}: {
+  frequencies: { source: string; rank: number }[];
+  lang: GlossLang;
+}) {
+  const m = messages(lang);
+  const level = frequencyLevel(Math.min(...frequencies.map((f) => f.rank)));
+  const ranks = frequencies.map((f) => m.word.frequency(f.source, f.rank)).join(" · ");
+  return (
+    <span
+      title={`${ranks}\n${m.word.frequencyHint}`}
+      className="inline-flex items-center gap-1.5 text-xs text-muted"
+    >
+      <span aria-hidden className="flex items-end gap-0.5">
+        {[1, 2, 3, 4, 5].map((n) => (
+          <span
+            key={n}
+            className={`w-1 rounded-sm ${n <= level ? "bg-accent" : "bg-line"}`}
+            style={{ height: `${4 + n * 2}px` }}
+          />
+        ))}
+      </span>
+      {m.word.frequencyLevels[level - 1]}
+      <span className="sr-only">{ranks}</span>
+    </span>
   );
 }
 

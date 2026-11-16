@@ -118,7 +118,8 @@ const EN = {
     expressions: "Common expressions",
     frequency: (source: string, rank: number) => `${frequencySource(source, "en")} #${rank}`,
     frequencyHint: "How common this word is in that kind of text. #1 is the most common.",
-    partsOfSpeech: "Parts of speech",
+    /** From the rarest to the most common, see frequencyLevel. */
+    frequencyLevels: ["Rare", "Top 30,000", "Top 10,000", "Top 3,000", "Top 1,000"],
     englishMeanings: "English meanings",
     noFrenchShowingEnglish: "No French translation yet — showing English",
     machineTranslation: "Machine translation",
@@ -225,7 +226,7 @@ const EN = {
     email: "Email",
     password: "Password",
   },
-  theme: { toDark: "Dark mode", toLight: "Light mode" },
+  theme: { toDark: "Switch to dark mode", toLight: "Switch to light mode" },
 };
 
 export type Messages = typeof EN;
@@ -345,7 +346,7 @@ const FR: Messages = {
     expressions: "Expressions courantes",
     frequency: (source: string, rank: number) => `${frequencySource(source, "fr")} n° ${rank}`,
     frequencyHint: "Rang de ce mot dans ce type de texte. n° 1 est le plus courant.",
-    partsOfSpeech: "Natures",
+    frequencyLevels: ["Rare", "Top 30 000", "Top 10 000", "Top 3 000", "Top 1 000"],
     englishMeanings: "Sens en anglais",
     noFrenchShowingEnglish: "Pas encore de traduction française — affichage en anglais",
     machineTranslation: "Traduction automatique",
@@ -453,7 +454,7 @@ const FR: Messages = {
     email: "E-mail",
     password: "Mot de passe",
   },
-  theme: { toDark: "Mode sombre", toLight: "Mode clair" },
+  theme: { toDark: "Passer en mode sombre", toLight: "Passer en mode clair" },
 };
 
 /** The interface texts for a language. */

@@ -3,6 +3,7 @@ export * from "./conjugate";
 export * from "./deinflect";
 export * from "./examples";
 export * from "./filters";
+export * from "./frequency";
 export * from "./furigana";
 export * from "./kana";
 export * from "./kanji";

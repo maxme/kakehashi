@@ -24,7 +24,7 @@ export function LangToggle() {
           title={l.name}
           aria-pressed={lang === l.code}
           onClick={() => writeLang(l.code)}
-          className={`rounded-full px-2.5 py-1 transition ${
+          className={`relative rounded-full px-2.5 py-1 transition after:absolute after:inset-x-0 after:-inset-y-2.5 ${
             lang === l.code ? "bg-ink text-paper" : "text-muted hover:text-ink"
           }`}
         >

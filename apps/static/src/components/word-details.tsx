@@ -2,6 +2,7 @@ import {
   type ConjugatedForm,
   conjugationTable,
   type FuriganaSegment,
+  frequencyLevel,
   furiganaSegments,
   type Lang,
   type StaticEntry,
@@ -37,8 +38,12 @@ export function WordDetails({
   const table = conjugationTable(
     mainReading(e)?.text ?? "",
     senses.flatMap((s) => s.partsOfSpeech),
+    e.kanji[0]?.text,
   );
-  const literals = [...new Set(e.kanji.flatMap((k) => [...k.text]))];
+  // Kanji of the forms that are shown: not those of search-only forms (JMdict "sK").
+  const literals = [
+    ...new Set(e.kanji.filter((k) => !k.info.includes("sK")).flatMap((k) => [...k.text])),
+  ];
   const kanjiInfo = literals.flatMap((literal) => {
     const k = kanji.get(literal);
     return k ? [k] : [];
@@ -99,12 +104,14 @@ export function WordDetails({
                       </div>
                       <div className="min-w-0 text-sm">
                         <p className="font-medium">{meanings.slice(0, 4).join(", ")}</p>
-                        <p lang="ja" className="mt-1 text-muted">
-                          {[...k.onReadings, ...k.kunReadings].slice(0, 5).join("、")}
+                        <p lang="ja" className="mt-1">
+                          <KanjiReadings
+                            readings={[...k.onReadings, ...k.kunReadings].slice(0, 5)}
+                          />
                         </p>
                         <Link
                           href={kanjiHref(k.literal)}
-                          className="mt-2 inline-block text-accent hover:underline"
+                          className="relative mt-2 inline-block text-accent after:absolute after:-inset-3 hover:underline"
                         >
                           <span lang="ja">{k.literal}</span> {m.word.details}
                         </Link>
@@ -196,8 +203,6 @@ function mainReading(e: StaticEntry) {
 
 function Headword({ entry: e, lang }: { entry: StaticEntry; lang: Lang }) {
   const m = messages(lang);
-  const senses = e.senses[lang].length > 0 ? e.senses[lang] : e.senses.en;
-  const partsOfSpeech = [...new Set(senses.flatMap((s) => s.partsOfSpeech))];
   const main = e.kanji[0]?.text;
   const reading = mainReading(e);
   // The reading of each kanji group: JmdictFurigana's split when the word has one, else our own.
@@ -210,7 +215,8 @@ function Headword({ entry: e, lang }: { entry: StaticEntry; lang: Lang }) {
           (c) => e.kanjiReadings.find(([literal]) => literal === c)?.[1] ?? [],
         ) ?? [{ text: main, reading: reading.text }])
       : null;
-  const otherForms = e.kanji.slice(1);
+  // Search-only forms (JMdict "sK") find the word but are not shown.
+  const otherForms = e.kanji.slice(1).filter((k) => !k.info.includes("sK"));
   const otherReadings = e.readings.filter((r) => r !== reading);
 
   return (
@@ -223,16 +229,7 @@ function Headword({ entry: e, lang }: { entry: StaticEntry; lang: Lang }) {
         {reading && <SpeakButton text={reading.text} />}
         {main && <CommonsAudio words={[main, reading?.text ?? ""]} />}
         {isCommon(e.rank) && <Badge tone="accent">{m.search.common}</Badge>}
-        {partsOfSpeech.map((t) => (
-          <Badge key={t} title={m.word.partsOfSpeech}>
-            {tagLabel(t, lang)}
-          </Badge>
-        ))}
-        {e.frequencies.length > 0 && (
-          <span title={m.word.frequencyHint} className="text-xs text-muted tabular-nums">
-            {e.frequencies.map((f) => m.word.frequency(f.source, f.rank)).join("  ·  ")}
-          </span>
-        )}
+        {e.frequencies.length > 0 && <FrequencyMeter frequencies={e.frequencies} lang={lang} />}
       </div>
       {(otherForms.length > 0 || otherReadings.length > 0) && (
         <dl className="mt-4 space-y-1 text-sm">
@@ -265,7 +262,7 @@ function Headword({ entry: e, lang }: { entry: StaticEntry; lang: Lang }) {
   );
 }
 
-/** The common inflections of a verb: a compact grid of label and kana form. */
+/** The common inflections of a verb: a compact grid of label and form, with its kana reading. */
 function ConjugationTable({ forms, lang }: { forms: ConjugatedForm[]; lang: Lang }) {
   const labels = messages(lang).conjugation;
   return (
@@ -276,11 +273,60 @@ function ConjugationTable({ forms, lang }: { forms: ConjugatedForm[]; lang: Lang
             {labels[f.label as keyof typeof labels] ?? f.label}
           </dt>
           <dd lang="ja" className="font-serif-jp text-base">
-            {f.form}
+            {f.written ?? f.form}
+            {f.written && <span className="block font-sans text-xs text-muted">{f.form}</span>}
           </dd>
         </div>
       ))}
     </dl>
+  );
+}
+
+/** Readings of a kanji. KANJIDIC writes okurigana after a dot (た.べる): shown lighter, no dot. */
+function KanjiReadings({ readings }: { readings: string[] }) {
+  return readings.map((r, i) => {
+    const [stem, okurigana] = r.split(".");
+    return (
+      <span key={r}>
+        {i > 0 && <span className="text-muted">、</span>}
+        {stem}
+        {okurigana && <span className="text-muted">{okurigana}</span>}
+      </span>
+    );
+  });
+}
+
+/**
+ * How common the word is: five bars for its best rank in any frequency list. Its rank in each
+ * list is in the tooltip (and read by screen readers).
+ */
+function FrequencyMeter({
+  frequencies,
+  lang,
+}: {
+  frequencies: { source: string; rank: number }[];
+  lang: Lang;
+}) {
+  const m = messages(lang);
+  const level = frequencyLevel(Math.min(...frequencies.map((f) => f.rank)));
+  const ranks = frequencies.map((f) => m.word.frequency(f.source, f.rank)).join(" · ");
+  return (
+    <span
+      title={`${ranks}\n${m.word.frequencyHint}`}
+      className="inline-flex items-center gap-1.5 text-xs text-muted"
+    >
+      <span aria-hidden className="flex items-end gap-0.5">
+        {[1, 2, 3, 4, 5].map((n) => (
+          <span
+            key={n}
+            className={`w-1 rounded-sm ${n <= level ? "bg-accent" : "bg-line"}`}
+            style={{ height: `${4 + n * 2}px` }}
+          />
+        ))}
+      </span>
+      {m.word.frequencyLevels[level - 1]}
+      <span className="sr-only">{ranks}</span>
+    </span>
   );
 }
 

@@ -62,4 +62,29 @@ describe("conjugationTable", () => {
     expect(conjugationTable("ねこ", ["n"])).toBeNull();
     expect(conjugationTable("たかい", ["adj-i"])).toBeNull();
   });
+
+  it("writes each form with the kanji of the dictionary form", () => {
+    const written = (table: ConjugatedForm[] | null, label: string) =>
+      table?.find((f) => f.label === label)?.written;
+    const taberu = conjugationTable("たべる", ["v1"], "食べる");
+    expect(written(taberu, "Dictionary form")).toBe("食べる");
+    expect(written(taberu, "Polite")).toBe("食べます");
+    expect(written(taberu, "Past negative")).toBe("食べなかった");
+    // 行く is irregular in kana (いって); the kanji form follows.
+    expect(written(conjugationTable("いく", ["v5k-s"], "行く"), "Te-form")).toBe("行って");
+    expect(written(conjugationTable("とりあつかう", ["v5u"], "取り扱う"), "Past")).toBe(
+      "取り扱った",
+    );
+    expect(written(conjugationTable("べんきょうする", ["vs-i"], "勉強する"), "Polite")).toBe(
+      "勉強します",
+    );
+  });
+
+  it("gives no written form without kanji, or when the kanji's reading changes", () => {
+    const polite = (table: ConjugatedForm[] | null) => table?.find((f) => f.label === "Polite");
+    expect(polite(conjugationTable("たべる", ["v1"]))?.written).toBeUndefined();
+    expect(polite(conjugationTable("たべる", ["v1"], "たべる"))?.written).toBeUndefined();
+    // 来る: くる, but きます.
+    expect(polite(conjugationTable("くる", ["vk"], "来る"))?.written).toBeUndefined();
+  });
 });
