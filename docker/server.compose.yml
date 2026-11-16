@@ -2,8 +2,8 @@
 # Put POSTGRES_PASSWORD and BETTER_AUTH_SECRET (and BETTER_AUTH_URL) in a .env file next to
 # this file (not in git), then:
 #   docker compose -f docker/server.compose.yml up -d --build
-# Import the dictionary once (data/raw must hold the downloaded files, see README):
-#   docker compose -f docker/server.compose.yml run --rm -v ../data:/app/data web pnpm import:all
+# Download and import the data (mount only data/raw: data/translations ships in the image):
+#   docker compose -f docker/server.compose.yml run --rm -v "$PWD/../data/raw:/app/data/raw" web pnpm data:update
 name: kakehashi
 services:
   db:
