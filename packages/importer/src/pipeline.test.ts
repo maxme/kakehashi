@@ -30,6 +30,12 @@ import {
   sourceHash,
 } from "./machine-translations";
 import { loadTranslations, saveTranslations } from "./saved-translations";
+import {
+  applySentenceTranslations,
+  exportSentenceBatches,
+  findSentenceCandidates,
+  importSentenceBatches,
+} from "./sentence-translations";
 import { findCandidates } from "./translate";
 import { exportBatches, importBatches } from "./translate-files";
 import { parseWiktionaryDump } from "./wiktionary";
@@ -584,5 +590,42 @@ describe("furigana per word", () => {
       { text: "固", reading: "かた" },
       { text: "まる" },
     ]);
+  });
+});
+
+describe("sentence translations through files", () => {
+  it("translates sentences without French, never Tatoeba's, and keeps them across re-imports", async () => {
+    const candidates = await findSentenceCandidates(db);
+    const ids = candidates.map((c) => c.id);
+    expect(ids).toContain(103); // おしゃべりが好き。 has no French
+    expect(ids).not.toContain(100); // has French from Tatoeba
+
+    const dir = await mkdtemp(join(tmpdir(), "kakehashi-sentences-"));
+    const one = candidates.filter((c) => c.id === 103);
+    expect(await exportSentenceBatches(dir, one)).toBe(1);
+    await writeFile(
+      join(dir, "out-001.json"),
+      JSON.stringify({ sentences: [{ id: 103, fr: " J'aime bavarder. " }] }),
+    );
+    expect(await importSentenceBatches(db, dir, "files-test")).toEqual({
+      saved: 1,
+      rejected: 0,
+      missing: 0,
+    });
+    expect(await applySentenceTranslations(db)).toBe(1);
+    const [row] = await db.select().from(schema.sentences).where(eq(schema.sentences.id, 103));
+    expect(row).toMatchObject({ fr: "J'aime bavarder.", frModel: "files-test" });
+
+    // A translation of text that has since changed is not applied.
+    await db
+      .update(schema.sentenceTranslations)
+      .set({ sourceHash: "stale" })
+      .where(eq(schema.sentenceTranslations.sentenceId, 103));
+    await db
+      .update(schema.sentences)
+      .set({ fr: null, frModel: null })
+      .where(eq(schema.sentences.id, 103));
+    expect(await applySentenceTranslations(db)).toBe(0);
+    expect((await findSentenceCandidates(db)).map((c) => c.id)).toContain(103);
   });
 });

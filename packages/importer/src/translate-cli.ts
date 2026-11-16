@@ -9,6 +9,12 @@ import {
 import { applyMachineTranslations } from "./machine-translations";
 import { TRANSLATIONS_DIR } from "./paths";
 import { saveTranslations } from "./saved-translations";
+import {
+  applySentenceTranslations,
+  exportSentenceBatches,
+  findSentenceCandidates,
+  importSentenceBatches,
+} from "./sentence-translations";
 import { findCandidates, translateLocally } from "./translate";
 import { exportBatches, importBatches } from "./translate-files";
 import { findJapaneseCandidates, JAPANESE_TARGET } from "./translate-japanese";
@@ -29,6 +35,7 @@ const { values } = parseArgs({
     export: { type: "string" },
     import: { type: "string" },
     kanji: { type: "boolean", default: false },
+    sentences: { type: "boolean", default: false },
     japanese: { type: "boolean", default: false },
     save: { type: "boolean", default: false },
   },
@@ -42,7 +49,7 @@ const db = createDb();
 if (values.save) {
   const saved = await saveTranslations(db, TRANSLATIONS_DIR);
   console.log(
-    `${saved.entries} entry and ${saved.kanji} kanji translations saved to ${TRANSLATIONS_DIR}`,
+    `${saved.entries} entry, ${saved.kanji} kanji and ${saved.sentences} sentence translations saved to ${TRANSLATIONS_DIR}`,
   );
   await db.$client.end();
   process.exit(0);
@@ -50,6 +57,30 @@ if (values.save) {
 
 // Kanji meanings: through files only.
 // pnpm translate --kanji --export <dir> [--limit N] | --kanji --import <dir> --model <name>
+// Example sentences: through files only.
+// pnpm translate --sentences --export <dir> [--limit N] | --sentences --import <dir> --model <name>
+if (values.sentences) {
+  if (values.import) {
+    if (!values.model) throw new Error("--import needs --model (the translator's name)");
+    const { saved, rejected, missing } = await importSentenceBatches(
+      db,
+      values.import,
+      values.model,
+    );
+    console.log(`${saved} saved, ${rejected} rejected, ${missing} without output yet`);
+    console.log(`${await applySentenceTranslations(db)} sentence translations applied`);
+  } else {
+    const candidates = await findSentenceCandidates(db, limit);
+    console.log(`${candidates.length} sentences to translate`);
+    if (values.export) {
+      const batches = await exportSentenceBatches(values.export, candidates);
+      console.log(`${batches} batches written to ${values.export}`);
+    }
+  }
+  await db.$client.end();
+  process.exit(0);
+}
+
 if (values.kanji) {
   if (values.import) {
     if (!values.model) throw new Error("--import needs --model (the translator's name)");

@@ -71,9 +71,10 @@ export async function buildStaticData(
     ja: string;
     en: string | null;
     fr: string | null;
+    fr_model: string | null;
   }>(sql`
-    SELECT entry_id, id, ja, en, fr FROM (
-      SELECT es.entry_id, s.id, s.ja, s.en, s.fr,
+    SELECT entry_id, id, ja, en, fr, fr_model FROM (
+      SELECT es.entry_id, s.id, s.ja, s.en, s.fr, s.fr_model,
         row_number() OVER (
           PARTITION BY es.entry_id
           ORDER BY es.verified DESC, (s.en IS NULL), length(s.ja), s.id
@@ -163,7 +164,7 @@ export async function buildStaticData(
       })),
       senses,
       sentences: distinctExamples(sentencesByEntry.get(row.id) ?? [], sentencesPerEntry).map(
-        (s): StaticSentence => ({ id: s.id, ja: s.ja, en: s.en, fr: s.fr }),
+        (s): StaticSentence => ({ id: s.id, ja: s.ja, en: s.en, fr: s.fr, frModel: s.fr_model }),
       ),
       furigana: furiganaFor(
         kanjiByEntry.get(row.id) ?? [],

@@ -48,7 +48,14 @@ export interface EntryDetails {
     /** Model that machine-translated the meanings shown; null when not machine-translated. */
     meaningsModel: string | null;
   }[];
-  sentences: { id: number; ja: string; en: string | null; fr: string | null }[];
+  /** frModel: the model that machine-translated `fr`, or null when it comes from Tatoeba. */
+  sentences: {
+    id: number;
+    ja: string;
+    en: string | null;
+    fr: string | null;
+    frModel: string | null;
+  }[];
   /** How common the word is per corpus (e.g. newspapers); rank 1 is the most common. */
   frequencies: { source: string; rank: number; usage: number | null }[];
   /** Expressions (JMdict "exp") written with this word's kanji, most common first. */
@@ -106,7 +113,13 @@ export async function getEntry(
     // Prefer sentences checked as good examples, then shorter ones, then ones translated
     // into the requested language.
     db
-      .select({ id: sentences.id, ja: sentences.ja, en: sentences.en, fr: sentences.fr })
+      .select({
+        id: sentences.id,
+        ja: sentences.ja,
+        en: sentences.en,
+        fr: sentences.fr,
+        frModel: sentences.frModel,
+      })
       .from(entrySentences)
       .innerJoin(sentences, eq(sentences.id, entrySentences.sentenceId))
       .where(eq(entrySentences.entryId, id))
