@@ -3,6 +3,9 @@
 # Run with DATABASE_URL pointing at the PostgreSQL database (see docker/server.compose.yml).
 FROM node:24-bookworm-slim
 
+# unzip: the word-frequency download (pnpm download:frequency) extracts zip archives.
+RUN apt-get update && apt-get install -y --no-install-recommends unzip \
+  && rm -rf /var/lib/apt/lists/*
 RUN corepack enable
 WORKDIR /app
 
