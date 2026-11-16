@@ -9,6 +9,7 @@ import {
   type StaticSense,
 } from "@kakehashi/core";
 import Link from "next/link";
+import { CommonsAudio } from "@/components/commons-link";
 import { SpeakButton } from "@/components/speak-button";
 import { StrokeOrder } from "@/components/stroke-order";
 import { Badge, Highlight, SectionTitle } from "@/components/ui";
@@ -220,6 +221,7 @@ function Headword({ entry: e, lang }: { entry: StaticEntry; lang: Lang }) {
       <div className="mt-4 flex flex-wrap items-center gap-2">
         {reading && <span className="text-muted italic">{reading.romaji}</span>}
         {reading && <SpeakButton text={reading.text} />}
+        {main && <CommonsAudio words={[main, reading?.text ?? ""]} />}
         {isCommon(e.rank) && <Badge tone="accent">{m.search.common}</Badge>}
         {partsOfSpeech.map((t) => (
           <Badge key={t} title={m.word.partsOfSpeech}>
