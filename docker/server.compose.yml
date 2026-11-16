@@ -24,6 +24,9 @@ services:
     build:
       context: ..
       dockerfile: Dockerfile
+      args:
+        # Optional path prefix, e.g. /japanese/kakehashi behind a reverse proxy.
+        BASE_PATH: ${BASE_PATH:-}
     restart: unless-stopped
     depends_on:
       db:

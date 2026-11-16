@@ -1,6 +1,11 @@
 import type { NextConfig } from "next";
 
+// Serve the site under a sub-path when BASE_PATH is set at build time (see src/lib/base-path.ts).
+const basePath = process.env.BASE_PATH || undefined;
+
 const nextConfig: NextConfig = {
+  basePath,
+  env: { NEXT_PUBLIC_BASE_PATH: basePath ?? "" },
   cacheComponents: true,
   partialPrefetching: true,
   // Workspace packages are published as TypeScript source.

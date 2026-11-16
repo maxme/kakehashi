@@ -10,6 +10,10 @@ RUN corepack enable
 WORKDIR /app
 
 COPY . .
+# Path prefix when served under a sub-path behind a reverse proxy (e.g. /japanese/kakehashi).
+# Next.js reads it when building and again when starting, so it stays in the environment.
+ARG BASE_PATH=""
+ENV BASE_PATH=$BASE_PATH
 RUN pnpm install --frozen-lockfile
 ENV NEXT_TELEMETRY_DISABLED=1
 RUN pnpm --filter @kakehashi/web build
