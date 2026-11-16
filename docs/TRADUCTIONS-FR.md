@@ -3,14 +3,14 @@
 JMdict ne donne des sens en français que pour une petite partie du dictionnaire. Ce document décrit
 d'où vient le français de Kakehashi, comment on comble les manques, et ce qu'il reste à faire.
 
-## État au 2026-11-11
+## État au 2026-11-16
 
 | | Total | Français humain | Traduction automatique | Sans français |
 |---|---|---|---|---|
 | Mots courants (rang ≤ 100) | 30 171 | 13 096 (43 %) | 17 075 (57 %) | 0 |
 | Toutes les entrées | 219 044 | 15 336 (7 %) | 17 075 (8 %) | 186 633 |
 | Kanji (sens) | 13 108 | 2 066 (16 %) | 8 318 (63 %) | 2 724 (sans sens anglais à traduire) |
-| Phrases d'exemple | 148 396 | 74 407 (50 %) | — | 73 989 |
+| Phrases d'exemple | 148 396 | 74 407 (50 %) | 73 967 (50 %) | 0 |
 
 ## Sources humaines (importées)
 
@@ -138,5 +138,11 @@ le mauvais homographe comme courant (ビート « betterave »), ses phrases von
 
 1. **Relecture** : échantillonner les traductions automatiques et corriger les erreurs repérées
    (dans `data/translations/*.jsonl`, puis `pnpm import:translations`).
-2. **Plus tard** : phrases d'exemple sans français (traduction automatique), et éventuellement les
-   mots non courants.
+2. **Plus tard** : éventuellement les mots non courants.
+
+Les phrases d'exemple sans français de Tatoeba ont été traduites le 2026-11-16 par des sous-agents
+Claude Haiku 5.5 (`pnpm translate --sentences --export/--import`, lots de 200, modèle
+`claude-haiku-5-5`), enregistrées dans `data/translations/sentences-fr.jsonl` et marquées « (auto) »
+dans l'interface. Consignes ajoutées en cours de route : garder les prénoms tels quels, titres
+M./Mme/Mlle, noms de lieux usuels en français (Venise, la Tamise), ne pas deviner un genre absent
+du japonais.
