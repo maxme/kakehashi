@@ -110,6 +110,15 @@ describe("searchEntries", () => {
     expect((await top(query, lang))[0]?.kanji[0]).toBe("猫");
   });
 
+  it.each([
+    ["ecrire", "écrire"],
+    ["etude", "étude"],
+  ])("French gloss %s finds the same entries as %s, accents aside", async (plain, accented) => {
+    const withoutAccents = await top(plain, "fr");
+    expect(withoutAccents.length).toBeGreaterThan(0);
+    expect(withoutAccents.map((r) => r.id)).toEqual((await top(accented, "fr")).map((r) => r.id));
+  });
+
   it("prefers a first-sense gloss of a common word over a later sense or a rare word", async () => {
     // 取る is more common but "to eat" is only its second sense; キャット is glossed exactly "cat".
     expect((await top("to eat"))[0]?.kanji[0]).toBe("食べる");
