@@ -1,6 +1,5 @@
 import { type Db, schema } from "@kakehashi/db";
 import { sql } from "drizzle-orm";
-import { chunks } from "./chunks";
 import { japaneseDefinitions, japaneseSense, sourceHash } from "./machine-translations";
 import { WIKTIONARY_ID_BASE } from "./paths";
 import type { Candidate, Target } from "./translate";

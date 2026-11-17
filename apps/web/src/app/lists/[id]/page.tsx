@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ListView } from "@/components/list-view";
-import { messages } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
 
 export const metadata: Metadata = { title: "List" };
