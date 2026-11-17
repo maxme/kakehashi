@@ -193,7 +193,10 @@ export async function getEntry(
     }
   }
 
-  const literals = [...new Set(kanjiRows.flatMap((k) => [...k.text]))];
+  // Kanji of the forms that are shown: not those of search-only forms (JMdict "sK").
+  const literals = [
+    ...new Set(kanjiRows.filter((k) => !k.info.includes("sK")).flatMap((k) => [...k.text])),
+  ];
   const kanjiRowsInfo =
     literals.length === 0
       ? []
