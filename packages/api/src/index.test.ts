@@ -48,7 +48,7 @@ afterAll(async () => {
   await close?.();
 });
 
-const as = (userId: string | null) => createCaller({ db, userId });
+const as = (userId: string | null) => createCaller({ db, userId, integrationKey: null });
 
 describe("lists and history", () => {
   it("refuses anonymous requests to the account routes", async () => {

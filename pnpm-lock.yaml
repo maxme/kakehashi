@@ -112,6 +112,9 @@ importers:
       '@kakehashi/db':
         specifier: workspace:*
         version: link:../db
+      '@kakehashi/integrations':
+        specifier: workspace:*
+        version: link:../integrations
       '@trpc/server':
         specifier: ^11.4.0
         version: 11.27.0(next@16.4.6(@opentelemetry/api@1.10.0)(@types/node@22.20.5)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(typescript@5.9.3)
@@ -224,10 +227,23 @@ importers:
         version: 3.2.7(@types/node@22.20.5)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.15)
 
   packages/integrations:
+    dependencies:
+      '@kakehashi/db':
+        specifier: workspace:*
+        version: link:../db
     devDependencies:
       '@types/node':
         specifier: ^22.0.0
         version: 22.20.5
+      drizzle-orm:
+        specifier: ^0.44.7
+        version: 0.44.7(@opentelemetry/api@1.10.0)(kysely@0.29.8)(postgres@3.4.9)
+      postgres:
+        specifier: ^3.4.9
+        version: 3.4.9
+      tsx:
+        specifier: ^4.20.0
+        version: 4.23.15
       vitest:
         specifier: ^3.2.0
         version: 3.2.7(@types/node@22.20.5)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.15)

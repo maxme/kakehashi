@@ -1,20 +1,25 @@
 import {
   addToList,
   clearSearchHistory,
+  connectedAccount,
   createList,
   type Db,
+  deleteAccount,
   deleteList,
   getEntry,
   getKanji,
   listEntries,
   listsContaining,
   listsOf,
+  progressCount,
   recordSearch,
   removeFromList,
+  saveAccount,
   searchEntries,
   searchHistoryOf,
   syncSearchHistory,
 } from "@kakehashi/db";
+import { encryptToken, providers, syncAccount } from "@kakehashi/integrations";
 import { initTRPC, TRPCError } from "@trpc/server";
 import { z } from "zod";
 
@@ -22,6 +27,8 @@ export interface Context {
   db: Db;
   /** The signed-in user's id, or null for anonymous requests. */
   userId: string | null;
+  /** Encrypts the tokens of connected accounts (INTEGRATION_KEY); null when not configured. */
+  integrationKey: string | null;
 }
 
 const t = initTRPC.context<Context>().create();
@@ -72,6 +79,62 @@ const lists = t.router({
   containing: protectedProcedure
     .input(z.object({ entryId }))
     .query(({ ctx, input }) => listsContaining(ctx.db, ctx.userId, input.entryId)),
+});
+
+const SYNC_COOLDOWN_MS = 5 * 60 * 1000;
+
+const integrations = t.router({
+  /** The WaniKani account of the signed-in user, and what was synced from it. */
+  status: protectedProcedure.query(async ({ ctx }) => {
+    const account = await connectedAccount(ctx.db, ctx.userId, "wanikani");
+    if (!account) return { connected: false as const };
+    return {
+      connected: true as const,
+      username: account.externalUsername,
+      lastSyncedAt: account.lastSyncedAt,
+      lastError: account.lastError,
+      items: await progressCount(ctx.db, ctx.userId, "wanikani"),
+    };
+  }),
+
+  /** Checks the token with WaniKani, stores it encrypted, and syncs straight away. */
+  connect: protectedProcedure
+    .input(z.object({ token: z.string().trim().min(10).max(200) }))
+    .mutation(async ({ ctx, input }) => {
+      if (!ctx.integrationKey) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
+      const who = await providers.wanikani?.verifyToken(input.token).catch(() => null);
+      if (!who) throw new TRPCError({ code: "BAD_REQUEST", message: "token rejected" });
+      await saveAccount(
+        ctx.db,
+        ctx.userId,
+        "wanikani",
+        encryptToken(input.token, ctx.integrationKey),
+        who.username,
+      );
+      const account = await connectedAccount(ctx.db, ctx.userId, "wanikani");
+      if (account) {
+        await syncAccount(ctx.db, { ...account, provider: "wanikani" }, ctx.integrationKey).catch(
+          () => undefined,
+        );
+      }
+      return { username: who.username };
+    }),
+
+  /** Syncs now, at most once every five minutes. */
+  syncNow: protectedProcedure.mutation(async ({ ctx }) => {
+    if (!ctx.integrationKey) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
+    const account = await connectedAccount(ctx.db, ctx.userId, "wanikani");
+    if (!account) throw new TRPCError({ code: "NOT_FOUND" });
+    if (account.lastSyncedAt && Date.now() - account.lastSyncedAt.getTime() < SYNC_COOLDOWN_MS) {
+      throw new TRPCError({ code: "TOO_MANY_REQUESTS" });
+    }
+    await syncAccount(ctx.db, { ...account, provider: "wanikani" }, ctx.integrationKey);
+    return { items: await progressCount(ctx.db, ctx.userId, "wanikani") };
+  }),
+
+  disconnect: protectedProcedure.mutation(({ ctx }) =>
+    deleteAccount(ctx.db, ctx.userId, "wanikani"),
+  ),
 });
 
 const history = t.router({
@@ -126,6 +189,7 @@ export const appRouter = t.router({
 
   lists,
   history,
+  integrations,
 });
 
 export type AppRouter = typeof appRouter;

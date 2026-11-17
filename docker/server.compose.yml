@@ -1,6 +1,6 @@
 # Production-style stack for a home server: PostgreSQL + the web app.
-# Put POSTGRES_PASSWORD and BETTER_AUTH_SECRET (and BETTER_AUTH_URL) in a .env file next to
-# this file (not in git), then:
+# Put POSTGRES_PASSWORD, BETTER_AUTH_SECRET, INTEGRATION_KEY (openssl rand -base64 32) and
+# BETTER_AUTH_URL in a .env file next to this file (not in git), then:
 #   docker compose -f docker/server.compose.yml up -d --build
 # Download and import the data (mount only data/raw: data/translations ships in the image):
 #   docker compose -f docker/server.compose.yml run --rm -v "$PWD/../data/raw:/app/data/raw" web pnpm data:update
@@ -35,8 +35,23 @@ services:
       DATABASE_URL: postgres://kakehashi:${POSTGRES_PASSWORD}@db:5432/kakehashi
       BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?set BETTER_AUTH_SECRET in .env}
       BETTER_AUTH_URL: ${BETTER_AUTH_URL:-http://localhost:3000}
+      INTEGRATION_KEY: ${INTEGRATION_KEY:?set INTEGRATION_KEY in .env}
     ports:
       - "3000:3000"
+
+  # Keeps the WaniKani progress of connected accounts up to date (same image, another command).
+  worker:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    command: ["pnpm", "--filter", "@kakehashi/integrations", "worker"]
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://kakehashi:${POSTGRES_PASSWORD}@db:5432/kakehashi
+      INTEGRATION_KEY: ${INTEGRATION_KEY:?set INTEGRATION_KEY in .env}
 
 volumes:
   pgdata:

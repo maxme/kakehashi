@@ -28,6 +28,9 @@ export function AccountMenu({ lang }: { lang: Lang }) {
       <Link href="/history" className="hover:text-accent">
         {m.nav.history}
       </Link>
+      <Link href="/integrations" className="hover:text-accent">
+        WaniKani
+      </Link>
       <button
         type="button"
         className="text-muted hover:text-ink"

@@ -11,7 +11,11 @@ const handler = (req: Request) =>
     router: appRouter,
     createContext: async () => {
       const session = await auth.api.getSession({ headers: req.headers });
-      return { db, userId: session?.user.id ?? null };
+      return {
+        db,
+        userId: session?.user.id ?? null,
+        integrationKey: process.env.INTEGRATION_KEY ?? null,
+      };
     },
   });
 
