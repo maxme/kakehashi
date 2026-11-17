@@ -8,3 +8,7 @@ data/raw
 *.log
 .DS_Store
 deploy-beelink.sh
+
+# Playwright
+/apps/web/test-results/
+/apps/web/playwright-report/

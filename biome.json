@@ -12,7 +12,9 @@
       "!**/public/data",
       "!**/*.md",
       "!**/.claude",
-      "!data/raw"
+      "!data/raw",
+      "!**/test-results",
+      "!**/playwright-report"
     ]
   },
   "formatter": {
