@@ -7,3 +7,4 @@ dist
 data/raw
 *.log
 .DS_Store
+deploy-beelink.sh

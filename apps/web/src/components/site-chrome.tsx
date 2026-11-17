@@ -20,6 +20,13 @@ export function HomeLink({ lang }: { lang: Lang }) {
   );
 }
 
+/** Build version (number of commits), set in next.config.ts. */
+const VERSION = process.env.NEXT_PUBLIC_APP_VERSION;
+
 export function SiteFooter() {
-  return <footer className="py-3" />;
+  return (
+    <footer className="px-4 py-3 text-right text-xs text-muted/70 sm:px-6 lg:px-10">
+      {VERSION && `v${VERSION}`}
+    </footer>
+  );
 }
