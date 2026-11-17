@@ -118,10 +118,10 @@ export const glosses = pgTable(
     index("glosses_sense_idx").on(t.senseId),
     index("glosses_lower_idx").on(t.lang, sql`lower(${t.text})`),
     index("glosses_en_fts_idx")
-      .using("gin", sql`to_tsvector('english', ${t.text})`)
+      .using("gin", sql`to_tsvector('english', kakehashi_unaccent(${t.text}))`)
       .where(sql`${t.lang} = 'en'`),
     index("glosses_fr_fts_idx")
-      .using("gin", sql`to_tsvector('french', ${t.text})`)
+      .using("gin", sql`to_tsvector('french', kakehashi_unaccent(${t.text}))`)
       .where(sql`${t.lang} = 'fr'`),
   ],
 );

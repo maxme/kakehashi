@@ -363,16 +363,18 @@ async function findByGloss(
   limit: number,
   filters: FilterName[],
 ): Promise<{ id: number; exact: boolean }[]> {
-  // Must match the partial index expressions in schema.ts.
+  // Must match the full-text index expressions in schema.ts. Accents are ignored on both sides.
   const config = lang === "fr" ? sql.raw("'french'") : sql.raw("'english'");
   const rows = await db.execute<{ entry_id: number; exact: boolean }>(sql`
     WITH hits AS (
       SELECT g.entry_id, s.position AS sense_position,
-        CASE WHEN lower(regexp_replace(g.text, '\\s*\\(.*\\)$', '')) = ${text} THEN 0 ELSE 1 END
+        CASE WHEN kakehashi_unaccent(lower(regexp_replace(g.text, '\\s*\\(.*\\)$', ''))) = kakehashi_unaccent(${text})
+          THEN 0 ELSE 1 END
           AS inexact
       FROM ${glosses} g JOIN ${senses} s ON s.id = g.sense_id
       WHERE g.lang = ${lang}
-        AND to_tsvector(${config}, g.text) @@ plainto_tsquery(${config}, ${text})
+        AND to_tsvector(${config}, kakehashi_unaccent(g.text))
+          @@ plainto_tsquery(${config}, kakehashi_unaccent(${text}))
     ),
     first_sense AS (
       SELECT s.entry_id, min(s.position) AS position

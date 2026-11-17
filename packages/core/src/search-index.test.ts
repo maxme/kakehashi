@@ -333,3 +333,38 @@ describe("serialised index", () => {
     }
   });
 });
+
+describe("accents in glosses", () => {
+  const accented = (id: number, kanji: string, fr: string[]): StaticEntry => ({
+    id,
+    rank: 1000 + id,
+    kanji: [{ text: kanji, info: [] }],
+    readings: [reading("かくじつ", "かくじつ", "kakujitsu", looseKana("かくじつ"))],
+    senses: { en: [sense(["surely"], ["adv"])], fr: [sense(fr, ["adv"])] },
+    sentences: [],
+    frequencies: [],
+    expressions: [],
+    kanjiReadings: [],
+    furigana: null,
+  });
+  const accentIndex = buildDictionaryIndex([
+    accented(1, "確実", ["sûrement; sans aucun doute"]),
+    accented(2, "学校", ["école"]),
+    accented(3, "地中海", ["Méditerranée"]),
+  ]);
+
+  it("finds a French gloss without its accents", () => {
+    expect(searchDictionary(accentIndex, "surement", { lang: "fr" }).results[0]?.id).toBe(1);
+    expect(searchDictionary(accentIndex, "ecole", { lang: "fr" }).results[0]?.id).toBe(2);
+    expect(searchDictionary(accentIndex, "mediterranee", { lang: "fr" }).results[0]?.id).toBe(3);
+  });
+
+  it("finds a French gloss with its accents", () => {
+    expect(searchDictionary(accentIndex, "sûrement", { lang: "fr" }).results[0]?.id).toBe(1);
+    expect(searchDictionary(accentIndex, "école", { lang: "fr" }).results[0]?.id).toBe(2);
+  });
+
+  it("finds a gloss that starts with an unaccented prefix", () => {
+    expect(searchDictionary(accentIndex, "sureme", { lang: "fr" }).results[0]?.id).toBe(1);
+  });
+});
