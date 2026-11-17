@@ -5,6 +5,7 @@ import Link from "next/link";
 import { type ReactNode, Suspense } from "react";
 import { KanjiDetails } from "@/components/kanji-details";
 import { RecordSearch } from "@/components/record-search";
+import { ResultKeys } from "@/components/result-keys";
 import { SplitView } from "@/components/split-view";
 import { Badge } from "@/components/ui";
 import { Examples, Guide } from "@/components/welcome";
@@ -106,6 +107,7 @@ async function Results({ searchParams }: Pick<PageProps<"/search">, "searchParam
                 <NoResults lang={lang} />
               ) : (
                 <ul className="space-y-2">
+                  <ResultKeys />
                   {results.map((r) => (
                     <li key={r.id}>
                       <ResultLink
@@ -169,6 +171,7 @@ function ResultLink({
       scroll={false}
       replace
       aria-current={selected ? "true" : undefined}
+      data-result
       className={`group block rounded-2xl border p-4 transition ${
         selected
           ? "border-line bg-surface hover:border-accent/40 lg:border-accent/60 lg:bg-accent-soft/40 lg:ring-1 lg:ring-accent/30"
@@ -226,7 +229,7 @@ function ResultCard({
           )}
         </span>
       </div>
-      <ol className="mt-1.5 space-y-0.5 text-[15px] leading-relaxed">
+      <ol className="mt-1.5 space-y-0.5 text-base leading-relaxed">
         {r.senses.slice(0, 2).map((s, i) => (
           // biome-ignore lint/suspicious/noArrayIndexKey: senses have no id
           <li key={i} className="flex gap-2">

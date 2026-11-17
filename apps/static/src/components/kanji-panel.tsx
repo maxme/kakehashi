@@ -154,14 +154,14 @@ function KanjiView({
       {k.words.length > 0 && (
         <section>
           <SectionTitle>{t.commonWords}</SectionTitle>
-          <ul className="grid grid-cols-2 gap-2 md:grid-cols-4 2xl:grid-cols-6">
+          <ul className="grid grid-cols-2 gap-2 md:grid-cols-3 2xl:grid-cols-4">
             {k.words.map((w) => (
               <li key={w.id}>
                 <Link
                   href={`/search?q=${encodeURIComponent(w.text)}&id=${w.id}`}
                   className="flex items-baseline gap-2 rounded-xl border border-line bg-surface px-3 py-2 transition hover:border-accent/40"
                 >
-                  <span lang="ja" className="text-lg font-medium">
+                  <span lang="ja" className="shrink-0 whitespace-nowrap text-lg font-medium">
                     {w.text}
                   </span>
                   <span lang="ja" className="truncate text-sm text-muted">

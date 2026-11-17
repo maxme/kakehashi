@@ -14,6 +14,9 @@ COPY . .
 # Next.js reads it when building and again when starting, so it stays in the environment.
 ARG BASE_PATH=""
 ENV BASE_PATH=$BASE_PATH
+# Version shown in the footer (number of commits); the build context has no .git to count them.
+ARG APP_VERSION=""
+ENV APP_VERSION=$APP_VERSION
 RUN pnpm install --frozen-lockfile
 ENV NEXT_TELEMETRY_DISABLED=1
 RUN pnpm --filter @kakehashi/web build

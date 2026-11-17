@@ -15,7 +15,7 @@ export function ThemeToggle() {
       onClick={toggle}
       aria-label={text}
       title={text}
-      className="flex size-8 items-center justify-center rounded-full border border-line bg-surface text-muted transition hover:text-ink"
+      className="relative flex size-8 items-center justify-center rounded-full border border-line bg-surface text-muted transition hover:text-ink after:absolute after:-inset-1.5"
     >
       <ThemeIcon dark={next === "dark"} />
     </button>

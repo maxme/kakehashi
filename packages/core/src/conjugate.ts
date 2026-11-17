@@ -7,6 +7,8 @@ import { GODAN } from "./deinflect";
 export interface ConjugatedForm {
   label: string;
   form: string;
+  /** The form as it is written, with the word's kanji (食べます); absent when it has none. */
+  written?: string;
 }
 
 interface Forms {
@@ -105,12 +107,33 @@ function kuruForms(prefix: string): Forms {
 }
 
 /**
+ * A kana form written with the kanji of the dictionary form: たべます, read たべる and written
+ * 食べる, gives 食べます. The kana that the reading and the written form end with (べる) are
+ * the part that inflects; what comes before is swapped (た → 食). Null when the word has no
+ * kanji, or when the form does not start like the reading (来る: くる but きます).
+ */
+function withKanji(form: string, reading: string, written: string): string | null {
+  const r = [...reading];
+  const w = [...written];
+  let shared = 0;
+  while (shared < r.length && shared < w.length && r.at(-1 - shared) === w.at(-1 - shared)) {
+    shared++;
+  }
+  if (shared === 0 || shared === w.length) return null;
+  const kana = r.slice(0, r.length - shared).join("");
+  const kanji = w.slice(0, w.length - shared).join("");
+  return form.startsWith(kana) ? `${kanji}${form.slice(kana.length)}` : null;
+}
+
+/**
  * The common inflections of a verb, or null when the entry is not a verb (or its reading does
- * not fit its verb class). `reading` is the dictionary form in kana.
+ * not fit its verb class). `reading` is the dictionary form in kana; `written` is the same
+ * form with its kanji (食べる), to also give each inflection as it is written.
  */
 export function conjugationTable(
   reading: string,
   partsOfSpeech: string[],
+  written?: string,
 ): ConjugatedForm[] | null {
   const kind = verbClass(partsOfSpeech);
   let forms: Forms | null = null;
@@ -120,7 +143,7 @@ export function conjugationTable(
   else if (kind === "kuru" && reading.endsWith("くる")) forms = kuruForms(reading.slice(0, -2));
   if (!forms) return null;
 
-  return [
+  const table = [
     { label: "Dictionary form", form: reading },
     { label: "Polite", form: forms.polite },
     { label: "Negative", form: forms.negative },
@@ -134,4 +157,9 @@ export function conjugationTable(
     { label: "Imperative", form: forms.imperative },
     { label: "Conditional", form: forms.conditional },
   ];
+  if (!written) return table;
+  return table.map((f) => {
+    const kanji = withKanji(f.form, reading, written);
+    return kanji ? { ...f, written: kanji } : f;
+  });
 }

@@ -27,6 +27,8 @@ services:
       args:
         # Optional path prefix, e.g. /japanese/kakehashi behind a reverse proxy.
         BASE_PATH: ${BASE_PATH:-}
+        # Version shown in the footer, e.g. APP_VERSION=$(git rev-list --count HEAD).
+        APP_VERSION: ${APP_VERSION:-}
     restart: unless-stopped
     depends_on:
       db:
