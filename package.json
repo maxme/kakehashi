@@ -15,6 +15,7 @@
     "db:generate": "pnpm --filter @kakehashi/db generate",
     "db:migrate": "pnpm --filter @kakehashi/db migrate",
     "lookup": "pnpm --silent --filter @kakehashi/db lookup",
+    "account": "pnpm --silent --filter @kakehashi/auth account",
     "import:download": "pnpm --filter @kakehashi/importer download",
     "import:jmdict": "pnpm --filter @kakehashi/importer load jmdict",
     "import:kanji": "pnpm --filter @kakehashi/importer load kanji",
