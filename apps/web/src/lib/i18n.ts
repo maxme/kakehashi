@@ -218,6 +218,16 @@ const EN = {
     confirmClearHistory: "Clear your search history?",
   },
   nav: { account: "Account", lists: "Lists", history: "History", profile: "Profile" },
+  profile: {
+    title: "Profile",
+    intro: "Your account details.",
+    name: "Name",
+    email: "Email",
+    role: "Role",
+    roleUser: "User",
+    roleAdmin: "Administrator",
+    memberSince: "Member since",
+  },
   admin: {
     nav: "Administration",
     title: "Users",
@@ -488,6 +498,16 @@ const FR: Messages = {
     confirmClearHistory: "Effacer l'historique de recherche ?",
   },
   nav: { account: "Compte", lists: "Listes", history: "Historique", profile: "Profil" },
+  profile: {
+    title: "Profil",
+    intro: "Les informations de votre compte.",
+    name: "Nom",
+    email: "E-mail",
+    role: "Rôle",
+    roleUser: "Utilisateur",
+    roleAdmin: "Administrateur",
+    memberSince: "Membre depuis",
+  },
   admin: {
     nav: "Administration",
     title: "Utilisateurs",

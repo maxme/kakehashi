@@ -59,6 +59,9 @@ export function AccountMenu({ lang }: { lang: Lang }) {
             role="menu"
             className="absolute right-0 z-20 mt-2 w-44 space-y-1 rounded-2xl border border-line bg-surface p-2 shadow-lg"
           >
+            <Link role="menuitem" href="/profile" className={item} onClick={() => setOpen(false)}>
+              {m.profile.title}
+            </Link>
             <Link role="menuitem" href="/history" className={item} onClick={() => setOpen(false)}>
               {m.nav.history}
             </Link>
