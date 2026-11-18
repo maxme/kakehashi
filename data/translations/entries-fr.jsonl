@@ -4105,414 +4105,1414 @@
 {"entryId":1052930,"sourceHash":"023af670b5160ab5","senses":[["lentille de conversion","convertisseur optique"]],"model":"claude-haiku-5-5"}
 {"entryId":1052950,"sourceHash":"2779bce5b4387472","senses":[["convertisseur"]],"model":"claude-haiku-5-5"}
 {"entryId":1052960,"sourceHash":"3b445fe845641b82","senses":[["convertisseur optique"]],"model":"claude-haiku-5-5"}
+{"entryId":1052970,"sourceHash":"4aa8a6a03a4da896","senses":[["décapotable"]],"model":"claude-haiku-5-5"}
 {"entryId":1052980,"sourceHash":"028d4921252d3a54","senses":[["conversion"],["reconversion","changement de poste"],["transformation"]],"model":"claude-haiku-5-5"}
 {"entryId":1052990,"sourceHash":"985077208430f09d","senses":[["moissonneuse-batteuse"]],"model":"claude-haiku-5-5"}
+{"entryId":1053000,"sourceHash":"93326032faab1f83","senses":[["combat"]],"model":"claude-haiku-5-5"}
+{"entryId":1053010,"sourceHash":"427f7c559b93cb4f","senses":[["équipe de combat"]],"model":"claude-haiku-5-5"}
 {"entryId":1053020,"sourceHash":"2e2b39b765b6765a","senses":[["soirée","fête"]],"model":"claude-haiku-5-5"}
+{"entryId":1053030,"sourceHash":"d6bb80f78540adf2","senses":[["compartiment"]],"model":"claude-haiku-5-5"}
+{"entryId":1053040,"sourceHash":"80a15e64c792ee63","senses":[["compilateur"]],"model":"claude-haiku-5-5"}
+{"entryId":1053070,"sourceHash":"c5221becded43c88","senses":[["compilation"]],"model":"claude-haiku-5-5"}
+{"entryId":1053080,"sourceHash":"84cf14ca68ee9455","senses":[["compactage"]],"model":"claude-haiku-5-5"}
 {"entryId":1053090,"sourceHash":"c6aca1f3c59d4170","senses":[["compact"],["poudrier"],["voiture compacte","compacte"]],"model":"claude-haiku-5-5"}
+{"entryId":1053100,"sourceHash":"8daeb75048e7a76a","senses":[["voiture compacte"]],"model":"claude-haiku-5-5"}
+{"entryId":1053110,"sourceHash":"de48675575e759dc","senses":[["appareil photo compact"]],"model":"claude-haiku-5-5"}
+{"entryId":1053120,"sourceHash":"8c1da8f9fbabd764","senses":[["disque compact","CD"]],"model":"claude-haiku-5-5"}
 {"entryId":1053130,"sourceHash":"8ee78235acf1149b","senses":[["compas"],["boussole"],["enjambée","longueur de jambes"]],"model":"claude-haiku-5-5"}
+{"entryId":1053140,"sourceHash":"7a54d4bb6db1af29","senses":[["compatibilité"],["compatible"]],"model":"claude-haiku-5-5"}
+{"entryId":1053150,"sourceHash":"ebc69ce0391d4ae8","senses":[["compatibilité"]],"model":"claude-haiku-5-5"}
+{"entryId":1053170,"sourceHash":"3ca9bd606e2b01a0","senses":[["compatible"]],"model":"claude-haiku-5-5"}
 {"entryId":1053190,"sourceHash":"e06e77f01be8c0aa","senses":[["hôtesse"],["hôtesse"],["compagnon"]],"model":"claude-haiku-5-5"}
+{"entryId":1053200,"sourceHash":"025c272cfb25a1c3","senses":[["obligatoire"],["figure imposée"]],"model":"claude-haiku-5-5"}
+{"entryId":1053210,"sourceHash":"ec79854697d5d85f","senses":[["figure imposée","figure obligatoire"]],"model":"claude-haiku-5-5"}
+{"entryId":1053220,"sourceHash":"200f5cdc72c74835","senses":[["comparateur"]],"model":"claude-haiku-5-5"}
 {"entryId":1053230,"sourceHash":"19274524bff062e0","senses":[["duo","paire"]],"model":"claude-haiku-5-5"}
+{"entryId":1053240,"sourceHash":"ab2b34c53969a123","senses":[["corned-beef"]],"model":"claude-haiku-5-5"}
 {"entryId":1053250,"sourceHash":"943f7c82eadf4dc4","senses":[["complexe industriel"]],"model":"claude-haiku-5-5"}
+{"entryId":1053260,"sourceHash":"8404faf060ee4fee","senses":[["campagne publicitaire coordonnée pour plusieurs produits (partageant la marque, les slogans, etc.)"]],"model":"claude-haiku-5-5"}
+{"entryId":1053270,"sourceHash":"76d84e76592ca5e2","senses":[["système industriel"]],"model":"claude-haiku-5-5"}
 {"entryId":1053280,"sourceHash":"8a8c599a18916785","senses":[["supérette"]],"model":"claude-haiku-5-5"}
 {"entryId":1053290,"sourceHash":"8d5d42a4ec5ea410","senses":[["commodité"]],"model":"claude-haiku-5-5"}
+{"entryId":1053300,"sourceHash":"8a8c599a18916785","senses":[["supérette"]],"model":"claude-haiku-5-5"}
+{"entryId":1053310,"sourceHash":"2fd0bc9b381a80cc","senses":[["plats préparés"]],"model":"claude-haiku-5-5"}
 {"entryId":1053320,"sourceHash":"fcd4be9bc0e12d4f","senses":[["combinaison","association"]],"model":"claude-haiku-5-5"}
+{"entryId":1053330,"sourceHash":"02b0a67f90f5b150","senses":[["jeu combiné"]],"model":"claude-haiku-5-5"}
+{"entryId":1053340,"sourceHash":"921c7bedd06ed4cc","senses":[["combinateur"]],"model":"claude-haiku-5-5"}
+{"entryId":1053370,"sourceHash":"2af1bbcb3d9c1994","senses":[["art informatique"]],"model":"claude-haiku-5-5"}
+{"entryId":1053380,"sourceHash":"7d011bb8ac966d22","senses":[["animation par ordinateur"]],"model":"claude-haiku-5-5"}
+{"entryId":1053400,"sourceHash":"8f1fdf76144c09f7","senses":[["informatiphobie"]],"model":"claude-haiku-5-5"}
+{"entryId":1053410,"sourceHash":"0515402f31de782b","senses":[["infographie"]],"model":"claude-haiku-5-5"}
+{"entryId":1053420,"sourceHash":"d4956a85ba5bd32d","senses":[["géographie informatique"]],"model":"claude-haiku-5-5"}
+{"entryId":1053430,"sourceHash":"53b5f8098e6564a2","senses":[["tomographie assistée par ordinateur"]],"model":"claude-haiku-5-5"}
+{"entryId":1053460,"sourceHash":"a600d24cf0d22f4c","senses":[["utilitaire informatique"]],"model":"claude-haiku-5-5"}
+{"entryId":1053470,"sourceHash":"88bf1c5e9278e215","senses":[["fabrication assistée par ordinateur","FAO"]],"model":"claude-haiku-5-5"}
+{"entryId":1053480,"sourceHash":"c416eebe988e7235","senses":[["conception assistée par ordinateur","CAO"]],"model":"claude-haiku-5-5"}
+{"entryId":1053490,"sourceHash":"bc1eb67919bbe6a4","senses":[["virus informatique"]],"model":"claude-haiku-5-5"}
+{"entryId":1053510,"sourceHash":"a02ab3e133802a79","senses":[["logiciel informatique"]],"model":"claude-haiku-5-5"}
+{"entryId":1053520,"sourceHash":"7225b408378fd9dc","senses":[["vision par ordinateur"]],"model":"claude-haiku-5-5"}
+{"entryId":1053530,"sourceHash":"35b58bc0565058a2","senses":[["pirate informatique","hacker"]],"model":"claude-haiku-5-5"}
+{"entryId":1053540,"sourceHash":"aa49d22059d2df48","senses":[["musique informatique"]],"model":"claude-haiku-5-5"}
+{"entryId":1053550,"sourceHash":"2775abd3c497a643","senses":[["informatisation"]],"model":"claude-haiku-5-5"}
+{"entryId":1053560,"sourceHash":"2775abd3c497a643","senses":[["informatisation"]],"model":"claude-haiku-5-5"}
+{"entryId":1053570,"sourceHash":"4f757331f545c81f","senses":[["terminologie informatique","terme informatique"]],"model":"claude-haiku-5-5"}
+{"entryId":1053580,"sourceHash":"78cb916d5f7f4d46","senses":[["informatique"]],"model":"claude-haiku-5-5"}
+{"entryId":1053590,"sourceHash":"7d47dc6a872fff28","senses":[["computopie (utopie informatique)"]],"model":"claude-haiku-5-5"}
+{"entryId":1053610,"sourceHash":"4814ca0799da45b6","senses":[["calcul"]],"model":"claude-haiku-5-5"}
+{"entryId":1053620,"sourceHash":"7484e279b8bb65c6","senses":[["communication informatique"]],"model":"claude-haiku-5-5"}
+{"entryId":1053630,"sourceHash":"5f249fcd593a88a9","senses":[["conférence"]],"model":"claude-haiku-5-5"}
 {"entryId":1053650,"sourceHash":"208481163a4274fe","senses":[["configuration"],["configuration"]],"model":"claude-haiku-5-5"}
+{"entryId":1053660,"sourceHash":"b3a34cab8df26b2f","senses":[["confiserie"]],"model":"claude-haiku-5-5"}
+{"entryId":1053670,"sourceHash":"0fb5ecb0056622d0","senses":[["confection"]],"model":"claude-haiku-5-5"}
+{"entryId":1053680,"sourceHash":"9838935d66a75278","senses":[["confession"]],"model":"claude-haiku-5-5"}
+{"entryId":1053690,"sourceHash":"89475d1b9e833594","senses":[["conformisme"]],"model":"claude-haiku-5-5"}
+{"entryId":1053700,"sourceHash":"74973a147ba99536","senses":[["conformité"]],"model":"claude-haiku-5-5"}
+{"entryId":1053710,"sourceHash":"3501a8b09c84e638","senses":[["consoude"]],"model":"claude-haiku-5-5"}
+{"entryId":1053720,"sourceHash":"56c882e4a5ed174e","senses":[["conflit"]],"model":"claude-haiku-5-5"}
 {"entryId":1053730,"sourceHash":"cf50324da6ef6b3e","senses":[["con brio"]],"model":"claude-haiku-5-5"}
+{"entryId":1053740,"sourceHash":"e2057dcac6cd3197","senses":[["conformité"]],"model":"claude-haiku-5-5"}
+{"entryId":1053750,"sourceHash":"3df0c4bc1001356b","senses":[["achèvement"]],"model":"claude-haiku-5-5"}
+{"entryId":1053760,"sourceHash":"e912aa9da0c111df","senses":[["complet"],["complétion (d'une collection, d'un jeu vidéo, etc.)"]],"model":"claude-haiku-5-5"}
+{"entryId":1053780,"sourceHash":"463566075db23039","senses":[["compliment"]],"model":"claude-haiku-5-5"}
+{"entryId":1053790,"sourceHash":"1b160d8bbe8f6504","senses":[["compresse"]],"model":"claude-haiku-5-5"}
 {"entryId":1053810,"sourceHash":"8aacd2c88682eabd","senses":[["compresseur"]],"model":"claude-haiku-5-5"}
+{"entryId":1053820,"sourceHash":"3a17123ec48daa28","senses":[["convoyeur","tapis roulant"]],"model":"claude-haiku-5-5"}
+{"entryId":1053830,"sourceHash":"f9d61416cea9fd05","senses":[["système de convoyage"]],"model":"claude-haiku-5-5"}
+{"entryId":1053840,"sourceHash":"1aa578dfafff8653","senses":[["conventionnel"]],"model":"claude-haiku-5-5"}
 {"entryId":1053850,"sourceHash":"2509fc2c323a953c","senses":[["convention","congrès"]],"model":"claude-haiku-5-5"}
 {"entryId":1053860,"sourceHash":"ba3b7857508e0e6d","senses":[["centre de congrès"]],"model":"claude-haiku-5-5"}
+{"entryId":1053870,"sourceHash":"3ea7052e0d913307","senses":[["office des congrès"]],"model":"claude-haiku-5-5"}
+{"entryId":1053880,"sourceHash":"b07b83d9b6d06bd3","senses":[["palais des congrès"]],"model":"claude-haiku-5-5"}
 {"entryId":1053890,"sourceHash":"9a878b5c3a8fdb3d","senses":[["concours","compétition"]],"model":"claude-haiku-5-5"}
 {"entryId":1053900,"sourceHash":"9a878b5c3a8fdb3d","senses":[["compétition","concours"]],"model":"claude-haiku-5-5"}
+{"entryId":1053910,"sourceHash":"b013c69604cc3e9d","senses":[["combo","petit ensemble de jazz"],["combinaison","assortiment","ensemble"],["combo","enchaînement d'actions"]],"model":"claude-haiku-5-5"}
 {"entryId":1053920,"sourceHash":"15ff39e91435784f","senses":[["convoi"]],"model":"claude-haiku-5-5"}
 {"entryId":1053930,"sourceHash":"06b1e4c307975227","senses":[["chaîne hi-fi","composant"]],"model":"claude-haiku-5-5"}
+{"entryId":1053940,"sourceHash":"a365176ff55096c3","senses":[["compositeur"]],"model":"claude-haiku-5-5"}
+{"entryId":1053950,"sourceHash":"8f6a1ca411854626","senses":[["compote"]],"model":"claude-haiku-5-5"}
+{"entryId":1053960,"sourceHash":"811684cc2bba14a8","senses":[["composant"]],"model":"claude-haiku-5-5"}
+{"entryId":1053970,"sourceHash":"aaac9ae3f8caf77e","senses":[["chaîne stéréo modulaire"]],"model":"claude-haiku-5-5"}
+{"entryId":1053980,"sourceHash":"f69a2ee8543d45b4","senses":[["type de composant"]],"model":"claude-haiku-5-5"}
+{"entryId":1053990,"sourceHash":"97156f76d21df2ce","senses":[["composition"]],"model":"claude-haiku-5-5"}
+{"entryId":1054000,"sourceHash":"623237f59b8adfa4","senses":[["indice composite"]],"model":"claude-haiku-5-5"}
 {"entryId":1054010,"sourceHash":"5fd11eb497c0561c","senses":[["compost"]],"model":"claude-haiku-5-5"}
 {"entryId":1054020,"sourceHash":"06929c0326cc87bc","senses":[["virgule"],["virgule décimale"]],"model":"claude-haiku-5-5"}
+{"entryId":1054040,"sourceHash":"eebee716cee0dadf","senses":[["tresses collées (coiffure)"]],"model":"claude-haiku-5-5"}
 {"entryId":1054100,"sourceHash":"5ebb4785c7ef8344","senses":[["kart"]],"model":"claude-haiku-5-5"}
 {"entryId":1054110,"sourceHash":"8302836263e7c45d","senses":[["lunettes de protection"]],"model":"claude-haiku-5-5"}
+{"entryId":1054120,"sourceHash":"6f3842074330ec72","senses":[["go-go (musique, danse)"]],"model":"claude-haiku-5-5"}
+{"entryId":1054130,"sourceHash":"f33619542e2dfe8e","senses":[["danse go-go"]],"model":"claude-haiku-5-5"}
 {"entryId":1054140,"sourceHash":"a97b2f45085ddc7f","senses":[["feu vert","autorisation"]],"model":"claude-haiku-5-5"}
 {"entryId":1054150,"sourceHash":"5870d3565b65f026","senses":[["somptueux","luxueux"]],"model":"claude-haiku-5-5"}
+{"entryId":1054160,"sourceHash":"201bec2a98fddbd9","senses":[["sortir ensemble"]],"model":"claude-haiku-5-5"}
 {"entryId":1054170,"sourceHash":"3e28da260a5f531b","senses":[["fantôme"],["effet fantôme"],["effet fantôme","halo"],["image fantôme"]],"model":"claude-haiku-5-5"}
 {"entryId":1054180,"sourceHash":"00d55d540f6c2a0e","senses":[["ville fantôme"]],"model":"claude-haiku-5-5"}
+{"entryId":1054190,"sourceHash":"49f3c3cfed19cc7b","senses":[["feu de circulation","feu tricolore"]],"model":"claude-haiku-5-5"}
+{"entryId":1054200,"sourceHash":"8578ff154eb5eaa6","senses":[["nègre (littéraire)"]],"model":"claude-haiku-5-5"}
+{"entryId":1054210,"sourceHash":"0def1a8d60bdb639","senses":[["gōtabilité","tendance inégale du Japon à servir de bouc émissaire lors des frictions commerciales"]],"model":"claude-haiku-5-5"}
 {"entryId":1054240,"sourceHash":"c9d47526af764194","senses":[["franchir la ligne d'arrivée","arriver au but"],["se marier"]],"model":"claude-haiku-5-5"}
 {"entryId":1054250,"sourceHash":"5ddbb48882dcf738","senses":[["gardien de but"]],"model":"claude-haiku-5-5"}
+{"entryId":1054260,"sourceHash":"fa714793bdb696c7","senses":[["coup de pied de but"]],"model":"claude-haiku-5-5"}
+{"entryId":1054270,"sourceHash":"8d023cdad459658e","senses":[["buteur"]],"model":"claude-haiku-5-5"}
 {"entryId":1054280,"sourceHash":"e870595c5789ae74","senses":[["doré","d'or"]],"model":"claude-haiku-5-5"}
 {"entryId":1054290,"sourceHash":"8fd563891524ac73","senses":[["heure de grande écoute"]],"model":"claude-haiku-5-5"}
+{"entryId":1054310,"sourceHash":"bcca23a738b3df31","senses":[["âge d'or"]],"model":"claude-haiku-5-5"}
 {"entryId":1054320,"sourceHash":"0809df9f69d4dd27","senses":[["heure de grande écoute","heure de pointe"]],"model":"claude-haiku-5-5"}
+{"entryId":1054330,"sourceHash":"b1436a3b372b77a5","senses":[["disque d'or"]],"model":"claude-haiku-5-5"}
 {"entryId":1054340,"sourceHash":"d46278c8797ca301","senses":[["or"]],"model":"claude-haiku-5-5"}
+{"entryId":1054360,"sourceHash":"d0d6e60da762bcee","senses":[["médaillé d'or"]],"model":"claude-haiku-5-5"}
+{"entryId":1054370,"sourceHash":"fb72f5985ce5c93e","senses":[["ruée vers l'or"]],"model":"claude-haiku-5-5"}
+{"entryId":1054380,"sourceHash":"2582c0b46a15ded9","senses":[["poteau de but"]],"model":"claude-haiku-5-5"}
 {"entryId":1054390,"sourceHash":"a9ad2c01ad97a642","senses":[["ligne de but"]],"model":"claude-haiku-5-5"}
 {"entryId":1054400,"sourceHash":"b41218d4cfa802e2","senses":[["cafard","blatte"]],"model":"claude-haiku-5-5"}
 {"entryId":1054410,"sourceHash":"b30f264b95e9f7ba","senses":[["gothique"],["caractère sans empattement","gothique"]],"model":"claude-haiku-5-5"}
 {"entryId":1054420,"sourceHash":"0c78b11bf91579a7","senses":[["potins","commérages"]],"model":"claude-haiku-5-5"}
+{"entryId":1054430,"sourceHash":"eb7317c7666a7429","senses":[["commère","colporteur de ragots"]],"model":"claude-haiku-5-5"}
+{"entryId":1054450,"sourceHash":"6e80770b07686f36","senses":[["Gosbank","banque centrale de l'URSS"]],"model":"claude-haiku-5-5"}
+{"entryId":1054460,"sourceHash":"bdc1d2b329bb0589","senses":[["Gosplan","Comité d'État au Plan (URSS)"]],"model":"claude-haiku-5-5"}
 {"entryId":1054470,"sourceHash":"bec2dacc5195ecc0","senses":[["Évangile"],["Évangiles"],["gospel"]],"model":"claude-haiku-5-5"}
+{"entryId":1054480,"sourceHash":"930ecf94b3e09252","senses":[["gospel","chant gospel"]],"model":"claude-haiku-5-5"}
 {"entryId":1054510,"sourceHash":"c9e53f1320db7b92","senses":[["parrain"]],"model":"claude-haiku-5-5"}
+{"entryId":1054520,"sourceHash":"ada1979a03dc6e24","senses":[["boum","pan"]],"model":"claude-haiku-5-5"}
+{"entryId":1054530,"sourceHash":"d3a9db77853d9de6","senses":[["gobelin"]],"model":"claude-haiku-5-5"}
+{"entryId":1054540,"sourceHash":"573bf168848a6e08","senses":[["goblet","verre à pied"]],"model":"claude-haiku-5-5"}
+{"entryId":1054560,"sourceHash":"97ba081b4dba2df0","senses":[["point de collecte des ordures du village"]],"model":"claude-haiku-5-5"}
+{"entryId":1054580,"sourceHash":"af8581d654f5d6ad","senses":[["hévéa","arbre à caoutchouc"]],"model":"claude-haiku-5-5"}
 {"entryId":1054600,"sourceHash":"01a81015c13dbdf5","senses":[["gorille"]],"model":"claude-haiku-5-5"}
 {"entryId":1054610,"sourceHash":"5fa4212a1d451502","senses":[["gorge","défilé"]],"model":"claude-haiku-5-5"}
 {"entryId":1054630,"sourceHash":"0b3dced552e8583a","senses":[["golfeur"]],"model":"claude-haiku-5-5"}
+{"entryId":1054640,"sourceHash":"b8211de26677fabe","senses":[["veuve de golf (femme dont le mari passe beaucoup de temps à jouer au golf)"]],"model":"claude-haiku-5-5"}
+{"entryId":1054650,"sourceHash":"360e13732d9b608b","senses":[["tenue de golf"]],"model":"claude-haiku-5-5"}
+{"entryId":1054660,"sourceHash":"2435860f203864ec","senses":[["crosse de golf (pour frapper la balle)"],["club de golf (association)"]],"model":"claude-haiku-5-5"}
+{"entryId":1054670,"sourceHash":"1616f1696e18b49b","senses":[["swing de golf"]],"model":"claude-haiku-5-5"}
+{"entryId":1054680,"sourceHash":"0903652a789b821b","senses":[["sac de golf"]],"model":"claude-haiku-5-5"}
+{"entryId":1054690,"sourceHash":"b89f129a005d8341","senses":[["parcours de golf","terrain de golf"]],"model":"claude-haiku-5-5"}
+{"entryId":1054700,"sourceHash":"b0876d9e3ab4c449","senses":[["terrain de golf","parcours de golf"]],"model":"claude-haiku-5-5"}
 {"entryId":1054710,"sourceHash":"e40341085ae21f2f","senses":[["balle roulante"]],"model":"claude-haiku-5-5"}
+{"entryId":1054720,"sourceHash":"5724bbd65a6cbc05","senses":[["Gauloise"]],"model":"claude-haiku-5-5"}
 {"entryId":1054730,"sourceHash":"601bc1d268874aca","senses":[["gong"],["gong"]],"model":"claude-haiku-5-5"}
 {"entryId":1054740,"sourceHash":"3635e2ca39e36d16","senses":[["gondole"],["nacelle","cabine"],["échafaudage","présentoir"]],"model":"claude-haiku-5-5"}
 {"entryId":1054750,"sourceHash":"1123dc3c510dbc3a","senses":[["cirque"]],"model":"claude-haiku-5-5"}
+{"entryId":1054770,"sourceHash":"9b21998d426fb687","senses":[["circonscription"]],"model":"claude-haiku-5-5"}
 {"entryId":1054780,"sourceHash":"84d59086dc879f65","senses":[["circuit"],["circuit","piste"],["circuit"]],"model":"claude-haiku-5-5"}
+{"entryId":1054790,"sourceHash":"b564d169a8b184d1","senses":[["circuit-training"]],"model":"claude-haiku-5-5"}
+{"entryId":1054800,"sourceHash":"162d37610a3a9209","senses":[["disjoncteur"]],"model":"claude-haiku-5-5"}
+{"entryId":1054810,"sourceHash":"c099b08f8f146f1e","senses":[["jupe circulaire"]],"model":"claude-haiku-5-5"}
+{"entryId":1054820,"sourceHash":"c224a4e5bb1c9895","senses":[["circulation"]],"model":"claude-haiku-5-5"}
+{"entryId":1054830,"sourceHash":"8556134f4eeab9aa","senses":[["circulateur (d'air)"]],"model":"claude-haiku-5-5"}
+{"entryId":1054840,"sourceHash":"bf6420bb4b45b099","senses":[["lampe fluorescente circulaire (Circuline)"]],"model":"claude-haiku-5-5"}
+{"entryId":1054860,"sourceHash":"ca59ab90b8e22a6f","senses":[["surtension"]],"model":"claude-haiku-5-5"}
+{"entryId":1054870,"sourceHash":"009cc8031bf1573c","senses":[["sergent"]],"model":"claude-haiku-5-5"}
+{"entryId":1054880,"sourceHash":"db24d4b8a9821e37","senses":[["sardine"]],"model":"claude-haiku-5-5"}
 {"entryId":1054890,"sourceHash":"4a339ef6a6a28e1d","senses":[["recherche"]],"model":"claude-haiku-5-5"}
+{"entryId":1054900,"sourceHash":"fc2d74a051a535f8","senses":[["chercheur (de bases de données)"]],"model":"claude-haiku-5-5"}
+{"entryId":1054910,"sourceHash":"11f60c8f4f0a99e1","senses":[["supplément","surcharge"]],"model":"claude-haiku-5-5"}
 {"entryId":1054920,"sourceHash":"b47e72e86ee3dd77","senses":[["projecteur"]],"model":"claude-haiku-5-5"}
+{"entryId":1054930,"sourceHash":"10ab36b1e227e7ae","senses":[["trente"]],"model":"claude-haiku-5-5"}
 {"entryId":1054950,"sourceHash":"4a6d5797f07b424f","senses":[["troisième"],["troisième base"],["troisième vitesse"]],"model":"claude-haiku-5-5"}
+{"entryId":1054960,"sourceHash":"8de7d37e6ef6f6b6","senses":[["sardonyx"]],"model":"claude-haiku-5-5"}
 {"entryId":1054970,"sourceHash":"c0b08f533518164a","senses":[["serveur"],["pelle à gâteau","pelle"],["distributeur d'eau","fontaine"],["serveur"]],"model":"claude-haiku-5-5"}
+{"entryId":1054990,"sourceHash":"a40b7537a12b966e","senses":[["domestique","serviteur"]],"model":"claude-haiku-5-5"}
 {"entryId":1055010,"sourceHash":"0ccbc82fc6e5b5bc","senses":[["ace"]],"model":"claude-haiku-5-5"}
 {"entryId":1055020,"sourceHash":"99d68e0639eccc72","senses":[["aire de service","aire de repos"]],"model":"claude-haiku-5-5"}
+{"entryId":1055030,"sourceHash":"1074b992c7202f14","senses":[["voiture de service"]],"model":"claude-haiku-5-5"}
+{"entryId":1055040,"sourceHash":"9c6d3abe6bd6f74c","senses":[["serveuse","hôtesse (de restaurant)"]],"model":"claude-haiku-5-5"}
+{"entryId":1055050,"sourceHash":"28ae62c87c5a68ad","senses":[["station-service"],["centre de services d'information ou d'entretien"]],"model":"claude-haiku-5-5"}
+{"entryId":1055060,"sourceHash":"939e2bbe6f7ce520","senses":[["cour de service"]],"model":"claude-haiku-5-5"}
+{"entryId":1055070,"sourceHash":"7f9948d5b6e06e7c","senses":[["local de rangement (sans fenêtre)","pièce non habitable","chambre non conforme"]],"model":"claude-haiku-5-5"}
 {"entryId":1055080,"sourceHash":"5734e09b760392b7","senses":[["surfeur"]],"model":"claude-haiku-5-5"}
 {"entryId":1055090,"sourceHash":"2b0f552b5d9ac738","senses":[["surf"]],"model":"claude-haiku-5-5"}
+{"entryId":1055100,"sourceHash":"18859515942fc8bf","senses":[["surfcasting"]],"model":"claude-haiku-5-5"}
+{"entryId":1055110,"sourceHash":"a01f9628a881bc56","senses":[["lancer de surfcasting"]],"model":"claude-haiku-5-5"}
+{"entryId":1055120,"sourceHash":"ec577b6e11db1fed","senses":[["surf-ski"]],"model":"claude-haiku-5-5"}
+{"entryId":1055130,"sourceHash":"ed351098d7263884","senses":[["trolling de surf"]],"model":"claude-haiku-5-5"}
+{"entryId":1055140,"sourceHash":"1ec5647b06f1ff0b","senses":[["planche de surf"]],"model":"claude-haiku-5-5"}
+{"entryId":1055150,"sourceHash":"ed52a483c22b2442","senses":[["surfeur"]],"model":"claude-haiku-5-5"}
+{"entryId":1055160,"sourceHash":"d040c656c673b079","senses":[["rouleau de surf"]],"model":"claude-haiku-5-5"}
 {"entryId":1055170,"sourceHash":"57316d292a851a0d","senses":[["service"],["service"]],"model":"claude-haiku-5-5"}
+{"entryId":1055180,"sourceHash":"ce06805a2ad31857","senses":[["point de service"]],"model":"claude-haiku-5-5"}
+{"entryId":1055200,"sourceHash":"8d165d41ba63d465","senses":[["enquête","sondage"]],"model":"claude-haiku-5-5"}
+{"entryId":1055210,"sourceHash":"253264a4dfd1fb9f","senses":[["arpenteur","géomètre"]],"model":"claude-haiku-5-5"}
 {"entryId":1055220,"sourceHash":"22c404556b73b438","senses":[["surveillance"]],"model":"claude-haiku-5-5"}
+{"entryId":1055240,"sourceHash":"d939368b6406e762","senses":[["servomécanisme"]],"model":"claude-haiku-5-5"}
+{"entryId":1055250,"sourceHash":"e8806983aabe578a","senses":[["imprimante thermique"]],"model":"claude-haiku-5-5"}
+{"entryId":1055260,"sourceHash":"d73e475d9c765ab1","senses":[["thermistance"]],"model":"claude-haiku-5-5"}
+{"entryId":1055270,"sourceHash":"b4b45bf2251321aa","senses":[["cermet (céramique-métal)"]],"model":"claude-haiku-5-5"}
+{"entryId":1055280,"sourceHash":"94aacd820e4a72e9","senses":[["sperme"]],"model":"claude-haiku-5-5"}
+{"entryId":1055290,"sourceHash":"8524d246b61a9621","senses":[["thermoélément"]],"model":"claude-haiku-5-5"}
+{"entryId":1055300,"sourceHash":"7e0c4cb7b1879873","senses":[["béton thermique"]],"model":"claude-haiku-5-5"}
+{"entryId":1055310,"sourceHash":"02dc6b6376488af9","senses":[["thermostat"]],"model":"claude-haiku-5-5"}
+{"entryId":1055320,"sourceHash":"31e358b4a640710b","senses":[["thermomètre"]],"model":"claude-haiku-5-5"}
 {"entryId":1055330,"sourceHash":"8333acd836f90904","senses":[["saumon"]],"model":"claude-haiku-5-5"}
+{"entryId":1055340,"sourceHash":"524b98b20e5f5949","senses":[["rose saumon"]],"model":"claude-haiku-5-5"}
 {"entryId":1055360,"sourceHash":"6e7d00700c318b93","senses":[["aloyau"]],"model":"claude-haiku-5-5"}
+{"entryId":1055370,"sourceHash":"d48582c073333cb6","senses":[["faux-filet"]],"model":"claude-haiku-5-5"}
+{"entryId":1055380,"sourceHash":"f1ce5582538e4e9d","senses":[["psi (phénomènes parapsychiques)"]],"model":"claude-haiku-5-5"}
+{"entryId":1055390,"sourceHash":"d892969bcb66502c","senses":[["thiabendazole"]],"model":"claude-haiku-5-5"}
+{"entryId":1055400,"sourceHash":"33d115fa61ad6d9c","senses":[["sialon (céramique)"]],"model":"claude-haiku-5-5"}
 {"entryId":1055410,"sourceHash":"01770055eacf6621","senses":[["science"]],"model":"claude-haiku-5-5"}
+{"entryId":1055420,"sourceHash":"4bc435f1d1a89f18","senses":[["science-fiction","SF"]],"model":"claude-haiku-5-5"}
+{"entryId":1055430,"sourceHash":"cdb0e46a59b5411d","senses":[["scientifique"]],"model":"claude-haiku-5-5"}
+{"entryId":1055440,"sourceHash":"fcc0d06b2c98fe67","senses":[["scientifique"]],"model":"claude-haiku-5-5"}
+{"entryId":1055450,"sourceHash":"47440589a6cedb3c","senses":[["scientologie"]],"model":"claude-haiku-5-5"}
+{"entryId":1055460,"sourceHash":"7fee249109077aae","senses":[["cycasine"]],"model":"claude-haiku-5-5"}
+{"entryId":1055470,"sourceHash":"1297d4501de3aa4e","senses":[["médiums","parapsychologie"]],"model":"claude-haiku-5-5"}
+{"entryId":1055480,"sourceHash":"87329acc18baccab","senses":[["cycliste"]],"model":"claude-haiku-5-5"}
+{"entryId":1055490,"sourceHash":"6b165b51d0d7e71f","senses":[["cyclique"]],"model":"claude-haiku-5-5"}
 {"entryId":1055500,"sourceHash":"e8667292ef74bb27","senses":[["cyclotourisme","vélo"]],"model":"claude-haiku-5-5"}
+{"entryId":1055510,"sourceHash":"3af683cc539703b1","senses":[["itinéraire cyclable"]],"model":"claude-haiku-5-5"}
 {"entryId":1055520,"sourceHash":"a758576aa5cbea34","senses":[["cycle"]],"model":"claude-haiku-5-5"}
+{"entryId":1055530,"sourceHash":"19277a2d425b7e9f","senses":[["système vélo-train"]],"model":"claude-haiku-5-5"}
+{"entryId":1055540,"sourceHash":"95a5da3e1c63b26b","senses":[["stock cyclique"]],"model":"claude-haiku-5-5"}
+{"entryId":1055550,"sourceHash":"e793feddf6200cb2","senses":[["temps de cycle"]],"model":"claude-haiku-5-5"}
+{"entryId":1055560,"sourceHash":"ef8e5a2d96f3e442","senses":[["cycle","réaliser le cycle"]],"model":"claude-haiku-5-5"}
+{"entryId":1055570,"sourceHash":"ebacaffc8f28a675","senses":[["cyclo-C","cyclocytidine"]],"model":"claude-haiku-5-5"}
+{"entryId":1055580,"sourceHash":"e64a50dc47379f2c","senses":[["cycloïde"]],"model":"claude-haiku-5-5"}
+{"entryId":1055590,"sourceHash":"2161fdfb1f26bcb9","senses":[["cyclocytidine"]],"model":"claude-haiku-5-5"}
+{"entryId":1055600,"sourceHash":"2896a5411fb63a3a","senses":[["ciclosporine"]],"model":"claude-haiku-5-5"}
+{"entryId":1055610,"sourceHash":"42bab7dee9773a48","senses":[["cyclotron"]],"model":"claude-haiku-5-5"}
+{"entryId":1055620,"sourceHash":"137ecc8060ffa406","senses":[["cyclomètre"]],"model":"claude-haiku-5-5"}
 {"entryId":1055630,"sourceHash":"7c5a1bb76023dde5","senses":[["cyclone"]],"model":"claude-haiku-5-5"}
+{"entryId":1055640,"sourceHash":"79463de07ff12623","senses":[["psychédélique"]],"model":"claude-haiku-5-5"}
+{"entryId":1055650,"sourceHash":"79463de07ff12623","senses":[["psychédélique"]],"model":"claude-haiku-5-5"}
+{"entryId":1055660,"sourceHash":"90fb99c6d62a0e21","senses":[["cinglé","psychopathe"]],"model":"claude-haiku-5-5"}
+{"entryId":1055670,"sourceHash":"c625acadcb31a1f3","senses":[["psychanalyse"]],"model":"claude-haiku-5-5"}
+{"entryId":1055680,"sourceHash":"ff1493724f5945a0","senses":[["psychogalvanomètre"]],"model":"claude-haiku-5-5"}
+{"entryId":1055690,"sourceHash":"95d903ff60edf44d","senses":[["psychokinésie"]],"model":"claude-haiku-5-5"}
+{"entryId":1055700,"sourceHash":"064af78253045358","senses":[["psychothérapie"]],"model":"claude-haiku-5-5"}
+{"entryId":1055710,"sourceHash":"409dce68ad0ebc5b","senses":[["psychothérapeute"]],"model":"claude-haiku-5-5"}
+{"entryId":1055720,"sourceHash":"ee8f0abe54c0c357","senses":[["psychosomatique"]],"model":"claude-haiku-5-5"}
+{"entryId":1055730,"sourceHash":"a1df1d2696a05fa2","senses":[["psychodrame"]],"model":"claude-haiku-5-5"}
+{"entryId":1055750,"sourceHash":"9931a53210171ec3","senses":[["psychologie"]],"model":"claude-haiku-5-5"}
+{"entryId":1055760,"sourceHash":"4850789405c5efaa","senses":[["psychologique"]],"model":"claude-haiku-5-5"}
+{"entryId":1055770,"sourceHash":"90a6a0ea8dd570c1","senses":[["Saïgon","Hô Chi Minh-Ville"]],"model":"claude-haiku-5-5"}
+{"entryId":1055790,"sourceHash":"af42f7a5808355b6","senses":[["soda (surtout aux fruits)","limonade gazeuse","boisson gazeuse sucrée"]],"model":"claude-haiku-5-5"}
+{"entryId":1055800,"sourceHash":"f0974041f1cdbaad","senses":[["citation"]],"model":"claude-haiku-5-5"}
 {"entryId":1055810,"sourceHash":"e47b568d2d3ad305","senses":[["site"],["site"]],"model":"claude-haiku-5-5"}
+{"entryId":1055820,"sourceHash":"0194d9d7b12de62d","senses":[["cytokinine"]],"model":"claude-haiku-5-5"}
+{"entryId":1055830,"sourceHash":"e59ce7c5381b38c0","senses":[["tourisme","visite touristique"]],"model":"claude-haiku-5-5"}
 {"entryId":1055840,"sourceHash":"20e338dffea94db5","senses":[["côté"]],"model":"claude-haiku-5-5"}
+{"entryId":1055850,"sourceHash":"4b8f41865ca10553","senses":[["side-out","gain du droit de servir"],["balle sortie par la ligne latérale (tennis)"]],"model":"claude-haiku-5-5"}
+{"entryId":1055860,"sourceHash":"a4b2d59d311b2fc7","senses":[["trottoir"]],"model":"claude-haiku-5-5"}
 {"entryId":1055870,"sourceHash":"f7d4fc67d86fe8fd","senses":[["side-car"]],"model":"claude-haiku-5-5"}
+{"entryId":1055880,"sourceHash":"51283b82a0cad620","senses":[["job d'appoint","petit boulot"]],"model":"claude-haiku-5-5"}
+{"entryId":1055890,"sourceHash":"b6890fe63d3b6190","senses":[["nage sur le côté"]],"model":"claude-haiku-5-5"}
+{"entryId":1055900,"sourceHash":"ab6d7b83eeaac9a6","senses":[["lancer en bras latéral"]],"model":"claude-haiku-5-5"}
+{"entryId":1055910,"sourceHash":"dda56ce1108085ad","senses":[["table d'appoint","table de chevet"]],"model":"claude-haiku-5-5"}
 {"entryId":1055920,"sourceHash":"32b2a68b0c85fb2b","senses":[["activité annexe","travail d'appoint"]],"model":"claude-haiku-5-5"}
+{"entryId":1055930,"sourceHash":"fe5caa27f8ccaed0","senses":[["frein à main","frein de stationnement","frein d'urgence"]],"model":"claude-haiku-5-5"}
+{"entryId":1055940,"sourceHash":"f51a3e184828c100","senses":[["prises d'air latérales"]],"model":"claude-haiku-5-5"}
+{"entryId":1055950,"sourceHash":"b9d24907724f98be","senses":[["buffet","dressoir"]],"model":"claude-haiku-5-5"}
+{"entryId":1055960,"sourceHash":"16f0a7a9bf600ae2","senses":[["poche latérale","blouse latérale"]],"model":"claude-haiku-5-5"}
+{"entryId":1055970,"sourceHash":"544c57afb6e15292","senses":[["rétroviseur latéral"]],"model":"claude-haiku-5-5"}
+{"entryId":1055980,"sourceHash":"c084f7a706d6ada2","senses":[["feu de position latéral"]],"model":"claude-haiku-5-5"}
+{"entryId":1055990,"sourceHash":"150fc3fe77b3a156","senses":[["ligne de touche"]],"model":"claude-haiku-5-5"}
+{"entryId":1056000,"sourceHash":"0a01f0f69f718e7d","senses":[["livre de lecture complémentaire (en classe de langue étrangère)"]],"model":"claude-haiku-5-5"}
+{"entryId":1056010,"sourceHash":"bd6deef89aa62cc0","senses":[["lobe latéral"]],"model":"claude-haiku-5-5"}
+{"entryId":1056020,"sourceHash":"564872862d90990e","senses":[["travail d'appoint","petit boulot"]],"model":"claude-haiku-5-5"}
+{"entryId":1056030,"sourceHash":"9719834debce9cd6","senses":[["cinéraire"]],"model":"claude-haiku-5-5"}
+{"entryId":1056040,"sourceHash":"10b063187226f889","senses":[["uxorité (soumission excessive à son épouse)","complaisance envers sa femme","mari trop complaisant envers sa femme"]],"model":"claude-haiku-5-5"}
+{"entryId":1056050,"sourceHash":"1a5d83af7e1c25dd","senses":[["cyber-"]],"model":"claude-haiku-5-5"}
+{"entryId":1056060,"sourceHash":"945c97eeae663daf","senses":[["cybernation (automatisation par ordinateur)"]],"model":"claude-haiku-5-5"}
+{"entryId":1056070,"sourceHash":"945c97eeae663daf","senses":[["cybernation (automatisation par ordinateur)"]],"model":"claude-haiku-5-5"}
+{"entryId":1056080,"sourceHash":"9b03f87f4647f1a2","senses":[["cybernétique"]],"model":"claude-haiku-5-5"}
+{"entryId":1056090,"sourceHash":"dad172d7e3df2544","senses":[["siphon"]],"model":"claude-haiku-5-5"}
+{"entryId":1056120,"sourceHash":"8ea895d44e7021fd","senses":[["cyborg","organisme cybernétique"]],"model":"claude-haiku-5-5"}
+{"entryId":1056130,"sourceHash":"6de440c4b0f167d9","senses":[["diffusion simultanée"]],"model":"claude-haiku-5-5"}
+{"entryId":1056140,"sourceHash":"62c1a2a0a1d798a4","senses":[["ensilage"]],"model":"claude-haiku-5-5"}
+{"entryId":1056160,"sourceHash":"1d03449f76c6b30a","senses":[["silencieux"]],"model":"claude-haiku-5-5"}
+{"entryId":1056170,"sourceHash":"a04b9eb5d3edc0c5","senses":[["silence"]],"model":"claude-haiku-5-5"}
 {"entryId":1056180,"sourceHash":"3ca9c4790ddc9415","senses":[["silencieux","muet"],["film muet"],["lettre muette"]],"model":"claude-haiku-5-5"}
+{"entryId":1056190,"sourceHash":"9ce17abdd1fc67ba","senses":[["pierre silencieuse"]],"model":"claude-haiku-5-5"}
+{"entryId":1056200,"sourceHash":"ab0fc63015dcb9fd","senses":[["majorité silencieuse"]],"model":"claude-haiku-5-5"}
 {"entryId":1056210,"sourceHash":"61b991d8f1788761","senses":[["silo"]],"model":"claude-haiku-5-5"}
+{"entryId":1056220,"sourceHash":"a86c02d0c999ef17","senses":[["thyroxine"]],"model":"claude-haiku-5-5"}
+{"entryId":1056240,"sourceHash":"28f2c8ac58d4f420","senses":[["inscription"]],"model":"claude-haiku-5-5"}
+{"entryId":1056250,"sourceHash":"a3c147df138bfd87","senses":[["jeu de signes"]],"model":"claude-haiku-5-5"}
+{"entryId":1056260,"sourceHash":"a3498e074db8c8f7","senses":[["enseigne"]],"model":"claude-haiku-5-5"}
+{"entryId":1056270,"sourceHash":"99448adeb15a5de4","senses":[["balle de baseball dédicacée","balle signée"]],"model":"claude-haiku-5-5"}
+{"entryId":1056290,"sourceHash":"6bcc2c844df53332","senses":[["sinusoïde","courbe sinusoïdale"]],"model":"claude-haiku-5-5"}
+{"entryId":1056300,"sourceHash":"6b4cb37f513064f9","senses":[["sauce Thousand Island"]],"model":"claude-haiku-5-5"}
 {"entryId":1056310,"sourceHash":"3cbbc60075a9d3fd","senses":[["Arabie saoudite"]],"model":"claude-haiku-5-5"}
 {"entryId":1056320,"sourceHash":"3cbbc60075a9d3fd","senses":[["Arabie saoudite"]],"model":"claude-haiku-5-5"}
 {"entryId":1056330,"sourceHash":"73f0b0a53e70db85","senses":[["Caroline du Sud"]],"model":"claude-haiku-5-5"}
+{"entryId":1056340,"sourceHash":"40930477a1e7eaff","senses":[["Dakota du Sud"]],"model":"claude-haiku-5-5"}
 {"entryId":1056350,"sourceHash":"8d708e9c340c9a0d","senses":[["gaucher"]],"model":"claude-haiku-5-5"}
 {"entryId":1056360,"sourceHash":"632bb68afd4818b0","senses":[["sauna"]],"model":"claude-haiku-5-5"}
 {"entryId":1056370,"sourceHash":"c971007446970e02","senses":[["son","sonorité"]],"model":"claude-haiku-5-5"}
+{"entryId":1056380,"sourceHash":"4de80e2077526d18","senses":[["interface audio"]],"model":"claude-haiku-5-5"}
+{"entryId":1056390,"sourceHash":"e6c4c4ce83a97e98","senses":[["effet sonore","bruitage"]],"model":"claude-haiku-5-5"}
+{"entryId":1056400,"sourceHash":"4cd1919f0497b802","senses":[["bande originale"]],"model":"claude-haiku-5-5"}
+{"entryId":1056410,"sourceHash":"edc1880e0ba75bea","senses":[["industrie du son"]],"model":"claude-haiku-5-5"}
+{"entryId":1056420,"sourceHash":"5783edd267a06d21","senses":[["caisse de résonance"]],"model":"claude-haiku-5-5"}
+{"entryId":1056430,"sourceHash":"2fae311f1b8b2f54","senses":[["ingénieur du son"]],"model":"claude-haiku-5-5"}
+{"entryId":1056440,"sourceHash":"1a7f9525fd2ca98e","senses":[["çà et là","ici et là"]],"model":"claude-haiku-5-5"}
 {"entryId":1056470,"sourceHash":"7a71d4e8d25ed250","senses":[["succès","réussite"]],"model":"claude-haiku-5-5"}
+{"entryId":1056480,"sourceHash":"73fde34f5e869cb2","senses":[["réussite","histoire à succès"]],"model":"claude-haiku-5-5"}
 {"entryId":1056490,"sourceHash":"ad858bc246ee2339","senses":[["saxophone"]],"model":"claude-haiku-5-5"}
+{"entryId":1056500,"sourceHash":"5ac1a418601f02c7","senses":[["sacrifice"]],"model":"claude-haiku-5-5"}
+{"entryId":1056510,"sourceHash":"58464426f4a96b37","senses":[["bunt de sacrifice"]],"model":"claude-haiku-5-5"}
+{"entryId":1056520,"sourceHash":"628ec61989d215b2","senses":[["mouche de sacrifice"]],"model":"claude-haiku-5-5"}
 {"entryId":1056530,"sourceHash":"d2864c3afd054e80","senses":[["Croix du Sud"]],"model":"claude-haiku-5-5"}
+{"entryId":1056540,"sourceHash":"d5eddd01c1b4c0ae","senses":[["suggestion"]],"model":"claude-haiku-5-5"}
+{"entryId":1056550,"sourceHash":"d5eddd01c1b4c0ae","senses":[["suggestion"]],"model":"claude-haiku-5-5"}
+{"entryId":1056560,"sourceHash":"beb9b006610efbb1","senses":[["Saskatchewan (Canada)"]],"model":"claude-haiku-5-5"}
+{"entryId":1056570,"sourceHash":"4463d5f48ad8144e","senses":[["programme sans parrainage","émission de radio ou de télévision sans parrainage commercial"]],"model":"claude-haiku-5-5"}
 {"entryId":1056580,"sourceHash":"cad5cbf8591cfb0c","senses":[["suspension"],["suspension"]],"model":"claude-haiku-5-5"}
 {"entryId":1056590,"sourceHash":"375aa3e05e8e1b8e","senses":[["suspense"]],"model":"claude-haiku-5-5"}
+{"entryId":1056600,"sourceHash":"d93eb52ef1da7e98","senses":[["drame à suspense"]],"model":"claude-haiku-5-5"}
+{"entryId":1056610,"sourceHash":"644a02624f3a2ccc","senses":[["bretelles"]],"model":"claude-haiku-5-5"}
+{"entryId":1056620,"sourceHash":"a2b195f21e328095","senses":[["jupe à bretelles"]],"model":"claude-haiku-5-5"}
+{"entryId":1056640,"sourceHash":"2b78edc9757920e5","senses":[["suspension","mise en veille"]],"model":"claude-haiku-5-5"}
+{"entryId":1056650,"sourceHash":"657b26f9965e82ef","senses":[["programme sans parrainage"]],"model":"claude-haiku-5-5"}
 {"entryId":1056670,"sourceHash":"90f53702a907933a","senses":[["Saturne"],["Saturne"]],"model":"claude-haiku-5-5"}
+{"entryId":1056680,"sourceHash":"30929081373e8479","senses":[["Saturday night special (pistolet bon marché de petit calibre)"]],"model":"claude-haiku-5-5"}
+{"entryId":1056690,"sourceHash":"e85beacede13ddf9","senses":[["Satan"]],"model":"claude-haiku-5-5"}
+{"entryId":1056710,"sourceHash":"dd80969032c64b3c","senses":[["entraîneur de football"]],"model":"claude-haiku-5-5"}
+{"entryId":1056720,"sourceHash":"bc95e8760821deb3","senses":[["saccharine"]],"model":"claude-haiku-5-5"}
+{"entryId":1056730,"sourceHash":"d619d6b4f73271ff","senses":[["étui","gaine","doigtier","sachet"]],"model":"claude-haiku-5-5"}
 {"entryId":1056740,"sourceHash":"f5c67ed1c234c5ba","senses":[["saxophone"]],"model":"claude-haiku-5-5"}
+{"entryId":1056750,"sourceHash":"e3da4095b56ab6ae","senses":[["robe sac"]],"model":"claude-haiku-5-5"}
 {"entryId":1056760,"sourceHash":"1d6017151d5ee872","senses":[["châssis","châssis coulissant (surtout métallique)"]],"model":"claude-haiku-5-5"}
+{"entryId":1056780,"sourceHash":"ee168452e56980bf","senses":[["flics","police"]],"model":"claude-haiku-5-5"}
+{"entryId":1056790,"sourceHash":"e597f2a9bdc55627","senses":[["satisfaction"]],"model":"claude-haiku-5-5"}
 {"entryId":1056800,"sourceHash":"d5b2c59636429c1d","senses":[["satellite"]],"model":"claude-haiku-5-5"}
+{"entryId":1056810,"sourceHash":"3123fe99aacbd178","senses":[["bureau satellite"]],"model":"claude-haiku-5-5"}
+{"entryId":1056830,"sourceHash":"53f77deacd3a6d15","senses":[["studio satellite"]],"model":"claude-haiku-5-5"}
+{"entryId":1056840,"sourceHash":"b8c84f6adbd1a71f","senses":[["station satellite"]],"model":"claude-haiku-5-5"}
 {"entryId":1056850,"sourceHash":"3cedaee58bcc38d1","senses":[["satin"]],"model":"claude-haiku-5-5"}
 {"entryId":1056860,"sourceHash":"33aae54dda93a486","senses":[["sadique"]],"model":"claude-haiku-5-5"}
+{"entryId":1056870,"sourceHash":"92915d5083f5c3d6","senses":[["sadique"]],"model":"claude-haiku-5-5"}
+{"entryId":1056880,"sourceHash":"7ad63075cc72d163","senses":[["sadisme"]],"model":"claude-haiku-5-5"}
 {"entryId":1056890,"sourceHash":"f022ef4232cc244a","senses":[["sadique"],["sadisme"]],"model":"claude-haiku-5-5"}
+{"entryId":1056900,"sourceHash":"8fe2321024017be3","senses":[["sadomasochisme"]],"model":"claude-haiku-5-5"}
+{"entryId":1056910,"sourceHash":"8fe2321024017be3","senses":[["sadomasochisme"]],"model":"claude-haiku-5-5"}
 {"entryId":1056920,"sourceHash":"5774c9e881e787cc","senses":[["selle"]],"model":"claude-haiku-5-5"}
 {"entryId":1056930,"sourceHash":"9683331fc60a75b9","senses":[["mort subite"],["barrage à mort subite","barrage au but en or"]],"model":"claude-haiku-5-5"}
+{"entryId":1056940,"sourceHash":"090b2084f9dbccf1","senses":[["sanatorium"]],"model":"claude-haiku-5-5"}
 {"entryId":1056950,"sourceHash":"5a4a6536f1a300bf","senses":[["sanitaire"],["buanderie","(pièce utilitaire avec machine à laver)"]],"model":"claude-haiku-5-5"}
+{"entryId":1056960,"sourceHash":"242774f7620cbc85","senses":[["serviette hygiénique"]],"model":"claude-haiku-5-5"}
 {"entryId":1056970,"sourceHash":"105b26adbe007859","senses":[["Sahara"]],"model":"claude-haiku-5-5"}
 {"entryId":1056980,"sourceHash":"9be45af84180211d","senses":[["désert du Sahara"]],"model":"claude-haiku-5-5"}
 {"entryId":1056990,"sourceHash":"e94a09f3bf8ee33e","senses":[["survie"]],"model":"claude-haiku-5-5"}
+{"entryId":1057010,"sourceHash":"683a9a92e7d526d7","senses":[["aliments de survie"]],"model":"claude-haiku-5-5"}
+{"entryId":1057020,"sourceHash":"b5397af71b9169bd","senses":[["manuel de survie"]],"model":"claude-haiku-5-5"}
+{"entryId":1057030,"sourceHash":"0238ee7a01b2db7e","senses":[["congé sabbatique"]],"model":"claude-haiku-5-5"}
+{"entryId":1057040,"sourceHash":"02c915f3db8c455f","senses":[["sabbat"]],"model":"claude-haiku-5-5"}
+{"entryId":1057060,"sourceHash":"0e4a1ff8e704ba53","senses":[["savarin","gâteau en couronne imbibé de sirop à la liqueur"]],"model":"claude-haiku-5-5"}
 {"entryId":1057070,"sourceHash":"83a95f2d6825a0ce","senses":[["savane"]],"model":"claude-haiku-5-5"}
 {"entryId":1057080,"sourceHash":"d64ca29f521a824f","senses":[["souper"]],"model":"claude-haiku-5-5"}
+{"entryId":1057090,"sourceHash":"88e55126d8654f1d","senses":[["dîner-spectacle"]],"model":"claude-haiku-5-5"}
+{"entryId":1057100,"sourceHash":"cdea635c79a09a24","senses":[["sapience"]],"model":"claude-haiku-5-5"}
 {"entryId":1057110,"sourceHash":"f8e32c863cce9e7f","senses":[["saphir"]],"model":"claude-haiku-5-5"}
 {"entryId":1057120,"sourceHash":"ef5b10560af77dcd","senses":[["safari"]],"model":"claude-haiku-5-5"}
+{"entryId":1057130,"sourceHash":"f3112acd65b033a9","senses":[["veste safari"]],"model":"claude-haiku-5-5"}
+{"entryId":1057140,"sourceHash":"0ebcda24a3799a89","senses":[["parc safari"]],"model":"claude-haiku-5-5"}
 {"entryId":1057150,"sourceHash":"442f5a366dfa967b","senses":[["rallye safari"]],"model":"claude-haiku-5-5"}
+{"entryId":1057160,"sourceHash":"5381879c332c09be","senses":[["style safari"]],"model":"claude-haiku-5-5"}
+{"entryId":1057170,"sourceHash":"288287e5e6318097","senses":[["suffixe"]],"model":"claude-haiku-5-5"}
+{"entryId":1057180,"sourceHash":"fe5525362fe302be","senses":[["safran"]],"model":"claude-haiku-5-5"}
 {"entryId":1057190,"sourceHash":"f502979ebf018b47","senses":[["remplaçant","suppléant","réserve","sauvegarde"],["sous-"]],"model":"claude-haiku-5-5"}
+{"entryId":1057200,"sourceHash":"bbadec08632f1cd5","senses":[["métro"]],"model":"claude-haiku-5-5"}
+{"entryId":1057210,"sourceHash":"3ebba223b5005599","senses":[["sous-culture"]],"model":"claude-haiku-5-5"}
+{"entryId":1057220,"sourceHash":"1881a25d7f994568","senses":[["personnage secondaire"]],"model":"claude-haiku-5-5"}
+{"entryId":1057230,"sourceHash":"3a3731b5d65b4bcf","senses":[["sous-graphe"]],"model":"claude-haiku-5-5"}
+{"entryId":1057240,"sourceHash":"632cd59d0197a90b","senses":[["sous-but"]],"model":"claude-haiku-5-5"}
+{"entryId":1057250,"sourceHash":"12cd43f42f482065","senses":[["petit sac à dos"]],"model":"claude-haiku-5-5"}
+{"entryId":1057260,"sourceHash":"e39aaf4766ecd84e","senses":[["sous-système"]],"model":"claude-haiku-5-5"}
+{"entryId":1057270,"sourceHash":"fc23175df82a6a1d","senses":[["sujet"]],"model":"claude-haiku-5-5"}
+{"entryId":1057280,"sourceHash":"60e512897d540ef6","senses":[["substance"]],"model":"claude-haiku-5-5"}
+{"entryId":1057290,"sourceHash":"4f429f58fba2164c","senses":[["sous-ensemble"]],"model":"claude-haiku-5-5"}
 {"entryId":1057300,"sourceHash":"611c02a78d50e939","senses":[["sous-titre"]],"model":"claude-haiku-5-5"}
+{"entryId":1057310,"sourceHash":"2eefd382136cb806","senses":[["préadolescent"]],"model":"claude-haiku-5-5"}
+{"entryId":1057320,"sourceHash":"eecc42164ea0b621","senses":[["sous-piste"]],"model":"claude-haiku-5-5"}
+{"entryId":1057330,"sourceHash":"e2e952caf47c04bb","senses":[["sous-domaine"]],"model":"claude-haiku-5-5"}
+{"entryId":1057350,"sourceHash":"11d1c60062bc0488","senses":[["découpage en sous-réseaux"]],"model":"claude-haiku-5-5"}
+{"entryId":1057360,"sourceHash":"efed335dc46a3914","senses":[["sous-réseau"]],"model":"claude-haiku-5-5"}
+{"entryId":1057370,"sourceHash":"eb48d5f18df39279","senses":[["sous-réseau"]],"model":"claude-haiku-5-5"}
+{"entryId":1057380,"sourceHash":"f681fd5545e71b0a","senses":[["cahier (d'écolier)"],["ultraportable","sous-notebook"]],"model":"claude-haiku-5-5"}
+{"entryId":1057390,"sourceHash":"179d6b0744802613","senses":[["compte auxiliaire","compte secondaire"]],"model":"claude-haiku-5-5"}
+{"entryId":1057400,"sourceHash":"b9ee0dd838348425","senses":[["sous-motif"]],"model":"claude-haiku-5-5"}
+{"entryId":1057410,"sourceHash":"bbf6ed381b450442","senses":[["sous-processus"]],"model":"claude-haiku-5-5"}
+{"entryId":1057420,"sourceHash":"5151db9e78176d99","senses":[["sous-titre"]],"model":"claude-haiku-5-5"}
+{"entryId":1057430,"sourceHash":"bd2b4b5ca9c7c378","senses":[["sous-directeur"]],"model":"claude-haiku-5-5"}
 {"entryId":1057440,"sourceHash":"ec2cfa00f3a84565","senses":[["sous-marin"]],"model":"claude-haiku-5-5"}
+{"entryId":1057450,"sourceHash":"c57a6c4620dc28fe","senses":[["lanceur par en dessous"]],"model":"claude-haiku-5-5"}
+{"entryId":1057460,"sourceHash":"18433b21c495ce2a","senses":[["sous-menu"]],"model":"claude-haiku-5-5"}
+{"entryId":1057470,"sourceHash":"845634c2a63837f2","senses":[["sous-chef","adjoint"]],"model":"claude-haiku-5-5"}
+{"entryId":1057480,"sourceHash":"f22404b5ebbd616f","senses":[["pantalon corsaire","corsaire"]],"model":"claude-haiku-5-5"}
+{"entryId":1057490,"sourceHash":"6713a7210a158122","senses":[["publicité subliminale"]],"model":"claude-haiku-5-5"}
+{"entryId":1057500,"sourceHash":"93afd2ad5dda0f3b","senses":[["petit sac à dos"]],"model":"claude-haiku-5-5"}
+{"entryId":1057510,"sourceHash":"33f54e478ce67b63","senses":[["sous-programme"]],"model":"claude-haiku-5-5"}
+{"entryId":1057520,"sourceHash":"28937dc5d7a2506f","senses":[["sablé (biscuit au beurre)"]],"model":"claude-haiku-5-5"}
+{"entryId":1057530,"sourceHash":"7c33d333058a81be","senses":[["sous-location"]],"model":"claude-haiku-5-5"}
 {"entryId":1057540,"sourceHash":"0eaf250a5c6b67b1","senses":[["fourniture","approvisionnement"]],"model":"claude-haiku-5-5"}
 {"entryId":1057550,"sourceHash":"72742d41f641c107","senses":[["fournisseur"]],"model":"claude-haiku-5-5"}
+{"entryId":1057560,"sourceHash":"3e152397782cf008","senses":[["supplément","complément"]],"model":"claude-haiku-5-5"}
+{"entryId":1057570,"sourceHash":"35bb9e755f86798d","senses":[["sabot"],["grève perlée","grève du zèle (abréviation)"]],"model":"claude-haiku-5-5"}
+{"entryId":1057590,"sourceHash":"f5acd3f318e256dd","senses":[["grève perlée","grève du zèle","ralentissement"],["relâchement","fainéantise","sécher (les cours)","faire l'école buissonnière"]],"model":"claude-haiku-5-5"}
+{"entryId":1057610,"sourceHash":"21773491b129e3a0","senses":[["saboteur"]],"model":"claude-haiku-5-5"}
 {"entryId":1057620,"sourceHash":"4569a548038a951c","senses":[["orthèse (p. ex. pour le poignet)","coquille","suspensoir"],["supporteur (surtout de football)","partisan","soutien"]],"model":"claude-haiku-5-5"}
 {"entryId":1057630,"sourceHash":"e03bac0d854b875c","senses":[["soutien","assistance"]],"model":"claude-haiku-5-5"}
+{"entryId":1057640,"sourceHash":"028f67cec3cec958","senses":[["saponine"]],"model":"claude-haiku-5-5"}
 {"entryId":1057650,"sourceHash":"fc37405e992c15d0","senses":[["été"]],"model":"claude-haiku-5-5"}
+{"entryId":1057660,"sourceHash":"94e875b22b3a4cb4","senses":[["laine d'été"]],"model":"claude-haiku-5-5"}
+{"entryId":1057670,"sourceHash":"7c82275638df61b2","senses":[["vêtements d'été"]],"model":"claude-haiku-5-5"}
 {"entryId":1057680,"sourceHash":"88d2d9a5ab01a548","senses":[["école d'été"]],"model":"claude-haiku-5-5"}
+{"entryId":1057690,"sourceHash":"c86453963931fc50","senses":[["stock d'été"]],"model":"claude-haiku-5-5"}
+{"entryId":1057700,"sourceHash":"52f40964a4eb7b17","senses":[["heure d'été"]],"model":"claude-haiku-5-5"}
+{"entryId":1057710,"sourceHash":"bb1d61b375675a86","senses":[["maison d'été","pavillon d'été"]],"model":"claude-haiku-5-5"}
+{"entryId":1057720,"sourceHash":"15853ffb7ba4ad6e","senses":[["station estivale"]],"model":"claude-haiku-5-5"}
+{"entryId":1057730,"sourceHash":"a7e9b51338552e9f","senses":[["tour en salto"]],"model":"claude-haiku-5-5"}
 {"entryId":1057740,"sourceHash":"782f9087463fef84","senses":[["résumer"]],"model":"claude-haiku-5-5"}
+{"entryId":1057750,"sourceHash":"5f9fc06abff3d0ad","senses":[["résumé","sommaire"]],"model":"claude-haiku-5-5"}
+{"entryId":1057770,"sourceHash":"700703cf4cad47b1","senses":[["samarium (Sm)"]],"model":"claude-haiku-5-5"}
+{"entryId":1057780,"sourceHash":"732d0517dfab2b0d","senses":[["édition clandestine","publication clandestine"]],"model":"claude-haiku-5-5"}
 {"entryId":1057790,"sourceHash":"d6dcf6485709257c","senses":[["sommet"]],"model":"claude-haiku-5-5"}
+{"entryId":1057810,"sourceHash":"c41c77654edee5de","senses":[["somme"]],"model":"claude-haiku-5-5"}
+{"entryId":1057820,"sourceHash":"31a0033ee4929f61","senses":[["somme de contrôle"]],"model":"claude-haiku-5-5"}
+{"entryId":1057830,"sourceHash":"62b480920606569b","senses":[["samovar"]],"model":"claude-haiku-5-5"}
 {"entryId":1057840,"sourceHash":"b80188c4e1a5ffc8","senses":[["son spatialisé"]],"model":"claude-haiku-5-5"}
+{"entryId":1057860,"sourceHash":"979dda99a31b2ff6","senses":[["huile de table","huile végétale"]],"model":"claude-haiku-5-5"}
+{"entryId":1057870,"sourceHash":"e9e61b790cd38815","senses":[["vinaigrette","sauce à salade"]],"model":"claude-haiku-5-5"}
+{"entryId":1057880,"sourceHash":"ca76d6a0d35ff983","senses":[["bar à salades"]],"model":"claude-haiku-5-5"}
+{"entryId":1057890,"sourceHash":"7043c0a723fa4b37","senses":[["saladier","salade composée"]],"model":"claude-haiku-5-5"}
+{"entryId":1057910,"sourceHash":"bad5d96f4a54d795","senses":[["sarabande"]],"model":"claude-haiku-5-5"}
+{"entryId":1057920,"sourceHash":"6a03e204b19c9907","senses":[["sarafane (vêtement russe)"]],"model":"claude-haiku-5-5"}
 {"entryId":1057930,"sourceHash":"9c8d3739f175a275","senses":[["pur-sang (cheval)"],["aristocrate","personne de bonne lignée"]],"model":"claude-haiku-5-5"}
+{"entryId":1057940,"sourceHash":"5afc86ae2aa2c05b","senses":[["salami"]],"model":"claude-haiku-5-5"}
 {"entryId":1057950,"sourceHash":"6fe5361884667519","senses":[["salaire"]],"model":"claude-haiku-5-5"}
+{"entryId":1057970,"sourceHash":"6ea6f9fdc725db7b","senses":[["Saran Wrap","film alimentaire","film étirable"]],"model":"claude-haiku-5-5"}
 {"entryId":1057980,"sourceHash":"4df2fb4bc9a04321","senses":[["sari"]],"model":"claude-haiku-5-5"}
+{"entryId":1057990,"sourceHash":"ce651dedf9a4dddb","senses":[["salicyle"],["salicylique"]],"model":"claude-haiku-5-5"}
+{"entryId":1058000,"sourceHash":"92d8dbbe822e045c","senses":[["thalidomide"]],"model":"claude-haiku-5-5"}
+{"entryId":1058010,"sourceHash":"79f2ddb21b1f645a","senses":[["bébé de la thalidomide"]],"model":"claude-haiku-5-5"}
 {"entryId":1058020,"sourceHash":"70f85787666b6fe7","senses":[["sarin (agent neurotoxique)"]],"model":"claude-haiku-5-5"}
 {"entryId":1058030,"sourceHash":"10965c9836017c81","senses":[["berline"]],"model":"claude-haiku-5-5"}
+{"entryId":1058050,"sourceHash":"99cec6f6211b1829","senses":[["sarcoïdose"]],"model":"claude-haiku-5-5"}
 {"entryId":1058060,"sourceHash":"4c3e96b537f3225c","senses":[["salsa (danse)"],["sauce salsa"]],"model":"claude-haiku-5-5"}
 {"entryId":1058080,"sourceHash":"3ae62cd7c11ec330","senses":[["Salvarsan (marque d'arsphénamine)"]],"model":"claude-haiku-5-5"}
+{"entryId":1058090,"sourceHash":"65b5bd8416f98ade","senses":[["sauge écarlate (Salvia splendens)","sauge rouge"]],"model":"claude-haiku-5-5"}
+{"entryId":1058100,"sourceHash":"059f7227b1b4ed87","senses":[["sulfadiazine"]],"model":"claude-haiku-5-5"}
+{"entryId":1058110,"sourceHash":"4ba3facba45114e6","senses":[["sauvetage","récupération"]],"model":"claude-haiku-5-5"}
+{"entryId":1058120,"sourceHash":"f4f5b94941859773","senses":[["salmonelle"]],"model":"claude-haiku-5-5"}
+{"entryId":1058130,"sourceHash":"22f37b9c9ab20981","senses":[["paire de substitution (de caractères)"]],"model":"claude-haiku-5-5"}
+{"entryId":1058140,"sourceHash":"61c860c83b4e2196","senses":[["mère porteuse"]],"model":"claude-haiku-5-5"}
+{"entryId":1058150,"sourceHash":"8e0d0283c6b4aa83","senses":[["salopette"]],"model":"claude-haiku-5-5"}
 {"entryId":1058160,"sourceHash":"ff2f1960dcd2a821","senses":[["salon","salle de réception"]],"model":"claude-haiku-5-5"}
+{"entryId":1058170,"sourceHash":"f97260c843d0190d","senses":[["tablier pagne","tablier de taille"]],"model":"claude-haiku-5-5"}
+{"entryId":1058180,"sourceHash":"263678d94f031d9a","senses":[["musique de salon"]],"model":"claude-haiku-5-5"}
+{"entryId":1058190,"sourceHash":"237f7f94b2acb62f","senses":[["cocktail sour (souvent gazeux)"],["acidité","goût acide"]],"model":"claude-haiku-5-5"}
+{"entryId":1058200,"sourceHash":"da45b1e474ac041c","senses":[["crème aigre"]],"model":"claude-haiku-5-5"}
+{"entryId":1058220,"sourceHash":"5997ee8ac882b69c","senses":[["lotion solaire","huile de bronzage"]],"model":"claude-haiku-5-5"}
+{"entryId":1058230,"sourceHash":"ba06d3d6bc370930","senses":[["sangérisme (défense du contrôle des naissances)"]],"model":"claude-haiku-5-5"}
+{"entryId":1058240,"sourceHash":"8bf6df7becb063f8","senses":[["Sunkist"]],"model":"claude-haiku-5-5"}
+{"entryId":1058260,"sourceHash":"7c189a58d21415c0","senses":[["sanction"]],"model":"claude-haiku-5-5"}
 {"entryId":1058270,"sourceHash":"eeb44284faaa0a3a","senses":[["jour de Thanksgiving"]],"model":"claude-haiku-5-5"}
+{"entryId":1058280,"sourceHash":"a3c26bb012cac001","senses":[["vêtement sans couture ni doublure"]],"model":"claude-haiku-5-5"}
 {"entryId":1058290,"sourceHash":"d3d2a3061405790d","senses":[["sanctuaire"],["faction Sanctuary (du Parti démocrate constitutionnel du Japon)","faction Akamatsu","groupe Akamatsu"]],"model":"claude-haiku-5-5"}
+{"entryId":1058310,"sourceHash":"f50d3b3d3e423b25","senses":[["sangria"]],"model":"claude-haiku-5-5"}
+{"entryId":1058320,"sourceHash":"d5d770f849a37869","senses":[["pare-soleil","store"]],"model":"claude-haiku-5-5"}
+{"entryId":1058330,"sourceHash":"deaf146a49336970","senses":[["saint-simonisme"]],"model":"claude-haiku-5-5"}
 {"entryId":1058340,"sourceHash":"e9f4e45d13e72257","senses":[["ensoleillement","soleil"]],"model":"claude-haiku-5-5"}
+{"entryId":1058350,"sourceHash":"2de8ee86b7f59ed1","senses":[["syndicaliste"]],"model":"claude-haiku-5-5"}
+{"entryId":1058360,"sourceHash":"365ba0079f3446ff","senses":[["syndicalisme"]],"model":"claude-haiku-5-5"}
 {"entryId":1058380,"sourceHash":"3fa2d75de758d059","senses":[["sanskrit"]],"model":"claude-haiku-5-5"}
+{"entryId":1058390,"sourceHash":"0b3235332fe586ac","senses":[["coucher de soleil"]],"model":"claude-haiku-5-5"}
 {"entryId":1058430,"sourceHash":"740ce3bba51ed154","senses":[["Santa Fe"]],"model":"claude-haiku-5-5"}
+{"entryId":1058440,"sourceHash":"0b38382ab59f0686","senses":[["Vierge Marie","mère de Jésus"],["Santa Maria (navire de Colomb)"]],"model":"claude-haiku-5-5"}
+{"entryId":1058450,"sourceHash":"c42078174fd7605d","senses":[["bronzage"]],"model":"claude-haiku-5-5"}
+{"entryId":1058460,"sourceHash":"2a017fa2abc8fedd","senses":[["huile de bronzage"]],"model":"claude-haiku-5-5"}
 {"entryId":1058470,"sourceHash":"526af6a74b4a6729","senses":[["oiseau-tonnerre (oiseau mythique des peuples autochtones d'Amérique du Nord)"]],"model":"claude-haiku-5-5"}
 {"entryId":1058490,"sourceHash":"1ca6942000852182","senses":[["ceinture"]],"model":"claude-haiku-5-5"}
 {"entryId":1058500,"sourceHash":"f5bea2fdab90b959","senses":[["coupe glacée"]],"model":"claude-haiku-5-5"}
 {"entryId":1058510,"sourceHash":"e52f1454efb01cca","senses":[["San Diego"]],"model":"claude-haiku-5-5"}
+{"entryId":1058530,"sourceHash":"def45af1094afae8","senses":[["solarium"]],"model":"claude-haiku-5-5"}
 {"entryId":1058540,"sourceHash":"4cd1919f0497b802","senses":[["bande originale"]],"model":"claude-haiku-5-5"}
+{"entryId":1058570,"sourceHash":"4fdb4ea743966f84","senses":[["sable"]],"model":"claude-haiku-5-5"}
+{"entryId":1058590,"sourceHash":"0a3bb82e47eae458","senses":[["homme-sandwich"]],"model":"claude-haiku-5-5"}
+{"entryId":1058600,"sourceHash":"aa644ad62b510b7d","senses":[["sand wedge"]],"model":"claude-haiku-5-5"}
+{"entryId":1058610,"sourceHash":"1cf43d25450e00f8","senses":[["ski sur sable"]],"model":"claude-haiku-5-5"}
+{"entryId":1058620,"sourceHash":"89c6ebad973309ae","senses":[["buggy des sables"]],"model":"claude-haiku-5-5"}
+{"entryId":1058630,"sourceHash":"85e89453a4da3630","senses":[["bain de sable"]],"model":"claude-haiku-5-5"}
+{"entryId":1058640,"sourceHash":"e9dd0fd1e346cd82","senses":[["sac de boxe","sac de frappe"]],"model":"claude-haiku-5-5"}
 {"entryId":1058650,"sourceHash":"fd1b8404d7dbacab","senses":[["papier de verre"]],"model":"claude-haiku-5-5"}
 {"entryId":1058660,"sourceHash":"3080b83a4e29a510","senses":[["San José"]],"model":"claude-haiku-5-5"}
 {"entryId":1058670,"sourceHash":"d7ef054910678c8d","senses":[["samba"]],"model":"claude-haiku-5-5"}
+{"entryId":1058680,"sourceHash":"3384856f6f7c0e57","senses":[["coup de soleil"]],"model":"claude-haiku-5-5"}
+{"entryId":1058690,"sourceHash":"33a77c5ddcbe5197","senses":[["pare-soleil","visière"]],"model":"claude-haiku-5-5"}
+{"entryId":1058700,"sourceHash":"e814d854c1165042","senses":[["rayon de soleil"]],"model":"claude-haiku-5-5"}
 {"entryId":1058710,"sourceHash":"ca9f4072763c32fa","senses":[["Sanforisé"]],"model":"claude-haiku-5-5"}
 {"entryId":1058720,"sourceHash":"c18a6c08904110db","senses":[["San Francisco"]],"model":"claude-haiku-5-5"}
 {"entryId":1058730,"sourceHash":"95f8aa33e295bbba","senses":[["sampleur","échantillonneur"],["faux platine"]],"model":"claude-haiku-5-5"}
 {"entryId":1058740,"sourceHash":"4e5087516fb87da1","senses":[["échantillonnage","prélèvement"],["échantillonnage"],["distribution d'échantillons gratuits"]],"model":"claude-haiku-5-5"}
+{"entryId":1058750,"sourceHash":"3fafbe47e84d02e5","senses":[["fréquence d'échantillonnage"]],"model":"claude-haiku-5-5"}
+{"entryId":1058780,"sourceHash":"b80e12e62964502b","senses":[["catalogue d'échantillons","livre d'échantillons"]],"model":"claude-haiku-5-5"}
 {"entryId":1058800,"sourceHash":"2a9360866ef1dbfb","senses":[["sambo (art martial)"]],"model":"claude-haiku-5-5"}
+{"entryId":1058810,"sourceHash":"da72a7cabab4836d","senses":[["symboliste"]],"model":"claude-haiku-5-5"}
+{"entryId":1058820,"sourceHash":"8c805a69383a8daf","senses":[["symbolisme (mouvement artistique du XIXe siècle)"]],"model":"claude-haiku-5-5"}
 {"entryId":1058860,"sourceHash":"ed493b54293a5a77","senses":[["toit ouvrant"]],"model":"claude-haiku-5-5"}
+{"entryId":1058870,"sourceHash":"1dee7da05837127a","senses":[["véranda","solarium"]],"model":"claude-haiku-5-5"}
+{"entryId":1058890,"sourceHash":"0275f88debc8a0a0","senses":[["colonne « sa » du syllabaire japonais (sa, shi, su, se, so)"]],"model":"claude-haiku-5-5"}
+{"entryId":1058900,"sourceHash":"2dfb1f29bc0200ad","senses":[["« the » (translittération utilisée dans les titres, etc.)"],["par excellence","typique","classique"]],"model":"claude-haiku-5-5"}
+{"entryId":1058920,"sourceHash":"1dc3e37e6b953cb9","senses":[["sperme"]],"model":"claude-haiku-5-5"}
+{"entryId":1058930,"sourceHash":"1468e7eebab97003","senses":[["Zaïre (ancien nom de la République démocratique du Congo)"],["zaïre (monnaie du Zaïre)"]],"model":"claude-haiku-5-5"}
+{"entryId":1058950,"sourceHash":"2e99b6ab0f880b83","senses":[["corde d'alpiniste"]],"model":"claude-haiku-5-5"}
+{"entryId":1058960,"sourceHash":"021128f2e7b24194","senses":[["existence"]],"model":"claude-haiku-5-5"}
+{"entryId":1058970,"sourceHash":"296171d26927fd81","senses":[["choucroute"]],"model":"claude-haiku-5-5"}
+{"entryId":1058980,"sourceHash":"61e423116e356b9b","senses":[["zakouski","hors-d'œuvre"]],"model":"claude-haiku-5-5"}
+{"entryId":1059000,"sourceHash":"fa05b41cca1217ea","senses":[["c'est tout"]],"model":"claude-haiku-5-5"}
+{"entryId":1059010,"sourceHash":"582adde84045d396","senses":[["c'est exact","c'est ça"]],"model":"claude-haiku-5-5"}
+{"entryId":1059020,"sourceHash":"f56fd3a6380a238f","senses":[["pamplemousse (Citrus maxima)","pomelo"]],"model":"claude-haiku-5-5"}
 {"entryId":1059040,"sourceHash":"7d3a49ef5d4b21ad","senses":[["écrevisse (surtout écrevisse japonaise ou écrevisse de Louisiane)","écrevisse américaine"]],"model":"claude-haiku-5-5"}
 {"entryId":1059050,"sourceHash":"8cae10316c01e073","senses":[["Zambie"]],"model":"claude-haiku-5-5"}
+{"entryId":1059060,"sourceHash":"11a48d5d351ad322","senses":[["colonne « za » du syllabaire japonais (za, ji, zu, ze, zo)"],["classe des verbes ichidan en « -jiru » ou « -zuru »"],["en japonais classique, classe des verbes en « -zu »"]],"model":"claude-haiku-5-5"}
 {"entryId":1059070,"sourceHash":"a67552336dc6ac5d","senses":[["chiite (islam)"]],"model":"claude-haiku-5-5"}
+{"entryId":1059080,"sourceHash":"1bff699c22752085","senses":[["CIA","Central Intelligence Agency (États-Unis)"]],"model":"claude-haiku-5-5"}
+{"entryId":1059090,"sourceHash":"e0f14d88ecf9268e","senses":[["système mer-air"]],"model":"claude-haiku-5-5"}
 {"entryId":1059100,"sourceHash":"1d8295369fbaa45f","senses":[["spot publicitaire (à la radio, à la télévision, etc.)","publicité","message publicitaire"],["gestion de construction"],["fabricant sous contrat"],["gestion de la relation client"],["cour martiale"]],"model":"claude-haiku-5-5"}
 {"entryId":1059110,"sourceHash":"e81dc18b1e954dd2","senses":[["recherche"]],"model":"claude-haiku-5-5"}
+{"entryId":1059120,"sourceHash":"2f2d3d139f7b2af2","senses":[["séquence"]],"model":"claude-haiku-5-5"}
 {"entryId":1059140,"sourceHash":"64d7a552ebcdcefa","senses":[["secret"]],"model":"claude-haiku-5-5"}
 {"entryId":1059150,"sourceHash":"4d927d94c4ac293a","senses":[["service secret (agence de renseignement)"],["Secret Service (États-Unis)"]],"model":"claude-haiku-5-5"}
+{"entryId":1059160,"sourceHash":"927d6818d423e826","senses":[["séquenceur"],["automate programmable","API"]],"model":"claude-haiku-5-5"}
+{"entryId":1059180,"sourceHash":"40615af1e0b0783d","senses":[["séquentiel"]],"model":"claude-haiku-5-5"}
+{"entryId":1059200,"sourceHash":"f3bd859366d5a9b1","senses":[["bord de mer","littoral"]],"model":"claude-haiku-5-5"}
+{"entryId":1059210,"sourceHash":"fa40393f825a70d9","senses":[["école en bord de mer"]],"model":"claude-haiku-5-5"}
+{"entryId":1059220,"sourceHash":"5b66916e09ea4fa7","senses":[["station balnéaire"]],"model":"claude-haiku-5-5"}
+{"entryId":1059240,"sourceHash":"4459a4b61e79e8ca","senses":[["mal de mer"]],"model":"claude-haiku-5-5"}
+{"entryId":1059250,"sourceHash":"a0b19ca119e6a0d4","senses":[["détournement de navire","piraterie maritime"]],"model":"claude-haiku-5-5"}
+{"entryId":1059260,"sourceHash":"1e5ecebab756da1b","senses":[["gaine","fourreau"],["capuchon isolant"]],"model":"claude-haiku-5-5"}
+{"entryId":1059270,"sourceHash":"60a6bc5432271371","senses":[["silhouette fourreau"]],"model":"claude-haiku-5-5"}
+{"entryId":1059280,"sourceHash":"32e6729e315fc52a","senses":[["look transparent"]],"model":"claude-haiku-5-5"}
 {"entryId":1059290,"sourceHash":"a601823d0e4f4e3d","senses":[["assaisonnement"]],"model":"claude-haiku-5-5"}
+{"entryId":1059310,"sourceHash":"58634e69ff217b0e","senses":[["début de saison"]],"model":"claude-haiku-5-5"}
 {"entryId":1059320,"sourceHash":"8e2c36a21f399349","senses":[["basse saison","morte-saison"]],"model":"claude-haiku-5-5"}
+{"entryId":1059330,"sourceHash":"6bfbaeb326385934","senses":[["stock de saison"]],"model":"claude-haiku-5-5"}
+{"entryId":1059340,"sourceHash":"2cbb1b2c4d0eb6de","senses":[["soldes de saison"]],"model":"claude-haiku-5-5"}
+{"entryId":1059350,"sourceHash":"8456932e7b5f09f7","senses":[["bascule","balançoire à bascule"]],"model":"claude-haiku-5-5"}
 {"entryId":1059360,"sourceHash":"e91c7009f94f7871","senses":[["match à rebondissements","match serré","match où le score alterne"]],"model":"claude-haiku-5-5"}
+{"entryId":1059370,"sourceHash":"755a6f89b880e10e","senses":[["politique en dents de scie"]],"model":"claude-haiku-5-5"}
+{"entryId":1059380,"sourceHash":"973ab29f2e23b438","senses":[["jeu de bascule"]],"model":"claude-haiku-5-5"}
+{"entryId":1059390,"sourceHash":"15306d9adef4ab71","senses":[["thon en conserve","thon en boîte (à l'origine marque déposée)"]],"model":"claude-haiku-5-5"}
+{"entryId":1059410,"sourceHash":"9397a0a5f469a7f9","senses":[["système de composition informatisée"],["système de composition à froid"],["système à terminal central (transport de pétrole brut)"],["syndrome du canal carpien"]],"model":"claude-haiku-5-5"}
+{"entryId":1059420,"sourceHash":"422219128cc0a207","senses":[["contrôle centralisé de la circulation","CTC"]],"model":"claude-haiku-5-5"}
+{"entryId":1059430,"sourceHash":"8a512263fdd25d6a","senses":[["disque compact","CD"],["distributeur automatique de billets","DAB"],["certificat de dépôt (négociable)"]],"model":"claude-haiku-5-5"}
+{"entryId":1059440,"sourceHash":"a5dfe33018841590","senses":[["cédérom","CD-ROM"]],"model":"claude-haiku-5-5"}
+{"entryId":1059460,"sourceHash":"1b1c18a85adc2c60","senses":[["chauffe-siège"]],"model":"claude-haiku-5-5"}
+{"entryId":1059470,"sourceHash":"5fad797bdb0f695b","senses":[["housse de siège"]],"model":"claude-haiku-5-5"}
+{"entryId":1059480,"sourceHash":"730538662f82c02b","senses":[["entraînement de défense (baseball)"]],"model":"claude-haiku-5-5"}
+{"entryId":1059490,"sourceHash":"bed633b0d8385063","senses":[["palplanchage (méthode d'emboîtement de tôles)","palplanche"]],"model":"claude-haiku-5-5"}
+{"entryId":1059500,"sourceHash":"05771de39618d8c8","senses":[["Seatopia","habitat sous-marin expérimental (mis au point par le Japon dans les années 1970)"]],"model":"claude-haiku-5-5"}
+{"entryId":1059510,"sourceHash":"92ee2d7a6618ca7b","senses":[["alimenteur de feuilles"]],"model":"claude-haiku-5-5"}
 {"entryId":1059520,"sourceHash":"d3345d5d79e8682a","senses":[["ceinture de sécurité","ceinture de sûreté"]],"model":"claude-haiku-5-5"}
 {"entryId":1059530,"sourceHash":"4a4d913187b817e2","senses":[["tête de série","graine"]],"model":"claude-haiku-5-5"}
+{"entryId":1059540,"sourceHash":"ba05ce1797c63e00","senses":[["bonne glisse !","bon ski !"]],"model":"claude-haiku-5-5"}
+{"entryId":1059550,"sourceHash":"c429c3878067f567","senses":[["poste d'amarrage au large"]],"model":"claude-haiku-5-5"}
+{"entryId":1059570,"sourceHash":"7399f323d36873e8","senses":[["indice des prix à la consommation","IPC"]],"model":"claude-haiku-5-5"}
+{"entryId":1059580,"sourceHash":"f2aaec6afe674bbc","senses":[["enquête sur les prix à la consommation"],["caractères par seconde"]],"model":"claude-haiku-5-5"}
 {"entryId":1059590,"sourceHash":"3648c4d84c6debcd","senses":[["fruits de mer"]],"model":"claude-haiku-5-5"}
+{"entryId":1059600,"sourceHash":"fd9239d6d3207264","senses":[["hippocampe"]],"model":"claude-haiku-5-5"}
 {"entryId":1059610,"sourceHash":"997f615126d65308","senses":[["sans couture"],["bas sans couture"]],"model":"claude-haiku-5-5"}
+{"entryId":1059620,"sourceHash":"71630b0add79f767","senses":[["cœlacanthe"]],"model":"claude-haiku-5-5"}
+{"entryId":1059630,"sourceHash":"0b33e858640d78a8","senses":[["Sealab"]],"model":"claude-haiku-5-5"}
 {"entryId":1059640,"sourceHash":"6bd510376dac9750","senses":[["plafond"]],"model":"claude-haiku-5-5"}
+{"entryId":1059650,"sourceHash":"ca11050f8f382a97","senses":[["plafonnier"]],"model":"claude-haiku-5-5"}
+{"entryId":1059660,"sourceHash":"a73a51dbc8c20f93","senses":[["système de plafonnement"]],"model":"claude-haiku-5-5"}
 {"entryId":1059670,"sourceHash":"9936ddf67c130f05","senses":[["sceau"],["autocollant"]],"model":"claude-haiku-5-5"}
 {"entryId":1059680,"sourceHash":"33ca246104ee7b71","senses":[["bouclier"]],"model":"claude-haiku-5-5"}
+{"entryId":1059690,"sourceHash":"2a8975f03e34583d","senses":[["méthode au bouclier"]],"model":"claude-haiku-5-5"}
+{"entryId":1059700,"sourceHash":"2606898babfd8ebc","senses":[["voie maritime","route maritime"]],"model":"claude-haiku-5-5"}
+{"entryId":1059710,"sourceHash":"230f4a74cad000a3","senses":[["cœlostat"]],"model":"claude-haiku-5-5"}
 {"entryId":1059720,"sourceHash":"6317aa2699789e3f","senses":[["scène","vue"],["scénario","cadre"]],"model":"claude-haiku-5-5"}
 {"entryId":1059740,"sourceHash":"56858a82c67a99b7","senses":[["théâtre"]],"model":"claude-haiku-5-5"}
 {"entryId":1059750,"sourceHash":"c246058314123b68","senses":[["Seattle"]],"model":"claude-haiku-5-5"}
 {"entryId":1059760,"sourceHash":"b202d6616d2bf7db","senses":[["cyan"]],"model":"claude-haiku-5-5"}
+{"entryId":1059770,"sourceHash":"58b756e30db17f0b","senses":[["cyanure","composé cyanuré"]],"model":"claude-haiku-5-5"}
+{"entryId":1059780,"sourceHash":"58b756e30db17f0b","senses":[["cyanure"]],"model":"claude-haiku-5-5"}
 {"entryId":1059790,"sourceHash":"3b5c449fd27965f3","senses":[["shaker (à cocktails)"]],"model":"claude-haiku-5-5"}
 {"entryId":1059800,"sourceHash":"d659cf078613934c","senses":[["agitation (p. ex. d'un récipient)"],["milk-shake","lait frappé"]],"model":"claude-haiku-5-5"}
+{"entryId":1059820,"sourceHash":"6686325cbe8599a7","senses":[["poignée de main"],["prise en poignée de main (tennis de table, abréviation)"]],"model":"claude-haiku-5-5"}
+{"entryId":1059830,"sourceHash":"8ef7539046e61203","senses":[["ombrage","hachure"]],"model":"claude-haiku-5-5"}
+{"entryId":1059840,"sourceHash":"0006acbeede038a4","senses":[["store","pare-soleil","auvent","abat-jour"]],"model":"claude-haiku-5-5"}
 {"entryId":1059850,"sourceHash":"154a8b4d5c7b497e","senses":[["rasoir électrique"]],"model":"claude-haiku-5-5"}
+{"entryId":1059860,"sourceHash":"3d40d4ca50cd1b18","senses":[["rasage"]],"model":"claude-haiku-5-5"}
+{"entryId":1059870,"sourceHash":"d5dac93a01550fcc","senses":[["crème à raser"]],"model":"claude-haiku-5-5"}
+{"entryId":1059880,"sourceHash":"6ad027d9e78f2ea6","senses":[["mousse à raser","crème à raser"]],"model":"claude-haiku-5-5"}
+{"entryId":1059890,"sourceHash":"dfe1f4ea7b602da8","senses":[["lotion à raser"]],"model":"claude-haiku-5-5"}
+{"entryId":1059910,"sourceHash":"f0dd6a8c110c11a1","senses":[["schéma","plan"]],"model":"claude-haiku-5-5"}
+{"entryId":1059920,"sourceHash":"bdce7ff0fc4c4c94","senses":[["huile de schiste"]],"model":"claude-haiku-5-5"}
 {"entryId":1059930,"sourceHash":"7639ae64caf460ea","senses":[["partage (sur les réseaux sociaux)","partage"],["part de marché"]],"model":"claude-haiku-5-5"}
+{"entryId":1059940,"sourceHash":"e07ca49ba9ec28f1","senses":[["partagé","commun"]],"model":"claude-haiku-5-5"}
+{"entryId":1059950,"sourceHash":"d3a426c4fa01a194","senses":[["partagiciel"]],"model":"claude-haiku-5-5"}
 {"entryId":1059960,"sourceHash":"9fe29b92121d4941","senses":[["partage"]],"model":"claude-haiku-5-5"}
 {"entryId":1059970,"sourceHash":"a25ab8398ee16167","senses":[["remise en forme","amélioration de la silhouette"]],"model":"claude-haiku-5-5"}
 {"entryId":1059980,"sourceHash":"1dd77e699ed7e6aa","senses":[["berger allemand (race de chien)"],["berger"]],"model":"claude-haiku-5-5"}
+{"entryId":1059990,"sourceHash":"a7c1987d533e66e6","senses":[["pied-de-poule"]],"model":"claude-haiku-5-5"}
 {"entryId":1060000,"sourceHash":"87e4c0c6cb8ba59e","senses":[["chef"]],"model":"claude-haiku-5-5"}
 {"entryId":1060010,"sourceHash":"51884efbc28345a1","senses":[["xérès"]],"model":"claude-haiku-5-5"}
+{"entryId":1060020,"sourceHash":"51884efbc28345a1","senses":[["xérès"]],"model":"claude-haiku-5-5"}
+{"entryId":1060030,"sourceHash":"6bd421c390be4d68","senses":[["shérif"]],"model":"claude-haiku-5-5"}
 {"entryId":1060040,"sourceHash":"26d00111e17550a6","senses":[["coquille","enveloppe"]],"model":"claude-haiku-5-5"}
+{"entryId":1060050,"sourceHash":"7893a00aae0e51fc","senses":[["script shell"]],"model":"claude-haiku-5-5"}
 {"entryId":1060060,"sourceHash":"4933f48cc8bf37cc","senses":[["abri","refuge","lieu protégé"]],"model":"claude-haiku-5-5"}
 {"entryId":1060070,"sourceHash":"e4669fd8f3dfebd5","senses":[["sherpa"]],"model":"claude-haiku-5-5"}
 {"entryId":1060080,"sourceHash":"417b2ef713067585","senses":[["sieste"]],"model":"claude-haiku-5-5"}
+{"entryId":1060090,"sourceHash":"9d2adfae08e02dac","senses":[["Sierra Leone"]],"model":"claude-haiku-5-5"}
 {"entryId":1060100,"sourceHash":"d69c0882d1f6d5a3","senses":[["sioniste"]],"model":"claude-haiku-5-5"}
 {"entryId":1060110,"sourceHash":"8d804ffc76551264","senses":[["sionisme"]],"model":"claude-haiku-5-5"}
+{"entryId":1060120,"sourceHash":"913b37ce74e14a08","senses":[["ignorer (quelqu'un)","snober","mettre à l'écart (familier)"]],"model":"claude-haiku-5-5"}
 {"entryId":1060130,"sourceHash":"5a39b76995cd980a","senses":[["Chicago"]],"model":"claude-haiku-5-5"}
+{"entryId":1060140,"sourceHash":"f83e342fa8d9cabe","senses":[["cigare"]],"model":"claude-haiku-5-5"}
+{"entryId":1060150,"sourceHash":"f3ca4f23f58ca976","senses":[["cigarette"]],"model":"claude-haiku-5-5"}
 {"entryId":1060160,"sourceHash":"1e1202e0baa0f8fa","senses":[["cyclamen (surtout Cyclamen persicum)"]],"model":"claude-haiku-5-5"}
 {"entryId":1060180,"sourceHash":"208b8ecfb8d40103","senses":[["signal"]],"model":"claude-haiku-5-5"}
+{"entryId":1060190,"sourceHash":"955caf3cfba744cc","senses":[["signature"]],"model":"claude-haiku-5-5"}
+{"entryId":1060200,"sourceHash":"8a5f112840975ed8","senses":[["sigma"]],"model":"claude-haiku-5-5"}
+{"entryId":1060210,"sourceHash":"9003dfc5aed76a41","senses":[["fonction sigmoïde"]],"model":"claude-haiku-5-5"}
+{"entryId":1060220,"sourceHash":"b38996c18f8c891f","senses":[["coupe aux ciseaux"]],"model":"claude-haiku-5-5"}
+{"entryId":1060230,"sourceHash":"b9c301436e9012f7","senses":[["chiche-kebab"]],"model":"claude-haiku-5-5"}
+{"entryId":1060240,"sourceHash":"0fe4b8fb22543b41","senses":[["cis"]],"model":"claude-haiku-5-5"}
+{"entryId":1060260,"sourceHash":"a8a4f7d8b6a9d9c1","senses":[["complexe de la sœur","attachement excessif à sa sœur (abréviation)"],["chaîne modulaire (abréviation)"]],"model":"claude-haiku-5-5"}
 {"entryId":1060270,"sourceHash":"4173cb7c7076db00","senses":[["sœur"],["sœur (religieuse catholique)"],["partenaire féminine (relation homosexuelle)"]],"model":"claude-haiku-5-5"}
+{"entryId":1060280,"sourceHash":"a670f4e36f601ce6","senses":[["systématique"]],"model":"claude-haiku-5-5"}
+{"entryId":1060310,"sourceHash":"3b03a3c2e4b418cc","senses":[["System V"]],"model":"claude-haiku-5-5"}
+{"entryId":1060320,"sourceHash":"5a92d09d6a693880","senses":[["analyse de systèmes"]],"model":"claude-haiku-5-5"}
+{"entryId":1060330,"sourceHash":"e58f75fdd0cba199","senses":[["analyste de systèmes"]],"model":"claude-haiku-5-5"}
+{"entryId":1060340,"sourceHash":"103da31fcfa13413","senses":[["approche systémique"]],"model":"claude-haiku-5-5"}
+{"entryId":1060350,"sourceHash":"162880635926815f","senses":[["ingénieur système"]],"model":"claude-haiku-5-5"}
+{"entryId":1060360,"sourceHash":"ff448a8e739a4004","senses":[["ingénierie des systèmes"]],"model":"claude-haiku-5-5"}
+{"entryId":1060370,"sourceHash":"ba080d7ab2f4bb80","senses":[["reflex à objectifs interchangeables"]],"model":"claude-haiku-5-5"}
+{"entryId":1060380,"sourceHash":"3f3e958a2c51031c","senses":[["cuisine intégrée","cuisine équipée"]],"model":"claude-haiku-5-5"}
+{"entryId":1060390,"sourceHash":"d0f6eedbe2a1e07a","senses":[["convertisseur système"]],"model":"claude-haiku-5-5"}
+{"entryId":1060400,"sourceHash":"84a0b40421ffb28a","senses":[["chaîne modulaire (abréviation)"]],"model":"claude-haiku-5-5"}
 {"entryId":1060410,"sourceHash":"ca036e742b577fe1","senses":[["systèmes"]],"model":"claude-haiku-5-5"}
+{"entryId":1060420,"sourceHash":"41dd5631e4c322de","senses":[["téléviseur à système"]],"model":"claude-haiku-5-5"}
+{"entryId":1060430,"sourceHash":"d1e8329a7dcfd21c","senses":[["concepteur de systèmes"]],"model":"claude-haiku-5-5"}
+{"entryId":1060440,"sourceHash":"1d5f9925ce0e0354","senses":[["conception de systèmes"]],"model":"claude-haiku-5-5"}
+{"entryId":1060450,"sourceHash":"2405684d6cb32da0","senses":[["réseau de systèmes"]],"model":"claude-haiku-5-5"}
+{"entryId":1060460,"sourceHash":"1b142aca477c3bef","senses":[["société de services informatiques"]],"model":"claude-haiku-5-5"}
+{"entryId":1060470,"sourceHash":"34bb270867b8f04b","senses":[["piratage de systèmes"]],"model":"claude-haiku-5-5"}
+{"entryId":1060480,"sourceHash":"84de8c7afeea0aca","senses":[["bain préfabriqué","salle de bains modulaire"],["bus système"]],"model":"claude-haiku-5-5"}
+{"entryId":1060490,"sourceHash":"6621e4e0255c21ba","senses":[["organigramme système"]],"model":"claude-haiku-5-5"}
+{"entryId":1060500,"sourceHash":"03400991fdb284b8","senses":[["planificateur de systèmes"]],"model":"claude-haiku-5-5"}
+{"entryId":1060510,"sourceHash":"d23bb27ca8e843d9","senses":[["menu système"]],"model":"claude-haiku-5-5"}
+{"entryId":1060520,"sourceHash":"5a92d09d6a693880","senses":[["analyse de systèmes"]],"model":"claude-haiku-5-5"}
+{"entryId":1060530,"sourceHash":"b94236a1bad103e8","senses":[["systolique"]],"model":"claude-haiku-5-5"}
+{"entryId":1060540,"sourceHash":"8b7eb913429c8777","senses":[["réseau systolique"]],"model":"claude-haiku-5-5"}
+{"entryId":1060550,"sourceHash":"bb181d6603ec4874","senses":[["grésillement","crépitement"]],"model":"claude-haiku-5-5"}
 {"entryId":1060560,"sourceHash":"02c376ffa9696aeb","senses":[["thésaurus"]],"model":"claude-haiku-5-5"}
+{"entryId":1060570,"sourceHash":"99f12a08b04c565b","senses":[["personne schizoïde"]],"model":"claude-haiku-5-5"}
+{"entryId":1060580,"sourceHash":"78762c6b1bfe99fd","senses":[["sitar"]],"model":"claude-haiku-5-5"}
 {"entryId":1060590,"sourceHash":"ac5cc5ed34d9aae7","senses":[["ragoût (surtout ragoût à la crème à la japonaise)"]],"model":"claude-haiku-5-5"}
 {"entryId":1060600,"sourceHash":"723f9c156d0b77cc","senses":[["situation"]],"model":"claude-haiku-5-5"}
 {"entryId":1060610,"sourceHash":"a77532e858cbe15a","senses":[["chic","élégant","soigné"]],"model":"claude-haiku-5-5"}
 {"entryId":1060620,"sourceHash":"6163597116d12c6a","senses":[["six neuf (soit 99,9999 %)"],["soixante-neuf (position sexuelle)","69"]],"model":"claude-haiku-5-5"}
+{"entryId":1060630,"sourceHash":"c0eb16b505eafe15","senses":[["sac à vomi"]],"model":"claude-haiku-5-5"}
+{"entryId":1060640,"sourceHash":"695a5c5b17530fa5","senses":[["salon","salle de séjour"]],"model":"claude-haiku-5-5"}
+{"entryId":1060650,"sourceHash":"1514336294056120","senses":[["sit-in","occupation sur place"]],"model":"claude-haiku-5-5"}
 {"entryId":1060660,"sourceHash":"d8de94c1975b2ba4","senses":[["navire"]],"model":"claude-haiku-5-5"}
+{"entryId":1060670,"sourceHash":"9b41af8ca2788780","senses":[["politique du pavillon américain"]],"model":"claude-haiku-5-5"}
+{"entryId":1060680,"sourceHash":"0287361b8ba95bd9","senses":[["système navire-avion"]],"model":"claude-haiku-5-5"}
 {"entryId":1060700,"sourceHash":"9fda8e81b01c418f","senses":[["ville"]],"model":"claude-haiku-5-5"}
 {"entryId":1060710,"sourceHash":"ac1a5220d3cec479","senses":[["aérogare urbaine"]],"model":"claude-haiku-5-5"}
+{"entryId":1060720,"sourceHash":"0924b23a8007dfec","senses":[["citadine branchée"]],"model":"claude-haiku-5-5"}
+{"entryId":1060730,"sourceHash":"ce2e14358cf9b7c8","senses":[["hôtel de ville","mairie"]],"model":"claude-haiku-5-5"}
+{"entryId":1060740,"sourceHash":"2142074d4d289fc5","senses":[["citadin branché"]],"model":"claude-haiku-5-5"}
+{"entryId":1060750,"sourceHash":"ce6817f2c419d70c","senses":[["city pop (style musical)"]],"model":"claude-haiku-5-5"}
+{"entryId":1060760,"sourceHash":"ff9cf0c82c8b74c6","senses":[["guide touristique","guide de la ville"]],"model":"claude-haiku-5-5"}
 {"entryId":1060770,"sourceHash":"255e8bc691ea1a51","senses":[["cédrat (Citrus medica)"],["limonade"]],"model":"claude-haiku-5-5"}
 {"entryId":1060780,"sourceHash":"512888eaaddeacd0","senses":[["Sydney (Australie)"]],"model":"claude-haiku-5-5"}
+{"entryId":1060790,"sourceHash":"2e3952e975d98944","senses":[["synagogue"]],"model":"claude-haiku-5-5"}
+{"entryId":1060800,"sourceHash":"4f3977163f55b560","senses":[["synergie"]],"model":"claude-haiku-5-5"}
+{"entryId":1060810,"sourceHash":"b9c5b26934b66d65","senses":[["synapse"]],"model":"claude-haiku-5-5"}
 {"entryId":1060820,"sourceHash":"e42907d24b46df89","senses":[["cannelle"]],"model":"claude-haiku-5-5"}
 {"entryId":1060840,"sourceHash":"a713020616957b84","senses":[["scénariste"]],"model":"claude-haiku-5-5"}
+{"entryId":1060850,"sourceHash":"ba114cda0b7c1640","senses":[["homme de Pékin (Sinanthropus pekinensis)"]],"model":"claude-haiku-5-5"}
 {"entryId":1060860,"sourceHash":"154a16f68a0ce3b2","senses":[["sénior"]],"model":"claude-haiku-5-5"}
 {"entryId":1060870,"sourceHash":"8ba396cd0c325392","senses":[["cynique"]],"model":"claude-haiku-5-5"}
+{"entryId":1060880,"sourceHash":"f0bf157c9d7c16ef","senses":[["cynisme"]],"model":"claude-haiku-5-5"}
+{"entryId":1060890,"sourceHash":"e341f13c2448be98","senses":[["cynique"]],"model":"claude-haiku-5-5"}
+{"entryId":1060910,"sourceHash":"6bcc2c844df53332","senses":[["sinusoïde","courbe sinusoïdale"]],"model":"claude-haiku-5-5"}
+{"entryId":1060920,"sourceHash":"c4a083a17df17dbb","senses":[["enseigne de cinéma"]],"model":"claude-haiku-5-5"}
+{"entryId":1060930,"sourceHash":"7b6a9299d38be154","senses":[["CinémaScope (abréviation)"]],"model":"claude-haiku-5-5"}
+{"entryId":1060940,"sourceHash":"973dd166bb2efa3a","senses":[["pellicule cinématographique"]],"model":"claude-haiku-5-5"}
 {"entryId":1060950,"sourceHash":"86396747736b0c80","senses":[["cinéma"]],"model":"claude-haiku-5-5"}
+{"entryId":1060960,"sourceHash":"7b6a9299d38be154","senses":[["CinémaScope"]],"model":"claude-haiku-5-5"}
+{"entryId":1060970,"sourceHash":"2a0e83047703146b","senses":[["mode cinéma"]],"model":"claude-haiku-5-5"}
+{"entryId":1060980,"sourceHash":"b9ccc8db582c8a4f","senses":[["Cinerama"]],"model":"claude-haiku-5-5"}
 {"entryId":1061000,"sourceHash":"b18154385b6edff3","senses":[["synonyme"],["synonyme"]],"model":"claude-haiku-5-5"}
+{"entryId":1061010,"sourceHash":"c86afe15c96ba602","senses":[["synopsis"]],"model":"claude-haiku-5-5"}
 {"entryId":1061020,"sourceHash":"222fae0042e8fa56","senses":[["sévère","strict","difficile","dur"]],"model":"claude-haiku-5-5"}
 {"entryId":1061030,"sourceHash":"64af36665bf22648","senses":[["civique"]],"model":"claude-haiku-5-5"}
+{"entryId":1061040,"sourceHash":"1a47f08c1d694d90","senses":[["centre civique"]],"model":"claude-haiku-5-5"}
+{"entryId":1061050,"sourceHash":"059942cea6a138a3","senses":[["fondation civique"]],"model":"claude-haiku-5-5"}
 {"entryId":1061060,"sourceHash":"e218d1b074e39223","senses":[["contrôle civil (de l'armée)"]],"model":"claude-haiku-5-5"}
+{"entryId":1061070,"sourceHash":"36d70c94d29a7cdd","senses":[["civilisation"]],"model":"claude-haiku-5-5"}
+{"entryId":1061080,"sourceHash":"1bca9d10f8681690","senses":[["minimum civil"]],"model":"claude-haiku-5-5"}
 {"entryId":1061090,"sourceHash":"37ab3823679ec282","senses":[["chiffon"]],"model":"claude-haiku-5-5"}
 {"entryId":1061100,"sourceHash":"bc9fc237e0ab9c14","senses":[["changement","mouvement"],["équipe de travail","horaire de travail"],["levier de vitesse","changement de vitesse"]],"model":"claude-haiku-5-5"}
+{"entryId":1061110,"sourceHash":"28aa88faf05818d5","senses":[["Shift JIS (système de codage des caractères JIS X 0208)","SJIS"]],"model":"claude-haiku-5-5"}
+{"entryId":1061120,"sourceHash":"9022042dc04543e9","senses":[["SO (passage en jeu alternatif)"]],"model":"claude-haiku-5-5"}
+{"entryId":1061130,"sourceHash":"e2aa523a6dc00a3e","senses":[["SI (retour au jeu standard)"]],"model":"claude-haiku-5-5"}
+{"entryId":1061140,"sourceHash":"2598ceb328c3f2c1","senses":[["touche Maj"]],"model":"claude-haiku-5-5"}
+{"entryId":1061150,"sourceHash":"671592ab1497b536","senses":[["rétrogradage","passage à un rapport inférieur"]],"model":"claude-haiku-5-5"}
+{"entryId":1061160,"sourceHash":"1a5c791b15f7703d","senses":[["robe sac"]],"model":"claude-haiku-5-5"}
+{"entryId":1061170,"sourceHash":"101e97b6af03e530","senses":[["unité arithmétique de décalage"]],"model":"claude-haiku-5-5"}
 {"entryId":1061180,"sourceHash":"83ced625f48bcdde","senses":[["Sibérie"],["gâteau de génoise et de pâte de haricots rouges sucrée"]],"model":"claude-haiku-5-5"}
 {"entryId":1061200,"sourceHash":"97ba563b2da1719a","senses":[["combinaison"]],"model":"claude-haiku-5-5"}
 {"entryId":1061210,"sourceHash":"320cc659f82e55e0","senses":[["simulation"],["simulation de faute","plongeon"]],"model":"claude-haiku-5-5"}
 {"entryId":1061230,"sourceHash":"56ced86ff05f3ff9","senses":[["simulateur"]],"model":"claude-haiku-5-5"}
+{"entryId":1061240,"sourceHash":"53ed3a27d32a51b9","senses":[["simulation"]],"model":"claude-haiku-5-5"}
+{"entryId":1061250,"sourceHash":"18753484b5413d63","senses":[["simoun","vent du désert"]],"model":"claude-haiku-5-5"}
 {"entryId":1061260,"sourceHash":"3753b7c4f126675f","senses":[["peau de requin"]],"model":"claude-haiku-5-5"}
+{"entryId":1061270,"sourceHash":"b912edc2c9f30440","senses":[["châssis"]],"model":"claude-haiku-5-5"}
 {"entryId":1061280,"sourceHash":"33bf1b32a3753f18","senses":[["tranchant","net","vif"],["dièse"],["croisillon","dièse (signe #)"],["porte-mine"]],"model":"claude-haiku-5-5"}
+{"entryId":1061290,"sourceHash":"1db28e17f2502723","senses":[["taille-crayon","aiguiseur"]],"model":"claude-haiku-5-5"}
 {"entryId":1061310,"sourceHash":"7e45639478a51546","senses":[["sorbet (dessert glacé)"]],"model":"claude-haiku-5-5"}
+{"entryId":1061320,"sourceHash":"bbdd734f64b3b749","senses":[["chamanisme"]],"model":"claude-haiku-5-5"}
 {"entryId":1061330,"sourceHash":"dc8f2abadb466c8c","senses":[["chaman"]],"model":"claude-haiku-5-5"}
 {"entryId":1061340,"sourceHash":"dbfd3f901b07f6fa","senses":[["froncis"]],"model":"claude-haiku-5-5"}
+{"entryId":1061350,"sourceHash":"93c9be1636e32bf6","senses":[["boîte de Petri","boîte de laboratoire"]],"model":"claude-haiku-5-5"}
+{"entryId":1061360,"sourceHash":"aa377f4771cbcff4","senses":[["sherlockien (amateur ou spécialiste de Sherlock Holmes)","holmésien"]],"model":"claude-haiku-5-5"}
 {"entryId":1061370,"sourceHash":"60ef7c8b0b4efb34","senses":[["timide"]],"model":"claude-haiku-5-5"}
+{"entryId":1061380,"sourceHash":"8808b8d44b54b0c4","senses":[["éclat","brillance"]],"model":"claude-haiku-5-5"}
+{"entryId":1061390,"sourceHash":"74b12f135c8fa24d","senses":[["tapis à longs poils"]],"model":"claude-haiku-5-5"}
+{"entryId":1061400,"sourceHash":"dbe4058e8adc89a6","senses":[["chaconne"]],"model":"claude-haiku-5-5"}
+{"entryId":1061410,"sourceHash":"881d4ec578332191","senses":[["chanson"]],"model":"claude-haiku-5-5"}
+{"entryId":1061450,"sourceHash":"344da9f9d875e113","senses":[["moment idéal pour une photo","occasion de photo"]],"model":"claude-haiku-5-5"}
+{"entryId":1061460,"sourceHash":"42891991996a01e2","senses":[["fermeture"]],"model":"claude-haiku-5-5"}
 {"entryId":1061470,"sourceHash":"6262a87a2e3ac7fb","senses":[["exclusion","mise à l'écart"],["blanchissage","match sans but encaissé"]],"model":"claude-haiku-5-5"}
+{"entryId":1061480,"sourceHash":"37164ce50afa91aa","senses":[["arrêt","fermeture"]],"model":"claude-haiku-5-5"}
+{"entryId":1061490,"sourceHash":"49f2fda809160e39","senses":[["battage","mélange"]],"model":"claude-haiku-5-5"}
+{"entryId":1061500,"sourceHash":"415d1d11edff498c","senses":[["battage","mélange aléatoire"],["agitation"]],"model":"claude-haiku-5-5"}
 {"entryId":1061510,"sourceHash":"e006b6d585b69a23","senses":[["chapeau"]],"model":"claude-haiku-5-5"}
+{"entryId":1061530,"sourceHash":"67a25bcfce40ace3","senses":[["chemisier","chemise-corsage"]],"model":"claude-haiku-5-5"}
 {"entryId":1061540,"sourceHash":"eef20d32de273f65","senses":[["château"]],"model":"claude-haiku-5-5"}
+{"entryId":1061550,"sourceHash":"98ec38328a85e73c","senses":[["chateaubriand (bifteck)"]],"model":"claude-haiku-5-5"}
+{"entryId":1061560,"sourceHash":"810d6e520a306a66","senses":[["vin de château"]],"model":"claude-haiku-5-5"}
 {"entryId":1061570,"sourceHash":"845f02238dfebe58","senses":[["volant"],["navette (p. ex. bus)"],["navette (tissage)"],["navette spatiale"]],"model":"claude-haiku-5-5"}
+{"entryId":1061580,"sourceHash":"ef46ed4e162f64a9","senses":[["volant"]],"model":"claude-haiku-5-5"}
 {"entryId":1061590,"sourceHash":"73a97c5091f289ba","senses":[["navette"]],"model":"claude-haiku-5-5"}
+{"entryId":1061600,"sourceHash":"3204802f6cdebf70","senses":[["boucle en navette"]],"model":"claude-haiku-5-5"}
 {"entryId":1061610,"sourceHash":"73cb408444b94439","senses":[["ombre"]],"model":"claude-haiku-5-5"}
+{"entryId":1061620,"sourceHash":"a91fb33bd171c029","senses":[["cabinet fantôme"]],"model":"claude-haiku-5-5"}
+{"entryId":1061630,"sourceHash":"a72cb7b753abcada","senses":[["rayures estompées"]],"model":"claude-haiku-5-5"}
+{"entryId":1061640,"sourceHash":"799a7824694533c3","senses":[["lancer d'entraînement à vide"]],"model":"claude-haiku-5-5"}
+{"entryId":1061650,"sourceHash":"9730c96564d25696","senses":[["boxe d'ombre"]],"model":"claude-haiku-5-5"}
+{"entryId":1061670,"sourceHash":"f8ad09a6596b89f7","senses":[["répétition en écho","répétition immédiate (d'un discours entendu)"],["mappage d'ombres","ombrage projectif"]],"model":"claude-haiku-5-5"}
 {"entryId":1061700,"sourceHash":"5eb3f71b15357773","senses":[["arbre (p. ex. de machine)","essieu"],["tige (de club de golf)"],["puits de mine","fosse"]],"model":"claude-haiku-5-5"}
+{"entryId":1061720,"sourceHash":"301fa6aa4663ad5d","senses":[["chaperon (moléculaire)"],["agent de contrôle antidopage","chaperon"]],"model":"claude-haiku-5-5"}
+{"entryId":1061730,"sourceHash":"6e1c57e22ffd945a","senses":[["savon"]],"model":"claude-haiku-5-5"}
 {"entryId":1061740,"sourceHash":"44f0b9777d5bc9a3","senses":[["bulle de savon"]],"model":"claude-haiku-5-5"}
+{"entryId":1061760,"sourceHash":"29499afb23577e20","senses":[["Siam (ancien nom de la Thaïlande)"]],"model":"claude-haiku-5-5"}
 {"entryId":1061770,"sourceHash":"b2ee8fc9fc8b1fe3","senses":[["charmant"]],"model":"claude-haiku-5-5"}
+{"entryId":1061780,"sourceHash":"9484afb4f40eca19","senses":[["charme"]],"model":"claude-haiku-5-5"}
+{"entryId":1061800,"sourceHash":"5b6e244420a85156","senses":[["charade (jeu)"]],"model":"claude-haiku-5-5"}
+{"entryId":1061810,"sourceHash":"abc6665560a4cb8d","senses":[["échalote"]],"model":"claude-haiku-5-5"}
 {"entryId":1061830,"sourceHash":"526f32f4f36f8442","senses":[["beau"]],"model":"claude-haiku-5-5"}
+{"entryId":1061840,"sourceHash":"73dd2f6a4ea330a7","senses":[["jarret","tige"],["cambrure","renfort de cambrure"]],"model":"claude-haiku-5-5"}
+{"entryId":1061870,"sourceHash":"e4beacb4085e2c4f","senses":[["chansonnier"]],"model":"claude-haiku-5-5"}
+{"entryId":1061880,"sourceHash":"77cc37cc4f41e845","senses":[["tremplin (de saut à ski)"]],"model":"claude-haiku-5-5"}
 {"entryId":1061890,"sourceHash":"68b66e33f90b4b1d","senses":[["chantilly (p. ex. dentelle)"]],"model":"claude-haiku-5-5"}
 {"entryId":1061900,"sourceHash":"dc54a2ba54760260","senses":[["lustre"]],"model":"claude-haiku-5-5"}
 {"entryId":1061910,"sourceHash":"fc06bafa4dde2cbe","senses":[["champagne"]],"model":"claude-haiku-5-5"}
+{"entryId":1061920,"sourceHash":"edee9b050cc9897c","senses":[["champignon de Paris"]],"model":"claude-haiku-5-5"}
 {"entryId":1061930,"sourceHash":"fdb0732955f13e46","senses":[["shampooing"]],"model":"claude-haiku-5-5"}
 {"entryId":1061950,"sourceHash":"55c40d849b3c080d","senses":[["chou à la crème"]],"model":"claude-haiku-5-5"}
+{"entryId":1061960,"sourceHash":"9fe0e2e3a5a35e2f","senses":[["cirage de chaussures"]],"model":"claude-haiku-5-5"}
+{"entryId":1061980,"sourceHash":"eca8e461dc1fea6b","senses":[["scénario de tournage"]],"model":"claude-haiku-5-5"}
 {"entryId":1061990,"sourceHash":"f5dea9b64f8f8b33","senses":[["tir","frappe"],["shuuto (lancer typique au baseball japonais)"],["pousse","rejet"]],"model":"claude-haiku-5-5"}
 {"entryId":1062000,"sourceHash":"3e216c0145a70df5","senses":[["Schubert"]],"model":"claude-haiku-5-5"}
 {"entryId":1062010,"sourceHash":"d150062718556d3e","senses":[["surréaliste"],["surréalisme"]],"model":"claude-haiku-5-5"}
 {"entryId":1062020,"sourceHash":"70235e53195cf011","senses":[["surréalisme"]],"model":"claude-haiku-5-5"}
+{"entryId":1062030,"sourceHash":"7f9a5e0b13929c9f","senses":[["sûr","certain","fiable"]],"model":"claude-haiku-5-5"}
 {"entryId":1062040,"sourceHash":"8bb04545ac1b8f5a","senses":[["sucre"],["schizophrénie"]],"model":"claude-haiku-5-5"}
+{"entryId":1062050,"sourceHash":"a4e01dd04a36e78e","senses":[["coupe au sucre"]],"model":"claude-haiku-5-5"}
+{"entryId":1062060,"sourceHash":"e8a4b20ea0b77227","senses":[["enrobage de sucre"]],"model":"claude-haiku-5-5"}
+{"entryId":1062070,"sourceHash":"54201948d05002ae","senses":[["école Steiner"]],"model":"claude-haiku-5-5"}
+{"entryId":1062090,"sourceHash":"c05e3a42c539cea8","senses":[["virage stem (ski)"]],"model":"claude-haiku-5-5"}
+{"entryId":1062100,"sourceHash":"08bed03e17cf03ee","senses":[["Sturm und Drang (tempête et passion)"]],"model":"claude-haiku-5-5"}
 {"entryId":1062110,"sourceHash":"19e5d1cbb43b4e32","senses":[["schnaps (alcool)"]],"model":"claude-haiku-5-5"}
+{"entryId":1062120,"sourceHash":"9d1269b1f779c134","senses":[["tuba"]],"model":"claude-haiku-5-5"}
+{"entryId":1062130,"sourceHash":"fff5e16aaac07cac","senses":[["trace (de skis)"]],"model":"claude-haiku-5-5"}
 {"entryId":1062140,"sourceHash":"c7336fe50227c3d5","senses":[["chœur scandé"],["slogan scandé (p. ex. lors d'une manifestation)"]],"model":"claude-haiku-5-5"}
+{"entryId":1062150,"sourceHash":"98a54f02912dac0c","senses":[["pompe-pompe (onomatopée)"]],"model":"claude-haiku-5-5"}
 {"entryId":1062170,"sourceHash":"7007642ffa224da0","senses":[["caméra de Schmidt"]],"model":"claude-haiku-5-5"}
+{"entryId":1062180,"sourceHash":"d515caa11aaf31a0","senses":[["sac de couchage"]],"model":"claude-haiku-5-5"}
+{"entryId":1062190,"sourceHash":"d515caa11aaf31a0","senses":[["sac de couchage"]],"model":"claude-haiku-5-5"}
+{"entryId":1062200,"sourceHash":"663205d081eaf056","senses":[["crevette"]],"model":"claude-haiku-5-5"}
 {"entryId":1062230,"sourceHash":"e17490f16eba318a","senses":[["déchiqueteuse"]],"model":"claude-haiku-5-5"}
 {"entryId":1062240,"sourceHash":"47820e694de6068f","senses":[["spectacle","représentation"],["exposition","salon","foire"],["émission (de télévision)"]],"model":"claude-haiku-5-5"}
 {"entryId":1062250,"sourceHash":"5dd9329c9249c042","senses":[["vitrine","devanture"]],"model":"claude-haiku-5-5"}
+{"entryId":1062260,"sourceHash":"ec73bc12d2945629","senses":[["danseuse de revue"]],"model":"claude-haiku-5-5"}
 {"entryId":1062270,"sourceHash":"0b5757a000ea9de1","senses":[["vitrine","présentoir"]],"model":"claude-haiku-5-5"}
+{"entryId":1062280,"sourceHash":"e50df3dd70ac799c","senses":[["Shordarvision (télévision radar de côte)"]],"model":"claude-haiku-5-5"}
 {"entryId":1062290,"sourceHash":"3520c72caeb665ea","senses":[["short"],["culotte","slip"]],"model":"claude-haiku-5-5"}
 {"entryId":1062300,"sourceHash":"22643f93b79ab3d8","senses":[["court"],["arrêt-court"],["court-circuit"],["coupe courte"],["vente à découvert"]],"model":"claude-haiku-5-5"}
+{"entryId":1062310,"sourceHash":"537a3e0c19e5cec2","senses":[["fer court"]],"model":"claude-haiku-5-5"}
+{"entryId":1062320,"sourceHash":"a1b255b08235ad1c","senses":[["plat rapide à la commande"]],"model":"claude-haiku-5-5"}
 {"entryId":1062330,"sourceHash":"3ecafdaaff872b03","senses":[["raccourci","chemin plus court"],["raccourci clavier"]],"model":"claude-haiku-5-5"}
+{"entryId":1062340,"sourceHash":"e6ad4f4ff9c20a77","senses":[["gâteau à la crème et aux fruits (au Japon, à base de génoise)"]],"model":"claude-haiku-5-5"}
+{"entryId":1062350,"sourceHash":"2e47a560c49fed19","senses":[["court-circuit"]],"model":"claude-haiku-5-5"}
+{"entryId":1062370,"sourceHash":"0bd2ea23be7ca2a6","senses":[["nouvelle très courte","micronouvelle"]],"model":"claude-haiku-5-5"}
+{"entryId":1062380,"sourceHash":"d60607c6687bd30d","senses":[["jupe courte","mini-jupe"]],"model":"claude-haiku-5-5"}
+{"entryId":1062390,"sourceHash":"e96325302d0c6807","senses":[["échelle courte"]],"model":"claude-haiku-5-5"}
 {"entryId":1062400,"sourceHash":"a6b6df2acb44e85b","senses":[["séjour de courte durée","accueil temporaire"]],"model":"claude-haiku-5-5"}
+{"entryId":1062410,"sourceHash":"2e7dc12dd8787cbd","senses":[["nouvelle"]],"model":"claude-haiku-5-5"}
+{"entryId":1062420,"sourceHash":"4c0e3d1fe1389b46","senses":[["arrêt-court"]],"model":"claude-haiku-5-5"}
+{"entryId":1062430,"sourceHash":"2ba312e1bef4ada6","senses":[["horaire réduit","service réduit"],["brève classe d'accueil (en début et fin de journée scolaire)"]],"model":"claude-haiku-5-5"}
+{"entryId":1062440,"sourceHash":"4a94343de3a9013a","senses":[["matière grasse"]],"model":"claude-haiku-5-5"}
+{"entryId":1062450,"sourceHash":"141d2fa1bc43c1eb","senses":[["rebond court"]],"model":"claude-haiku-5-5"}
 {"entryId":1062460,"sourceHash":"53ef65de0c9af923","senses":[["short"]],"model":"claude-haiku-5-5"}
+{"entryId":1062470,"sourceHash":"b0659ea27bd3a4aa","senses":[["coupe courte","cheveux courts"]],"model":"claude-haiku-5-5"}
+{"entryId":1062490,"sourceHash":"e308d32e307043ee","senses":[["trou par trois"]],"model":"claude-haiku-5-5"}
+{"entryId":1062500,"sourceHash":"bf0181757fd7da1f","senses":[["lanceur de relève"]],"model":"claude-haiku-5-5"}
+{"entryId":1062510,"sourceHash":"53d91cc4808e2ae2","senses":[["industrie du spectacle","show-business"]],"model":"claude-haiku-5-5"}
+{"entryId":1062520,"sourceHash":"230755ad2c2e8ccc","senses":[["monde du spectacle"]],"model":"claude-haiku-5-5"}
+{"entryId":1062530,"sourceHash":"61c21c7f0dfcbb1f","senses":[["chauvinisme"]],"model":"claude-haiku-5-5"}
+{"entryId":1062540,"sourceHash":"7fff9b652e1b0641","senses":[["bateau-théâtre"]],"model":"claude-haiku-5-5"}
+{"entryId":1062550,"sourceHash":"8fd1fc796a85c901","senses":[["bonimenteur","homme de spectacle"]],"model":"claude-haiku-5-5"}
+{"entryId":1062560,"sourceHash":"654c3da4fb68a5a3","senses":[["sens du spectacle"]],"model":"claude-haiku-5-5"}
+{"entryId":1062570,"sourceHash":"20b0339b1d244b4d","senses":[["shoran (aide à la navigation à courte portée)"]],"model":"claude-haiku-5-5"}
 {"entryId":1062580,"sourceHash":"0acc21905bfef9e6","senses":[["châle"]],"model":"claude-haiku-5-5"}
 {"entryId":1062590,"sourceHash":"e2887f1a3d5eb983","senses":[["salle d'exposition"]],"model":"claude-haiku-5-5"}
+{"entryId":1062600,"sourceHash":"0066be5de09e21c8","senses":[["choro (style de musique populaire brésilienne)","chorinho"]],"model":"claude-haiku-5-5"}
+{"entryId":1062630,"sourceHash":"0de59bcdf7ce55ec","senses":[["chocolat"]],"model":"claude-haiku-5-5"}
+{"entryId":1062640,"sourceHash":"3847cda6f9f7f616","senses":[["choc","sensation"]],"model":"claude-haiku-5-5"}
 {"entryId":1062650,"sourceHash":"c08402c23f8a64d0","senses":[["choquant"]],"model":"claude-haiku-5-5"}
+{"entryId":1062670,"sourceHash":"b0ca548ada841a1c","senses":[["amortisseur"]],"model":"claude-haiku-5-5"}
+{"entryId":1062680,"sourceHash":"ff23c07f1b4c2864","senses":[["théorie du choc"]],"model":"claude-haiku-5-5"}
 {"entryId":1062690,"sourceHash":"37c6af81f4fa00e3","senses":[["coup","tir"],["frappe","coup porté"],["tir"],["coup de feu"],["rasade","verre"]],"model":"claude-haiku-5-5"}
+{"entryId":1062700,"sourceHash":"847ff8412df1079a","senses":[["fusil de chasse"]],"model":"claude-haiku-5-5"}
+{"entryId":1062710,"sourceHash":"78aaf7c3689c7bdf","senses":[["mariage forcé"]],"model":"claude-haiku-5-5"}
+{"entryId":1062720,"sourceHash":"314367afe3c7880f","senses":[["mariée forcée"]],"model":"claude-haiku-5-5"}
+{"entryId":1062730,"sourceHash":"15ac220bc06d4dfa","senses":[["mariage forcé"]],"model":"claude-haiku-5-5"}
+{"entryId":1062740,"sourceHash":"fec6219c6f5621ec","senses":[["diode Schottky"]],"model":"claude-haiku-5-5"}
 {"entryId":1062770,"sourceHash":"5578290762cb5306","senses":[["chariot","caddie"]],"model":"claude-haiku-5-5"}
+{"entryId":1062780,"sourceHash":"7ac0becef28c1380","senses":[["centre commercial","galerie marchande"]],"model":"claude-haiku-5-5"}
+{"entryId":1062790,"sourceHash":"e5effb80abe96b78","senses":[["sac à provisions"]],"model":"claude-haiku-5-5"}
+{"entryId":1062800,"sourceHash":"2fc060cd2506f44d","senses":[["clocharde","femme sans-abri"]],"model":"claude-haiku-5-5"}
 {"entryId":1062810,"sourceHash":"9ba992909649352a","senses":[["centre commercial"]],"model":"claude-haiku-5-5"}
 {"entryId":1062830,"sourceHash":"d4bdd390cf7fd00f","senses":[["Chopin"]],"model":"claude-haiku-5-5"}
+{"entryId":1062840,"sourceHash":"426980a969f907a0","senses":[["boutique dans une boutique","corner"]],"model":"claude-haiku-5-5"}
+{"entryId":1062860,"sourceHash":"afa0efff1f515974","senses":[["épaule"]],"model":"claude-haiku-5-5"}
 {"entryId":1062870,"sourceHash":"dd3501d22aec0416","senses":[["sac à bandoulière"]],"model":"claude-haiku-5-5"}
+{"entryId":1062880,"sourceHash":"b6753b1fb28e03b5","senses":[["épaulette"]],"model":"claude-haiku-5-5"}
+{"entryId":1062890,"sourceHash":"f9a048753c9a687d","senses":[["syrah (cépage)"]],"model":"claude-haiku-5-5"}
+{"entryId":1062900,"sourceHash":"387438d4a6defc81","senses":[["syllabe"]],"model":"claude-haiku-5-5"}
 {"entryId":1062920,"sourceHash":"f8a87055be0d8d69","senses":[["Syrie"]],"model":"claude-haiku-5-5"}
 {"entryId":1062930,"sourceHash":"1c42f5f1f0181705","senses":[["sérieux"]],"model":"claude-haiku-5-5"}
+{"entryId":1062940,"sourceHash":"69333a5b84d3f66e","senses":[["drame sérieux"]],"model":"claude-haiku-5-5"}
+{"entryId":1062950,"sourceHash":"8c284690d1e72055","senses":[["sérialiser"]],"model":"claude-haiku-5-5"}
 {"entryId":1062960,"sourceHash":"a058c29fea989f73","senses":[["en série","sériel"]],"model":"claude-haiku-5-5"}
+{"entryId":1062970,"sourceHash":"6e3c4f81d770e749","senses":[["imprimante série","imprimante à caractères"]],"model":"claude-haiku-5-5"}
+{"entryId":1062980,"sourceHash":"7e35c10cde041d70","senses":[["communication série"]],"model":"claude-haiku-5-5"}
+{"entryId":1062990,"sourceHash":"b4bea418574cea24","senses":[["transmission série"]],"model":"claude-haiku-5-5"}
 {"entryId":1063000,"sourceHash":"8756ffd2211f2fcd","senses":[["Sirius (étoile du Grand Chien)","alpha du Grand Chien","étoile du Chien"]],"model":"claude-haiku-5-5"}
+{"entryId":1063010,"sourceHash":"658b292cb0481e88","senses":[["silice"]],"model":"claude-haiku-5-5"}
+{"entryId":1063020,"sourceHash":"eaef8f31b3074db0","senses":[["gel de silice"]],"model":"claude-haiku-5-5"}
 {"entryId":1063030,"sourceHash":"ae68ac34d79ffd29","senses":[["silicone"]],"model":"claude-haiku-5-5"}
 {"entryId":1063040,"sourceHash":"cedae790820022c0","senses":[["silicium (Si)"],["silicone"]],"model":"claude-haiku-5-5"}
+{"entryId":1063060,"sourceHash":"7f858b0afc0db61c","senses":[["carbure de silicium (fibre)"]],"model":"claude-haiku-5-5"}
+{"entryId":1063080,"sourceHash":"2f4cc168d61cab7e","senses":[["polymère de silicone"]],"model":"claude-haiku-5-5"}
 {"entryId":1063090,"sourceHash":"bf2905ec6fff3418","senses":[["seringue"]],"model":"claude-haiku-5-5"}
 {"entryId":1063100,"sourceHash":"54f3b2135af66148","senses":[["cylindre"]],"model":"claude-haiku-5-5"}
+{"entryId":1063110,"sourceHash":"3946725638fc7146","senses":[["huile pour cylindres"]],"model":"claude-haiku-5-5"}
 {"entryId":1063120,"sourceHash":"98b6927cc098ff0d","senses":[["silhouettiste"]],"model":"claude-haiku-5-5"}
 {"entryId":1063130,"sourceHash":"42e97413609acdd7","senses":[["silhouette"]],"model":"claude-haiku-5-5"}
+{"entryId":1063140,"sourceHash":"42f7c836318ee06c","senses":[["soyeux"]],"model":"claude-haiku-5-5"}
 {"entryId":1063150,"sourceHash":"612076515325481d","senses":[["soie"]],"model":"claude-haiku-5-5"}
+{"entryId":1063160,"sourceHash":"b4ed7ec601ca8e92","senses":[["sérigraphie"]],"model":"claude-haiku-5-5"}
+{"entryId":1063170,"sourceHash":"1bbb82dca305086c","senses":[["haut-de-forme","chapeau de soie"]],"model":"claude-haiku-5-5"}
 {"entryId":1063180,"sourceHash":"0ac7c63887305672","senses":[["route de la Soie"]],"model":"claude-haiku-5-5"}
 {"entryId":1063200,"sourceHash":"2923d4803f672bcd","senses":[["argenté"],["retraité","senior"]],"model":"claude-haiku-5-5"}
+{"entryId":1063210,"sourceHash":"3e8c325fb8ef7249","senses":[["noces d'argent"]],"model":"claude-haiku-5-5"}
+{"entryId":1063220,"sourceHash":"736726640a5f2390","senses":[["dispositif de surveillance pour personnes âgées (alerte en cas d'inactivité)"]],"model":"claude-haiku-5-5"}
+{"entryId":1063230,"sourceHash":"25b692ed9cfec93b","senses":[["gris argenté"]],"model":"claude-haiku-5-5"}
+{"entryId":1063240,"sourceHash":"d32a749dd0ce5a8f","senses":[["siège prioritaire (dans les transports en commun)"]],"model":"claude-haiku-5-5"}
+{"entryId":1063250,"sourceHash":"77a5639f95dfe274","senses":[["silver single"]],"model":"claude-haiku-5-5"}
+{"entryId":1063270,"sourceHash":"ffee4145d261f138","senses":[["renard argenté"]],"model":"claude-haiku-5-5"}
+{"entryId":1063280,"sourceHash":"6917b9c1bc7d3a27","senses":[["plan pour seniors"]],"model":"claude-haiku-5-5"}
+{"entryId":1063290,"sourceHash":"25a706c1023dd197","senses":[["téléphone pour personnes âgées et malentendantes"]],"model":"claude-haiku-5-5"}
+{"entryId":1063300,"sourceHash":"44a614dcbe4efd3f","senses":[["bénévole senior"]],"model":"claude-haiku-5-5"}
+{"entryId":1063310,"sourceHash":"afb58ff386203f38","senses":[["marché des seniors"]],"model":"claude-haiku-5-5"}
+{"entryId":1063320,"sourceHash":"cb86797584a7a210","senses":[["silumin (alliage d'aluminium et de silicium)"]],"model":"claude-haiku-5-5"}
+{"entryId":1063340,"sourceHash":"37b0d0f0ccbd8852","senses":[["sirocco"]],"model":"claude-haiku-5-5"}
 {"entryId":1063350,"sourceHash":"a364ad9c931d4dc4","senses":[["sirop"]],"model":"claude-haiku-5-5"}
+{"entryId":1063360,"sourceHash":"ab004dae904f8df3","senses":[["xylophone"]],"model":"claude-haiku-5-5"}
 {"entryId":1063370,"sourceHash":"1ab5bdcadf93d347","senses":[["fin"],["tibia"],["syn-"]],"model":"claude-haiku-5-5"}
 {"entryId":1063380,"sourceHash":"cd200a34c2256ff5","senses":[["plomb"]],"model":"claude-haiku-5-5"}
 {"entryId":1063390,"sourceHash":"48b477b7c2f43f88","senses":[["chanteur"]],"model":"claude-haiku-5-5"}
 {"entryId":1063400,"sourceHash":"a7c6e087d93dfa4f","senses":[["auteur-compositeur-interprète"]],"model":"claude-haiku-5-5"}
 {"entryId":1063410,"sourceHash":"5be33c7aac18c29c","senses":[["Singapour"]],"model":"claude-haiku-5-5"}
+{"entryId":1063420,"sourceHash":"254330e0028015b0","senses":[["dollar de Singapour"]],"model":"claude-haiku-5-5"}
 {"entryId":1063430,"sourceHash":"26b6ff9c3516f1f1","senses":[["évier"]],"model":"claude-haiku-5-5"}
+{"entryId":1063440,"sourceHash":"2d20ebf2b3858d2c","senses":[["membre d'un groupe de réflexion"]],"model":"claude-haiku-5-5"}
 {"entryId":1063450,"sourceHash":"cf9c64f111653347","senses":[["groupe de réflexion"]],"model":"claude-haiku-5-5"}
+{"entryId":1063460,"sourceHash":"8829261b62b9269a","senses":[["syncrétisme"]],"model":"claude-haiku-5-5"}
 {"entryId":1063470,"sourceHash":"7c054d97cfc4ddcc","senses":[["synchronisation"],["natation synchronisée"]],"model":"claude-haiku-5-5"}
+{"entryId":1063480,"sourceHash":"990ac06296afa9fd","senses":[["synchrotron"]],"model":"claude-haiku-5-5"}
 {"entryId":1063490,"sourceHash":"1c3d7a03dddc6b34","senses":[["synchronisation"]],"model":"claude-haiku-5-5"}
+{"entryId":1063500,"sourceHash":"4b8cd59b2bdaa40f","senses":[["synchronisé"]],"model":"claude-haiku-5-5"}
+{"entryId":1063510,"sourceHash":"bb274ca149978d00","senses":[["natation synchronisée"]],"model":"claude-haiku-5-5"}
+{"entryId":1063520,"sourceHash":"a53433cf6b15b5d2","senses":[["synchrone"]],"model":"claude-haiku-5-5"}
+{"entryId":1063540,"sourceHash":"386dd0810eb1e877","senses":[["extrait de single"]],"model":"claude-haiku-5-5"}
 {"entryId":1063550,"sourceHash":"04afc6dd7e15a309","senses":[["simple (tennis, badminton, etc.)"],["célibataires"],["album de singles"]],"model":"claude-haiku-5-5"}
+{"entryId":1063570,"sourceHash":"616b4adb3e2b52cc","senses":[["simple","coup sûr d'une base"]],"model":"claude-haiku-5-5"}
+{"entryId":1063580,"sourceHash":"2a80d4f9e7aa2dab","senses":[["golfeur à handicap à un chiffre"]],"model":"claude-haiku-5-5"}
+{"entryId":1063590,"sourceHash":"4bea01ff1af528c5","senses":[["lit une place"]],"model":"claude-haiku-5-5"}
+{"entryId":1063600,"sourceHash":"20293880b2f0ecb7","senses":[["match en simple"]],"model":"claude-haiku-5-5"}
+{"entryId":1063610,"sourceHash":"8a72fa8a6c597fe1","senses":[["syncope"]],"model":"claude-haiku-5-5"}
 {"entryId":1063630,"sourceHash":"3db689c3d7a13952","senses":[["syndicat"]],"model":"claude-haiku-5-5"}
+{"entryId":1063640,"sourceHash":"45374a4cd9325037","senses":[["prêt syndiqué"]],"model":"claude-haiku-5-5"}
 {"entryId":1063660,"sourceHash":"6a12bcc3bd2857c5","senses":[["synthétiseur"]],"model":"claude-haiku-5-5"}
+{"entryId":1063670,"sourceHash":"7c5b5481213de1c6","senses":[["syntaxe"]],"model":"claude-haiku-5-5"}
+{"entryId":1063690,"sourceHash":"e0bb7390f86a4c3b","senses":[["caméra à scintillation"]],"model":"claude-haiku-5-5"}
+{"entryId":1063700,"sourceHash":"9787c46ab0b6fbc0","senses":[["scintigramme"]],"model":"claude-haiku-5-5"}
+{"entryId":1063710,"sourceHash":"e0bb7390f86a4c3b","senses":[["caméra à scintillation"]],"model":"claude-haiku-5-5"}
+{"entryId":1063730,"sourceHash":"058571409fa26c0f","senses":[["complexe de Cendrillon"]],"model":"claude-haiku-5-5"}
+{"entryId":1063740,"sourceHash":"998b904dd749e039","senses":[["jeune homme devenu célèbre du jour au lendemain"]],"model":"claude-haiku-5-5"}
 {"entryId":1063750,"sourceHash":"e95a1975950c44bf","senses":[["syndrome"]],"model":"claude-haiku-5-5"}
 {"entryId":1063760,"sourceHash":"a760ad58e2a35851","senses":[["diluant (pour peinture)"]],"model":"claude-haiku-5-5"}
+{"entryId":1063770,"sourceHash":"8acd51a204d9c5dc","senses":[["cymbales"]],"model":"claude-haiku-5-5"}
 {"entryId":1063780,"sourceHash":"82c15e39ad800ebb","senses":[["sympathisant (communiste, syndical, etc.)"]],"model":"claude-haiku-5-5"}
+{"entryId":1063790,"sourceHash":"6c89ee321d64e8da","senses":[["sympathisant"]],"model":"claude-haiku-5-5"}
+{"entryId":1063800,"sourceHash":"6c7bee42e9f4b0b1","senses":[["sympathie"]],"model":"claude-haiku-5-5"}
+{"entryId":1063810,"sourceHash":"0fc89b76e7bad7a2","senses":[["compatissant"]],"model":"claude-haiku-5-5"}
 {"entryId":1063820,"sourceHash":"294802dbaa0ecd71","senses":[["symphonie"]],"model":"claude-haiku-5-5"}
+{"entryId":1063830,"sourceHash":"99a22b7782bf2409","senses":[["jazz symphonique"]],"model":"claude-haiku-5-5"}
+{"entryId":1063840,"sourceHash":"6a05600c5e4699b6","senses":[["poème symphonique"]],"model":"claude-haiku-5-5"}
+{"entryId":1063850,"sourceHash":"b9e5cc2cbdc5bd89","senses":[["simplicité"]],"model":"claude-haiku-5-5"}
+{"entryId":1063860,"sourceHash":"034f278d694552d4","senses":[["simplifier"]],"model":"claude-haiku-5-5"}
 {"entryId":1063870,"sourceHash":"fa6d05f031cf5314","senses":[["simple","sobre"]],"model":"claude-haiku-5-5"}
+{"entryId":1063880,"sourceHash":"deac2b92e750e7cb","senses":[["symboliser"]],"model":"claude-haiku-5-5"}
 {"entryId":1063890,"sourceHash":"da72a7cabab4836d","senses":[["symboliste"]],"model":"claude-haiku-5-5"}
+{"entryId":1063900,"sourceHash":"8c805a69383a8daf","senses":[["symbolisme (mouvement artistique du XIXe siècle)"]],"model":"claude-haiku-5-5"}
 {"entryId":1063910,"sourceHash":"a10220cfd369af7a","senses":[["symbolique"]],"model":"claude-haiku-5-5"}
+{"entryId":1063920,"sourceHash":"40f25966e17ab34b","senses":[["Symbolics"]],"model":"claude-haiku-5-5"}
+{"entryId":1063930,"sourceHash":"2b0b62a12337c73d","senses":[["lien symbolique"]],"model":"claude-haiku-5-5"}
+{"entryId":1063950,"sourceHash":"9fa7df3130c3b314","senses":[["couleur emblématique"]],"model":"claude-haiku-5-5"}
+{"entryId":1063960,"sourceHash":"0a7c16bc2640281c","senses":[["logo","emblème"]],"model":"claude-haiku-5-5"}
 {"entryId":1063970,"sourceHash":"0f2233ecd5b0527c","senses":[["colloque"]],"model":"claude-haiku-5-5"}
+{"entryId":1063990,"sourceHash":"723af4197e949e30","senses":[["symétrie"]],"model":"claude-haiku-5-5"}
+{"entryId":1064000,"sourceHash":"aa6e9b05c1001de6","senses":[["symétrique"]],"model":"claude-haiku-5-5"}
+{"entryId":1064010,"sourceHash":"b4fbe63f1244674c","senses":[["GI (soldat de l'armée américaine, fam.)"]],"model":"claude-haiku-5-5"}
+{"entryId":1064020,"sourceHash":"dbfbad4a7412f52d","senses":[["produit national brut","PNB"]],"model":"claude-haiku-5-5"}
+{"entryId":1064040,"sourceHash":"aac9fa4373ccc41f","senses":[["génie"]],"model":"claude-haiku-5-5"}
+{"entryId":1064060,"sourceHash":"dc1522bc1998ae61","senses":[["groupe des Cinq (hauts responsables financiers des États-Unis, du Royaume-Uni, de l'Allemagne de l'Ouest, du Japon et de la France)"]],"model":"claude-haiku-5-5"}
 {"entryId":1064070,"sourceHash":"a33c87322cee0477","senses":[["jeep"]],"model":"claude-haiku-5-5"}
+{"entryId":1064080,"sourceHash":"93e5b97bd95605ff","senses":[["marque G","marque attribuée aux produits primés pour leur bon design (Japan Institute of Design Promotion)"]],"model":"claude-haiku-5-5"}
 {"entryId":1064100,"sourceHash":"83fac6431a9130c2","senses":[["gène"]],"model":"claude-haiku-5-5"}
+{"entryId":1064110,"sourceHash":"af0aef075eefea23","senses":[["génie génétique"]],"model":"claude-haiku-5-5"}
+{"entryId":1064130,"sourceHash":"7ef41f40dd695d68","senses":[["jean","salopette"]],"model":"claude-haiku-5-5"}
+{"entryId":1064140,"sourceHash":"cbc92616da52c2e6","senses":[["banque de gènes"]],"model":"claude-haiku-5-5"}
+{"entryId":1064150,"sourceHash":"8249fc4b65955be8","senses":[["diastase"]],"model":"claude-haiku-5-5"}
+{"entryId":1064160,"sourceHash":"46f0b5861ce03118","senses":[["jésuite"]],"model":"claude-haiku-5-5"}
 {"entryId":1064170,"sourceHash":"5d08f4b1a96fde4b","senses":[["geste"],["charades"]],"model":"claude-haiku-5-5"}
 {"entryId":1064180,"sourceHash":"1925ea99970d42ad","senses":[["avion à réaction"]],"model":"claude-haiku-5-5"}
+{"entryId":1064190,"sourceHash":"9fed242d721da231","senses":[["moteur à réaction"]],"model":"claude-haiku-5-5"}
 {"entryId":1064200,"sourceHash":"57e719e8a7915735","senses":[["montagnes russes"]],"model":"claude-haiku-5-5"}
+{"entryId":1064210,"sourceHash":"3731031f5f5a6a9b","senses":[["courant-jet"]],"model":"claude-haiku-5-5"}
+{"entryId":1064220,"sourceHash":"60e8865277c2a460","senses":[["jet-set"]],"model":"claude-haiku-5-5"}
+{"entryId":1064230,"sourceHash":"23c01d4c278aa78f","senses":[["hydroptère"]],"model":"claude-haiku-5-5"}
+{"entryId":1064240,"sourceHash":"a6bab69ba295017f","senses":[["décalage horaire"]],"model":"claude-haiku-5-5"}
+{"entryId":1064290,"sourceHash":"94ae8517b34a1488","senses":[["génétique"]],"model":"claude-haiku-5-5"}
+{"entryId":1064300,"sourceHash":"f79709d46396a3f4","senses":[["algorithmes génétiques"]],"model":"claude-haiku-5-5"}
+{"entryId":1064310,"sourceHash":"a1cd3946f98c877f","senses":[["système génétique"]],"model":"claude-haiku-5-5"}
+{"entryId":1064340,"sourceHash":"4411ed157469b3d8","senses":[["générique"],["médicament générique"]],"model":"claude-haiku-5-5"}
+{"entryId":1064350,"sourceHash":"fbc2630d556babce","senses":[["marque générique"]],"model":"claude-haiku-5-5"}
 {"entryId":1064360,"sourceHash":"cf2f2b26860f982d","senses":[["génération"]],"model":"claude-haiku-5-5"}
+{"entryId":1064370,"sourceHash":"589e75f7f87cf988","senses":[["fossé des générations"]],"model":"claude-haiku-5-5"}
+{"entryId":1064380,"sourceHash":"c61e5cf4e5afda9f","senses":[["générateur"]],"model":"claude-haiku-5-5"}
+{"entryId":1064400,"sourceHash":"d7e2feef6f0e7c22","senses":[["générer"]],"model":"claude-haiku-5-5"}
 {"entryId":1064410,"sourceHash":"6ad488a4b9ef094d","senses":[["génocide"]],"model":"claude-haiku-5-5"}
+{"entryId":1064420,"sourceHash":"aa3de4cec06e07b9","senses":[["gemme"]],"model":"claude-haiku-5-5"}
+{"entryId":1064430,"sourceHash":"e111163a0e140510","senses":[["pierre précieuse"]],"model":"claude-haiku-5-5"}
 {"entryId":1064440,"sourceHash":"2cf5dc18bf8980c9","senses":[["jalousie"]],"model":"claude-haiku-5-5"}
 {"entryId":1064450,"sourceHash":"17c1501dc1c8b101","senses":[["gérontocratie"]],"model":"claude-haiku-5-5"}
+{"entryId":1064460,"sourceHash":"5aaaed0fcf6ab886","senses":[["gérontologie"]],"model":"claude-haiku-5-5"}
 {"entryId":1064480,"sourceHash":"a414af5a06910064","senses":[["genre"],["genre"]],"model":"claude-haiku-5-5"}
+{"entryId":1064490,"sourceHash":"d5c905f56ae1accc","senses":[["écart entre les sexes"]],"model":"claude-haiku-5-5"}
+{"entryId":1064500,"sourceHash":"af11f96853ac3478","senses":[["gentleman","gentilhomme"]],"model":"claude-haiku-5-5"}
+{"entryId":1064510,"sourceHash":"132c08009f9e8c3f","senses":[["diéthylène glycol"]],"model":"claude-haiku-5-5"}
+{"entryId":1064520,"sourceHash":"5acfdc5ef2ded29d","senses":[["fini","la fin"]],"model":"claude-haiku-5-5"}
+{"entryId":1064530,"sourceHash":"762d8bae8c5284fb","senses":[["géographie"]],"model":"claude-haiku-5-5"}
+{"entryId":1064550,"sourceHash":"aff568d79ffcd75e","senses":[["dioptrie (unité de réfraction des lentilles)"]],"model":"claude-haiku-5-5"}
+{"entryId":1064560,"sourceHash":"45ef62d1fae8967a","senses":[["géométrie"]],"model":"claude-haiku-5-5"}
+{"entryId":1064570,"sourceHash":"b908b3853d62d3f9","senses":[["géométrique"]],"model":"claude-haiku-5-5"}
+{"entryId":1064580,"sourceHash":"7673919b8f32918e","senses":[["géologie"]],"model":"claude-haiku-5-5"}
 {"entryId":1064600,"sourceHash":"4c84b8e05f35bf43","senses":[["en zigzag"]],"model":"claude-haiku-5-5"}
+{"entryId":1064610,"sourceHash":"491cd9097c4023d6","senses":[["manifestation en zigzag"]],"model":"claude-haiku-5-5"}
 {"entryId":1064620,"sourceHash":"ce267acf96e59c69","senses":[["puzzle"]],"model":"claude-haiku-5-5"}
+{"entryId":1064630,"sourceHash":"97d4267b3a04db60","senses":[["gigolette (équivalent féminin de gigolo)"]],"model":"claude-haiku-5-5"}
+{"entryId":1064640,"sourceHash":"9b4fe71115dbcd3b","senses":[["gigolo"]],"model":"claude-haiku-5-5"}
 {"entryId":1064650,"sourceHash":"da10546bf7d7846a","senses":[["Normes industrielles japonaises","JIS"]],"model":"claude-haiku-5-5"}
+{"entryId":1064660,"sourceHash":"2c16eff40559f603","senses":[["maladie de Carré"]],"model":"claude-haiku-5-5"}
+{"entryId":1064670,"sourceHash":"9848ffa2b5b9d3e1","senses":[["distome"]],"model":"claude-haiku-5-5"}
 {"entryId":1064680,"sourceHash":"7f6382132eea3a46","senses":[["dystrophie"]],"model":"claude-haiku-5-5"}
+{"entryId":1064690,"sourceHash":"61804a2f2442afd4","senses":[["dysprosium (Dy)"]],"model":"claude-haiku-5-5"}
+{"entryId":1064700,"sourceHash":"ea05efcd64fe65ae","senses":[["marque JIS"]],"model":"claude-haiku-5-5"}
+{"entryId":1064710,"sourceHash":"c6a1ccc07a8e13d6","senses":[["jitterbug"]],"model":"claude-haiku-5-5"}
+{"entryId":1064720,"sourceHash":"1fed1ac0d53e8224","senses":[["gigue (danse)"],["gigue (danse)"]],"model":"claude-haiku-5-5"}
+{"entryId":1064730,"sourceHash":"e72971834c5797ff","senses":[["gigue"]],"model":"claude-haiku-5-5"}
+{"entryId":1064740,"sourceHash":"7c1c009974c5fc14","senses":[["fermeture éclair"]],"model":"claude-haiku-5-5"}
+{"entryId":1064750,"sourceHash":"02edd7709ab4bcd2","senses":[["code ZIP","code postal (États-Unis)"]],"model":"claude-haiku-5-5"}
 {"entryId":1064770,"sourceHash":"c77d8339e0c22057","senses":[["djihad"]],"model":"claude-haiku-5-5"}
 {"entryId":1064790,"sourceHash":"1db967c096a5639d","senses":[["Zipangu (nom du Japon employé par Marco Polo)"]],"model":"claude-haiku-5-5"}
+{"entryId":1064800,"sourceHash":"f88aa7fac4e1c89a","senses":[["syphilis"]],"model":"claude-haiku-5-5"}
+{"entryId":1064820,"sourceHash":"a7e3cdeb23ee5e78","senses":[["diphtérie"]],"model":"claude-haiku-5-5"}
 {"entryId":1064840,"sourceHash":"d0a6fa47d227fd02","senses":[["foc"]],"model":"claude-haiku-5-5"}
 {"entryId":1064850,"sourceHash":"258642e7d84b8cb6","senses":[["tzigane"]],"model":"claude-haiku-5-5"}
+{"entryId":1064860,"sourceHash":"e8927ea10a92d72f","senses":[["style gitan"]],"model":"claude-haiku-5-5"}
 {"entryId":1064880,"sourceHash":"5267880f4690b6a3","senses":[["salle de sport","gymnase"]],"model":"claude-haiku-5-5"}
+{"entryId":1064890,"sourceHash":"86e8b0d59fbd7a8f","senses":[["gymkhana"]],"model":"claude-haiku-5-5"}
+{"entryId":1064900,"sourceHash":"a130578ed62dfcc5","senses":[["Jim Crow","Noir (injurieux)"],["ségrégation des Noirs","discrimination envers les Noirs"]],"model":"claude-haiku-5-5"}
 {"entryId":1064920,"sourceHash":"f1df4c37aec1e14e","senses":[["récipient isotherme","thermos (à col large)","chauffe-riz"],["bocal"]],"model":"claude-haiku-5-5"}
+{"entryId":1064930,"sourceHash":"45799f50f2930255","senses":[["viande séchée"]],"model":"claude-haiku-5-5"}
 {"entryId":1064940,"sourceHash":"77e9552a57fd0b74","senses":[["épaulé-jeté"]],"model":"claude-haiku-5-5"}
+{"entryId":1064950,"sourceHash":"5b229a784c30e35f","senses":[["jargon"]],"model":"claude-haiku-5-5"}
 {"entryId":1064960,"sourceHash":"85498639148385a4","senses":[["jersey"],["maillot (de sport)"],["survêtement","jogging"],["jersiaise (race bovine)"]],"model":"claude-haiku-5-5"}
+{"entryId":1064970,"sourceHash":"8d715f2d7d5082c5","senses":[["journalistique"],["d'actualité"]],"model":"claude-haiku-5-5"}
 {"entryId":1065000,"sourceHash":"e3b5d4e665f91eea","senses":[["journal","journal de bord"]],"model":"claude-haiku-5-5"}
+{"entryId":1065010,"sourceHash":"a456c621f6920ba5","senses":[["voyage","trajet"]],"model":"claude-haiku-5-5"}
+{"entryId":1065020,"sourceHash":"d5079ac2cb17561e","senses":[["Allemand"]],"model":"claude-haiku-5-5"}
 {"entryId":1065040,"sourceHash":"8f51291b3daf828f","senses":[["géant"]],"model":"claude-haiku-5-5"}
+{"entryId":1065050,"sourceHash":"46be5b8f025e4445","senses":[["panda géant (Ailuropoda melanoleuca)"]],"model":"claude-haiku-5-5"}
+{"entryId":1065060,"sourceHash":"c47e38d7eda680a2","senses":[["gyroscope"],["gyrocompas"]],"model":"claude-haiku-5-5"}
+{"entryId":1065070,"sourceHash":"47ffe4c95c159967","senses":[["autogire"]],"model":"claude-haiku-5-5"}
+{"entryId":1065080,"sourceHash":"33d116ff0c6543cc","senses":[["gyrocompas"]],"model":"claude-haiku-5-5"}
 {"entryId":1065090,"sourceHash":"6f0d6ed1e58d2310","senses":[["gyroscope"]],"model":"claude-haiku-5-5"}
+{"entryId":1065100,"sourceHash":"c3c0c51bf5a7923b","senses":[["pilote automatique gyroscopique"]],"model":"claude-haiku-5-5"}
+{"entryId":1065110,"sourceHash":"a2f6fc01b018eb32","senses":[["jacquard (métier, tissu)"]],"model":"claude-haiku-5-5"}
 {"entryId":1065120,"sourceHash":"faa04fff48f3c2ff","senses":[["Jakarta (Indonésie)"]],"model":"claude-haiku-5-5"}
 {"entryId":1065130,"sourceHash":"05f52ce664da6d99","senses":[["jaguar (Panthera onca)"]],"model":"claude-haiku-5-5"}
+{"entryId":1065140,"sourceHash":"004c9e4e2db2bf12","senses":[["crénelage (artefacts en dents de scie en image numérique)"]],"model":"claude-haiku-5-5"}
+{"entryId":1065160,"sourceHash":"fdec2d9645ed5f30","senses":[["jongleur"]],"model":"claude-haiku-5-5"}
 {"entryId":1065170,"sourceHash":"098a3e49c8031052","senses":[["veste"],["jaquette","couverture"],["pochette de disque","pochette de CD"]],"model":"claude-haiku-5-5"}
+{"entryId":1065180,"sourceHash":"efc3616653e34659","senses":[["photo de pochette (d'un disque)"]],"model":"claude-haiku-5-5"}
+{"entryId":1065190,"sourceHash":"41fbc0c6b2d70168","senses":[["jazzercise"]],"model":"claude-haiku-5-5"}
 {"entryId":1065200,"sourceHash":"8527730de35b8408","senses":[["Normes agricoles japonaises","JAS"]],"model":"claude-haiku-5-5"}
+{"entryId":1065210,"sourceHash":"788f3fbaab34d09a","senses":[["justice"]],"model":"claude-haiku-5-5"}
+{"entryId":1065220,"sourceHash":"6393ab91e425b6f1","senses":[["justifier"]],"model":"claude-haiku-5-5"}
+{"entryId":1065230,"sourceHash":"eeeed27f208ca48d","senses":[["justification"]],"model":"claude-haiku-5-5"}
 {"entryId":1065240,"sourceHash":"0a17841d7a9d0e63","senses":[["exactement","précisément","pile","parfaitement"]],"model":"claude-haiku-5-5"}
+{"entryId":1065250,"sourceHash":"c24392387cc88356","senses":[["ajustement parfait"]],"model":"claude-haiku-5-5"}
+{"entryId":1065260,"sourceHash":"c15eaea825328f5c","senses":[["frappe en plein centre"]],"model":"claude-haiku-5-5"}
 {"entryId":1065270,"sourceHash":"7d5a9fe6c882eabf","senses":[["jasmin"]],"model":"claude-haiku-5-5"}
+{"entryId":1065300,"sourceHash":"52e50b0229d27ece","senses":[["chorus de jazz"]],"model":"claude-haiku-5-5"}
+{"entryId":1065310,"sourceHash":"51b06eee38aafa22","senses":[["chanteur de jazz","chanteuse de jazz"]],"model":"claude-haiku-5-5"}
+{"entryId":1065320,"sourceHash":"328e7fcbef764d57","senses":[["chanson de jazz"]],"model":"claude-haiku-5-5"}
+{"entryId":1065330,"sourceHash":"49380665bc7dc9df","senses":[["danse jazz"]],"model":"claude-haiku-5-5"}
+{"entryId":1065340,"sourceHash":"4572094a73bd3d30","senses":[["orchestre de jazz"]],"model":"claude-haiku-5-5"}
+{"entryId":1065350,"sourceHash":"be18685f98b03021","senses":[["piano jazz"]],"model":"claude-haiku-5-5"}
+{"entryId":1065360,"sourceHash":"0924b04d1fe59bdf","senses":[["festival de jazz"]],"model":"claude-haiku-5-5"}
 {"entryId":1065370,"sourceHash":"9fb5effb500b09f8","senses":[["musicien de jazz"]],"model":"claude-haiku-5-5"}
+{"entryId":1065380,"sourceHash":"a87fd91a6f6cce18","senses":[["Jazz Life"]],"model":"claude-haiku-5-5"}
+{"entryId":1065390,"sourceHash":"75cd09ed9ddc1420","senses":[["chacal (carnivores, Canis aureus ssp., C. adustus, C. mesomelas)"]],"model":"claude-haiku-5-5"}
 {"entryId":1065400,"sourceHash":"62d0449ce745876f","senses":[["cric"]],"model":"claude-haiku-5-5"}
 {"entryId":1065410,"sourceHash":"6e81c5ab3c084458","senses":[["valet"],["prise jack"],["détournement","prise de contrôle"]],"model":"claude-haiku-5-5"}
+{"entryId":1065420,"sourceHash":"442458d27626f6bb","senses":[["couteau pliant"]],"model":"claude-haiku-5-5"}
+{"entryId":1065430,"sourceHash":"166ebcc4abc1144c","senses":[["gros lot"]],"model":"claude-haiku-5-5"}
+{"entryId":1065440,"sourceHash":"9fc7896f1f29400f","senses":[["jongler (surtout au base-ball, au handball)","jonglage","laisser tomber la balle"]],"model":"claude-haiku-5-5"}
 {"entryId":1065450,"sourceHash":"e33cec141f4ca759","senses":[["juge","arbitre"],["décision","arbitrage"],["jugement","appréciation"]],"model":"claude-haiku-5-5"}
+{"entryId":1065460,"sourceHash":"ae693c021a91000e","senses":[["feuille de notation (du juge)","fiche de notes"]],"model":"claude-haiku-5-5"}
+{"entryId":1065470,"sourceHash":"9059d401adfafd65","senses":[["jugement"]],"model":"claude-haiku-5-5"}
+{"entryId":1065480,"sourceHash":"8dacd241f82da37a","senses":[["Jap (injurieux)","Japonais (injurieux)"]],"model":"claude-haiku-5-5"}
 {"entryId":1065490,"sourceHash":"7e056ef4e0ba3c7c","senses":[["japonais (peuple, langue, style)"]],"model":"claude-haiku-5-5"}
+{"entryId":1065500,"sourceHash":"7e403e26ed2f608d","senses":[["japlish (anglais japonisé)"]],"model":"claude-haiku-5-5"}
+{"entryId":1065510,"sourceHash":"1b6973eaa5eddcd6","senses":[["sourire dans une situation gênante (comme trait de la culture japonaise)"]],"model":"claude-haiku-5-5"}
+{"entryId":1065530,"sourceHash":"39f908aaf8b1b667","senses":[["japonesque"]],"model":"claude-haiku-5-5"}
+{"entryId":1065540,"sourceHash":"72de818fc99ee073","senses":[["japonologie"]],"model":"claude-haiku-5-5"}
+{"entryId":1065550,"sourceHash":"dbd76cadbe81f292","senses":[["japonologue"]],"model":"claude-haiku-5-5"}
 {"entryId":1065570,"sourceHash":"3ebb60a98ab71ff7","senses":[["Japan Cup"]],"model":"claude-haiku-5-5"}
+{"entryId":1065590,"sourceHash":"d315571ad56a1114","senses":[["Japan Society"]],"model":"claude-haiku-5-5"}
+{"entryId":1065610,"sourceHash":"a5f05ac89b277a38","senses":[["dénigrement du Japon"]],"model":"claude-haiku-5-5"}
 {"entryId":1065630,"sourceHash":"9610b6e12dfe08d1","senses":[["direct"]],"model":"claude-haiku-5-5"}
 {"entryId":1065640,"sourceHash":"98f37b867cf06ce0","senses":[["japonica","camélia du Japon (Camellia japonica)"]],"model":"claude-haiku-5-5"}
+{"entryId":1065650,"sourceHash":"8f0f43f576381f74","senses":[["japonaiserie"]],"model":"claude-haiku-5-5"}
 {"entryId":1065660,"sourceHash":"dd18677eeaefac08","senses":[["Jamaïque"]],"model":"claude-haiku-5-5"}
+{"entryId":1065670,"sourceHash":"0a7391ea3720f6c6","senses":[["brouillage"]],"model":"claude-haiku-5-5"}
+{"entryId":1065690,"sourceHash":"0a4ab07ab53a8a76","senses":[["bœuf (improvisation collective de jazz)"]],"model":"claude-haiku-5-5"}
 {"entryId":1065720,"sourceHash":"2beaa5340801dbfb","senses":[["toxicomane","drogué"],["accro","passionné"]],"model":"claude-haiku-5-5"}
+{"entryId":1065730,"sourceHash":"c54deb35622cb605","senses":[["camelote","rebut"]],"model":"claude-haiku-5-5"}
+{"entryId":1065740,"sourceHash":"8a50227c0c47ee3f","senses":[["art de récupération"]],"model":"claude-haiku-5-5"}
+{"entryId":1065750,"sourceHash":"11bebcd7b2f3de84","senses":[["accessoires de pacotille"]],"model":"claude-haiku-5-5"}
 {"entryId":1065760,"sourceHash":"19c5a128ff959efa","senses":[["jonction","échangeur"]],"model":"claude-haiku-5-5"}
+{"entryId":1065770,"sourceHash":"c943f18a1594320b","senses":[["malbouffe"]],"model":"claude-haiku-5-5"}
+{"entryId":1065780,"sourceHash":"7604a457c783e7fd","senses":[["obligation à haut rendement"]],"model":"claude-haiku-5-5"}
 {"entryId":1065790,"sourceHash":"13f98f5f6f827ab9","senses":[["jungle"],["jungle","musique jungle"]],"model":"claude-haiku-5-5"}
+{"entryId":1065800,"sourceHash":"86d115720cb866b0","senses":[["cage à grimper","jeu de barres","portique d'escalade"]],"model":"claude-haiku-5-5"}
+{"entryId":1065810,"sourceHash":"41ec26124e432c6f","senses":[["voyage d'agrément tout frais payé"]],"model":"claude-haiku-5-5"}
+{"entryId":1065820,"sourceHash":"16d6c9d0c511c550","senses":[["gendarme"]],"model":"claude-haiku-5-5"}
+{"entryId":1065830,"sourceHash":"6d8037364ab05a45","senses":[["jambalaya"]],"model":"claude-haiku-5-5"}
 {"entryId":1065840,"sourceHash":"88fb77671491a5bd","senses":[["blouson","coupe-vent"],["sauteur à ski","sauteur"],["câble de démarrage","cavalier"]],"model":"claude-haiku-5-5"}
+{"entryId":1065850,"sourceHash":"804836e80b8779a4","senses":[["robe chasuble","robe-tablier"]],"model":"claude-haiku-5-5"}
+{"entryId":1065870,"sourceHash":"709f1caaa7c5422a","senses":[["combinaison"]],"model":"claude-haiku-5-5"}
 {"entryId":1065880,"sourceHash":"7c53392e70e3ac7b","senses":[["géant","gros format"],["gros-porteur"]],"model":"claude-haiku-5-5"}
+{"entryId":1065890,"sourceHash":"01d0a1c1c5e0119b","senses":[["format géant"]],"model":"claude-haiku-5-5"}
+{"entryId":1065900,"sourceHash":"58db692d34426694","senses":[["gros-porteur"]],"model":"claude-haiku-5-5"}
+{"entryId":1065910,"sourceHash":"72abfa254a9be302","senses":[["jamboree (grand rassemblement de scouts)"]],"model":"claude-haiku-5-5"}
 {"entryId":1065920,"sourceHash":"894f78153fa3619f","senses":[["genre","catégorie","sorte"]],"model":"claude-haiku-5-5"}
 {"entryId":1065930,"sourceHash":"b230fc9da82a03ed","senses":[["juke-box"]],"model":"claude-haiku-5-5"}
+{"entryId":1065940,"sourceHash":"72f97416fd268425","senses":[["centrifugeuse"]],"model":"claude-haiku-5-5"}
 {"entryId":1065960,"sourceHash":"a99ce1642a5aa0b2","senses":[["joule"]],"model":"claude-haiku-5-5"}
 {"entryId":1065970,"sourceHash":"d7d94a103369e11b","senses":[["mariée de juin"]],"model":"claude-haiku-5-5"}
 {"entryId":1065980,"sourceHash":"b8034eb151a64c39","senses":[["bijoux"]],"model":"claude-haiku-5-5"}
+{"entryId":1065990,"sourceHash":"422a04245171f33f","senses":[["bijou","joyau"]],"model":"claude-haiku-5-5"}
+{"entryId":1066000,"sourceHash":"513588b3940399b0","senses":[["cycle de Juglar"]],"model":"claude-haiku-5-5"}
+{"entryId":1066020,"sourceHash":"f9a4508830d0de94","senses":[["musique juju"]],"model":"claude-haiku-5-5"}
 {"entryId":1066030,"sourceHash":"3d6073a386744363","senses":[["junior"]],"model":"claude-haiku-5-5"}
+{"entryId":1066040,"sourceHash":"505131e50d20741e","senses":[["super-welter (poids)"]],"model":"claude-haiku-5-5"}
+{"entryId":1066050,"sourceHash":"70fd6cde1e65f7aa","senses":[["collège universitaire à cycle court"]],"model":"claude-haiku-5-5"}
+{"entryId":1066060,"sourceHash":"8712e1f7fa56319c","senses":[["style junior"]],"model":"claude-haiku-5-5"}
+{"entryId":1066070,"sourceHash":"203abf4094c9cfb0","senses":[["équipe junior"]],"model":"claude-haiku-5-5"}
+{"entryId":1066080,"sourceHash":"e1c0decf5b3b5765","senses":[["collège"]],"model":"claude-haiku-5-5"}
+{"entryId":1066090,"sourceHash":"9c4f03eb00f97ebe","senses":[["super-plume (poids)"]],"model":"claude-haiku-5-5"}
+{"entryId":1066100,"sourceHash":"0562e9dc536fceb0","senses":[["super-mouche (poids)"]],"model":"claude-haiku-5-5"}
+{"entryId":1066110,"sourceHash":"78c9d7f5f275252c","senses":[["système de conseil d'administration junior"]],"model":"claude-haiku-5-5"}
+{"entryId":1066120,"sourceHash":"4b11cec9f4578e22","senses":[["super-moyen (poids)"]],"model":"claude-haiku-5-5"}
+{"entryId":1066130,"sourceHash":"05f925b2c7682ad9","senses":[["super-léger (poids)"]],"model":"claude-haiku-5-5"}
 {"entryId":1066140,"sourceHash":"1afd69d1ce2c7b3e","senses":[["Genève"]],"model":"claude-haiku-5-5"}
 {"entryId":1066150,"sourceHash":"ffd69ffedd6d8beb","senses":[["jubilé"]],"model":"claude-haiku-5-5"}
 {"entryId":1066160,"sourceHash":"4d2ab75f57e4c52d","senses":[["Jupiter"],["Jupiter"]],"model":"claude-haiku-5-5"}
 {"entryId":1066170,"sourceHash":"b8a0b0ecc9eae1a7","senses":[["duralumin"]],"model":"claude-haiku-5-5"}
+{"entryId":1066180,"sourceHash":"5e2b866c63ce6d14","senses":[["Jurassique (période)"]],"model":"claude-haiku-5-5"}
 {"entryId":1066190,"sourceHash":"bde82e724ac5b271","senses":[["jury"]],"model":"claude-haiku-5-5"}
+{"entryId":1066210,"sourceHash":"c4bb517f0ee89d1b","senses":[["en aspirant bruyamment"]],"model":"claude-haiku-5-5"}
 {"entryId":1066220,"sourceHash":"cf2b5ff4c57a8d23","senses":[["joker"],["blagueur","pitre"]],"model":"claude-haiku-5-5"}
 {"entryId":1066230,"sourceHash":"3e8bb3ec562c9077","senses":[["blague","plaisanterie"]],"model":"claude-haiku-5-5"}
+{"entryId":1066260,"sourceHash":"2dd4cb1b57a0bd9b","senses":[["requin mangeur d'hommes (d'après le film « Les Dents de la mer »)"]],"model":"claude-haiku-5-5"}
+{"entryId":1066270,"sourceHash":"8ab226a5c98428c5","senses":[["georgette"]],"model":"claude-haiku-5-5"}
+{"entryId":1066280,"sourceHash":"1d33da81005048dc","senses":[["pression morale"]],"model":"claude-haiku-5-5"}
 {"entryId":1066290,"sourceHash":"ffef0661ec2e2e22","senses":[["joie"]],"model":"claude-haiku-5-5"}
+{"entryId":1066300,"sourceHash":"330e41e9e14e0fb7","senses":[["manette","manche à balai"]],"model":"claude-haiku-5-5"}
+{"entryId":1066310,"sourceHash":"b6051c985ea62084","senses":[["joyeux"]],"model":"claude-haiku-5-5"}
 {"entryId":1066320,"sourceHash":"5576864361c1c11d","senses":[["raccord","joint"]],"model":"claude-haiku-5-5"}
+{"entryId":1066330,"sourceHash":"4d35af45cfd289f4","senses":[["concert commun"]],"model":"claude-haiku-5-5"}
+{"entryId":1066340,"sourceHash":"05f2c1475828b990","senses":[["coentreprise","JV"]],"model":"claude-haiku-5-5"}
+{"entryId":1066350,"sourceHash":"eb8d0fdca87f20e2","senses":[["joggeur","joggeuse"]],"model":"claude-haiku-5-5"}
+{"entryId":1066370,"sourceHash":"27a62ac04e1d3365","senses":[["footing","jogging"]],"model":"claude-haiku-5-5"}
 {"entryId":1066390,"sourceHash":"e75ca9ddbf3c83a5","senses":[["chope","bock"]],"model":"claude-haiku-5-5"}
+{"entryId":1066410,"sourceHash":"c729481e095cbcd2","senses":[["pantalon d'équitation","jodhpurs"]],"model":"claude-haiku-5-5"}
+{"entryId":1066420,"sourceHash":"085dda6710a983b5","senses":[["travail","boulot"],["travail","emploi"]],"model":"claude-haiku-5-5"}
+{"entryId":1066430,"sourceHash":"e8cffe7c9ccd5494","senses":[["élargissement des tâches"]],"model":"claude-haiku-5-5"}
+{"entryId":1066440,"sourceHash":"9ea6abeff95b89f7","senses":[["enrichissement des tâches"]],"model":"claude-haiku-5-5"}
+{"entryId":1066450,"sourceHash":"d86c93d9ced602a8","senses":[["intitulé du poste"]],"model":"claude-haiku-5-5"}
+{"entryId":1066460,"sourceHash":"2bedf45784521f87","senses":[["personne changeant souvent d'emploi"]],"model":"claude-haiku-5-5"}
+{"entryId":1066470,"sourceHash":"b4ea2fe465332e9a","senses":[["menu des travaux"]],"model":"claude-haiku-5-5"}
+{"entryId":1066480,"sourceHash":"bbb58641124851e1","senses":[["rotation des postes","rotation des tâches"]],"model":"claude-haiku-5-5"}
+{"entryId":1066500,"sourceHash":"20ea8342c2ccaa51","senses":[["John Bull","Anglais type"]],"model":"claude-haiku-5-5"}
 {"entryId":1066510,"sourceHash":"fe51a12f3dacfb97","senses":[["girafe"]],"model":"claude-haiku-5-5"}
+{"entryId":1066520,"sourceHash":"26acf0ab75e857ff","senses":[["zirconium (Zr)"]],"model":"claude-haiku-5-5"}
+{"entryId":1066530,"sourceHash":"c6a1ccc07a8e13d6","senses":[["swing (danse)"]],"model":"claude-haiku-5-5"}
+{"entryId":1066540,"sourceHash":"f8c8e91e86bb4fa3","senses":[["gilet"]],"model":"claude-haiku-5-5"}
 {"entryId":1066560,"sourceHash":"45ea1eead1319aa2","senses":[["dilemme"]],"model":"claude-haiku-5-5"}
 {"entryId":1066570,"sourceHash":"b35230a26c514084","senses":[["petit à petit","progressivement"],["lentement","en suintant","par infiltration"]],"model":"claude-haiku-5-5"}
 {"entryId":1066580,"sourceHash":"88396b173b3d304f","senses":[["gin"]],"model":"claude-haiku-5-5"}
 {"entryId":1066590,"sourceHash":"5e60d72fe7459a10","senses":[["jingisukan","plat de mouton ou d'agneau grillé avec des légumes sur une plaque bombée"],["plaque en fonte bombée et rainurée (pour le jingisukan)"]],"model":"claude-haiku-5-5"}
 {"entryId":1066600,"sourceHash":"ef880daf9b485664","senses":[["porte-bonheur ou porte-malheur","superstition","croyance populaire"]],"model":"claude-haiku-5-5"}
+{"entryId":1066610,"sourceHash":"ea38614de810bb28","senses":[["jingoïsme","chauvinisme belliqueux"]],"model":"claude-haiku-5-5"}
+{"entryId":1066620,"sourceHash":"1712aba0229be902","senses":[["gingembre"]],"model":"claude-haiku-5-5"}
+{"entryId":1066630,"sourceHash":"e1fa2b52514c454b","senses":[["soda au gingembre"]],"model":"claude-haiku-5-5"}
+{"entryId":1066640,"sourceHash":"d19dc306405dde26","senses":[["zinjanthrope (homme primitif)"]],"model":"claude-haiku-5-5"}
+{"entryId":1066650,"sourceHash":"c0d490b7dcaf37d4","senses":[["synthèse"]],"model":"claude-haiku-5-5"}
 {"entryId":1066660,"sourceHash":"1c94449be9ead579","senses":[["Zimbabwe"]],"model":"claude-haiku-5-5"}
+{"entryId":1066670,"sourceHash":"52da3c5037503c88","senses":[["gin fizz"]],"model":"claude-haiku-5-5"}
+{"entryId":1066720,"sourceHash":"f743e08ed46f7352","senses":[["sous-titres","surimpression"]],"model":"claude-haiku-5-5"}
+{"entryId":1066730,"sourceHash":"53f05aded9bd7ffb","senses":[["caisson de basses"]],"model":"claude-haiku-5-5"}
+{"entryId":1066740,"sourceHash":"fec50671bb68a346","senses":[["superfemme"]],"model":"claude-haiku-5-5"}
+{"entryId":1066750,"sourceHash":"6d842e53dc8dbf61","senses":[["voiture de sport","bolide"]],"model":"claude-haiku-5-5"}
+{"entryId":1066760,"sourceHash":"ebc9cddcea9e02dc","senses":[["superordinateur"]],"model":"claude-haiku-5-5"}
+{"entryId":1066770,"sourceHash":"2742f519f57c0d21","senses":[["format géant"]],"model":"claude-haiku-5-5"}
+{"entryId":1066780,"sourceHash":"7a37afb3f6ec6302","senses":[["diode super-Schottky"]],"model":"claude-haiku-5-5"}
+{"entryId":1066790,"sourceHash":"bd4f573a2d118644","senses":[["Superjet"]],"model":"claude-haiku-5-5"}
+{"entryId":1066800,"sourceHash":"bfeb831b234d3c0c","senses":[["écran super large"]],"model":"claude-haiku-5-5"}
 {"entryId":1066810,"sourceHash":"2a5cacb9e32a0817","senses":[["superstar","vedette"]],"model":"claude-haiku-5-5"}
+{"entryId":1066820,"sourceHash":"6eff05fcc9a65b80","senses":[["superstation (chaîne de télévision)"]],"model":"claude-haiku-5-5"}
+{"entryId":1066830,"sourceHash":"c33e939a069cb6aa","senses":[["hypermarché","supermarché géant"]],"model":"claude-haiku-5-5"}
+{"entryId":1066840,"sourceHash":"73b816672f590509","senses":[["supersonique"]],"model":"claude-haiku-5-5"}
+{"entryId":1066850,"sourceHash":"7e3cf3d87dabdc0e","senses":[["pétrolier géant"]],"model":"claude-haiku-5-5"}
 {"entryId":1066860,"sourceHash":"1146d6be479c1c24","senses":[["chaîne de supermarchés"]],"model":"claude-haiku-5-5"}
+{"entryId":1066870,"sourceHash":"d8d3891e0be70dab","senses":[["compresseur","suralimentateur"]],"model":"claude-haiku-5-5"}
+{"entryId":1066890,"sourceHash":"d79153168f2f2345","senses":[["autocar à étage surélevé"]],"model":"claude-haiku-5-5"}
 {"entryId":1066900,"sourceHash":"500497e164c71700","senses":[["superviseur"]],"model":"claude-haiku-5-5"}
 {"entryId":1066920,"sourceHash":"8ba57641b37a76c0","senses":[["Super Bowl (finale du championnat de football américain)"]],"model":"claude-haiku-5-5"}
+{"entryId":1066940,"sourceHash":"8c572b3817703894","senses":[["super-souris"]],"model":"claude-haiku-5-5"}
 {"entryId":1066950,"sourceHash":"7d6bbc920619b5e1","senses":[["surhomme","personne surhumaine"],["Superman (super-héros)"]],"model":"claude-haiku-5-5"}
+{"entryId":1066960,"sourceHash":"3b2096ce0c70d0af","senses":[["superminiordinateur"]],"model":"claude-haiku-5-5"}
+{"entryId":1066970,"sourceHash":"49a607026bb4f9cd","senses":[["superutilisateur"]],"model":"claude-haiku-5-5"}
+{"entryId":1066990,"sourceHash":"c167b131449994d3","senses":[["hyperréalisme"]],"model":"claude-haiku-5-5"}
+{"entryId":1067000,"sourceHash":"20ae1741f3728181","senses":[["superfemme","superdame"]],"model":"claude-haiku-5-5"}
+{"entryId":1067020,"sourceHash":"52ed5d956a70e7e2","senses":[["soufi (adepte du soufisme)"]],"model":"claude-haiku-5-5"}
+{"entryId":1067030,"sourceHash":"4717ad0ca27bfaf4","senses":[["souvenir"]],"model":"claude-haiku-5-5"}
+{"entryId":1067050,"sourceHash":"4717ad0ca27bfaf4","senses":[["souvenir"]],"model":"claude-haiku-5-5"}
+{"entryId":1067060,"sourceHash":"2e6b14e9d3611b44","senses":[["boutique de souvenirs"]],"model":"claude-haiku-5-5"}
 {"entryId":1067080,"sourceHash":"53e1bf2a06b6a675","senses":[["sucré"],["doux"],["doux","agréable","charmant"]],"model":"claude-haiku-5-5"}
+{"entryId":1067090,"sourceHash":"920c0227a9891a55","senses":[["maïs doux","maïs sucré"]],"model":"claude-haiku-5-5"}
+{"entryId":1067100,"sourceHash":"7eb14e110d6186d6","senses":[["zone optimale","point idéal"]],"model":"claude-haiku-5-5"}
+{"entryId":1067120,"sourceHash":"c3decc56c253ba5a","senses":[["pois de senteur (Lathyrus odoratus)"]],"model":"claude-haiku-5-5"}
+{"entryId":1067130,"sourceHash":"b2760ce97ec4cd7d","senses":[["doux foyer","nid conjugal"]],"model":"claude-haiku-5-5"}
+{"entryId":1067140,"sourceHash":"ec41510191a12021","senses":[["gâteau à la patate douce"],["patate douce"]],"model":"claude-haiku-5-5"}
+{"entryId":1067150,"sourceHash":"517d2d29ca5c3555","senses":[["melon sucré"]],"model":"claude-haiku-5-5"}
+{"entryId":1067160,"sourceHash":"80db4ba89a589a54","senses":[["suite (d'hôtel)"]],"model":"claude-haiku-5-5"}
 {"entryId":1067170,"sourceHash":"5d919e5cfc78e8e7","senses":[["balayeuse"],["libero"]],"model":"claude-haiku-5-5"}
+{"entryId":1067180,"sourceHash":"fa26bdb82e73ed75","senses":[["balayage","rafle"]],"model":"claude-haiku-5-5"}
 {"entryId":1067190,"sourceHash":"0a2d1119a6ae7725","senses":[["Suisse"]],"model":"claude-haiku-5-5"}
+{"entryId":1067220,"sourceHash":"92f27fc2155394cc","senses":[["rebroussement","lacet","zigzag"]],"model":"claude-haiku-5-5"}
+{"entryId":1067230,"sourceHash":"a65c3db6bf81570d","senses":[["frappeur ambidextre"]],"model":"claude-haiku-5-5"}
+{"entryId":1067240,"sourceHash":"4f927677adc245a2","senses":[["commutation"]],"model":"claude-haiku-5-5"}
 {"entryId":1067250,"sourceHash":"496e5de8ffb6c3eb","senses":[["nageur"]],"model":"claude-haiku-5-5"}
 {"entryId":1067260,"sourceHash":"09714425371959a1","senses":[["club de natation"]],"model":"claude-haiku-5-5"}
+{"entryId":1067270,"sourceHash":"67d45cd6a5685a68","senses":[["école de natation"]],"model":"claude-haiku-5-5"}
+{"entryId":1067280,"sourceHash":"2a3b8078d3456096","senses":[["short de bain (maillot pour homme)"]],"model":"claude-haiku-5-5"}
+{"entryId":1067290,"sourceHash":"d2d9c8d84e224c61","senses":[["short de bain","caleçon de bain"]],"model":"claude-haiku-5-5"}
+{"entryId":1067300,"sourceHash":"bc692ba12ac937f8","senses":[["échangiste"]],"model":"claude-haiku-5-5"}
+{"entryId":1067310,"sourceHash":"dc3a35fafbbcc4b0","senses":[["soirée échangiste"]],"model":"claude-haiku-5-5"}
+{"entryId":1067320,"sourceHash":"aabe79575d2af278","senses":[["balancement","oscillation"]],"model":"claude-haiku-5-5"}
 {"entryId":1067330,"sourceHash":"cc243e6f95fb746e","senses":[["balancement (d'un club de golf, d'une raquette, etc.)"],["balancement","oscillation"],["swing (musique)"]],"model":"claude-haiku-5-5"}
+{"entryId":1067340,"sourceHash":"44b58aafdf109e2d","senses":[["mouvement de swing"]],"model":"claude-haiku-5-5"}
+{"entryId":1067350,"sourceHash":"27719e8f4925ef47","senses":[["porte battante"]],"model":"claude-haiku-5-5"}
+{"entryId":1067400,"sourceHash":"aca56520592c0467","senses":[["balancement latéral","dandinement"]],"model":"claude-haiku-5-5"}
 {"entryId":1067410,"sourceHash":"e706451138a1364e","senses":[["Suède"]],"model":"claude-haiku-5-5"}
+{"entryId":1067420,"sourceHash":"f9b8124373c18214","senses":[["relais suédois"]],"model":"claude-haiku-5-5"}
+{"entryId":1067430,"sourceHash":"c22785b3223052c1","senses":[["suédois (langue)"]],"model":"claude-haiku-5-5"}
+{"entryId":1067440,"sourceHash":"d58f67f977116e85","senses":[["daim","cuir suédé"]],"model":"claude-haiku-5-5"}
+{"entryId":1067460,"sourceHash":"e0e9ff42c79a8c70","senses":[["sweat-shirt","pantalon de survêtement","tissu extensible et absorbant (pour sweat-shirts et pantalons de survêtement)"],["sueur","transpiration"]],"model":"claude-haiku-5-5"}
 {"entryId":1067490,"sourceHash":"2fc94e024480973d","senses":[["écarlate"]],"model":"claude-haiku-5-5"}
 {"entryId":1067500,"sourceHash":"b09ce3bacf4567dd","senses":[["ciel"]],"model":"claude-haiku-5-5"}
+{"entryId":1067510,"sourceHash":"92eeab58c067b39e","senses":[["détournement d'avion","piratage aérien"]],"model":"claude-haiku-5-5"}
+{"entryId":1067520,"sourceHash":"19492e5dc2d961f4","senses":[["gratte-ciel"]],"model":"claude-haiku-5-5"}
+{"entryId":1067530,"sourceHash":"b138d5c2b4a85d09","senses":[["parachutiste (en chute libre)"]],"model":"claude-haiku-5-5"}
+{"entryId":1067540,"sourceHash":"fad73fc57f839785","senses":[["parachutisme (en chute libre)"]],"model":"claude-haiku-5-5"}
+{"entryId":1067550,"sourceHash":"4e57a2a6071ddd22","senses":[["parking à étages"]],"model":"claude-haiku-5-5"}
+{"entryId":1067560,"sourceHash":"32ac93683ca761ca","senses":[["bleu ciel"]],"model":"claude-haiku-5-5"}
+{"entryId":1067570,"sourceHash":"93c46960fa115311","senses":[["billet d'avion à tarif étudiant"]],"model":"claude-haiku-5-5"}
+{"entryId":1067580,"sourceHash":"d34bb3da11aa5b20","senses":[["alouette des champs (Alauda arvensis)"]],"model":"claude-haiku-5-5"}
+{"entryId":1067590,"sourceHash":"1c3825ff2196cc78","senses":[["lucarne","puits de lumière"]],"model":"claude-haiku-5-5"}
 {"entryId":1067600,"sourceHash":"62caa93a47fe5a84","senses":[["ligne d'horizon"],["route panoramique de montagne"]],"model":"claude-haiku-5-5"}
+{"entryId":1067610,"sourceHash":"63aba89050290f67","senses":[["Skylab","laboratoire spatial"]],"model":"claude-haiku-5-5"}
+{"entryId":1067620,"sourceHash":"4cdd44040b1c6f3b","senses":[["restaurant panoramique","restaurant au sommet d'une tour"]],"model":"claude-haiku-5-5"}
 {"entryId":1067630,"sourceHash":"b210bcb9373a4a59","senses":[["dépisteur","recruteur","chasseur de têtes"],["recrutement","chasse de têtes"],["scouts","éclaireurs"]],"model":"claude-haiku-5-5"}
 {"entryId":1067640,"sourceHash":"5a3a8add75f56d1e","senses":[["sirop de fruits"],["squash"]],"model":"claude-haiku-5-5"}
+{"entryId":1067650,"sourceHash":"46bf8ca3848a0bab","senses":[["fonction de compression"]],"model":"claude-haiku-5-5"}
+{"entryId":1067660,"sourceHash":"a8679562bdf62c1a","senses":[["scatologie"]],"model":"claude-haiku-5-5"}
+{"entryId":1067670,"sourceHash":"3dee670231c98c93","senses":[["scalaire"]],"model":"claude-haiku-5-5"}
 {"entryId":1067680,"sourceHash":"eb48d6c008171c2b","senses":[["bourse d'études"]],"model":"claude-haiku-5-5"}
+{"entryId":1067690,"sourceHash":"c7d9f5dd2eb5fed5","senses":[["pétoncle","coquille Saint-Jacques"]],"model":"claude-haiku-5-5"}
+{"entryId":1067700,"sourceHash":"db63c548afbf569b","senses":[["Scaramouche"]],"model":"claude-haiku-5-5"}
 {"entryId":1067710,"sourceHash":"1b7b54da9ee5f2e3","senses":[["aviron","skiff"]],"model":"claude-haiku-5-5"}
+{"entryId":1067720,"sourceHash":"f727a3fd44361d80","senses":[["sculpture"],["faux ongle","ongle sculpté"]],"model":"claude-haiku-5-5"}
+{"entryId":1067730,"sourceHash":"2b5ae889755c5fcd","senses":[["soin du cuir chevelu"]],"model":"claude-haiku-5-5"}
 {"entryId":1067740,"sourceHash":"1c7ac5bce7d23fde","senses":[["mouffette"],["blanchissage"]],"model":"claude-haiku-5-5"}
+{"entryId":1067750,"sourceHash":"a08130998e08b549","senses":[["scandium (Sc)"]],"model":"claude-haiku-5-5"}
+{"entryId":1067760,"sourceHash":"2ee2481149396136","senses":[["langoustine (Nephrops norvegicus)","scampi"],["scampi (plat de crustacés variés)"]],"model":"claude-haiku-5-5"}
+{"entryId":1067780,"sourceHash":"ff80baca2aa4c473","senses":[["ski","skis"]],"model":"claude-haiku-5-5"}
+{"entryId":1067790,"sourceHash":"cdfb1b2b60fb15b3","senses":[["tenue de ski","vêtements de ski"]],"model":"claude-haiku-5-5"}
+{"entryId":1067800,"sourceHash":"8e5b890b3dec311d","senses":[["voyage de ski"]],"model":"claude-haiku-5-5"}
+{"entryId":1067810,"sourceHash":"8715cbb675977e1b","senses":[["schéma"]],"model":"claude-haiku-5-5"}
+{"entryId":1067820,"sourceHash":"e0a60ddfcadba79b","senses":[["plan","projet","combinaison"]],"model":"claude-haiku-5-5"}
 {"entryId":1067830,"sourceHash":"c660e66f7417bf4c","senses":[["skieur"]],"model":"claude-haiku-5-5"}
+{"entryId":1067840,"sourceHash":"f87a6fa377289d50","senses":[["porte-skis"]],"model":"claude-haiku-5-5"}
+{"entryId":1067850,"sourceHash":"324ff6cabc93dd64","senses":[["remonte-pente","télésiège"]],"model":"claude-haiku-5-5"}
+{"entryId":1067860,"sourceHash":"af6b52c74b1de5f7","senses":[["station de ski","domaine skiable"]],"model":"claude-haiku-5-5"}
+{"entryId":1067870,"sourceHash":"e40ba19fbe46e67d","senses":[["équipement de ski","matériel de ski"]],"model":"claude-haiku-5-5"}
+{"entryId":1067880,"sourceHash":"b1d171ab94966c49","senses":[["schizophrénie"]],"model":"claude-haiku-5-5"}
+{"entryId":1067890,"sourceHash":"370b20beb067255e","senses":[["saynète","sketch"]],"model":"claude-haiku-5-5"}
+{"entryId":1067900,"sourceHash":"2d290b434679c69e","senses":[["quartier déshérité","bas-fonds"]],"model":"claude-haiku-5-5"}
 {"entryId":1067910,"sourceHash":"c322baddd9d6f800","senses":[["capitaine"]],"model":"claude-haiku-5-5"}
+{"entryId":1067920,"sourceHash":"47b3faec593207a5","senses":[["sautillement","pas sauté"],["saut par-dessus"],["capitaine (de l'équipe de curling)"]],"model":"claude-haiku-5-5"}
+{"entryId":1067930,"sourceHash":"bd3bce60c14bb646","senses":[["ajusté","moulant"]],"model":"claude-haiku-5-5"}
+{"entryId":1067940,"sourceHash":"52fd8ae8a4c999a0","senses":[["lait écrémé"],["lait écrémé en poudre"]],"model":"claude-haiku-5-5"}
+{"entryId":1067950,"sourceHash":"22cacf7474699c5d","senses":[["vocalise de jazz"]],"model":"claude-haiku-5-5"}
 {"entryId":1067970,"sourceHash":"20afb1abdff2fb8d","senses":[["scanner"]],"model":"claude-haiku-5-5"}
+{"entryId":1067980,"sourceHash":"99246e50ccb4a9f7","senses":[["balayage","numérisation"]],"model":"claude-haiku-5-5"}
 {"entryId":1067990,"sourceHash":"7c4451b5f9580c59","senses":[["balayage"]],"model":"claude-haiku-5-5"}
 {"entryId":1068000,"sourceHash":"ed416765f27c781f","senses":[["scandaleux"]],"model":"claude-haiku-5-5"}
 {"entryId":1068010,"sourceHash":"e424088f10149710","senses":[["scandale"]],"model":"claude-haiku-5-5"}
+{"entryId":1068020,"sourceHash":"acdb405dc33a8aa7","senses":[["slip minimaliste"]],"model":"claude-haiku-5-5"}
+{"entryId":1068030,"sourceHash":"e5f910dbc1f736b8","senses":[["plan Scanlon"]],"model":"claude-haiku-5-5"}
 {"entryId":1068040,"sourceHash":"714a634f00699061","senses":[["scaphandre autonome","équipement de plongée"]],"model":"claude-haiku-5-5"}
+{"entryId":1068050,"sourceHash":"aa04914230692ade","senses":[["plongée sous-marine (avec scaphandre autonome)"]],"model":"claude-haiku-5-5"}
+{"entryId":1068060,"sourceHash":"cbbc4d966c107871","senses":[["compétence","savoir-faire"]],"model":"claude-haiku-5-5"}
+{"entryId":1068070,"sourceHash":"52b131fff0ee5b5e","senses":[["perfectionnement","amélioration de ses compétences"]],"model":"claude-haiku-5-5"}
+{"entryId":1068080,"sourceHash":"4eedfd1a8ef50f1d","senses":[["système d'inventaire des compétences"]],"model":"claude-haiku-5-5"}
+{"entryId":1068090,"sourceHash":"c3fa4de4ec20c602","senses":[["habile","adroit"]],"model":"claude-haiku-5-5"}
 {"entryId":1068100,"sourceHash":"faa8f109b7a83233","senses":[["peau"],["préservatif"],["thème graphique","habillage"]],"model":"claude-haiku-5-5"}
+{"entryId":1068110,"sourceHash":"861c08af385bd71f","senses":[["crème pour la peau","crème de soin"]],"model":"claude-haiku-5-5"}
 {"entryId":1068120,"sourceHash":"c98da2074fae2038","senses":[["soins de la peau"]],"model":"claude-haiku-5-5"}
 {"entryId":1068130,"sourceHash":"7a9fe92a8447d36b","senses":[["contact physique","intimité physique"]],"model":"claude-haiku-5-5"}
+{"entryId":1068140,"sourceHash":"a72222bcce5af023","senses":[["plongeur en apnée","apnéiste"]],"model":"claude-haiku-5-5"}
+{"entryId":1068150,"sourceHash":"55aa410189fc41b8","senses":[["plongée en apnée"]],"model":"claude-haiku-5-5"}
+{"entryId":1068170,"sourceHash":"7bbeeea0b38f322d","senses":[["skinheads"]],"model":"claude-haiku-5-5"}
+{"entryId":1068180,"sourceHash":"f34b35eb71dc2aaf","senses":[["vendeuse de préservatifs (porte-à-porte)"]],"model":"claude-haiku-5-5"}
 {"entryId":1068190,"sourceHash":"345514b802c07157","senses":[["scooter"]],"model":"claude-haiku-5-5"}
+{"entryId":1068200,"sourceHash":"5426b0126f96fbdc","senses":[["goélette"]],"model":"claude-haiku-5-5"}
 {"entryId":1068210,"sourceHash":"a4283c2f52207a8e","senses":[["scoop"]],"model":"claude-haiku-5-5"}
+{"entryId":1068220,"sourceHash":"2c3e641c082c9f28","senses":[["regroupement en présentiel (formation à distance)"]],"model":"claude-haiku-5-5"}
+{"entryId":1068240,"sourceHash":"e197ec588eaa8edd","senses":[["couleurs de l'école","couleurs scolaires"],["esprit d'école","caractère d'une école"]],"model":"claude-haiku-5-5"}
+{"entryId":1068250,"sourceHash":"ad7961da9d2cff56","senses":[["zone scolaire"]],"model":"claude-haiku-5-5"}
+{"entryId":1068260,"sourceHash":"f4456d0526c9aa65","senses":[["car scolaire","bus scolaire"]],"model":"claude-haiku-5-5"}
+{"entryId":1068270,"sourceHash":"30aea12a384fed1e","senses":[["camarade de classe"]],"model":"claude-haiku-5-5"}
 {"entryId":1068280,"sourceHash":"0b6043464a19efa4","senses":[["jeu de squeeze"],["barotraumatisme (en plongée)"]],"model":"claude-haiku-5-5"}
+{"entryId":1068290,"sourceHash":"be71b76aa53a7852","senses":[["amorti de sacrifice"]],"model":"claude-haiku-5-5"}
+{"entryId":1068300,"sourceHash":"f701752f477ece30","senses":[["jeu d'amorti de sacrifice"]],"model":"claude-haiku-5-5"}
 {"entryId":1068320,"sourceHash":"48ced5a692f1e0e7","senses":[["carré"],["place"],["formel","méthodique","correct","strict","rigide"],["équerre"]],"model":"claude-haiku-5-5"}
+{"entryId":1068330,"sourceHash":"8832daf296552c75","senses":[["position carrée"]],"model":"claude-haiku-5-5"}
+{"entryId":1068340,"sourceHash":"0fc9db02fb47c2ce","senses":[["quadrille","danse carrée"]],"model":"claude-haiku-5-5"}
+{"entryId":1068350,"sourceHash":"4cdd4ae653fac06e","senses":[["encolure carrée"]],"model":"claude-haiku-5-5"}
+{"entryId":1068360,"sourceHash":"cc7ba21058a03c48","senses":[["rayure","grattage"]],"model":"claude-haiku-5-5"}
+{"entryId":1068370,"sourceHash":"6e3edb65306d7cf0","senses":[["bruit de grattage"]],"model":"claude-haiku-5-5"}
+{"entryId":1068380,"sourceHash":"65b3b8f0ccc364c1","senses":[["coup de grattage"]],"model":"claude-haiku-5-5"}
+{"entryId":1068390,"sourceHash":"673b85db758a4418","senses":[["joueur sans handicap"]],"model":"claude-haiku-5-5"}
+{"entryId":1068400,"sourceHash":"12cdc348157f9ef5","senses":[["match sans handicap"]],"model":"claude-haiku-5-5"}
+{"entryId":1068410,"sourceHash":"0776cb07e1d719ad","senses":[["course sans handicap"]],"model":"claude-haiku-5-5"}
 {"entryId":1068420,"sourceHash":"d67293e229efd187","senses":[["ferraille"],["coupure de presse","article découpé"],["album à coller"]],"model":"claude-haiku-5-5"}
+{"entryId":1068430,"sourceHash":"7e8a63987fdbc300","senses":[["destruction et reconstruction"]],"model":"claude-haiku-5-5"}
+{"entryId":1068450,"sourceHash":"0384857ef241d678","senses":[["album de coupures"]],"model":"claude-haiku-5-5"}
+{"entryId":1068460,"sourceHash":"858d5b7cb7b5b698","senses":[["gommage (du visage)"],["tenue de bloc"]],"model":"claude-haiku-5-5"}
 {"entryId":1068470,"sourceHash":"3307815acb7ca9db","senses":[["mêlée","mêlée ouverte"],["regroupement (p. ex. bras dessus dessous)"]],"model":"claude-haiku-5-5"}
+{"entryId":1068480,"sourceHash":"569261d4db8ffb52","senses":[["demi de mêlée"]],"model":"claude-haiku-5-5"}
 {"entryId":1068500,"sourceHash":"ef5424a61fd5e562","senses":[["décollage d'urgence","embrouillage"]],"model":"claude-haiku-5-5"}
+{"entryId":1068510,"sourceHash":"23211fa7fb20efb0","senses":[["œufs brouillés"]],"model":"claude-haiku-5-5"}
+{"entryId":1068530,"sourceHash":"e28a0a184394a049","senses":[["course tout-terrain"]],"model":"claude-haiku-5-5"}
+{"entryId":1068540,"sourceHash":"1fda18befe32bf54","senses":[["dépistage","sélection"]],"model":"claude-haiku-5-5"}
+{"entryId":1068560,"sourceHash":"ba2c933d8a01dc8e","senses":[["trame","trame autocollante"]],"model":"claude-haiku-5-5"}
+{"entryId":1068570,"sourceHash":"bb646ed62fb0561e","senses":[["jeu d'écran"]],"model":"claude-haiku-5-5"}
+{"entryId":1068580,"sourceHash":"dcb29cc167fd7c28","senses":[["procédé de projection par transparence"]],"model":"claude-haiku-5-5"}
+{"entryId":1068590,"sourceHash":"eaf3fb8c6697deab","senses":[["musique de film"]],"model":"claude-haiku-5-5"}
+{"entryId":1068600,"sourceHash":"25a9dc4a4b1b71bc","senses":[["mode écran"]],"model":"claude-haiku-5-5"}
 {"entryId":1068610,"sourceHash":"c92d4c38cdb3a437","senses":[["scripte","superviseur de la continuité"]],"model":"claude-haiku-5-5"}
+{"entryId":1068620,"sourceHash":"b0be2c3c75d95d1d","senses":[["Écriture sainte"]],"model":"claude-haiku-5-5"}
+{"entryId":1068630,"sourceHash":"b5e990b811f49439","senses":[["scénario"],["caractère script","écriture manuscrite imitée"],["script","programme"]],"model":"claude-haiku-5-5"}
+{"entryId":1068640,"sourceHash":"d6a3f7ede20d1366","senses":[["scripte (femme)"]],"model":"claude-haiku-5-5"}
+{"entryId":1068650,"sourceHash":"f190a57bcc0f36e3","senses":[["mêlée (football américain)"]],"model":"claude-haiku-5-5"}
 {"entryId":1068660,"sourceHash":"03268f867ac9b8be","senses":[["vis"],["hélice","hélice à vis"]],"model":"claude-haiku-5-5"}
+{"entryId":1068670,"sourceHash":"999b5fe111d4b4c5","senses":[["tournevis"],["vodka et jus d'orange (cocktail)"]],"model":"claude-haiku-5-5"}
+{"entryId":1068680,"sourceHash":"29d79ff74d783e42","senses":[["hélice"]],"model":"claude-haiku-5-5"}
+{"entryId":1068690,"sourceHash":"9b701a88483a93f5","senses":[["balle courbe"]],"model":"claude-haiku-5-5"}
+{"entryId":1068710,"sourceHash":"51921af219a7cbd8","senses":[["racloir","grattoir"]],"model":"claude-haiku-5-5"}
+{"entryId":1068720,"sourceHash":"c7ee7947b02b34c7","senses":[["saccharose"]],"model":"claude-haiku-5-5"}
+{"entryId":1068730,"sourceHash":"230fccd3f95f642c","senses":[["défilement"]],"model":"claude-haiku-5-5"}
+{"entryId":1068740,"sourceHash":"6042551f67cec01a","senses":[["flexion sur les jambes"]],"model":"claude-haiku-5-5"}
 {"entryId":1068750,"sourceHash":"b7a470c6f6f9fe50","senses":[["patineur"]],"model":"claude-haiku-5-5"}
 {"entryId":1068760,"sourceHash":"43076c4462257355","senses":[["patinage"]],"model":"claude-haiku-5-5"}
+{"entryId":1068780,"sourceHash":"a72fcdac499628e3","senses":[["planche à roulettes"]],"model":"claude-haiku-5-5"}
 {"entryId":1068790,"sourceHash":"2693e9e490547ca2","senses":[["patinoire"]],"model":"claude-haiku-5-5"}
 {"entryId":1068800,"sourceHash":"60275afa77a52415","senses":[["bouc émissaire"]],"model":"claude-haiku-5-5"}
+{"entryId":1068810,"sourceHash":"d31185bc4e562eb8","senses":[["détartrage"],["redimensionnement (image)"]],"model":"claude-haiku-5-5"}
 {"entryId":1068830,"sourceHash":"65683c66d3094db6","senses":[["règle","échelle"],["échelle","envergure","ampleur"],["gamme"],["balance","bascule"],["tartre","calcaire"]],"model":"claude-haiku-5-5"}
+{"entryId":1068840,"sourceHash":"62155ba1295b0d50","senses":[["économies d'échelle","avantage lié à la taille"]],"model":"claude-haiku-5-5"}
+{"entryId":1068850,"sourceHash":"916cd9cd698152a5","senses":[["ordonnanceur","planificateur"]],"model":"claude-haiku-5-5"}
+{"entryId":1068860,"sourceHash":"c506da4619bc838e","senses":[["planification","ordonnancement"]],"model":"claude-haiku-5-5"}
 {"entryId":1068880,"sourceHash":"f1b8253d5060bf0a","senses":[["croquis","esquisse"]],"model":"claude-haiku-5-5"}
 {"entryId":1068890,"sourceHash":"c877a45ca4d638d9","senses":[["carnet à dessin"]],"model":"claude-haiku-5-5"}
+{"entryId":1068900,"sourceHash":"9872005a2c6d1b58","senses":[["téléphone de transmission manuscrite","système de télé-écriture"]],"model":"claude-haiku-5-5"}
+{"entryId":1068910,"sourceHash":"69783dc9c9c93e63","senses":[["scepticisme"]],"model":"claude-haiku-5-5"}
+{"entryId":1068920,"sourceHash":"e8a05fc911380c69","senses":[["sceptique"]],"model":"claude-haiku-5-5"}
+{"entryId":1068930,"sourceHash":"a72fcdac499628e3","senses":[["planche à roulettes"]],"model":"claude-haiku-5-5"}
+{"entryId":1068940,"sourceHash":"9bfea5e7c44c3b23","senses":[["scherzo"]],"model":"claude-haiku-5-5"}
+{"entryId":1068950,"sourceHash":"02d48559a5f2a57b","senses":[["squelette"],["transparence (mise à nu du mécanisme)","boîtier transparent"],["skeleton","luge-tête"],["squelette (de programme)"]],"model":"claude-haiku-5-5"}
+{"entryId":1068960,"sourceHash":"5bd36cfcae4128be","senses":[["cheffe de bande de filles","meneuse de gang (argot)"]],"model":"claude-haiku-5-5"}
 {"entryId":1068970,"sourceHash":"6ae857bd02a11f96","senses":[["haut-parleur médium"]],"model":"claude-haiku-5-5"}
+{"entryId":1068980,"sourceHash":"d44707238923090c","senses":[["délimitation du champ"]],"model":"claude-haiku-5-5"}
 {"entryId":1068990,"sourceHash":"90008898fe37d04b","senses":[["portée","étendue","champ"],["lunette de visée"],["portée"]],"model":"claude-haiku-5-5"}
 {"entryId":1069000,"sourceHash":"50661e9e54be9623","senses":[["grain","rafale"]],"model":"claude-haiku-5-5"}
 {"entryId":1069010,"sourceHash":"4f6313c8551c42e5","senses":[["score","résultat"],["partition complète"]],"model":"claude-haiku-5-5"}
+{"entryId":1069020,"sourceHash":"746fd4ad2ad10712","senses":[["fiche de score"]],"model":"claude-haiku-5-5"}
+{"entryId":1069030,"sourceHash":"cf027cd75fe2bd3e","senses":[["carnet de score"]],"model":"claude-haiku-5-5"}
 {"entryId":1069040,"sourceHash":"0ea2be37b05dc110","senses":[["tableau d'affichage"]],"model":"claude-haiku-5-5"}
+{"entryId":1069050,"sourceHash":"c3650b011b9d60b8","senses":[["marqueur","compteur de points"]],"model":"claude-haiku-5-5"}
+{"entryId":1069060,"sourceHash":"17f6ed70a385dae8","senses":[["position de marquage"]],"model":"claude-haiku-5-5"}
 {"entryId":1069070,"sourceHash":"21f9978629dc9e34","senses":[["whisky écossais"],["tweed écossais"]],"model":"claude-haiku-5-5"}
+{"entryId":1069080,"sourceHash":"a409c72180da4de0","senses":[["scotch","whisky écossais"]],"model":"claude-haiku-5-5"}
+{"entryId":1069090,"sourceHash":"5302b15a8b7b72ee","senses":[["œuf écossais"]],"model":"claude-haiku-5-5"}
+{"entryId":1069100,"sourceHash":"6780a605d3ccf784","senses":[["tweed écossais"]],"model":"claude-haiku-5-5"}
+{"entryId":1069120,"sourceHash":"bc9b457d9be9d199","senses":[["scottish-terrier (race de chien)","scottie"]],"model":"claude-haiku-5-5"}
+{"entryId":1069140,"sourceHash":"b5eca74e8aa77e18","senses":[["Écosse"]],"model":"claude-haiku-5-5"}
+{"entryId":1069150,"sourceHash":"826b7d42f3bd555c","senses":[["Scotland Yard"]],"model":"claude-haiku-5-5"}
 {"entryId":1069160,"sourceHash":"395a7aa5f20c98f8","senses":[["pelle","bêche","pelle à main"]],"model":"claude-haiku-5-5"}
+{"entryId":1069170,"sourceHash":"f74918daa24de7d8","senses":[["scotophobine"]],"model":"claude-haiku-5-5"}
+{"entryId":1069180,"sourceHash":"1628f155131684e5","senses":[["scopophilie"]],"model":"claude-haiku-5-5"}
+{"entryId":1069190,"sourceHash":"360f29aa34ad3ce6","senses":[["scopolamine","hyoscine"]],"model":"claude-haiku-5-5"}
+{"entryId":1069230,"sourceHash":"e2b086e94568087c","senses":[["observation des étoiles"]],"model":"claude-haiku-5-5"}
+{"entryId":1069240,"sourceHash":"d23f3aa466054243","senses":[["guide des étoiles"]],"model":"claude-haiku-5-5"}
+{"entryId":1069250,"sourceHash":"f7de854a41455b44","senses":[["roi des étoiles"]],"model":"claude-haiku-5-5"}
+{"entryId":1069260,"sourceHash":"639f0add2252beb6","senses":[["saphir étoilé"]],"model":"claude-haiku-5-5"}
+{"entryId":1069270,"sourceHash":"a4bf82eb66d9dd06","senses":[["système des vedettes"]],"model":"claude-haiku-5-5"}
 {"entryId":1069280,"sourceHash":"7f9366bd483eb19b","senses":[["bannière étoilée (drapeau des États-Unis)"],["Stars and Stripes (journal)"]],"model":"claude-haiku-5-5"}
 {"entryId":1069290,"sourceHash":"b45f7713d19ee834","senses":[["juge de départ"],["titulaire"],["démarreur"]],"model":"claude-haiku-5-5"}
+{"entryId":1069300,"sourceHash":"b2b7b2db1d7eec60","senses":[["poussière d'étoiles"]],"model":"claude-haiku-5-5"}
+{"entryId":1069310,"sourceHash":"e5d47b3319035455","senses":[["vedettariat","célébrité"]],"model":"claude-haiku-5-5"}
+{"entryId":1069320,"sourceHash":"96ca186d5fe5ebc3","senses":[["amidon"]],"model":"claude-haiku-5-5"}
+{"entryId":1069330,"sourceHash":"f1449659fc1f2e1c","senses":[["lanceur partant"]],"model":"claude-haiku-5-5"}
+{"entryId":1069340,"sourceHash":"03f7b5a28daf9ec9","senses":[["bloc de départ"]],"model":"claude-haiku-5-5"}
+{"entryId":1069350,"sourceHash":"6ec53f9a87099f16","senses":[["formation de départ","titulaire"]],"model":"claude-haiku-5-5"}
+{"entryId":1069360,"sourceHash":"f070455aed0fb436","senses":[["formation de départ","composition initiale"]],"model":"claude-haiku-5-5"}
+{"entryId":1069380,"sourceHash":"11004956a3226935","senses":[["sprint de départ"],["départ en force","départ en trombe"]],"model":"claude-haiku-5-5"}
 {"entryId":1069390,"sourceHash":"e1e176b54ef71428","senses":[["ligne de départ"],["point de départ"]],"model":"claude-haiku-5-5"}
+{"entryId":1069410,"sourceHash":"6ff2efdf5bd2d36b","senses":[["joueur vedette"]],"model":"claude-haiku-5-5"}
+{"entryId":1069420,"sourceHash":"e9447a2a7a57ab6a","senses":[["lumière stellaire"]],"model":"claude-haiku-5-5"}
 {"entryId":1069440,"sourceHash":"8fe011b8dcc3258b","senses":[["moteur Stirling"]],"model":"claude-haiku-5-5"}
 {"entryId":1069470,"sourceHash":"67242dff7ddc6707","senses":[["obstacle (entre la balle et le green)"]],"model":"claude-haiku-5-5"}
 {"entryId":1069490,"sourceHash":"69715c3d0602af0d","senses":[["styliste"]],"model":"claude-haiku-5-5"}
