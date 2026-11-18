@@ -217,7 +217,7 @@ const EN = {
     clearHistory: "Clear history",
     confirmClearHistory: "Clear your search history?",
   },
-  nav: { account: "Account", lists: "Lists", history: "History" },
+  nav: { account: "Account", lists: "Lists", history: "History", profile: "Profile" },
   admin: {
     nav: "Administration",
     title: "Users",
@@ -487,7 +487,7 @@ const FR: Messages = {
     clearHistory: "Effacer l'historique",
     confirmClearHistory: "Effacer l'historique de recherche ?",
   },
-  nav: { account: "Compte", lists: "Listes", history: "Historique" },
+  nav: { account: "Compte", lists: "Listes", history: "Historique", profile: "Profil" },
   admin: {
     nav: "Administration",
     title: "Utilisateurs",
