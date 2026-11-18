@@ -1,0 +1,35 @@
+import type { Metadata } from "next";
+import { headers } from "next/headers";
+import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { AdminUsers } from "@/components/admin-users";
+import { auth } from "@/lib/auth";
+import { messages } from "@/lib/i18n";
+import { getLang } from "@/lib/lang";
+
+export const metadata: Metadata = { title: "Administration" };
+
+/** Only administrators see the page; for anyone else it does not exist (checked before any output). */
+export default async function AdminPage() {
+  const session = await auth.api.getSession({ headers: await headers() });
+  if (session?.user.role !== "admin") notFound();
+  return (
+    <Suspense fallback={null}>
+      <Admin selfId={session.user.id} />
+    </Suspense>
+  );
+}
+
+async function Admin({ selfId }: { selfId: string }) {
+  const lang = await getLang();
+  const m = messages(lang).admin;
+  return (
+    <div className="space-y-6">
+      <div>
+        <h1 className="text-3xl font-bold">{m.title}</h1>
+        <p className="mt-2 text-muted">{m.intro}</p>
+      </div>
+      <AdminUsers lang={lang} selfId={selfId} />
+    </div>
+  );
+}

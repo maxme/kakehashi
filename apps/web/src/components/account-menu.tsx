@@ -31,6 +31,11 @@ export function AccountMenu({ lang }: { lang: Lang }) {
       <Link href="/integrations" className="hover:text-accent">
         WaniKani
       </Link>
+      {session.user.role === "admin" && (
+        <Link href="/admin" className="hover:text-accent">
+          {m.admin.nav}
+        </Link>
+      )}
       <button
         type="button"
         className="text-muted hover:text-ink"

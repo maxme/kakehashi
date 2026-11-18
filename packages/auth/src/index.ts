@@ -1,10 +1,14 @@
 import { type Db, schema } from "@kakehashi/db";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
+import { admin } from "better-auth/plugins";
+
+/** The account that is an administrator from the start; others become admins through the admin page. */
+export const DEFAULT_ADMIN_EMAIL = "maxime@bia.is";
 
 /**
- * Accounts with email and password. Sessions are signed with BETTER_AUTH_SECRET, which must be
- * set in production (Better Auth refuses to start without it there).
+ * Accounts with email and password, and the admin role. Sessions are signed with
+ * BETTER_AUTH_SECRET, which must be set in production (Better Auth refuses to start without it there).
  */
 export function createAuth(db: Db) {
   return betterAuth({
@@ -18,6 +22,19 @@ export function createAuth(db: Db) {
       },
     }),
     emailAndPassword: { enabled: true, minPasswordLength: 8 },
+    databaseHooks: {
+      user: {
+        create: {
+          before: async (user) => ({
+            data: {
+              ...user,
+              role: user.email.toLowerCase() === DEFAULT_ADMIN_EMAIL ? "admin" : "user",
+            },
+          }),
+        },
+      },
+    },
+    plugins: [admin({ defaultRole: "user", adminRoles: ["admin"] })],
   });
 }
 
