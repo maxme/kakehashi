@@ -24,6 +24,25 @@ const fromLines = <T>(text: string): T[] =>
     .filter(Boolean)
     .map((line) => JSON.parse(line) as T);
 
+/**
+ * Writes the database's translations into a file without losing what the file already holds:
+ * a line is replaced only when the database has the same key, never deleted. Sorted by key.
+ */
+async function mergeIntoFile<T extends object>(
+  path: string,
+  rows: T[],
+  key: (row: T) => string | number,
+): Promise<T[]> {
+  const existing = await readFile(path, "utf8").then(fromLines<T>, () => [] as T[]);
+  const byKey = new Map<string | number, T>();
+  for (const row of existing) byKey.set(key(row), row);
+  for (const row of rows) byKey.set(key(row), row);
+  const merged = [...byKey.values()];
+  merged.sort((a, b) => (key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0));
+  await writeFile(path, toLines(merged));
+  return merged;
+}
+
 export async function saveTranslations(db: Db, dir: string) {
   await mkdir(dir, { recursive: true });
   const entries = await db
@@ -46,7 +65,7 @@ export async function saveTranslations(db: Db, dir: string) {
     .from(schema.entryTranslations)
     .where(eq(schema.entryTranslations.lang, "en"))
     .orderBy(asc(schema.entryTranslations.entryId));
-  await writeFile(join(dir, ENGLISH_FILE), toLines(english));
+  const englishMerged = await mergeIntoFile(join(dir, ENGLISH_FILE), english, (r) => r.entryId);
   const kanji = await db
     .select({
       literal: schema.kanjiTranslations.literal,
@@ -67,14 +86,18 @@ export async function saveTranslations(db: Db, dir: string) {
     .from(schema.sentenceTranslations)
     .where(eq(schema.sentenceTranslations.lang, "fr"))
     .orderBy(asc(schema.sentenceTranslations.sentenceId));
-  await writeFile(join(dir, ENTRIES_FILE), toLines(entries));
-  await writeFile(join(dir, KANJI_FILE), toLines(kanji));
-  await writeFile(join(dir, SENTENCES_FILE), toLines(sentences));
+  const entriesMerged = await mergeIntoFile(join(dir, ENTRIES_FILE), entries, (r) => r.entryId);
+  const kanjiMerged = await mergeIntoFile(join(dir, KANJI_FILE), kanji, (r) => r.literal);
+  const sentencesMerged = await mergeIntoFile(
+    join(dir, SENTENCES_FILE),
+    sentences,
+    (r) => r.sentenceId,
+  );
   return {
-    entries: entries.length,
-    english: english.length,
-    kanji: kanji.length,
-    sentences: sentences.length,
+    entries: entriesMerged.length,
+    english: englishMerged.length,
+    kanji: kanjiMerged.length,
+    sentences: sentencesMerged.length,
   };
 }
 

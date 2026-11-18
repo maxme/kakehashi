@@ -8271,6 +8271,14 @@
 {"literal":"龡","sourceHash":"f2203efc36e3702a","meanings":["souffler","expirer"],"model":"claude-haiku-5-5"}
 {"literal":"龢","sourceHash":"59592c5700be955d","meanings":["en harmonie","calme","paisible"],"model":"claude-haiku-5-5"}
 {"literal":"龥","sourceHash":"126b59efe73bb66d","meanings":["supplier","appeler à l'aide"],"model":"claude-haiku-5-5"}
+{"literal":"𠂢","sourceHash":"c7e78102f10ca6d1","meanings":["bifurquer","se ramifier"],"model":"claude-haiku-5-5"}
+{"literal":"𠂤","sourceHash":"8c26ab3e22e0b8fd","meanings":["stocker","accumuler","entasser"],"model":"claude-haiku-5-5"}
+{"literal":"𠮟","sourceHash":"45026d792ac52906","meanings":["gronder","réprimander"],"model":"claude-haiku-5-5"}
+{"literal":"𡱖","sourceHash":"6ac19f90f5d8e7d9","meanings":["organe génital féminin","vulve","(kokuji)"],"model":"claude-haiku-5-5"}
+{"literal":"𢦏","sourceHash":"660e59442b35ebcf","meanings":["couper","blesser","faire mal"],"model":"claude-haiku-5-5"}
+{"literal":"𨫤","sourceHash":"0b65666ec32a3684","meanings":["écoulement de métal","(kokuji)"],"model":"claude-haiku-5-5"}
+{"literal":"𩻛","sourceHash":"c2644c1472f6e671","meanings":["poisson-riz japonais"],"model":"claude-haiku-5-5"}
+{"literal":"𪃹","sourceHash":"7a186c40b052eca3","meanings":["grive","(kokuji)"],"model":"claude-haiku-5-5"}
 {"literal":"欄","sourceHash":"cf1fa4e783d0e519","meanings":["garde-corps","balustrade","mangeoire"],"model":"claude-haiku-5-5"}
 {"literal":"廊","sourceHash":"17d93d79f75a43e8","meanings":["couloir","porche","véranda"],"model":"claude-haiku-5-5"}
 {"literal":"朗","sourceHash":"7171f1223959b660","meanings":["clair","lumineux","distinct"],"model":"claude-haiku-5-5"}
@@ -8308,11 +8316,3 @@
 {"literal":"賓","sourceHash":"154efcfcb872f2c1","meanings":["invité"],"model":"claude-haiku-5-5"}
 {"literal":"贈","sourceHash":"7c3388787ecb8cb0","meanings":["cadeau","offrir"],"model":"claude-haiku-5-5"}
 {"literal":"響","sourceHash":"7d47a2ffef63b135","meanings":["écho","son","résonner"],"model":"claude-haiku-5-5"}
-{"literal":"𠂢","sourceHash":"c7e78102f10ca6d1","meanings":["bifurquer","se ramifier"],"model":"claude-haiku-5-5"}
-{"literal":"𠂤","sourceHash":"8c26ab3e22e0b8fd","meanings":["stocker","accumuler","entasser"],"model":"claude-haiku-5-5"}
-{"literal":"𠮟","sourceHash":"45026d792ac52906","meanings":["gronder","réprimander"],"model":"claude-haiku-5-5"}
-{"literal":"𡱖","sourceHash":"6ac19f90f5d8e7d9","meanings":["organe génital féminin","vulve","(kokuji)"],"model":"claude-haiku-5-5"}
-{"literal":"𢦏","sourceHash":"660e59442b35ebcf","meanings":["couper","blesser","faire mal"],"model":"claude-haiku-5-5"}
-{"literal":"𨫤","sourceHash":"0b65666ec32a3684","meanings":["écoulement de métal","(kokuji)"],"model":"claude-haiku-5-5"}
-{"literal":"𩻛","sourceHash":"c2644c1472f6e671","meanings":["poisson-riz japonais"],"model":"claude-haiku-5-5"}
-{"literal":"𪃹","sourceHash":"7a186c40b052eca3","meanings":["grive","(kokuji)"],"model":"claude-haiku-5-5"}
