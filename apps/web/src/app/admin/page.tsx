@@ -9,6 +9,10 @@ import { getLang } from "@/lib/lang";
 
 export const metadata: Metadata = { title: "Administration" };
 
+// The session is read from the request headers, so the route is rendered on the server per request
+// (a blocking route, so a non-admin gets the 404 before any output).
+export const instant = false;
+
 /** Only administrators see the page; for anyone else it does not exist (checked before any output). */
 export default async function AdminPage() {
   const session = await auth.api.getSession({ headers: await headers() });

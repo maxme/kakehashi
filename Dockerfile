@@ -19,7 +19,10 @@ ARG APP_VERSION=""
 ENV APP_VERSION=$APP_VERSION
 RUN pnpm install --frozen-lockfile
 ENV NEXT_TELEMETRY_DISABLED=1
-RUN pnpm --filter @kakehashi/web build
+# Better Auth refuses the default secret in production, and the build evaluates it. The placeholder
+# only exists for this RUN line (it is not an ENV, so it is not in the image); the real secret is
+# given at runtime (docker/server.compose.yml).
+RUN BETTER_AUTH_SECRET=build-only-placeholder pnpm --filter @kakehashi/web build
 
 ENV NODE_ENV=production
 ENV PORT=3000
