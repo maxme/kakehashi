@@ -46,6 +46,8 @@ pnpm --filter @kakehashi/core test   # single package
 pnpm import:download # fetch JMdict into data/raw/
 pnpm import:all      # load everything into Postgres (re-runnable); or import:jmdict, import:kanji
 pnpm lookup <query> [--fr]   # search from the CLI (not `pnpm search`: that is a pnpm built-in)
+pnpm account set-password <email>          # new password from a hidden prompt (or stdin); signs the account out everywhere
+pnpm account set-role <email> <user|admin>
 pnpm translate --model <name> [--base-url URL] [--scope common|all] [--limit N] [--dry-run]   # French machine translations with a local model (MTPLX/Ollama, OpenAI-compatible)
 pnpm translate --export <dir> | --import <dir> --model <name>   # same, through files (e.g. a Claude Code subagent); --kanji for kanji meanings
 pnpm translations:save / pnpm import:translations   # machine translations <-> data/translations/*.jsonl (versioned)
