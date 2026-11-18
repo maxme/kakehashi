@@ -1,70 +1,466 @@
+{"entryId":1000000,"sourceHash":"c509f0c5ca79e9c0","senses":[["signe de répétition katakana"]],"model":"claude-haiku-5-5"}
+{"entryId":1000010,"sourceHash":"ae8ee59d23183b1d","senses":[["signe de répétition katakana sonorisé"]],"model":"claude-haiku-5-5"}
+{"entryId":1000020,"sourceHash":"ad30e186acc49b8c","senses":[["signe de répétition hiragana"]],"model":"claude-haiku-5-5"}
+{"entryId":1000030,"sourceHash":"26282cbfa4ff5461","senses":[["signe de répétition hiragana sonorisé"]],"model":"claude-haiku-5-5"}
+{"entryId":1000040,"sourceHash":"fe11f295e60a6f07","senses":[["idem"]],"model":"claude-haiku-5-5"}
+{"entryId":1000050,"sourceHash":"f440fe902cf2cda0","senses":[["comme ci-dessus"]],"model":"claude-haiku-5-5"}
+{"entryId":1000060,"sourceHash":"0a21012bc713b4e5","senses":[["signe de répétition des kanji"]],"model":"claude-haiku-5-5"}
+{"entryId":1000090,"sourceHash":"cd3d6c9b3723d5b4","senses":[["cercle","rond"],["correct","bon"],["astérisque","tiret bas"],["point"],["handakuten (signe diacritique)"]],"model":"claude-haiku-5-5"}
+{"entryId":1000100,"sourceHash":"1df4b600435ba60a","senses":[["ordre alphabétique"]],"model":"claude-haiku-5-5"}
+{"entryId":1000130,"sourceHash":"0c38381cda2f943f","senses":[["Orchestre symphonique NHK"]],"model":"claude-haiku-5-5"}
+{"entryId":1000140,"sourceHash":"c2f80adc5dda0874","senses":[["O-back","jupe à ouverture sur les fesses"]],"model":"claude-haiku-5-5"}
 {"entryId":1000170,"sourceHash":"1321ec77d4a455e5","senses":[["string","tanga"]],"model":"claude-haiku-5-5"}
+{"entryId":1000200,"sourceHash":"22638bcfee1538ed","senses":[["synchronisation parfaite","entente tacite"]],"model":"claude-haiku-5-5"}
+{"entryId":1000210,"sourceHash":"1ec335bf73485ee1","senses":[["Shinkansen omnibus de la ligne du Tōhoku (ancien)"]],"model":"claude-haiku-5-5"}
+{"entryId":1000230,"sourceHash":"351167aba48921f5","senses":[["nul","ça ne va pas","sans espoir"],["interdit","il ne faut pas","pas permis"]],"model":"claude-haiku-5-5"}
+{"entryId":1000260,"sourceHash":"0c0faec48a608931","senses":[["criard","voyant","tapageur"],["retors","vil","malhonnête","sans scrupules"]],"model":"claude-haiku-5-5"}
+{"entryId":1000280,"sourceHash":"7cc8736bbb92e591","senses":[["discuter"],["critiquer","reprocher"]],"model":"claude-haiku-5-5"}
+{"entryId":1000300,"sourceHash":"63d0f72403a8cda5","senses":[["traiter","manier","se débarrasser de"],["orner","garnir","décorer (de)"]],"model":"claude-haiku-5-5"}
+{"entryId":1000310,"sourceHash":"b974d70f238bfdaf","senses":[["andromède japonaise (Pieris japonica)","muguet"]],"model":"claude-haiku-5-5"}
 {"entryId":1000390,"sourceHash":"14bfa065ef1a012f","senses":[["en un instant","en un clin d'œil","en un rien de temps","en un éclair"]],"model":"claude-haiku-5-5"}
+{"entryId":1000400,"sourceHash":"4b58334bcedaa42a","senses":[["se débattre en manquant de se noyer"],["souffrir"]],"model":"claude-haiku-5-5"}
+{"entryId":1000410,"sourceHash":"615d06b2acb5948a","senses":[["innocent","enfantin","naïf"]],"model":"claude-haiku-5-5"}
 {"entryId":1000450,"sourceHash":"18b4edd5c8181f36","senses":[["ce monsieur","cette dame","lui","elle"]],"model":"claude-haiku-5-5"}
+{"entryId":1000460,"sourceHash":"09cd219b99120e2b","senses":[["ne pas trouver de travail","rater (à la pêche, à la chasse…)"],["être laissé pour compte","être écarté"]],"model":"claude-haiku-5-5"}
+{"entryId":1000480,"sourceHash":"9ff53bb7f400921c","senses":[["imbécile","crétin","benêt"],["parodie de soutra bouddhique","chant satirique et rapide imitant la psalmodie bouddhique"]],"model":"claude-haiku-5-5"}
+{"entryId":1000490,"sourceHash":"ee4f83ae38b0a9ee","senses":[["truite masou d'eau douce (Oncorhynchus masou ishikawae)","amago"]],"model":"claude-haiku-5-5"}
+{"entryId":1000500,"sourceHash":"05292eb8697742cd","senses":[["câliner","bercer","consoler","apaiser","dorloter"]],"model":"claude-haiku-5-5"}
+{"entryId":1000525,"sourceHash":"9de69d0b36161c71","senses":[["sébaste (Niphon spinosus)"]],"model":"claude-haiku-5-5"}
+{"entryId":1000600,"sourceHash":"8e1908f437a58fcf","senses":[["ça suffit !","sois raisonnable !"]],"model":"claude-haiku-5-5"}
+{"entryId":1000610,"sourceHash":"b2feb3464b844622","senses":[["à ton âge","à son âge"]],"model":"claude-haiku-5-5"}
+{"entryId":1000630,"sourceHash":"03cb782554365457","senses":[["suspect","douteux","peu fiable"],["indécent","inconvenant","malsain"]],"model":"claude-haiku-5-5"}
+{"entryId":1000640,"sourceHash":"868f926af239e4a9","senses":[["être classe","être cool","avoir du style"]],"model":"claude-haiku-5-5"}
+{"entryId":1000650,"sourceHash":"c1048c9325938ffd","senses":[["en tout cas","quoi qu'il arrive","dans tous les cas"]],"model":"claude-haiku-5-5"}
+{"entryId":1000710,"sourceHash":"7c15d9b2c0331cb0","senses":[["beaucoup","nombreux"],["à peine","difficilement"]],"model":"claude-haiku-5-5"}
+{"entryId":1000740,"sourceHash":"dbca4acb4b018f72","senses":[["personne obstinée","tête dure","caractère bien trempé"]],"model":"claude-haiku-5-5"}
+{"entryId":1000770,"sourceHash":"95a276a9d44096f8","senses":[["hésitant","timidement","craintivement"]],"model":"claude-haiku-5-5"}
+{"entryId":1000780,"sourceHash":"656f7c77ea74ad62","senses":[["s'effaroucher","se recroqueviller","perdre son courage"],["devenir contrariant","se replier sur soi"],["être à l'étroit","être contraint"]],"model":"claude-haiku-5-5"}
+{"entryId":1000790,"sourceHash":"64dc097be8735fdf","senses":[["avare","mesquin","pitoyable"],["adorable","mignon","touchant"]],"model":"claude-haiku-5-5"}
+{"entryId":1000800,"sourceHash":"23ba712fc2bb468a","senses":[["adorable","mignon","touchant"],["pitoyable","touchant","émouvant"]],"model":"claude-haiku-5-5"}
+{"entryId":1000810,"sourceHash":"793a0700427f67a5","senses":[["tripoter","bricoler","tripatouiller"]],"model":"claude-haiku-5-5"}
+{"entryId":1000830,"sourceHash":"ab7b3aa089652def","senses":[["en train de se peloter","en tendres câlins"]],"model":"claude-haiku-5-5"}
+{"entryId":1000840,"sourceHash":"955d0096923538da","senses":[["se peloter","se bécoter","flirter (avec)"]],"model":"claude-haiku-5-5"}
+{"entryId":1000860,"sourceHash":"7303b44f6408168e","senses":[["plus que d'habitude"]],"model":"claude-haiku-5-5"}
+{"entryId":1000870,"sourceHash":"805c26f309bf2998","senses":[["très facilement","sans difficulté"]],"model":"claude-haiku-5-5"}
+{"entryId":1000880,"sourceHash":"819448fabfe38e2d","senses":[["élégant","fringant","chic"]],"model":"claude-haiku-5-5"}
+{"entryId":1000885,"sourceHash":"b529cd9237825089","senses":[["hennir"]],"model":"claude-haiku-5-5"}
+{"entryId":1000890,"sourceHash":"feee3fc5ffce0369","senses":[["hennissement"]],"model":"claude-haiku-5-5"}
+{"entryId":1000900,"sourceHash":"14c56fef070c7f50","senses":[["harceler","taquiner","tourmenter"]],"model":"claude-haiku-5-5"}
+{"entryId":1000910,"sourceHash":"084eebfbe3caef0f","senses":[["terriblement","affreusement"]],"model":"claude-haiku-5-5"}
+{"entryId":1000960,"sourceHash":"ed156f9855d13c94","senses":[["indécis","hésitant","irrésolu"]],"model":"claude-haiku-5-5"}
+{"entryId":1000970,"sourceHash":"46e847aa638bbc19","senses":[["en grappes","en masse","par essaims"],["laborieusement","lentement"]],"model":"claude-haiku-5-5"}
+{"entryId":1000990,"sourceHash":"f9b6d1aac0a94f1b","senses":[["frémissant d'excitation","échauffé"]],"model":"claude-haiku-5-5"}
+{"entryId":1001000,"sourceHash":"595dd1a79c9b054a","senses":[["bavardage interminable","propos sans suite"],["traîner","tuer le temps","flâner"]],"model":"claude-haiku-5-5"}
+{"entryId":1001040,"sourceHash":"c326dc5c8ea06401","senses":[["sinueux","tortueux","en zigzag"]],"model":"claude-haiku-5-5"}
+{"entryId":1001070,"sourceHash":"81c66cd5aa55bb1e","senses":[["être décontenancé","perdre son sang-froid"]],"model":"claude-haiku-5-5"}
 {"entryId":1001100,"sourceHash":"02b1b48bc260c56d","senses":[["caca","crotte","excrément"],["merde","bêtises","ordures"]],"model":"claude-haiku-5-5"}
 {"entryId":1001120,"sourceHash":"7ef5f394ea3de2b0","senses":[["caca","crotte","popo"]],"model":"claude-haiku-5-5"}
+{"entryId":1001160,"sourceHash":"e65fdf1a2986221c","senses":[["grossier","vulgaire","répugnant"]],"model":"claude-haiku-5-5"}
+{"entryId":1001170,"sourceHash":"7ec6f83ef14ddc3d","senses":[["anchois-grenadier japonais (Coilia nasus)"]],"model":"claude-haiku-5-5"}
+{"entryId":1001190,"sourceHash":"462811a3a1412dff","senses":[["bienvenue"]],"model":"claude-haiku-5-5"}
+{"entryId":1001220,"sourceHash":"cedacf0183140b8c","senses":[["okesa (chant folklorique de la préfecture de Niigata)"]],"model":"claude-haiku-5-5"}
+{"entryId":1001230,"sourceHash":"cedacf0183140b8c","senses":[["okesa (chant folklorique de la préfecture de Niigata)"]],"model":"claude-haiku-5-5"}
+{"entryId":1001240,"sourceHash":"e66f6349ad65d480","senses":[["bienvenue"]],"model":"claude-haiku-5-5"}
+{"entryId":1001250,"sourceHash":"b2afa65aa3626ffb","senses":[["ne pas être pris au sérieux","être négligé"]],"model":"claude-haiku-5-5"}
 {"entryId":1001260,"sourceHash":"91b8c9b391b45837","senses":[["pipi","petit pipi"]],"model":"claude-haiku-5-5"}
+{"entryId":1001280,"sourceHash":"0064746e2de5b731","senses":[["tétine","sucette"],["fellation"]],"model":"claude-haiku-5-5"}
+{"entryId":1001290,"sourceHash":"8f6f2565e128ae69","senses":[["épouvantable","horrifiant","effroyable","répugnant"]],"model":"claude-haiku-5-5"}
+{"entryId":1001300,"sourceHash":"ade198e0d6e97089","senses":[["affolé","désemparé","interdit"]],"model":"claude-haiku-5-5"}
+{"entryId":1001310,"sourceHash":"00895c11ce748e23","senses":[["pénis","zizi"]],"model":"claude-haiku-5-5"}
+{"entryId":1001340,"sourceHash":"9e20c5e1a58452c8","senses":[["tomber","chuter"],["échouer (à un examen)","perdre (un concours, une élection)"]],"model":"claude-haiku-5-5"}
 {"entryId":1001350,"sourceHash":"2285b39a9d70a21b","senses":[["vieux type","monsieur d'âge mûr"],["bonze","moine bouddhiste"]],"model":"claude-haiku-5-5"}
+{"entryId":1001360,"sourceHash":"a3f9c9c7b189ecb6","senses":[["étourdi","écervelé","tête en l'air"]],"model":"claude-haiku-5-5"}
 {"entryId":1001370,"sourceHash":"cc12b4048cf767fb","senses":[["nichons","seins","tétons"],["lolo","lait maternel"]],"model":"claude-haiku-5-5"}
 {"entryId":1001390,"sourceHash":"969fdd6eaf3692d9","senses":[["oden (mijoté au bouillon de soja, avec œufs, daikon, konnyaku, etc.)"]],"model":"claude-haiku-5-5"}
+{"entryId":1001410,"sourceHash":"1d45bb4b2cb29147","senses":[["casserole","marmite"],["homme transgenre (femme vers homme)","lesbienne butch"],["bonne","servante"],["travail de nuit"]],"model":"claude-haiku-5-5"}
+{"entryId":1001430,"sourceHash":"f6bc0eafaa2fb1af","senses":[["jeune fille","fille célibataire"]],"model":"claude-haiku-5-5"}
+{"entryId":1001440,"sourceHash":"c84ae6245f8d0a95","senses":[["flatterie","flagornerie"]],"model":"claude-haiku-5-5"}
+{"entryId":1001450,"sourceHash":"38096432ab16327d","senses":[["flatterie excessive","flagornerie","courbettes"]],"model":"claude-haiku-5-5"}
 {"entryId":1001480,"sourceHash":"2e1a06971ece0dcf","senses":[["pour comble","de plus","en outre","par-dessus le marché"]],"model":"claude-haiku-5-5"}
+{"entryId":1001490,"sourceHash":"56b56df09e09abb1","senses":[["charme","incantation","sortilège","malédiction"],["code non nécessaire à la compréhension","code passe-partout obligatoire"]],"model":"claude-haiku-5-5"}
+{"entryId":1001500,"sourceHash":"ddfbd60b517161b2","senses":[["chatte (vulg.)","vulve","vagin"],["rapport sexuel (vulg.)"]],"model":"claude-haiku-5-5"}
+{"entryId":1001510,"sourceHash":"c809531982395b0c","senses":[["érythème fessier","dermite des couches"]],"model":"claude-haiku-5-5"}
+{"entryId":1001520,"sourceHash":"45c010470cfa139a","senses":[["se faire beau","se pomponner","s'apprêter"]],"model":"claude-haiku-5-5"}
+{"entryId":1001570,"sourceHash":"1407f7f8dca6b084","senses":[["oh là là !","tiens donc !"]],"model":"claude-haiku-5-5"}
+{"entryId":1001610,"sourceHash":"0a30e6473fe10dd5","senses":[["personne grassouillette"]],"model":"claude-haiku-5-5"}
+{"entryId":1001650,"sourceHash":"eacd9d6cfa8083b5","senses":[["aide","assistance","bienveillance"],["grâce divine","bénédiction du Bouddha"]],"model":"claude-haiku-5-5"}
+{"entryId":1001660,"sourceHash":"cb89152d3eeef091","senses":[["porter les cheveux en nattes"]],"model":"claude-haiku-5-5"}
+{"entryId":1001680,"sourceHash":"7b7e4d9aabe93e67","senses":[["maison hantée"],["attraction de maison hantée"]],"model":"claude-haiku-5-5"}
+{"entryId":1001690,"sourceHash":"4cd7f0c97d909f1c","senses":[["épouse","femme"]],"model":"claude-haiku-5-5"}
 {"entryId":1001730,"sourceHash":"5e61a1bf53ad8068","senses":[["s'il vous plaît"]],"model":"claude-haiku-5-5"}
+{"entryId":1001750,"sourceHash":"f817c8f0b5f094ab","senses":[["je suis désolé","quel dommage"]],"model":"claude-haiku-5-5"}
+{"entryId":1001760,"sourceHash":"0507004181a05e83","senses":[["invité","visiteur"],["client","acheteur","spectateur","voyageur","passager"]],"model":"claude-haiku-5-5"}
 {"entryId":1001770,"sourceHash":"0507004181a05e83","senses":[["invité","visiteur"],["client","acheteur","spectateur","public","touriste","passager"]],"model":"claude-haiku-5-5"}
+{"entryId":1001800,"sourceHash":"71b9d126a6f6c297","senses":[["miyamairi (première visite d'un nouveau-né au sanctuaire)"],["visite d'un sanctuaire"]],"model":"claude-haiku-5-5"}
+{"entryId":1001840,"sourceHash":"a3bc150dc4840add","senses":[["grand frère"],["gars","mon garçon"]],"model":"claude-haiku-5-5"}
+{"entryId":1001850,"sourceHash":"2fb0d96e5122d497","senses":[["onigiri","boulette de riz"]],"model":"claude-haiku-5-5"}
+{"entryId":1001860,"sourceHash":"8e836be19bdb76ab","senses":[["arriver","venir"]],"model":"claude-haiku-5-5"}
+{"entryId":1001880,"sourceHash":"c45482600f7ec363","senses":[["article d'occasion","vêtement d'occasion"]],"model":"claude-haiku-5-5"}
 {"entryId":1001890,"sourceHash":"bb27e95752af1ff1","senses":[["okonomiyaki (galette de légumes, viande ou fruits de mer, avec sauces)"]],"model":"claude-haiku-5-5"}
+{"entryId":1001920,"sourceHash":"7b5053842f1ba1ed","senses":[["billet de banque"]],"model":"claude-haiku-5-5"}
+{"entryId":1001930,"sourceHash":"e84a4ea4169c0439","senses":[["soupe aux galettes de riz et aux légumes (plat du Nouvel An)"]],"model":"claude-haiku-5-5"}
+{"entryId":1001940,"sourceHash":"f1f5465d71afeb69","senses":[["goûter de l'après-midi","collation vers 15 h"]],"model":"claude-haiku-5-5"}
 {"entryId":1002010,"sourceHash":"c5f447f98309024a","senses":[["enfant (d'autrui)"],["enfant","gamin"]],"model":"claude-haiku-5-5"}
+{"entryId":1002020,"sourceHash":"0f81f63b9b632c82","senses":[["noircissement des dents"],["teinture pour noircir les dents"]],"model":"claude-haiku-5-5"}
+{"entryId":1002040,"sourceHash":"d9e279b66f69bbbf","senses":[["cérémonie de nomination du nouveau-né"]],"model":"claude-haiku-5-5"}
+{"entryId":1002070,"sourceHash":"2a3bb4d64f8ee0d4","senses":[["sachet de haricots","jeu de jonglage avec des sachets"],["jonglage avec la balle"]],"model":"claude-haiku-5-5"}
 {"entryId":1002090,"sourceHash":"1a05cd622754ccd1","senses":[["décision arbitraire en sa faveur","plan approuvé par soi-même"]],"model":"claude-haiku-5-5"}
+{"entryId":1002130,"sourceHash":"a8c4e97777882ca4","senses":[["convocation","appel","port (d'un vêtement)","tenue"],["soie crêpe de qualité"]],"model":"claude-haiku-5-5"}
+{"entryId":1002150,"sourceHash":"b37e9bdef2b4429e","senses":[["recommandation","conseil","suggestion"]],"model":"claude-haiku-5-5"}
+{"entryId":1002160,"sourceHash":"fbf30929a7862f83","senses":[["provincial en visite à la ville","péquenaud"]],"model":"claude-haiku-5-5"}
+{"entryId":1002180,"sourceHash":"1d6a9c97a5b28a7b","senses":[["okuizome (cérémonie du premier repas solide, vers 100 jours)"]],"model":"claude-haiku-5-5"}
+{"entryId":1002190,"sourceHash":"bb8e642455034562","senses":[["derrière","fesses"],["fonction bidet (lavage anal)"]],"model":"claude-haiku-5-5"}
+{"entryId":1002200,"sourceHash":"48ac0c6918ff9fb4","senses":[["pipi au lit","énurésie"]],"model":"claude-haiku-5-5"}
+{"entryId":1002210,"sourceHash":"381a7cb64e294f6c","senses":[["légumes marinés","pickles japonais"]],"model":"claude-haiku-5-5"}
+{"entryId":1002220,"sourceHash":"4341e0e882472f3a","senses":[["légumes bouillis nappés de sauce soja au bonite"]],"model":"claude-haiku-5-5"}
+{"entryId":1002230,"sourceHash":"629d1813d03d07b3","senses":[["saké sacré","saké offert aux divinités"],["saké"]],"model":"claude-haiku-5-5"}
+{"entryId":1002240,"sourceHash":"4facc2f71a3e7ab6","senses":[["personne recherchée par la police","fugitif","avis de recherche"]],"model":"claude-haiku-5-5"}
 {"entryId":1002260,"sourceHash":"000eea28a763c215","senses":[["bénéficier de l'aide de","être pris en charge","être redevable (envers quelqu'un)","dépendre de"]],"model":"claude-haiku-5-5"}
+{"entryId":1002270,"sourceHash":"a9c258b8100ec68a","senses":[["désolé"],["tant pis !","pas de chance !"]],"model":"claude-haiku-5-5"}
+{"entryId":1002300,"sourceHash":"d3dadd842f5cc492","senses":[["toi","tu"],["mon chéri","ma chérie"]],"model":"claude-haiku-5-5"}
+{"entryId":1002310,"sourceHash":"50dab1a303b10bb6","senses":[["plateau à pieds pour les mets de fête"]],"model":"claude-haiku-5-5"}
+{"entryId":1002350,"sourceHash":"f094a5c8f9c306c8","senses":[["petit-enfant","petit-fils","petite-fille"]],"model":"claude-haiku-5-5"}
 {"entryId":1002410,"sourceHash":"cd715230c8588f60","senses":[["joyeux anniversaire"]],"model":"claude-haiku-5-5"}
 {"entryId":1002420,"sourceHash":"7c5fc02c5dba3ce4","senses":[["avis","notification"]],"model":"claude-haiku-5-5"}
+{"entryId":1002440,"sourceHash":"e7f5965bf6f3bb3a","senses":[["petite coupe à saké","godet à saké"]],"model":"claude-haiku-5-5"}
 {"entryId":1002470,"sourceHash":"4360f6adf9b0e9c4","senses":[["temps","météo"],["humeur","caractère"]],"model":"claude-haiku-5-5"}
+{"entryId":1002490,"sourceHash":"7591702caf784953","senses":[["saké du Nouvel An","saké épicé du Nouvel An"]],"model":"claude-haiku-5-5"}
+{"entryId":1002510,"sourceHash":"20eb03b5d15c591b","senses":[["eau chaude"],["bain chaud"]],"model":"claude-haiku-5-5"}
 {"entryId":1002520,"sourceHash":"64773560a7ae0370","senses":[["avantageux","économique","intéressant"],["utile","serviable"]],"model":"claude-haiku-5-5"}
+{"entryId":1002560,"sourceHash":"13fd3f1398917664","senses":[["vieille fille","mégère","vieille femme"]],"model":"claude-haiku-5-5"}
+{"entryId":1002580,"sourceHash":"54605d269d484c34","senses":[["suivant","domestique","escorte"]],"model":"claude-haiku-5-5"}
+{"entryId":1002600,"sourceHash":"31afd174ec75e5c2","senses":[["prendre un bain"],["prendre une douche"]],"model":"claude-haiku-5-5"}
+{"entryId":1002630,"sourceHash":"549fe659130ebd7d","senses":[["séparation","adieu"]],"model":"claude-haiku-5-5"}
 {"entryId":1002640,"sourceHash":"60e00087b08f728c","senses":[["cadeau en retour","retour de faveur"],["revanche","vengeance"],["monnaie rendue"]],"model":"claude-haiku-5-5"}
+{"entryId":1002660,"sourceHash":"5c4d54f51437d9e0","senses":[["maman","mère"]],"model":"claude-haiku-5-5"}
+{"entryId":1002670,"sourceHash":"99a7192373c19307","senses":[["fils (d'autrui)","garçon","jeune maître"],["jeune homme naïf","jeune homme gâté","blanc-bec","fils à papa"]],"model":"claude-haiku-5-5"}
 {"entryId":1002680,"sourceHash":"fa846a874eb9f85d","senses":[["certificat","document certifié","autorisation"],["feu vert","cachet d'approbation"],["papier signé par le shogun ou un seigneur"]],"model":"claude-haiku-5-5"}
+{"entryId":1002700,"sourceHash":"ab673d82dc45c8bb","senses":[["mochi","petit gâteau de riz gluant"]],"model":"claude-haiku-5-5"}
+{"entryId":1002720,"sourceHash":"1c8a5f409cd94813","senses":[["eau fraîche","verre d'eau froide"],["riz cuit froid"]],"model":"claude-haiku-5-5"}
+{"entryId":1002740,"sourceHash":"ef4d2e2402df7e14","senses":[["incontinence","faire pipi dans sa culotte"]],"model":"claude-haiku-5-5"}
 {"entryId":1002750,"sourceHash":"50c38117d7998739","senses":[["occupé"]],"model":"claude-haiku-5-5"}
+{"entryId":1002760,"sourceHash":"0327ef656eea033a","senses":[["bol (en céramique, en porcelaine)"]],"model":"claude-haiku-5-5"}
 {"entryId":1002800,"sourceHash":"d589441a11f6e640","senses":[["je me demande","peut-être","que pensez-vous ?","et si"],["une sorte de","d'une manière ou d'une autre","quelque part"]],"model":"claude-haiku-5-5"}
+{"entryId":1002810,"sourceHash":"9f291d037ac55867","senses":[["s'engourdir de froid","être engourdi"]],"model":"claude-haiku-5-5"}
+{"entryId":1002820,"sourceHash":"70583e4f62200766","senses":[["makaire","espadon","voilier"]],"model":"claude-haiku-5-5"}
+{"entryId":1002830,"sourceHash":"d843be1523483be4","senses":[["anchois japonais (Engraulis japonica)"]],"model":"claude-haiku-5-5"}
+{"entryId":1002850,"sourceHash":"c44520828014bbb2","senses":[["avec un déclic","avec un clic"],["fermement","serré","précisément"]],"model":"claude-haiku-5-5"}
+{"entryId":1002860,"sourceHash":"a83fdd838a56e964","senses":[["cliquetis","tintement"],["froissé","vexé","blessé"]],"model":"claude-haiku-5-5"}
+{"entryId":1002870,"sourceHash":"924a1b8104d383ac","senses":[["brûler","rougeoyer"],["s'emporter","se fâcher","s'énerver"]],"model":"claude-haiku-5-5"}
+{"entryId":1002880,"sourceHash":"845df802b3ec18bf","senses":[["poser","faire l'important","frimer"]],"model":"claude-haiku-5-5"}
+{"entryId":1002890,"sourceHash":"bd3ba60b200f78f4","senses":[["rafler","emporter","piquer","embarquer"],["ramasser (sable, terre)","enlever"]],"model":"claude-haiku-5-5"}
+{"entryId":1002900,"sourceHash":"4ce5669c032b8b36","senses":[["serré","exactement","précisément"],["ajusté","ferme","svelte"]],"model":"claude-haiku-5-5"}
+{"entryId":1002930,"sourceHash":"a34027c8977399fe","senses":[["tout juste","à peine","difficilement"]],"model":"claude-haiku-5-5"}
 {"entryId":1002940,"sourceHash":"d286f3b7569dcaf5","senses":[["je me demande"],["vraiment ?","est-ce vrai ?"],["j'espère que","je souhaite que"]],"model":"claude-haiku-5-5"}
+{"entryId":1002960,"sourceHash":"6f3f42801718740c","senses":[["épouse"],["femme (de quelqu'un)"],["logeuse","propriétaire (femme)"]],"model":"claude-haiku-5-5"}
 {"entryId":1002975,"sourceHash":"c543034e0d3fb7a0","senses":[["peut-être","il se pourrait que","sans doute","probablement"]],"model":"claude-haiku-5-5"}
 {"entryId":1002980,"sourceHash":"87012a10c2d0d8d0","senses":[["à partir de","depuis","dès"],["par","via","à travers"],["parce que","puisque","donc"],["à partir de","fait de","composé de"],["sur","parmi","d'après"],["après (avoir fait)","depuis"],["de","par"],["du point de vue de","d'après","selon","par"],["à cause de","en raison de","par (curiosité, nécessité, etc.)"],["au moins","pas moins de","plus de"],["à partir de"],["ça alors","vraiment"],["donc","alors"],["même","dès le début","à commencer par"],["précisément parce que","c'est à cause de"],["puisque","du moment que"],["donc","par conséquent","en conséquence","c'est pourquoi"],["rien qu'en","simplement en"],["au moyen de","via","par"]],"model":"claude-haiku-5-5"}
+{"entryId":1002990,"sourceHash":"b769a05561df18ea","senses":[["taquinerie","raillerie","moquerie"]],"model":"claude-haiku-5-5"}
+{"entryId":1003000,"sourceHash":"b7099597a507011d","senses":[["desséché","très sec"],["vide","creux"],["en cliquetant","avec un bruit de ferraille"],["à gorge déployée","en éclatant de rire"]],"model":"claude-haiku-5-5"}
+{"entryId":1003010,"sourceHash":"5244039d7ae1c50b","senses":[["mécanisme","dispositif","machine"],["astuce","ruse","truc"],["poupée mécanique","marionnette à fils"]],"model":"claude-haiku-5-5"}
+{"entryId":1003020,"sourceHash":"3ec721c2b5614192","senses":[["clair et ensoleillé (temps, ciel)","parfaitement beau (temps)"],["bien sec (linge, air)","croustillant (friture, cuisson)"],["franchement","sans détour","à cœur ouvert"]],"model":"claude-haiku-5-5"}
+{"entryId":1003030,"sourceHash":"4dfd8d2819eb79a9","senses":[["simplement parce que","même si","bien que"]],"model":"claude-haiku-5-5"}
+{"entryId":1003070,"sourceHash":"0ba5f8e962ad0c03","senses":[["avec un grincement"]],"model":"claude-haiku-5-5"}
+{"entryId":1003080,"sourceHash":"530b8f82c5653228","senses":[["en tremblant","en claquant des dents"],["branlant","qui se détache"]],"model":"claude-haiku-5-5"}
+{"entryId":1003110,"sourceHash":"b206d6681db926e6","senses":[["en claquant (des dents)"],["raide (de froid, d'inquiétude)","crispé"],["rigide (caractère, pensée)","inflexible","trop sérieux"],["acharné","sans relâche"]],"model":"claude-haiku-5-5"}
+{"entryId":1003120,"sourceHash":"3fff71c5e1b41d41","senses":[["avec fracas","avec un cliquetis"],["sans relâche","à n'en plus finir"],["en désordre","encombré"],["distributeur de capsules","jouet en capsule"],["Mecopoda nipponensis (espèce de sauterelle)"]],"model":"claude-haiku-5-5"}
+{"entryId":1003130,"sourceHash":"816037a82afc9de3","senses":[["avec un claquement","avec un déclic"]],"model":"claude-haiku-5-5"}
+{"entryId":1003140,"sourceHash":"6dea39c2c563ad9c","senses":[["avec un claquement violent (porte, combiné)","avec fracas"]],"model":"claude-haiku-5-5"}
+{"entryId":1003160,"sourceHash":"85ac07f9fb18d20a","senses":[["tic-tac","bruit de martelage"]],"model":"claude-haiku-5-5"}
+{"entryId":1003220,"sourceHash":"2a20407b9b8ce740","senses":[["radin","grippe-sou","avare"]],"model":"claude-haiku-5-5"}
+{"entryId":1003230,"sourceHash":"a1c9b893b32aba2f","senses":[["fermement (saisir)","accroché","verrouillé"]],"model":"claude-haiku-5-5"}
+{"entryId":1003240,"sourceHash":"a763485e9c0d5132","senses":[["voracement","avidement","goulûment"],["avidement","âprement","ardemment"]],"model":"claude-haiku-5-5"}
+{"entryId":1003270,"sourceHash":"302ac75875a34a4f","senses":[["en grondant","en tançant sans cesse"]],"model":"claude-haiku-5-5"}
+{"entryId":1003290,"sourceHash":"843d10cd9720f229","senses":[["avec fracas","en cliquetant"],["presque vide","désert","inoccupé"],["rauque","éraillé"],["en se gargarisant"],["brusque","grossier","sans retenue"],["hochet"],["roue de loterie","tombola"]],"model":"claude-haiku-5-5"}
+{"entryId":1003300,"sourceHash":"30cc261567fe5021","senses":[["serpent à sonnette","crotale"]],"model":"claude-haiku-5-5"}
+{"entryId":1003330,"sourceHash":"d18e5e497ca543eb","senses":[["vide","creux","désert"],["grande salle principale d'un temple (souvent vaste et vide)"]],"model":"claude-haiku-5-5"}
+{"entryId":1003340,"sourceHash":"ed73a139569d3e76","senses":[["gingembre mariné en fines lamelles (servi avec les sushis)"],["ronéo","polycopie"],["réprimande","blâme"],["personne très maigre"]],"model":"claude-haiku-5-5"}
+{"entryId":1003350,"sourceHash":"b9a0e100fd4278ac","senses":[["bûcheur","bosseur acharné","polard"],["bachotage","révision intensive"]],"model":"claude-haiku-5-5"}
+{"entryId":1003360,"sourceHash":"8a2462128d2da1a6","senses":[["en grinçant","en crissant","en hurlant"]],"model":"claude-haiku-5-5"}
+{"entryId":1003370,"sourceHash":"507249ef863541b6","senses":[["indiscipliné","rétif","volontaire","désobéissant"]],"model":"claude-haiku-5-5"}
+{"entryId":1003380,"sourceHash":"9fbb40364bef50cb","senses":[["bondé","plein à craquer","serré (planning)"],["grincement"],["précisément","correctement"],["criquet (Acrida cinerea)"]],"model":"claude-haiku-5-5"}
 {"entryId":1003390,"sourceHash":"83ea354e8c8e25f7","senses":[["correctement","exactement","précisément","régulièrement"],["proprement","soigneusement","méthodiquement"]],"model":"claude-haiku-5-5"}
+{"entryId":1003460,"sourceHash":"f119d68014920959","senses":[["vivement","énergiquement","efficacement","avec vigueur"]],"model":"claude-haiku-5-5"}
+{"entryId":1003470,"sourceHash":"f9a817fa1e27255c","senses":[["en grinçant","en couinant"],["serré","à l'étroit","fermement"],["à peine","tout juste","au bord"]],"model":"claude-haiku-5-5"}
+{"entryId":1003480,"sourceHash":"275381faff7d57ec","senses":[["en grinçant","en couinant"],["serré","fermement"],["d'un trait","d'un coup"]],"model":"claude-haiku-5-5"}
+{"entryId":1003520,"sourceHash":"890f2b3a22723c3a","senses":[["strident","perçant","métallique"],["aigu (douleur)"],["glacé","très froid"]],"model":"claude-haiku-5-5"}
+{"entryId":1003540,"sourceHash":"eaa2f3abcc4f07a7","senses":[["maladroit","raide","saccadé","guindé"],["tendu (relations)","aigre"]],"model":"claude-haiku-5-5"}
+{"entryId":1003570,"sourceHash":"ebf68704f0ad17ee","senses":[["tendu (atmosphère)","froid","hostile","crispé"],["maigre","décharné"]],"model":"claude-haiku-5-5"}
+{"entryId":1003580,"sourceHash":"fcdb8ddae28220dc","senses":[["lumbago","tour de reins"]],"model":"claude-haiku-5-5"}
+{"entryId":1003610,"sourceHash":"a261224974c1437b","senses":[["en ronflant"]],"model":"claude-haiku-5-5"}
 {"entryId":1003620,"sourceHash":"491b86b77b456f8d","senses":[["fortement","fermement","avec force","fort"]],"model":"claude-haiku-5-5"}
+{"entryId":1003640,"sourceHash":"855158d388a01bd7","senses":[["en roulant les yeux","les yeux exorbités"]],"model":"claude-haiku-5-5"}
+{"entryId":1003690,"sourceHash":"6395c519145a2940","senses":[["déprimé","morose","abattu"]],"model":"claude-haiku-5-5"}
+{"entryId":1003720,"sourceHash":"97dabd4d7f10f2ae","senses":[["pouffer de rire","ricaner"]],"model":"claude-haiku-5-5"}
+{"entryId":1003780,"sourceHash":"a90f38a1936c60d3","senses":[["crève, salaud !","va te faire foutre !"]],"model":"claude-haiku-5-5"}
+{"entryId":1003800,"sourceHash":"830444f1d52fb91d","senses":[["crève !","va au diable !","va te faire voir !"]],"model":"claude-haiku-5-5"}
+{"entryId":1003820,"sourceHash":"f336aed3a1ebce25","senses":[["gardénia (Gardenia jasminoides)","jasmin du Cap"]],"model":"claude-haiku-5-5"}
 {"entryId":1003840,"sourceHash":"07ce28c23c05c20e","senses":[["nettement","distinctement","en relief"]],"model":"claude-haiku-5-5"}
+{"entryId":1003880,"sourceHash":"9348be2582d1ca5d","senses":[["Meimuna opalifera (espèce de cigale)"]],"model":"claude-haiku-5-5"}
+{"entryId":1003900,"sourceHash":"5d0ac883fce69c3c","senses":[["sinueux","en zigzag","ondulant","serpentant"]],"model":"claude-haiku-5-5"}
+{"entryId":1003910,"sourceHash":"cde89df2fb4f6ae2","senses":[["onduler","se tortiller","être tordu"]],"model":"claude-haiku-5-5"}
+{"entryId":1003940,"sourceHash":"7d2f754cad1422d4","senses":[["en vacillant","avec des vertiges","chavirer"],["bouillonner"]],"model":"claude-haiku-5-5"}
 {"entryId":1003950,"sourceHash":"1e45a93b1aeacfb2","senses":[["concours","comparaison","compétition"]],"model":"claude-haiku-5-5"}
+{"entryId":1003970,"sourceHash":"de8cb8d4e65edf15","senses":[["rachitisme"]],"model":"claude-haiku-5-5"}
+{"entryId":1003990,"sourceHash":"f9863beee4dc50e2","senses":[["cérémonie de la première pelletée de terre","cérémonie de la pose de la première pierre"]],"model":"claude-haiku-5-5"}
+{"entryId":1004000,"sourceHash":"f8e5050fb0bcf017","senses":[["gémir","geindre (chien)"]],"model":"claude-haiku-5-5"}
+{"entryId":1004010,"sourceHash":"abf054143a3d2247","senses":[["sans hésiter","avec entrain","vigoureusement"],["avec force (pousser, tirer)"],["à grands traits","à grandes gorgées"]],"model":"claude-haiku-5-5"}
+{"entryId":1004020,"sourceHash":"7bffa94497401e89","senses":[["profondément (endormi)","en ronflant","gargouiller"]],"model":"claude-haiku-5-5"}
+{"entryId":1004050,"sourceHash":"647dd7d8f5057ea3","senses":[["en bouillie","détrempé","spongieux"],["en désordre","sale","chaotique"]],"model":"claude-haiku-5-5"}
+{"entryId":1004080,"sourceHash":"d4e0334deefd1512","senses":[["brusquement","d'un coup","d'un trait","d'un coup sec"],["beaucoup","fortement","considérablement"],["fermement","avec effort","fortement"],["complètement (déconcerté)"],["profondément (ému)"]],"model":"claude-haiku-5-5"}
+{"entryId":1004090,"sourceHash":"0f7a98b536e923df","senses":[["mou","flasque","souple"]],"model":"claude-haiku-5-5"}
+{"entryId":1004100,"sourceHash":"bc943ef7b688df15","senses":[["en gargouillant","bruit de rinçage de bouche"]],"model":"claude-haiku-5-5"}
+{"entryId":1004120,"sourceHash":"e80f481765b7e169","senses":[["branler","vaciller","tanguer"],["hésiter","vaciller (sentiments, idées)"]],"model":"claude-haiku-5-5"}
+{"entryId":1004130,"sourceHash":"61f42dc16f338cd3","senses":[["complice","compère","acolyte"]],"model":"claude-haiku-5-5"}
+{"entryId":1004150,"sourceHash":"31eeba6013a589d4","senses":[["mal tourner","s'écarter du droit chemin","devenir délinquant"]],"model":"claude-haiku-5-5"}
+{"entryId":1004160,"sourceHash":"3a2e262f459d1f99","senses":[["rapidement","vigoureusement","à grands pas","régulièrement"]],"model":"claude-haiku-5-5"}
+{"entryId":1004180,"sourceHash":"57264260b7c2f8ff","senses":[["strident","perçant","bruyant","tapageur","sauvage"]],"model":"claude-haiku-5-5"}
+{"entryId":1004190,"sourceHash":"40db17237724a5c6","senses":[["anus","trou du cul (vulg.)"]],"model":"claude-haiku-5-5"}
+{"entryId":1004210,"sourceHash":"a56877a99f635160","senses":[["criard","voyant","tapageur"]],"model":"claude-haiku-5-5"}
+{"entryId":1004220,"sourceHash":"c1bdcdf3e124eab0","senses":[["glousser","ricaner"]],"model":"claude-haiku-5-5"}
+{"entryId":1004250,"sourceHash":"f6c7ec4de1a1ee36","senses":[["être découragé","être abattu","être déçu"],["soudain (perte de poids)","amaigri","décharné"]],"model":"claude-haiku-5-5"}
+{"entryId":1004260,"sourceHash":"a4d7e83f75135e51","senses":[["rot","éructation"]],"model":"claude-haiku-5-5"}
+{"entryId":1004270,"sourceHash":"63619d0f6c992f0b","senses":[["rire aux éclats","se bidonner","rire bruyamment"]],"model":"claude-haiku-5-5"}
+{"entryId":1004280,"sourceHash":"890ba02622b27f07","senses":[["vomi","dégueulis","vomissement"],["aveu","déballage (de confession)"],["extrêmement","vraiment","très"]],"model":"claude-haiku-5-5"}
+{"entryId":1004290,"sourceHash":"70d718a61a9e1b74","senses":[["vomissement","dégueuler"],["coassement","croa croa"],["beurk !","dégueu !"]],"model":"claude-haiku-5-5"}
+{"entryId":1004300,"sourceHash":"bd0f73538f00071f","senses":[["être superstitieux"]],"model":"claude-haiku-5-5"}
 {"entryId":1004320,"sourceHash":"743cffe01a328e53","senses":[["tel","de ce genre","comme ceci"]],"model":"claude-haiku-5-5"}
 {"entryId":1004330,"sourceHash":"f944d9ca3233aa82","senses":[["en faisant cela","si l'on fait ainsi","de cette manière"]],"model":"claude-haiku-5-5"}
 {"entryId":1004340,"sourceHash":"6a9bac9e4d468f25","senses":[["si l'on fait cela","si c'est le cas"]],"model":"claude-haiku-5-5"}
+{"entryId":1004390,"sourceHash":"1f6d1aceefceed7b","senses":[["forcer (une interprétation)","tirer par les cheveux","étirer (le sens d'un mot)"]],"model":"claude-haiku-5-5"}
+{"entryId":1004400,"sourceHash":"de0e2c5864bcc84e","senses":[["agité","nerveux","tatillon","s'affairer pour des détails"],["se sentir à l'étroit","avoir la phobie des espaces confinés"]],"model":"claude-haiku-5-5"}
 {"entryId":1004410,"sourceHash":"3b3d82daa4e5830c","senses":[["justement","précisément","en particulier","assurément","seulement (lorsque, après, parce que, etc.)"],["bien que","alors que","il est vrai que... mais"],["c'est précisément parce que","seulement parce que"],["pas du tout","absolument pas","jamais"]],"model":"claude-haiku-5-5"}
+{"entryId":1004430,"sourceHash":"c7de137e22df471a","senses":[["petit voleur","chapardeur","cambrioleur"]],"model":"claude-haiku-5-5"}
+{"entryId":1004440,"sourceHash":"baef2dc51f885d80","senses":[["housse ou tissu fixé au cadre du kotatsu"]],"model":"claude-haiku-5-5"}
+{"entryId":1004450,"sourceHash":"492ff86cd4bfb522","senses":[["édredon de kotatsu","couette de kotatsu"]],"model":"claude-haiku-5-5"}
+{"entryId":1004460,"sourceHash":"72d5d6cd9a249a22","senses":[["Kodama (service de Shinkansen lent sur les lignes Tōkaidō et Sanyō, desservant toutes les gares)"]],"model":"claude-haiku-5-5"}
+{"entryId":1004470,"sourceHash":"7e842cdf9c3c53bf","senses":[["obsession","manie","détermination","exigence (de style, de goût)"],["grief","critique"],["spécialité (d'un restaurant)"]],"model":"claude-haiku-5-5"}
+{"entryId":1004505,"sourceHash":"e0be5880abbc94ce","senses":[["par ici","ici"],["celui-ci","celle-ci","cette personne"],["depuis (un moment passé)","avant (un moment futur)"],["moi"],["toi"]],"model":"claude-haiku-5-5"}
 {"entryId":1004540,"sourceHash":"44c58c3568602f84","senses":[["avoir déjà fait","être arrivé"],["arriver parfois"]],"model":"claude-haiku-5-5"}
 {"entryId":1004550,"sourceHash":"03332958c6ae3c89","senses":[["pouvoir","être capable de"]],"model":"claude-haiku-5-5"}
+{"entryId":1004560,"sourceHash":"bdd6cf05eba53270","senses":[["avec un cliquetis","en frappant doucement (à la porte)"],["à petit feu","doucement (faire bouillir)","mijoter"]],"model":"claude-haiku-5-5"}
+{"entryId":1004580,"sourceHash":"676e317b2294ff36","senses":[["peut-être","probablement"]],"model":"claude-haiku-5-5"}
 {"entryId":1004590,"sourceHash":"6bf7b02e1c760a42","senses":[["avoir été décidé que","avoir été convenu que"],["résulter de","être la conséquence de"],["être la cause de"]],"model":"claude-haiku-5-5"}
 {"entryId":1004600,"sourceHash":"f07db13cd93fdcac","senses":[["par","grâce à","en faisant","au moyen de","en utilisant"]],"model":"claude-haiku-5-5"}
+{"entryId":1004630,"sourceHash":"cd0752f4ec6013ac","senses":[["grâce à cela","du fait de cela"]],"model":"claude-haiku-5-5"}
 {"entryId":1004640,"sourceHash":"d070683c71313d84","senses":[["pour cette raison","à cause de cela"]],"model":"claude-haiku-5-5"}
 {"entryId":1004660,"sourceHash":"a128e99b2d630f0a","senses":[["en outre","de plus","par ailleurs"]],"model":"claude-haiku-5-5"}
+{"entryId":1004680,"sourceHash":"4a0d9f63069f0b3a","senses":[["dans ce genre de situation","dans un tel cas"]],"model":"claude-haiku-5-5"}
+{"entryId":1004700,"sourceHash":"9fda05b53ddb73bd","senses":[["par conséquent","en conséquence"]],"model":"claude-haiku-5-5"}
+{"entryId":1004720,"sourceHash":"fcbe2fcd5b7e222b","senses":[["dans ce cas","en l'occurrence"]],"model":"claude-haiku-5-5"}
+{"entryId":1004740,"sourceHash":"f28d85bc6524a904","senses":[["cette fois","à cette occasion","maintenant"]],"model":"claude-haiku-5-5"}
 {"entryId":1004750,"sourceHash":"d04a21ff7d027da7","senses":[["ce secteur","les environs"],["ce point","à ce point","à ce degré"]],"model":"claude-haiku-5-5"}
+{"entryId":1004760,"sourceHash":"734187f321ec0958","senses":[["plainte","doléances"]],"model":"claude-haiku-5-5"}
+{"entryId":1004780,"sourceHash":"b8f7b97d4b41aac9","senses":[["hé !","eh !"],["hé là !","attention !"]],"model":"claude-haiku-5-5"}
 {"entryId":1004800,"sourceHash":"487bbc787723c40e","senses":[["ici","avec ceci"]],"model":"claude-haiku-5-5"}
+{"entryId":1004810,"sourceHash":"42ba65b909e248f7","senses":[["le même que celui-ci","identique à ceci"]],"model":"claude-haiku-5-5"}
+{"entryId":1004850,"sourceHash":"3db5581b0e6bd815","senses":[["facilement","sans effort","soudainement","complètement"],["changer complètement","virer de bord"],["bruit léger (de chute)","plouf"]],"model":"claude-haiku-5-5"}
+{"entryId":1004870,"sourceHash":"73b1f8d4b734b90d","senses":[["toc toc","tape-tape"],["cof cof","tousser"],["aboiement (renard)","glapissement"],["à gros flocons (neige)","abondamment"],["renard"]],"model":"claude-haiku-5-5"}
+{"entryId":1004920,"sourceHash":"c1be626fcf1b4e7c","senses":[["avec un bruissement","en fouillant"]],"model":"claude-haiku-5-5"}
+{"entryId":1004930,"sourceHash":"0bc6348d08877ae8","senses":[["ennuis","difficultés","dispute","querelle","discorde"],["confusion","désordre","fouillis","pagaille"]],"model":"claude-haiku-5-5"}
+{"entryId":1004940,"sourceHash":"2fa2198cb2af39d0","senses":[["confus","en désordre","chaotique","embrouillé"],["en ronchonnant","en se plaignant de tout"]],"model":"claude-haiku-5-5"}
+{"entryId":1004950,"sourceHash":"1dd685ccf29a3655","senses":[["jeu de faire semblant","jouer à"]],"model":"claude-haiku-5-5"}
+{"entryId":1004960,"sourceHash":"a0a1c773cc87f550","senses":[["confusion","mélange","amas","fouillis"]],"model":"claude-haiku-5-5"}
+{"entryId":1004970,"sourceHash":"ab6ba097473247af","senses":[["être en pagaille","être en effervescence","être bondé"]],"model":"claude-haiku-5-5"}
+{"entryId":1004980,"sourceHash":"fd3ef51946299219","senses":[["glouglou","gargouillis","bouillonnement"]],"model":"claude-haiku-5-5"}
+{"entryId":1004990,"sourceHash":"fb1aebcc19239d98","senses":[["tromperie","supercherie","falsification","camouflage"]],"model":"claude-haiku-5-5"}
+{"entryId":1005000,"sourceHash":"d8e5686b224fe0c1","senses":[["poubelle","corbeille à papier","boîte à ordures"]],"model":"claude-haiku-5-5"}
 {"entryId":1005010,"sourceHash":"ad70201a0817ab43","senses":[["poubelle","corbeille","bac à ordures"]],"model":"claude-haiku-5-5"}
+{"entryId":1005040,"sourceHash":"79ab52de4e126767","senses":[["merci pour tes efforts","bravo pour ton travail"]],"model":"claude-haiku-5-5"}
+{"entryId":1005050,"sourceHash":"547318ff46f46b34","senses":[["frères et sœurs","frères"]],"model":"claude-haiku-5-5"}
+{"entryId":1005070,"sourceHash":"2e356a9f7648a2d8","senses":[["ne vous inquiétez pas","pas de souci","ça ne fait rien"]],"model":"claude-haiku-5-5"}
+{"entryId":1005090,"sourceHash":"722fbccd71e02492","senses":[["attention","vigilance","considération"],["prudence","précaution"],["conseil","mise en garde","avertissement"]],"model":"claude-haiku-5-5"}
+{"entryId":1005100,"sourceHash":"376843ed517990d8","senses":[["regardez-le","voyez-le"]],"model":"claude-haiku-5-5"}
 {"entryId":1005120,"sourceHash":"7cceac64a9ffbb92","senses":[["même"],["seulement","pourvu que","rien que"],["en plus","de surcroît"]],"model":"claude-haiku-5-5"}
+{"entryId":1005130,"sourceHash":"8372f50c3ca4befc","senses":[["croquant","friable","feuilleté"],["crissement (pas sur la neige, le givre, le sable)"],["habilement et efficacement","rapidement","sans accroc"],["bruit de liquide versé"],["parler clairement"]],"model":"claude-haiku-5-5"}
+{"entryId":1005150,"sourceHash":"985e28a9c5d0e293","senses":[["s'effilocher","s'effiler","se hérisser"],["devenir irritable","s'énerver"]],"model":"claude-haiku-5-5"}
 {"entryId":1005160,"sourceHash":"4c948e959ff57ecf","senses":[["faire faire","faire"],["laisser faire","permettre de faire"]],"model":"claude-haiku-5-5"}
+{"entryId":1005170,"sourceHash":"36e56cce15b3e9dd","senses":[["fille facile","fille légère"]],"model":"claude-haiku-5-5"}
+{"entryId":1005230,"sourceHash":"243edd413d72b1ad","senses":[["mettre de côté","laisser de côté"]],"model":"claude-haiku-5-5"}
+{"entryId":1005240,"sourceHash":"1a53d42ba185d0c9","senses":[["eh bien !","dis donc !"]],"model":"claude-haiku-5-5"}
+{"entryId":1005250,"sourceHash":"a03a6ced4b3f1a45","senses":[["soulagé","rafraîchi"],["franc","direct","décontracté","cool"]],"model":"claude-haiku-5-5"}
+{"entryId":1005270,"sourceHash":"635abcf73130a46b","senses":[["doucement (pleurer)","amèrement (pleurer)"]],"model":"claude-haiku-5-5"}
+{"entryId":1005280,"sourceHash":"5929f8c056dae561","senses":[["vulgaire","bas","mesquin","égoïste","intéressé"]],"model":"claude-haiku-5-5"}
+{"entryId":1005290,"sourceHash":"9fac3b1c2ab58c3a","senses":[["coup de circuit de la victoire","home run décisif"]],"model":"claude-haiku-5-5"}
+{"entryId":1005300,"sourceHash":"79d7ce29fd583f7a","senses":[["révéler","dévoiler","mettre à nu","avouer"]],"model":"claude-haiku-5-5"}
+{"entryId":1005330,"sourceHash":"619b13afc67c3b72","senses":[["nonchalant","désinvolte","naturel"]],"model":"claude-haiku-5-5"}
+{"entryId":1005370,"sourceHash":"7b09326c30391eda","senses":[["en crissant (sur le givre, le gravier)"],["des tas de pièces ou de bijoux","une fortune"],["en gros morceaux","en mailles lâches"],["grand (morceaux, mailles, grains de sable)"]],"model":"claude-haiku-5-5"}
+{"entryId":1005380,"sourceHash":"c885995bdf28d588","senses":[["franc","sans détour","ouvert","sans réserve"]],"model":"claude-haiku-5-5"}
+{"entryId":1005410,"sourceHash":"caaae8953f9cf2ce","senses":[["bien fait !","tu l'as cherché !"]],"model":"claude-haiku-5-5"}
+{"entryId":1005450,"sourceHash":"6bdc26ddc436a589","senses":[["abattu","découragé","tristement"]],"model":"claude-haiku-5-5"}
 {"entryId":1005460,"sourceHash":"b6126e3c817f17ae","senses":[["seulement","rien que","ne ... que"]],"model":"claude-haiku-5-5"}
+{"entryId":1005470,"sourceHash":"3c05a9d2c4044993","senses":[["s'accrocher","se cramponner"]],"model":"claude-haiku-5-5"}
+{"entryId":1005490,"sourceHash":"e768a7db54526290","senses":[["pleurer doucement","sangloter","pleurnicher"]],"model":"claude-haiku-5-5"}
+{"entryId":1005510,"sourceHash":"bcb6fc05cb7ae8a2","senses":[["souvent","fréquemment"],["fixement","attentivement","longuement (regarder)"]],"model":"claude-haiku-5-5"}
+{"entryId":1005530,"sourceHash":"83dc670131d92c11","senses":[["parfaitement","à merveille","exactement"],["aller bien","convenir"]],"model":"claude-haiku-5-5"}
+{"entryId":1005590,"sourceHash":"ff8ed335f9274b50","senses":[["tenace","coriace","obstiné","opiniâtre","têtu","inflexible"]],"model":"claude-haiku-5-5"}
+{"entryId":1005620,"sourceHash":"684af82b7d8512f2","senses":[["effrontément","sans vergogne","avec aplomb"],["qui coule à flots (eau)","impétueux"]],"model":"claude-haiku-5-5"}
+{"entryId":1005640,"sourceHash":"be5b78a94c8e6e00","senses":[["croquant","net","précis","alerte"]],"model":"claude-haiku-5-5"}
 {"entryId":1005660,"sourceHash":"51f29e828d4d44a7","senses":[["shabu-shabu","fondue japonaise"]],"model":"claude-haiku-5-5"}
+{"entryId":1005680,"sourceHash":"39e52c9233a1af7e","senses":[["bavardage","causerie","discussion"]],"model":"claude-haiku-5-5"}
+{"entryId":1005690,"sourceHash":"3302d389572ed119","senses":[["riz à sushi (assaisonné de vinaigre, sucre et sel)"]],"model":"claude-haiku-5-5"}
+{"entryId":1005700,"sourceHash":"8c681b7d030d5560","senses":[["facile à faire"],["sujet à","enclin à","susceptible de"]],"model":"claude-haiku-5-5"}
+{"entryId":1005720,"sourceHash":"64538e079e313634","senses":[["uriner","faire pipi","pisser"]],"model":"claude-haiku-5-5"}
+{"entryId":1005730,"sourceHash":"ee704713e82a8293","senses":[["faire pipi","pisser"]],"model":"claude-haiku-5-5"}
+{"entryId":1005760,"sourceHash":"3bdc5fcf1a8d20fc","senses":[["Pennahia argentata (sciaène argentée)","maigre argentée"]],"model":"claude-haiku-5-5"}
+{"entryId":1005770,"sourceHash":"2e35f1fb210e1199","senses":[["s'enrouer","devenir rauque"]],"model":"claude-haiku-5-5"}
+{"entryId":1005790,"sourceHash":"e82c36bdd030d448","senses":[["tomber abondamment (pluie, neige)"]],"model":"claude-haiku-5-5"}
 {"entryId":1005800,"sourceHash":"f35c99ba71a1b835","senses":[["épuisé","éreinté"],["pénible","éprouvant","fatigant","embêtant","inquiétant"]],"model":"claude-haiku-5-5"}
+{"entryId":1005810,"sourceHash":"ac067ffe30c42f95","senses":[["persistamment","obstinément"],["lentement","hésitant","irrésolu"]],"model":"claude-haiku-5-5"}
+{"entryId":1005820,"sourceHash":"f33e871f5582d18e","senses":[["calmement","doucement","sérieusement","d'un air intime","à cœur ouvert"],["solennellement","tristement"]],"model":"claude-haiku-5-5"}
+{"entryId":1005830,"sourceHash":"d31ee45c1240aed5","senses":[["éclabousser","pulvériser","asperger"]],"model":"claude-haiku-5-5"}
+{"entryId":1005840,"sourceHash":"73f0e81b77e70801","senses":[["suintant","humide","détrempé"]],"model":"claude-haiku-5-5"}
+{"entryId":1005850,"sourceHash":"62cac34029aec943","senses":[["se débattre","gigoter","se démener"],["paniquer","faire des histoires","faire un scandale"]],"model":"claude-haiku-5-5"}
+{"entryId":1005880,"sourceHash":"518d1690f4369a94","senses":[["regarder fixement","dévisager"]],"model":"claude-haiku-5-5"}
+{"entryId":1005910,"sourceHash":"ac7701c43d13548c","senses":[["bruyamment (eau qui coule, jaillit, éclabousse)"]],"model":"claude-haiku-5-5"}
+{"entryId":1005920,"sourceHash":"ed14885f1c5eacbb","senses":[["à demain"]],"model":"claude-haiku-5-5"}
+{"entryId":1005940,"sourceHash":"89318e7cd59f6b08","senses":[["cheval rétif"],["personne ingérable (surtout une femme)","mégère","garçon manqué têtu"]],"model":"claude-haiku-5-5"}
+{"entryId":1005960,"sourceHash":"3fb27e604908f345","senses":[["crissant","graveleux (sable, cailloux)"]],"model":"claude-haiku-5-5"}
+{"entryId":1005980,"sourceHash":"a3a6f45fe489da94","senses":[["grésillant (viande, poisson en cuisson)","crépitant"]],"model":"claude-haiku-5-5"}
 {"entryId":1005990,"sourceHash":"7c6669a3bb38de03","senses":[["faire languir","taquiner","tenir en suspens"]],"model":"claude-haiku-5-5"}
+{"entryId":1006000,"sourceHash":"94ca3c860483dc67","senses":[["petit à petit","peu à peu","lentement"],["avec impatience","avec irritation"],["brûlant (soleil)","cuisant"],["grésillant"],["sonnerie stridente (réveil, sonnette)"],["suintant (huile, sueur)","s'écouler lentement"]],"model":"claude-haiku-5-5"}
+{"entryId":1006010,"sourceHash":"dc3d7a92cbb7c42f","senses":[["agaçant","exaspérant","irritant","frustrant","contrariant"]],"model":"claude-haiku-5-5"}
+{"entryId":1006020,"sourceHash":"cd8b9a300786be35","senses":[["dévisager","regarder insistamment","toiser","scruter"]],"model":"claude-haiku-5-5"}
+{"entryId":1006030,"sourceHash":"56de29046a893db0","senses":[["peu à peu","lentement","régulièrement"],["suinter (sueur, larmes)"]],"model":"claude-haiku-5-5"}
+{"entryId":1006040,"sourceHash":"e082a12372b641bf","senses":[["fraîcheur (de l'air)","sensation de fraîcheur (arrière-goût)"],["sifflement (air qui fuit)","respiration (dormeur)"]],"model":"claude-haiku-5-5"}
+{"entryId":1006050,"sourceHash":"7dd32aaddb221e61","senses":[["avec aisance","avec souplesse","rapidement"],["sans encombre","facilement"]],"model":"claude-haiku-5-5"}
+{"entryId":1006070,"sourceHash":"f450e1e2f33007a6","senses":[["libertin","débauché","coureur de jupons"],["dilettante","amateur"]],"model":"claude-haiku-5-5"}
+{"entryId":1006080,"sourceHash":"3f863fed52cadccc","senses":[["sangloter"]],"model":"claude-haiku-5-5"}
+{"entryId":1006090,"sourceHash":"49d69c92f8765e68","senses":[["d'un pas vif","rapidement"]],"model":"claude-haiku-5-5"}
+{"entryId":1006100,"sourceHash":"1663c6061f449c2e","senses":[["complètement vide"],["fauché","à sec","sans le sou"]],"model":"claude-haiku-5-5"}
+{"entryId":1006130,"sourceHash":"85117a133f941968","senses":[["avec soulagement","agréablement","libéré (poids ôté des épaules)"],["avec élégance","avec allure","avec raffinement"]],"model":"claude-haiku-5-5"}
+{"entryId":1006150,"sourceHash":"77316bcb93586ea1","senses":[["complètement (arrêter)","entièrement","résolument","sans hésiter","fermement"],["net (couper)","d'un seul coup"]],"model":"claude-haiku-5-5"}
+{"entryId":1006160,"sourceHash":"7ee6abe170ecc959","senses":[["poser un lapin","ne pas honorer (un rendez-vous)","négliger (un devoir)","manquer à (une promesse)"]],"model":"claude-haiku-5-5"}
+{"entryId":1006170,"sourceHash":"60a8f359c79d183c","senses":[["nu comme un ver","en tenue d'Adam"]],"model":"claude-haiku-5-5"}
+{"entryId":1006180,"sourceHash":"381403887b85ef9f","senses":[["vif","agile","leste"],["malin","futé","rusé"]],"model":"claude-haiku-5-5"}
 {"entryId":1006200,"sourceHash":"97e92758b8b13497","senses":[["devoir","il faut"]],"model":"claude-haiku-5-5"}
+{"entryId":1006220,"sourceHash":"1934e91ea8d57103","senses":[["garce","sorcière","boudin","chienne"],["carte à un point","carte de rebut"]],"model":"claude-haiku-5-5"}
+{"entryId":1006250,"sourceHash":"db088d7131ac1deb","senses":[["svelte","élancé","bien proportionné"],["fluide","continu (mouvement)"]],"model":"claude-haiku-5-5"}
+{"entryId":1006260,"sourceHash":"606e98dcbb210475","senses":[["vous feriez mieux de ...","autant ..."]],"model":"claude-haiku-5-5"}
+{"entryId":1006270,"sourceHash":"71ca92927946d064","senses":[["sans accroc","rapidement","aisément"]],"model":"claude-haiku-5-5"}
+{"entryId":1006290,"sourceHash":"606e98dcbb210475","senses":[["vous feriez mieux de ...","autant ..."]],"model":"claude-haiku-5-5"}
+{"entryId":1006300,"sourceHash":"5cd19e0813d0b56c","senses":[["en glissant","d'un mouvement souple","sans obstacle","sans délai"]],"model":"claude-haiku-5-5"}
+{"entryId":1006320,"sourceHash":"17683063c5f30b58","senses":[["svelte","élancé","souple"],["sans heurt","sans résistance","sans difficulté","facilement","volontiers"]],"model":"claude-haiku-5-5"}
+{"entryId":1006330,"sourceHash":"6e5e692b3cc2687d","senses":[["sans gêne (entrer)","tout droit","sans hésiter","sans permission"]],"model":"claude-haiku-5-5"}
+{"entryId":1006350,"sourceHash":"32ddf40efd68411c","senses":[["franchement","sans détour","ouvertement","sans retenue"]],"model":"claude-haiku-5-5"}
+{"entryId":1006370,"sourceHash":"21900409c0824cfb","senses":[["lourdement","profondément"]],"model":"claude-haiku-5-5"}
+{"entryId":1006390,"sourceHash":"6184b776e60229cf","senses":[["dire ce qu'on pense","parler sans détour"]],"model":"claude-haiku-5-5"}
+{"entryId":1006410,"sourceHash":"e770069dbb603ac7","senses":[["trempé jusqu'aux os","détrempé","complètement mouillé"]],"model":"claude-haiku-5-5"}
+{"entryId":1006430,"sourceHash":"299bfd21c88236ee","senses":[["en rang","en file","alignés"]],"model":"claude-haiku-5-5"}
+{"entryId":1006470,"sourceHash":"5f8bbf40895609f9","senses":[["rapidement","vivement","à grands pas","régulièrement"],["retentissant (tambour)"]],"model":"claude-haiku-5-5"}
+{"entryId":1006500,"sourceHash":"9c159c250cdcd88d","senses":[["mesquin","étriqué","radin","rusé","malin"],["médiocre","mauvais","maladroit"]],"model":"claude-haiku-5-5"}
+{"entryId":1006510,"sourceHash":"23b54434485f87dc","senses":[["ne pas pouvoir s'empêcher de","être obligé de","devoir"]],"model":"claude-haiku-5-5"}
+{"entryId":1006520,"sourceHash":"f3a69c765ffa1043","senses":[["escroquer","soutirer","arracher","se faire donner"]],"model":"claude-haiku-5-5"}
 {"entryId":1006530,"sourceHash":"750ce96bb16d2e2c","senses":[["sans faire","ne pas faire"]],"model":"claude-haiku-5-5"}
 {"entryId":1006540,"sourceHash":"7cb0fa7288b926cb","senses":[["sans faire","au lieu de"]],"model":"claude-haiku-5-5"}
+{"entryId":1006560,"sourceHash":"49d2a115c98d225e","senses":[["réclamer (de l'argent)","importuner pour de l'argent","extorquer"]],"model":"claude-haiku-5-5"}
+{"entryId":1006620,"sourceHash":"2ef8660cf04f05f3","senses":[["mais tout de même","néanmoins","malgré tout","pour autant"]],"model":"claude-haiku-5-5"}
 {"entryId":1006630,"sourceHash":"762aeabd93da95b5","senses":[["après cela","ce faisant","dans ce cas"]],"model":"claude-haiku-5-5"}
+{"entryId":1006640,"sourceHash":"b9d63cc886f77ce3","senses":[["tellement","si souvent","si longtemps","si nombreux","particulièrement"],["ah oui !","c'est ça !","je me souviens !"],["c'est exact !","en effet","tout à fait"]],"model":"claude-haiku-5-5"}
 {"entryId":1006650,"sourceHash":"f741eb77830a9317","senses":[["c'est ça","c'est juste","il me semble"],["paraît-il","on dit que"]],"model":"claude-haiku-5-5"}
+{"entryId":1006660,"sourceHash":"1e090fd01501fdfe","senses":[["si ce n'est pas le cas"]],"model":"claude-haiku-5-5"}
+{"entryId":1006680,"sourceHash":"54a5322b95123e3f","senses":[["par là","dans ce coin"],["cela","ce point","cette question"],["environ ça","à peu près ce montant","ou dans ces eaux-là"]],"model":"claude-haiku-5-5"}
+{"entryId":1006690,"sourceHash":"6a4604418a5b1419","senses":[["assez bien","passablement","convenable","modéré"],["à la hâte","précipitamment","à peine fini"],["environ","à peu près","une vingtaine de"]],"model":"claude-haiku-5-5"}
+{"entryId":1006710,"sourceHash":"9789b718a2e22474","senses":[["si loin","à ce point","jusque-là"],["stop !","pas un pas de plus !"]],"model":"claude-haiku-5-5"}
+{"entryId":1006720,"sourceHash":"54a5322b95123e3f","senses":[["par là","dans ce coin"],["cela","ce point","cette question"],["environ ça","à peu près ce montant","ou dans ces eaux-là"]],"model":"claude-haiku-5-5"}
+{"entryId":1006750,"sourceHash":"0256aa7a8233b69b","senses":[["exciter","inciter","stimuler","tenter","émoustiller"]],"model":"claude-haiku-5-5"}
+{"entryId":1006760,"sourceHash":"b39143af50415397","senses":[["malgré soi","sans savoir pourquoi","vaguement"]],"model":"claude-haiku-5-5"}
+{"entryId":1006770,"sourceHash":"16aba2cbcd633a42","senses":[["promenade tranquille","balade","flânerie"]],"model":"claude-haiku-5-5"}
+{"entryId":1006840,"sourceHash":"b8cb4663163a1b72","senses":[["de plus","en outre","par-dessus le marché"]],"model":"claude-haiku-5-5"}
+{"entryId":1006870,"sourceHash":"2b118575bbade303","senses":[["en fait","en réalité"]],"model":"claude-haiku-5-5"}
+{"entryId":1006890,"sourceHash":"9fb34706cf6556a3","senses":[["dans ce cas","en pareil cas"]],"model":"claude-haiku-5-5"}
+{"entryId":1006920,"sourceHash":"7899d17cca8b15a3","senses":[["à chaque fois","chaque fois que cela arrive"]],"model":"claude-haiku-5-5"}
+{"entryId":1006940,"sourceHash":"3f689caec5786dc8","senses":[["d'un autre côté","en revanche"]],"model":"claude-haiku-5-5"}
+{"entryId":1006990,"sourceHash":"2ddfcbc527867810","senses":[["autant","rien que cela","seulement cela"]],"model":"claude-haiku-5-5"}
+{"entryId":1007020,"sourceHash":"959a26855646c730","senses":[["au contraire","bien au contraire","loin de là","en fait","plutôt"]],"model":"claude-haiku-5-5"}
+{"entryId":1007030,"sourceHash":"87e0d1a978d4973a","senses":[["en soi","tel quel","à sa façon","comme il convient"],["dans les limites de ses capacités","dans certaines limites"]],"model":"claude-haiku-5-5"}
+{"entryId":1007050,"sourceHash":"4a44c4671f0193cc","senses":[["en plus de cela","outre cela"]],"model":"claude-haiku-5-5"}
 {"entryId":1007070,"sourceHash":"c7c41805bb48d107","senses":[["ceux-là","ils","elles"]],"model":"claude-haiku-5-5"}
+{"entryId":1007080,"sourceHash":"8779b2dbac48ad01","senses":[["au-delà","plus que cela","davantage","encore"]],"model":"claude-haiku-5-5"}
+{"entryId":1007090,"sourceHash":"a3d416ccf8e271a0","senses":[["depuis","depuis ce moment-là","dès lors"]],"model":"claude-haiku-5-5"}
+{"entryId":1007100,"sourceHash":"87f286154299cd19","senses":[["donc","par conséquent","pour cette raison"]],"model":"claude-haiku-5-5"}
 {"entryId":1007140,"sourceHash":"f7d63450f351bbac","senses":[["en frissonnant","avec un frisson"],["avec frayeur","en frémissant"],["avec enthousiasme","avec excitation"]],"model":"claude-haiku-5-5"}
+{"entryId":1007150,"sourceHash":"8f0822cdfc7a0118","senses":[["frissonner","trembler","être horrifié","être dégoûté"]],"model":"claude-haiku-5-5"}
+{"entryId":1007180,"sourceHash":"0cff05a2b2198337","senses":[["seulement","simplement","tout au plus","pas plus que"]],"model":"claude-haiku-5-5"}
+{"entryId":1007190,"sourceHash":"6aff0894c398f9de","senses":[["extorsion","chantage","racket"],["racketteur","maître-chanteur"]],"model":"claude-haiku-5-5"}
+{"entryId":1007200,"sourceHash":"5035ab85db0585f6","senses":[["relever (manches, jupe)","retrousser"]],"model":"claude-haiku-5-5"}
+{"entryId":1007210,"sourceHash":"1238096422825571","senses":[["en reculant, déconcerté","submergé"],["chancelant","vacillant","en titubant"]],"model":"claude-haiku-5-5"}
+{"entryId":1007220,"sourceHash":"d0385fd8fdf66a81","senses":[["reculer","broncher","tressaillir","reculer devant"]],"model":"claude-haiku-5-5"}
+{"entryId":1007250,"sourceHash":"2a3604621e658083","senses":[["hésitant","chancelant","maladroit","malhabile"]],"model":"claude-haiku-5-5"}
+{"entryId":1007260,"sourceHash":"cae7140d1df423f1","senses":[["bouvière (poisson de la sous-famille des Acheilognathinae, notamment Acheilognathus melanogaster)"]],"model":"claude-haiku-5-5"}
 {"entryId":1007270,"sourceHash":"a59a3a35657223d1","senses":[["chaque fois que","à chaque fois"]],"model":"claude-haiku-5-5"}
+{"entryId":1007290,"sourceHash":"d107040e91538eef","senses":[["essayer d'être","vouloir être"]],"model":"claude-haiku-5-5"}
+{"entryId":1007300,"sourceHash":"689b9c04d86c3d25","senses":[["bosse (sur le front)","protubérance","enflure"]],"model":"claude-haiku-5-5"}
+{"entryId":1007320,"sourceHash":"93dadc1b5396f322","senses":[["quand même","tout de même","néanmoins","oui, mais..."]],"model":"claude-haiku-5-5"}
+{"entryId":1007330,"sourceHash":"bd574422042ef2b0","senses":[["même si c'est vrai que","pour autant","néanmoins","pas nécessairement"]],"model":"claude-haiku-5-5"}
+{"entryId":1007350,"sourceHash":"ab1eb9800977b5df","senses":[["comme on pouvait s'y attendre de ...","vu que ...","naturellement ...","parce que ...","étant ..."],["pour une bonne raison","il y a une bonne raison pour que ..."]],"model":"claude-haiku-5-5"}
 {"entryId":1007360,"sourceHash":"acbca5a6117d865e","senses":[["non seulement","pas seulement","aussi bien que"]],"model":"claude-haiku-5-5"}
+{"entryId":1007380,"sourceHash":"e7162117c8030a99","senses":[["comme on pouvait s'y attendre de ...","vu que ...","étant ..."],["précisément parce que ...","d'autant plus que ..."],["en raison de ...","étant ce qu'il est"],["seulement pour","uniquement pour","seulement dans"]],"model":"claude-haiku-5-5"}
+{"entryId":1007390,"sourceHash":"ed499b78bff9add3","senses":[["ringard","démodé","moche","nul","ridicule","pathétique"]],"model":"claude-haiku-5-5"}
 {"entryId":1007400,"sourceHash":"2f0401ad54ce88de","senses":[["dans ce cas","si c'est le cas"]],"model":"claude-haiku-5-5"}
+{"entryId":1007440,"sourceHash":"e07f5263b1d3c50f","senses":[["gobie (poisson)"]],"model":"claude-haiku-5-5"}
+{"entryId":1007450,"sourceHash":"8992188831eed03c","senses":[["escroquer","soutirer par la tromperie","arnaquer"]],"model":"claude-haiku-5-5"}
+{"entryId":1007460,"sourceHash":"81aeb7bb64a3dd3d","senses":[["gâcher","se casser","se gâter","mal tourner","échouer"]],"model":"claude-haiku-5-5"}
+{"entryId":1007490,"sourceHash":"66200a8a44b6cda0","senses":[["traîner","être mou","s'alanguir","être apathique"]],"model":"claude-haiku-5-5"}
+{"entryId":1007530,"sourceHash":"3f2cf675a2bf7bd4","senses":[["fléau d'armes (arme à chaîne et manche)","fléau"]],"model":"claude-haiku-5-5"}
+{"entryId":1007550,"sourceHash":"8ff08ce63e0bffeb","senses":[["un peu"],["un petit moment"]],"model":"claude-haiku-5-5"}
+{"entryId":1007570,"sourceHash":"0adefe369c37b15c","senses":[["tout petit","minuscule","insignifiant"]],"model":"claude-haiku-5-5"}
+{"entryId":1007590,"sourceHash":"eb6161622cea5c4e","senses":[["petit à petit","à petites gorgées","avec parcimonie"]],"model":"claude-haiku-5-5"}
+{"entryId":1007600,"sourceHash":"53855393a65f8921","senses":[["de pure souche","authentique","pur","de race","parfait"],["compétent","de premier ordre","prometteur"],["vivement","avec vivacité","promptement"]],"model":"claude-haiku-5-5"}
+{"entryId":1007610,"sourceHash":"951b656428547fc6","senses":[["habilement","astucieusement","avec malice","adroitement"]],"model":"claude-haiku-5-5"}
+{"entryId":1007620,"sourceHash":"97740bebed161e54","senses":[["choyer","dorloter","gâter","flatter"]],"model":"claude-haiku-5-5"}
+{"entryId":1007630,"sourceHash":"9a565bd349109d78","senses":[["annulation (d'une dette)","remise (d'une dette)","quitte"],["oubli (de ce qui a été dit ou fait)","faire comme si rien ne s'était passé"]],"model":"claude-haiku-5-5"}
+{"entryId":1007640,"sourceHash":"4b8bd31384b80acd","senses":[["vélo"]],"model":"claude-haiku-5-5"}
+{"entryId":1007650,"sourceHash":"a23d5422dd631367","senses":[["vélo"],["jeune pickpocket"]],"model":"claude-haiku-5-5"}
+{"entryId":1007670,"sourceHash":"a9708965d08c85b8","senses":[["chankonabe (ragoût de poisson, viande et légumes servi traditionnellement aux lutteurs de sumo)"]],"model":"claude-haiku-5-5"}
+{"entryId":1007680,"sourceHash":"37ac769c06849552","senses":[["ragoût de poisson, viande et légumes servi traditionnellement aux lutteurs de sumo"]],"model":"claude-haiku-5-5"}
+{"entryId":1007700,"sourceHash":"577c2b1758c8b311","senses":[["régulièrement","rapidement","ponctuellement"],["bruit de sabres qui s'entrechoquent"],["natte mandchoue (queue de cheval)"],["veste sans manches matelassée (kimono)","gilet japonais (souvent pour enfants)"]],"model":"claude-haiku-5-5"}
+{"entryId":1007710,"sourceHash":"0450c467d8f449df","senses":[["veste sans manches matelassée (kimono)","gilet japonais"]],"model":"claude-haiku-5-5"}
+{"entryId":1007730,"sourceHash":"74dcf4b3dbe7ba1f","senses":[["combat au sabre","jeu d'escrime"]],"model":"claude-haiku-5-5"}
+{"entryId":1007740,"sourceHash":"d62de835a5de3058","senses":[["film de samouraïs (avec beaucoup de combats au sabre)"]],"model":"claude-haiku-5-5"}
+{"entryId":1007750,"sourceHash":"0d6d7cc5e7f0e0d9","senses":[["baiser","bisou"],["couinement (de souris)"],["avec un bruit de succion","en aspirant bruyamment"]],"model":"claude-haiku-5-5"}
+{"entryId":1007780,"sourceHash":"6d613ba144a4ec46","senses":[["souvent","fréquemment","de temps en temps","parfois"],["légèrement (mouvement)"],["facilement","simplement","sans effort"]],"model":"claude-haiku-5-5"}
+{"entryId":1007800,"sourceHash":"b8a9a8f9e54fe01c","senses":[["trottiner","à petits pas rapides"],["agité","en mouvement continu"],["vite et facilement"],["souvent","fréquemment","de temps en temps"]],"model":"claude-haiku-5-5"}
+{"entryId":1007810,"sourceHash":"8917887296c652f5","senses":[["ingérence","intervention","tentative de drague"],["tendre la patte pour attirer quelque chose"],["main","bras","poignet"],["bras difforme","main difforme"]],"model":"claude-haiku-5-5"}
+{"entryId":1007820,"sourceHash":"136d9c7ebaaeca87","senses":[["un peu","un instant","une minute"]],"model":"claude-haiku-5-5"}
+{"entryId":1007830,"sourceHash":"4e4058069f990216","senses":[["prendre un verre rapidement","boire un petit verre"]],"model":"claude-haiku-5-5"}
+{"entryId":1007850,"sourceHash":"20f5e6028d1a9ba2","senses":[["petite moustache","moustache courte"]],"model":"claude-haiku-5-5"}
+{"entryId":1007860,"sourceHash":"91fa9ad56ebb4be9","senses":[["point","marque","tache"],["musicien de gidayū"]],"model":"claude-haiku-5-5"}
+{"entryId":1007870,"sourceHash":"387d40de10c0f704","senses":[["çà et là","goutte à goutte","éparpillé"],["à égalité avec","aussi bon que"],["signe de répétition vertical (kanji précédent, lu en kun'yomi)"]],"model":"claude-haiku-5-5"}
+{"entryId":1007880,"sourceHash":"b68fcbc91ddb06ab","senses":[["facile","simple"],["simpliste","naïf","évident (ruse)"],["laxiste","mou","relâché"]],"model":"claude-haiku-5-5"}
+{"entryId":1007890,"sourceHash":"666e3c85dd4d60be","senses":[["filet (d'eau)","ruisseler"],["vacillant (feu)","trembloter"],["filer","trottiner","se déplacer rapidement"]],"model":"claude-haiku-5-5"}
+{"entryId":1007900,"sourceHash":"f96db215656002f2","senses":[["chonmage (coiffure en chignon des hommes à l'époque d'Edo, et des lutteurs de sumo)"],["je t'en prie","fais-le pour moi, s'il te plaît"]],"model":"claude-haiku-5-5"}
 {"entryId":1007920,"sourceHash":"8d17e35de60bd264","senses":[["d'un coup d'œil","furtivement","par hasard"]],"model":"claude-haiku-5-5"}
+{"entryId":1007940,"sourceHash":"5da127bc1011f85d","senses":[["pénis","zizi"],["entraînement"]],"model":"claude-haiku-5-5"}
 {"entryId":1007960,"sourceHash":"a04dbb35f9190817","senses":[["zizi"],["en tintant","avec un tintement"],["en sifflant"],["position assise","faire le beau"],["jeune dorade noire"],["marelle"],["très chaud","brûlant"],["flirt","caresses"],["jalousie"]],"model":"claude-haiku-5-5"}
+{"entryId":1007970,"sourceHash":"69300ff6d909b5b1","senses":[["tinter","grésiller (bouilloire)","siffler"]],"model":"claude-haiku-5-5"}
+{"entryId":1007980,"sourceHash":"856cf67ada8265bf","senses":[["fanfare publicitaire excentrique","groupe de réclame ambulant"]],"model":"claude-haiku-5-5"}
 {"entryId":1007990,"sourceHash":"b2e7151756603e84","senses":[["petit voyou","voyou","délinquant","racaille"],["petit yakuza","yakuza de bas étage"],["petit con","morveux"]],"model":"claude-haiku-5-5"}
+{"entryId":1008000,"sourceHash":"00895c11ce748e23","senses":[["pénis","bite (vulg.)"]],"model":"claude-haiku-5-5"}
+{"entryId":1008010,"sourceHash":"00895c11ce748e23","senses":[["pénis","zizi"]],"model":"claude-haiku-5-5"}
 {"entryId":1008020,"sourceHash":"83a6ac0c70a86db1","senses":[["laisser en l'état","laisser ouvert"],["sans cesse","continuellement"]],"model":"claude-haiku-5-5"}
+{"entryId":1008060,"sourceHash":"0c514ac3f5a4580d","senses":[["d'un pas décidé","résolument"]],"model":"claude-haiku-5-5"}
+{"entryId":1008070,"sourceHash":"068d6ead89548319","senses":[["saisir","obtenir"]],"model":"claude-haiku-5-5"}
+{"entryId":1008100,"sourceHash":"9348be2582d1ca5d","senses":[["Meimuna opalifera (espèce de cigale)"]],"model":"claude-haiku-5-5"}
 {"entryId":1008120,"sourceHash":"b0f2fb4254c91113","senses":[["tout en"],["bien que","malgré le fait que"]],"model":"claude-haiku-5-5"}
 {"entryId":1008130,"sourceHash":"69655d3d0e493e34","senses":[["azalée","rhododendron"]],"model":"claude-haiku-5-5"}
+{"entryId":1008140,"sourceHash":"19cfc1c07bf0e836","senses":[["relier","raccorder","assembler","attacher ensemble"]],"model":"claude-haiku-5-5"}
+{"entryId":1008150,"sourceHash":"6378966d32e1405a","senses":[["jointure","raccord","nœud","point de liaison"]],"model":"claude-haiku-5-5"}
+{"entryId":1008160,"sourceHash":"45004dff907ab604","senses":[["Tsubasa (Shinkansen ultra-rapide de la ligne du Tōhoku)"]],"model":"claude-haiku-5-5"}
+{"entryId":1008170,"sourceHash":"8f544072b6670b02","senses":[["protestant","chicanant","pinaillant"]],"model":"claude-haiku-5-5"}
+{"entryId":1008230,"sourceHash":"c2257146c28bfedb","senses":[["distant","maussade","hautain","froid","peu aimable"],["fortement (odeur)","âcrement"],["hérissé (coiffure)","dressé (tiges)"],["piquer","donner des coups de bec"]],"model":"claude-haiku-5-5"}
+{"entryId":1008240,"sourceHash":"d15fcfc0cb1f1f11","senses":[["tomber en avant","piquer du nez"]],"model":"claude-haiku-5-5"}
+{"entryId":1008250,"sourceHash":"ca659c7b5896df1e","senses":[["luisant","brillant","lustré"]],"model":"claude-haiku-5-5"}
+{"entryId":1008280,"sourceHash":"7f18ab7bab32c389","senses":[["bruit de pas"]],"model":"claude-haiku-5-5"}
+{"entryId":1008310,"sourceHash":"2b9e12e990d8a650","senses":[["gêne","embarras"]],"model":"claude-haiku-5-5"}
+{"entryId":1008320,"sourceHash":"cdaf52f88a87a145","senses":[["pas du tout","absolument","complètement","entièrement"],["très","extrêmement"]],"model":"claude-haiku-5-5"}
+{"entryId":1008330,"sourceHash":"7ef394798682e0b7","senses":[["taekwondo"]],"model":"claude-haiku-5-5"}
 {"entryId":1008340,"sourceHash":"9b23b3b6997305b3","senses":[["être"]],"model":"claude-haiku-5-5"}
+{"entryId":1008350,"sourceHash":"6ae32b58b4a9dc6d","senses":[["sans doute","probablement","je pense","il semble","j'espère","je crains"]],"model":"claude-haiku-5-5"}
+{"entryId":1008360,"sourceHash":"4b7e12f527a16b1c","senses":[["inspecteur de police","détective"]],"model":"claude-haiku-5-5"}
+{"entryId":1008380,"sourceHash":"7086482b66039d89","senses":[["en grand","en gros caractères"]],"model":"claude-haiku-5-5"}
+{"entryId":1008390,"sourceHash":"14e88067a866e976","senses":[["gros seins","gros nichons"]],"model":"claude-haiku-5-5"}
+{"entryId":1008400,"sourceHash":"3cd83a294176383f","senses":[["devenir possible","pouvoir (faire)","être capable de"]],"model":"claude-haiku-5-5"}
 {"entryId":1008420,"sourceHash":"e22ba24a83e99922","senses":[["sans doute","il me semble","je suppose"],["n'est-ce pas ?","pas vrai ?"]],"model":"claude-haiku-5-5"}
 {"entryId":1008510,"sourceHash":"77215764f6b5257d","senses":[["ce qu'on appelle","une chose appelée"]],"model":"claude-haiku-5-5"}
 {"entryId":1008530,"sourceHash":"dc4bd3bc1dd30345","senses":[["comme","entre autres","et ainsi de suite"],["ou quelque chose comme","un certain"],["paraît-il","on dit que"],["ou quelque chose du genre","ou je ne sais quoi"]],"model":"claude-haiku-5-5"}
@@ -1531,7 +1927,7 @@
 {"entryId":1070020,"sourceHash":"cf66a09f59f1216d","senses":[["Stanford"]],"model":"claude-haiku-5-5"}
 {"entryId":1070030,"sourceHash":"ab68c9d17c87c2ed","senses":[["tampon"],["autocollant (messagerie)","émoji géant"]],"model":"claude-haiku-5-5"}
 {"entryId":1070050,"sourceHash":"c4a903ca3af05fa3","senses":[["vapeur"]],"model":"claude-haiku-5-5"}
-{"entryId":1070120,"sourceHash":"f40d8bd042a6895b","senses":[["acier"],["guitare hawaïenne"]],"model":"claude-haiku-5-5"}
+{"entryId":1070120,"sourceHash":"18ebf6449bc4d67a","senses":[["acier"]],"model":"claude-haiku-5-5"}
 {"entryId":1070300,"sourceHash":"f4002817240f49db","senses":[["station"]],"model":"claude-haiku-5-5"}
 {"entryId":1070330,"sourceHash":"a46cf121f1b083a3","senses":[["statut"]],"model":"claude-haiku-5-5"}
 {"entryId":1070380,"sourceHash":"0ebed51d52af9b1e","senses":[["état"]],"model":"claude-haiku-5-5"}
@@ -1959,7 +2355,7 @@
 {"entryId":1084620,"sourceHash":"1b43a4900a973fbd","senses":[["torche"],["lampe de poche"]],"model":"claude-haiku-5-5"}
 {"entryId":1084700,"sourceHash":"47de19868e2431b0","senses":[["tournoi"],["tournoi à élimination directe","tournoi par élimination"]],"model":"claude-haiku-5-5"}
 {"entryId":1084750,"sourceHash":"51a0dc072b510627","senses":[["péage"]],"model":"claude-haiku-5-5"}
-{"entryId":1084780,"sourceHash":"7ad1828e288f7214","senses":[["ton"],["ton (couleur)"],["son (p. ex. tonalité)","bip"],["trame"]],"model":"claude-haiku-5-5"}
+{"entryId":1084780,"sourceHash":"3e6a5d2ea8c4c959","senses":[["ton"]],"model":"claude-haiku-5-5"}
 {"entryId":1084830,"sourceHash":"3a929f905fd5833c","senses":[["toilettes"]],"model":"claude-haiku-5-5"}
 {"entryId":1084970,"sourceHash":"36aea4e04d8b43d9","senses":[["lancer","passe"],["tirage à pile ou face"]],"model":"claude-haiku-5-5"}
 {"entryId":1084990,"sourceHash":"359bd1945b2c5ef8","senses":[["tôle ondulée","tôle galvanisée"]],"model":"claude-haiku-5-5"}
@@ -3065,7 +3461,7 @@
 {"entryId":1125460,"sourceHash":"cd37fb95c05b362b","senses":[["pot-au-feu"]],"model":"claude-haiku-5-5"}
 {"entryId":1125470,"sourceHash":"1b2a614465e97491","senses":[["queue de cheval"]],"model":"claude-haiku-5-5"}
 {"entryId":1125490,"sourceHash":"b6127219c2818d5f","senses":[["populaire","apprécié"],["courant","fréquent"],["musique populaire"]],"model":"claude-haiku-5-5"}
-{"entryId":1125540,"sourceHash":"5005194af4bbbe9d","senses":[["pot-pourri (mélange)","mélange de végétaux séchés et parfumés"],["pot-pourri (récipient)"],["pot-pourri","miscellanées"]],"model":"claude-haiku-5-5"}
+{"entryId":1125540,"sourceHash":"45da60c377f48547","senses":[["pot-pourri"]],"model":"claude-haiku-5-5"}
 {"entryId":1125610,"sourceHash":"ae2347ddcb3515e6","senses":[["poly-"],["polyéthylène"],["polyphonie"]],"model":"claude-haiku-5-5"}
 {"entryId":1125620,"sourceHash":"ae046b44250712d0","senses":[["polype"],["polype (cnidaire)"]],"model":"claude-haiku-5-5"}
 {"entryId":1125650,"sourceHash":"b48411c9aded1da1","senses":[["polyéthylène"]],"model":"claude-haiku-5-5"}
@@ -15831,7 +16227,7 @@
 {"entryId":1923480,"sourceHash":"e50f44f9c3497b26","senses":[["personnage"],["personnalité","caractère"]],"model":"claude-haiku-5-5"}
 {"entryId":1925750,"sourceHash":"bd32fae0be0f27e0","senses":[["faire un rapport à l'empereur"],["jouer (d'un instrument de musique)"],["accomplir","réaliser"]],"model":"claude-haiku-5-5"}
 {"entryId":1928570,"sourceHash":"01d8475e51278c50","senses":[["bon travail d'équipe","jeu d'équipe"],["coopération étroite","coordination","collaboration"]],"model":"claude-haiku-5-5"}
-{"entryId":1928670,"sourceHash":"c94c30da4a6def15","senses":[["probablement","vraisemblablement","je pense","je suppose","je crois","je présume"],["n'est-ce pas ?","pas vrai ?","non ?"],["je me demande","serait-ce que ... ?","je ne sais pas trop (si, etc.)"],["comment pourrait-il ... ?","comme si","pourrait-on jamais ... ?"],["comme ... !","quel ... !","que ... !","comme ... pourrait ... !"],["même si","que ... ou que ...","peu importe (si)"],["aurait ... (si seulement)","a dû ... (et pourtant)"],["je parie","ouais","je pense bien","tu vois ?","je te l'avais dit"]],"model":"claude-haiku-5-5"}
+{"entryId":1928670,"sourceHash":"501392fa77c9aa27","senses":[["sans doute","probablement","je pense","je suppose"],["n'est-ce pas","tu ne trouves pas ?","je m'en doutais !"]],"model":"claude-haiku-5-5"}
 {"entryId":1929040,"sourceHash":"69a9a81fd6479df6","senses":[["anhydride sulfureux","dioxyde de soufre","gaz sulfureux"]],"model":"claude-haiku-5-5"}
 {"entryId":1929820,"sourceHash":"e107245f4ffec6fc","senses":[["tissage","tissu"]],"model":"claude-haiku-5-5"}
 {"entryId":1929940,"sourceHash":"823201251437ec86","senses":[["citoyen japonais","Japonais"]],"model":"claude-haiku-5-5"}
@@ -16250,7 +16646,7 @@
 {"entryId":2026610,"sourceHash":"426b6e0b111d15da","senses":[["puisque","du moment que","dès lors que"]],"model":"claude-haiku-5-5"}
 {"entryId":2026640,"sourceHash":"66b3a07e466996c9","senses":[["même si","quand bien même"],["même","aussi"],["que ... ou ...","soit ... soit ..."],["quel que soit","peu importe"]],"model":"claude-haiku-5-5"}
 {"entryId":2026790,"sourceHash":"d14e32f1ee4f9594","senses":[["ne pouvoir que","n'avoir d'autre choix que"],["ne ... que","il n'y a que"]],"model":"claude-haiku-5-5"}
-{"entryId":2026830,"sourceHash":"4eee40d13bd7b171","senses":[["traction","patronage","influence"],["secousse"],["marge de recul (pour la caméra)"],["retrait","recul","repli"],["accroche","élément accrocheur (p. ex. dans un récit)"],["chance (au tirage, à la loterie, etc.)"]],"model":"claude-haiku-5-5"}
+{"entryId":2026830,"sourceHash":"4eee40d13bd7b171","senses":[["traction","patronage","influence"],["saccade"],["recul de la caméra"],["recul","retrait"],["accroche"],["chance"]],"model":"claude-haiku-5-5"}
 {"entryId":2026850,"sourceHash":"9457a78dcadd966e","senses":[["tout de suite","immédiatement","maintenant"]],"model":"claude-haiku-5-5"}
 {"entryId":2027020,"sourceHash":"256e67116c75e657","senses":[["n'est-ce pas ?"],["et si nous","ne ferions-nous pas"]],"model":"claude-haiku-5-5"}
 {"entryId":2027080,"sourceHash":"8a084d7ec5879771","senses":[["ne devrait pas","ne doit pas"]],"model":"claude-haiku-5-5"}
@@ -16555,7 +16951,7 @@
 {"entryId":2179800,"sourceHash":"f390488404315165","senses":[["affreux","épouvantable"],["incroyable","super","formidable"],["énorme","considérable"]],"model":"claude-haiku-5-5"}
 {"entryId":2182740,"sourceHash":"0ffbf1a5160ac6a8","senses":[["quelques heures","plusieurs heures"]],"model":"claude-haiku-5-5"}
 {"entryId":2182750,"sourceHash":"2cc6a32b0d7f627e","senses":[["quelques minutes","plusieurs minutes"]],"model":"claude-haiku-5-5"}
-{"entryId":2183440,"sourceHash":"c8e398ea4b981828","senses":[["extrêmement","très","vraiment","super","tellement"]],"model":"claude-haiku-5-5"}
+{"entryId":2183440,"sourceHash":"c8e398ea4b981828","senses":[["extrêmement","très","vraiment"]],"model":"claude-haiku-5-5"}
 {"entryId":2184610,"sourceHash":"3e152397782cf008","senses":[["complément alimentaire"]],"model":"claude-haiku-5-5"}
 {"entryId":2185820,"sourceHash":"8bb1ea4d5d28b666","senses":[["non retouché","non censuré","non expurgé"]],"model":"claude-haiku-5-5"}
 {"entryId":2186050,"sourceHash":"7c3a5c881e9a2d2b","senses":[["margose (Momordica charantia)","gourde amère","goya"]],"model":"claude-haiku-5-5"}
@@ -17082,4 +17478,4 @@
 {"entryId":2873071,"sourceHash":"7b88a534c4c661bc","senses":[["cour","chantier"],["casse","cimetière de voitures"],["gare de triage","voie de triage"]],"model":"claude-haiku-5-5"}
 {"entryId":2873098,"sourceHash":"abbcd8129c1f3869","senses":[["vol à la tire","chapardage"],["plagiat","copie"]],"model":"claude-haiku-5-5"}
 {"entryId":2873249,"sourceHash":"b5e7f668400d07bb","senses":[["bazar"],["solde","vente spéciale"]],"model":"claude-haiku-5-5"}
-{"entryId":2873305,"sourceHash":"5d3d48d5781ee244","senses":[["invité","visiteur","client"],["réception d'invités","invitation"],["dupe","pigeon"],["fête","banquet","réception","festin","dîner"]],"model":"claude-haiku-5-5"}
+{"entryId":2873305,"sourceHash":"5d3d48d5781ee244","senses":[["invité","visiteur","client"],["réception d'invités","invitation"],["dupe","pigeon"],["banquet","réception","dîner"]],"model":"claude-haiku-5-5"}
