@@ -227,6 +227,15 @@ const EN = {
     roleUser: "User",
     roleAdmin: "Administrator",
     memberSince: "Member since",
+    colourTheme: "Colour theme",
+    colourThemeIntro: "Changes the accent colour on this browser.",
+    palettes: {
+      matcha: "Matcha",
+      sakura: "Sakura",
+      ai: "Indigo",
+      yuzu: "Yuzu",
+      sumi: "Sumi (greyscale)",
+    },
   },
   admin: {
     nav: "Administration",
@@ -507,6 +516,15 @@ const FR: Messages = {
     roleUser: "Utilisateur",
     roleAdmin: "Administrateur",
     memberSince: "Membre depuis",
+    colourTheme: "Thème de couleur",
+    colourThemeIntro: "Change la couleur d'accent sur ce navigateur.",
+    palettes: {
+      matcha: "Matcha",
+      sakura: "Sakura",
+      ai: "Indigo",
+      yuzu: "Yuzu",
+      sumi: "Sumi (gris)",
+    },
   },
   admin: {
     nav: "Administration",
