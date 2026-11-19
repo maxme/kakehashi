@@ -235,6 +235,11 @@ const EN = {
       ai: "Indigo",
       yuzu: "Yuzu",
       sumi: "Sumi (greyscale)",
+      kurenai: "Kurenai (crimson)",
+      kikyo: "Kikyō (bellflower)",
+      asagi: "Asagi (light blue)",
+      tokiwa: "Tokiwa (evergreen)",
+      kaki: "Kaki (persimmon)",
     },
   },
   admin: {
@@ -524,6 +529,11 @@ const FR: Messages = {
       ai: "Indigo",
       yuzu: "Yuzu",
       sumi: "Sumi (gris)",
+      kurenai: "Kurenai (cramoisi)",
+      kikyo: "Kikyō (campanule)",
+      asagi: "Asagi (bleu clair)",
+      tokiwa: "Tokiwa (vert éternel)",
+      kaki: "Kaki (orange kaki)",
     },
   },
   admin: {
