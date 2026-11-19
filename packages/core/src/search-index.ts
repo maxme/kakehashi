@@ -390,6 +390,32 @@ function findJapanese(index: DictionaryIndex, forms: string[]): Map<number, Matc
   return result;
 }
 
+/** Kana queries of this many characters or more also accept one spelling mistake. */
+export const TYPO_MIN_LENGTH = 4;
+
+/**
+ * True when `candidate` is `query` with one mistake, for queries long enough to forgive one (see
+ * TYPO_MIN_LENGTH): a character replaced, added or removed, or two neighbouring characters swapped
+ * ("まなけもの" → "なまけもの", where ま and な trade places). Shorter queries are not corrected.
+ */
+export function isOneTypoAway(query: string, candidate: string): boolean {
+  if (query.length < TYPO_MIN_LENGTH || query === candidate) return false;
+  if (Math.abs(query.length - candidate.length) > 1) return false;
+  if (query.length === candidate.length) {
+    const differing = [...query].flatMap((c, i) => (c === candidate[i] ? [] : [i]));
+    const [first, second] = differing;
+    if (
+      differing.length === 2 &&
+      second === (first ?? -2) + 1 &&
+      query[first ?? 0] === candidate[second ?? 0] &&
+      query[second ?? 0] === candidate[first ?? 0]
+    ) {
+      return true;
+    }
+  }
+  return editDistance(query, candidate, 1) <= 1;
+}
+
 /**
  * Readings whose forgiving spelling key (looseKana) matches the query's, with how many
  * characters longer or shorter that reading is than the query.
@@ -410,6 +436,19 @@ function findFuzzy(
     const current = found.get(hit.entry);
     if (!current || distance < current.distance)
       found.set(hit.entry, { reading: hit.text, distance });
+  }
+  if (found.size === 0) {
+    // Nothing matches the spelling as a whole: accept a reading one mistake away ("まなけもの").
+    index.entries.forEach((entry, i) => {
+      for (const reading of entry.readings) {
+        const typo = kana.find((k) => isOneTypoAway(k, reading.hiragana));
+        if (typo === undefined) continue;
+        const distance = Math.abs([...reading.hiragana].length - [...typo].length);
+        const current = found.get(i);
+        if (!current || distance < current.distance)
+          found.set(i, { reading: reading.text, distance });
+      }
+    });
   }
   return found;
 }

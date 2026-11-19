@@ -368,3 +368,38 @@ describe("accents in glosses", () => {
     expect(searchDictionary(accentIndex, "sureme", { lang: "fr" }).results[0]?.id).toBe(1);
   });
 });
+
+describe("one spelling mistake in a kana query", () => {
+  const lazy: StaticEntry = {
+    id: 4001,
+    rank: 1000,
+    kanji: [{ text: "怠け者", info: [] }],
+    readings: [reading("なまけもの", "なまけもの", "namakemono", looseKana("なまけもの"))],
+    senses: { en: [sense(["lazy person"], ["n"])], fr: [] },
+    sentences: [],
+    frequencies: [],
+    expressions: [],
+    kanjiReadings: [],
+    furigana: null,
+  };
+  const typoIndex = buildDictionaryIndex([lazy]);
+
+  it("finds a reading with one character wrong", () => {
+    expect(searchDictionary(typoIndex, "まなけもの", { lang: "en" }).results[0]?.id).toBe(4001);
+    expect(searchDictionary(typoIndex, "なまけのの", { lang: "en" }).results[0]?.id).toBe(4001);
+  });
+
+  it("finds the same word typed in romaji with one letter wrong", () => {
+    expect(searchDictionary(typoIndex, "manakemono", { lang: "en" }).results[0]?.id).toBe(4001);
+  });
+
+  it("does not change the exact match", () => {
+    const { results } = searchDictionary(typoIndex, "なまけもの", { lang: "en" });
+    expect(results[0]?.id).toBe(4001);
+    expect(results[0]?.match).toEqual({ kind: "exact" });
+  });
+
+  it("does not correct a short query", () => {
+    expect(searchDictionary(typoIndex, "なけ", { lang: "en" }).results).toEqual([]);
+  });
+});

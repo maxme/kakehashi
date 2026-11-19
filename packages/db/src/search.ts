@@ -3,6 +3,7 @@ import {
   type FilterName,
   filterConditions,
   hasKanji,
+  isOneTypoAway,
   katakanaToHiragana,
   looseKana,
   matchesFilters,
@@ -11,6 +12,7 @@ import {
   normalizeQuery,
   parseFilters,
   type Reason,
+  TYPO_MIN_LENGTH,
 } from "@kakehashi/core";
 import { and, asc, type Column, eq, inArray, like, or, type SQL, sql } from "drizzle-orm";
 import { union } from "drizzle-orm/pg-core";
@@ -268,6 +270,9 @@ async function findJapanese(
   return result;
 }
 
+/** How many trigram candidates are checked for a spelling mistake. */
+const TYPO_CANDIDATES = 1000;
+
 /**
  * Entries whose reading matches the query's forgiving spelling key (see looseKana), with
  * how many characters longer or shorter that reading is than the query.
@@ -297,6 +302,41 @@ async function findFuzzy(
     const current = found.get(r.entryId);
     if (!current || distance < current.distance)
       found.set(r.entryId, { reading: r.text, distance });
+  }
+  if (found.size === 0) {
+    // Nothing matches the spelling as a whole: accept a reading one mistake away ("まなけもの").
+    // Candidates come from the trigram index on readings; the exact check runs in JavaScript.
+    for (const form of new Set(kana.filter((k) => [...k].length >= TYPO_MIN_LENGTH))) {
+      const length = [...form].length;
+      // The trigram threshold is lowered for this transaction only: a single swapped syllable
+      // shares few trigrams with the word. Length is limited first to keep the candidate set small.
+      const near = await db.transaction(async (tx) => {
+        await tx.execute(sql`SET LOCAL pg_trgm.similarity_threshold = 0.1`);
+        return tx
+          .select({
+            entryId: entryReadings.entryId,
+            text: entryReadings.text,
+            hiragana: entryReadings.hiragana,
+          })
+          .from(entryReadings)
+          .where(
+            and(
+              sql`${entryReadings.hiragana} % ${form}`,
+              sql`char_length(${entryReadings.hiragana}) between ${length - 1} and ${length + 1}`,
+              hasFilters(entryReadings.entryId, filters),
+            ),
+          )
+          .orderBy(sql`similarity(${entryReadings.hiragana}, ${form}) desc`)
+          .limit(TYPO_CANDIDATES);
+      });
+      for (const r of near) {
+        if (!isOneTypoAway(form, r.hiragana)) continue;
+        const distance = Math.abs([...r.hiragana].length - [...form].length);
+        const current = found.get(r.entryId);
+        if (!current || distance < current.distance)
+          found.set(r.entryId, { reading: r.text, distance });
+      }
+    }
   }
   return found;
 }

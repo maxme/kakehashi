@@ -19,3 +19,8 @@ test("a kanji query opens the kanji details", async ({ page }) => {
   await page.getByRole("searchbox", { name: "Search the dictionary" }).fill("猫 #kanji");
   await page.waitForURL(/\/search\?k=%E7%8C%AB$/);
 });
+
+test("a misspelled word still finds its entry (manakemono → namakemono)", async ({ page }) => {
+  await page.goto("/search?q=manakemono");
+  await expect(page.locator('a[href*="&id="]').first()).toBeVisible();
+});
