@@ -40,6 +40,69 @@
   --highlight: #4a3d12;
 }
 
+/* Colour themes: only the accent changes (paper and ink follow light or dark). Matcha is the
+   default above. Each palette has a light rule and a dark rule; the dark rules must be more
+   specific than the light ones so that the system dark mode and the toggle both win. */
+:root[data-palette="sakura"] {
+  --accent: #b0446a;
+  --accent-soft: #f6d9e4;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-palette="sakura"] {
+    --accent: #f3a6c3;
+    --accent-soft: #4a2433;
+  }
+}
+:root[data-theme="dark"][data-palette="sakura"] {
+  --accent: #f3a6c3;
+  --accent-soft: #4a2433;
+}
+
+:root[data-palette="ai"] {
+  --accent: #2f4a8a;
+  --accent-soft: #d5ddf2;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-palette="ai"] {
+    --accent: #9db4ec;
+    --accent-soft: #1f2a48;
+  }
+}
+:root[data-theme="dark"][data-palette="ai"] {
+  --accent: #9db4ec;
+  --accent-soft: #1f2a48;
+}
+
+:root[data-palette="yuzu"] {
+  --accent: #9a6a00;
+  --accent-soft: #f7e7b5;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-palette="yuzu"] {
+    --accent: #f0cf6a;
+    --accent-soft: #4a3a12;
+  }
+}
+:root[data-theme="dark"][data-palette="yuzu"] {
+  --accent: #f0cf6a;
+  --accent-soft: #4a3a12;
+}
+
+:root[data-palette="sumi"] {
+  --accent: #3d3d3d;
+  --accent-soft: #e0e0dc;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-palette="sumi"] {
+    --accent: #d0d0cc;
+    --accent-soft: #2e2e2e;
+  }
+}
+:root[data-theme="dark"][data-palette="sumi"] {
+  --accent: #d0d0cc;
+  --accent-soft: #2e2e2e;
+}
+
 @theme inline {
   --color-paper: var(--paper);
   --color-surface: var(--surface);

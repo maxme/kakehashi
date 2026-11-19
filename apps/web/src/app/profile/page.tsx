@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
+import { PalettePicker } from "@/components/palette-picker";
 import { auth } from "@/lib/auth";
 import { messages } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
@@ -56,6 +57,7 @@ async function Profile() {
           </div>
         ))}
       </dl>
+      <PalettePicker lang={lang} />
     </div>
   );
 }
