@@ -119,6 +119,12 @@ describe("searchEntries", () => {
     expect(withoutAccents.map((r) => r.id)).toEqual((await top(accented, "fr")).map((r) => r.id));
   });
 
+  it("finds a kana word with two neighbouring syllables swapped (キャット)", async () => {
+    // "きゃとっ" is キャット with と and っ swapped; no entry has that reading.
+    expect((await top("きゃとっ")).map((r) => r.readings[0])).toContain("キャット");
+    expect((await top("kyatto")).map((r) => r.readings[0])).toContain("キャット");
+  });
+
   it("prefers a first-sense gloss of a common word over a later sense or a rare word", async () => {
     // 取る is more common but "to eat" is only its second sense; キャット is glossed exactly "cat".
     expect((await top("to eat"))[0]?.kanji[0]).toBe("食べる");
