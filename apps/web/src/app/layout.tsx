@@ -57,7 +57,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="flex min-h-full flex-col font-sans">
-        <header className="sticky -top-11 z-10 sm:top-0 border-b border-accent-2/60 bg-paper/85 backdrop-blur">
+        <header className="sticky -top-11 z-10 sm:top-0 bg-paper/85 backdrop-blur">
+          <span
+            aria-hidden
+            className="absolute inset-x-0 bottom-0 h-[3px]"
+            style={{
+              backgroundImage:
+                "linear-gradient(to right, var(--accent), var(--accent-2), var(--accent-3))",
+            }}
+          />
           <div className="mx-auto flex max-w-none flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3 sm:h-16 sm:flex-nowrap sm:px-6 sm:py-0 lg:px-10">
             <Suspense fallback={<HomeLink lang="en" />}>
               <CurrentHomeLink />

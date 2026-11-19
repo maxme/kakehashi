@@ -1,8 +1,10 @@
 @import "tailwindcss";
 
-/* A neutral base shared by every colour theme. The theme only sets the accent (and its pale
-   tint): links, primary buttons, the active state, focus and the rule under the header. Light by
-   default, dark when the system prefers it or when the reader picks it with the toggle. */
+/* A neutral base shared by every colour theme. A colour theme sets three colours from one
+   traditional combination (accent, secondary, tertiary) and the accent's pale tint. The accent
+   is used for links, primary buttons, the active state and focus; the three together make the
+   rule under the header. Light by default, dark when the system prefers it or when the reader
+   picks it with the toggle. */
 :root {
   color-scheme: light;
   --paper: #f5f3ee;
@@ -11,8 +13,9 @@
   --muted: #6b675d;
   --line: #dfdbd0;
   --accent: #3a6330;
-  --accent-soft: #dfe9d4;
   --accent-2: #8c8e58;
+  --accent-3: #dcab77;
+  --accent-soft: #dfe9d4;
   --highlight: #f7e7a6;
 }
 
@@ -25,8 +28,9 @@
     --muted: #a39f92;
     --line: #33312a;
     --accent: #9bcf86;
-    --accent-soft: #26331f;
     --accent-2: #b6b78a;
+    --accent-3: #e0bd8a;
+    --accent-soft: #26331f;
     --highlight: #4a3d12;
   }
 }
@@ -39,175 +43,202 @@
   --muted: #a39f92;
   --line: #33312a;
   --accent: #9bcf86;
-  --accent-soft: #26331f;
   --accent-2: #b6b78a;
+  --accent-3: #e0bd8a;
+  --accent-soft: #26331f;
   --highlight: #4a3d12;
 }
 
-/* Colour themes: a pair of colours from a traditional combination (accent and secondary), in
-   light and dark, plus the accent's pale tint. Matcha is the default above. A light rule, a
+/* Colour themes: a traditional three-colour combination in light and dark. A light rule, a
    system-dark rule and an explicit dark rule per theme: the dark rules are more specific than the
    light ones, so the system dark mode and the toggle both win. */
 
 :root[data-palette="sakura"] {
   --accent: #b8356d;
-  --accent-2: #00558e;
+  --accent-2: #f9b900;
+  --accent-3: #551c68;
   --accent-soft: #f6e0e8;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"])[data-palette="sakura"] {
     --accent: #f08db5;
-    --accent-2: #6ca8db;
+    --accent-2: #ffc84a;
+    --accent-3: #b48ad0;
     --accent-soft: #3d2630;
   }
 }
 :root[data-theme="dark"][data-palette="sakura"] {
   --accent: #f08db5;
-  --accent-2: #6ca8db;
+  --accent-2: #ffc84a;
+  --accent-3: #b48ad0;
   --accent-soft: #3d2630;
 }
 
 :root[data-palette="ai"] {
-  --accent: #443580;
-  --accent-2: #e5bc2a;
+  --accent: #373f68;
+  --accent-2: #008ea5;
+  --accent-3: #d6b8aa;
   --accent-soft: #dfe6f6;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"])[data-palette="ai"] {
-    --accent: #a89be0;
-    --accent-2: #f0cf6a;
+    --accent: #aab6f0;
+    --accent-2: #5ccfe0;
+    --accent-3: #e8d2c8;
     --accent-soft: #1f2a48;
   }
 }
 :root[data-theme="dark"][data-palette="ai"] {
-  --accent: #a89be0;
-  --accent-2: #f0cf6a;
+  --accent: #aab6f0;
+  --accent-2: #5ccfe0;
+  --accent-3: #e8d2c8;
   --accent-soft: #1f2a48;
 }
 
 :root[data-palette="yuzu"] {
   --accent: #a37821;
   --accent-2: #b31831;
+  --accent-3: #a2b2cd;
   --accent-soft: #f6ecc4;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"])[data-palette="yuzu"] {
     --accent: #f0cf6a;
-    --accent-2: #e0606f;
+    --accent-2: #f07a88;
+    --accent-3: #a2b2cd;
     --accent-soft: #3d3112;
   }
 }
 :root[data-theme="dark"][data-palette="yuzu"] {
   --accent: #f0cf6a;
-  --accent-2: #e0606f;
+  --accent-2: #f07a88;
+  --accent-3: #a2b2cd;
   --accent-soft: #3d3112;
 }
 
 :root[data-palette="sumi"] {
-  --accent: #2c424a;
-  --accent-2: #f6bdc1;
+  --accent: #001231;
+  --accent-2: #a2b2cd;
+  --accent-3: #c0c7c6;
   --accent-soft: #e4e4e0;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"])[data-palette="sumi"] {
-    --accent: #c4d3d8;
-    --accent-2: #6e4a50;
+    --accent: #d6dce0;
+    --accent-2: #7f93ad;
+    --accent-3: #5e6670;
     --accent-soft: #2e2e2e;
   }
 }
 :root[data-theme="dark"][data-palette="sumi"] {
-  --accent: #c4d3d8;
-  --accent-2: #6e4a50;
+  --accent: #d6dce0;
+  --accent-2: #7f93ad;
+  --accent-3: #5e6670;
   --accent-soft: #2e2e2e;
 }
 
 :root[data-palette="kurenai"] {
   --accent: #ad242f;
-  --accent-2: #c1a19e;
+  --accent-2: #c0c7c6;
+  --accent-3: #fff3b2;
   --accent-soft: #f6d2d6;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"])[data-palette="kurenai"] {
     --accent: #f09082;
-    --accent-2: #b8948f;
+    --accent-2: #b8c0c0;
+    --accent-3: #4a4420;
     --accent-soft: #4a2622;
   }
 }
 :root[data-theme="dark"][data-palette="kurenai"] {
   --accent: #f09082;
-  --accent-2: #b8948f;
+  --accent-2: #b8c0c0;
+  --accent-3: #4a4420;
   --accent-soft: #4a2622;
 }
 
 :root[data-palette="kikyo"] {
   --accent: #614498;
-  --accent-2: #e5bcbc;
+  --accent-2: #b4dae9;
+  --accent-3: #b7bc21;
   --accent-soft: #e2dcf0;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"])[data-palette="kikyo"] {
     --accent: #c0b8db;
-    --accent-2: #c99c9c;
+    --accent-2: #7fb6c9;
+    --accent-3: #c8ce3a;
     --accent-soft: #2d2640;
   }
 }
 :root[data-theme="dark"][data-palette="kikyo"] {
   --accent: #c0b8db;
-  --accent-2: #c99c9c;
+  --accent-2: #7fb6c9;
+  --accent-3: #c8ce3a;
   --accent-soft: #2d2640;
 }
 
 :root[data-palette="asagi"] {
-  --accent: #006e93;
-  --accent-2: #cb6012;
+  --accent: #00737c;
+  --accent-2: #c37608;
+  --accent-3: #d86310;
   --accent-soft: #cdeeee;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"])[data-palette="asagi"] {
     --accent: #6cc7e0;
-    --accent-2: #f09060;
+    --accent-2: #e8a040;
+    --accent-3: #f08a40;
     --accent-soft: #173a3e;
   }
 }
 :root[data-theme="dark"][data-palette="asagi"] {
   --accent: #6cc7e0;
-  --accent-2: #f09060;
+  --accent-2: #e8a040;
+  --accent-3: #f08a40;
   --accent-soft: #173a3e;
 }
 
 :root[data-palette="tokiwa"] {
-  --accent: #00873a;
-  --accent-2: #033983;
+  --accent: #00733a;
+  --accent-2: #c49007;
+  --accent-3: #6c6037;
   --accent-soft: #cfeedb;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"])[data-palette="tokiwa"] {
     --accent: #7fd39a;
-    --accent-2: #6c9be0;
+    --accent-2: #e8b43a;
+    --accent-3: #b4ab78;
     --accent-soft: #1f3b28;
   }
 }
 :root[data-theme="dark"][data-palette="tokiwa"] {
   --accent: #7fd39a;
-  --accent-2: #6c9be0;
+  --accent-2: #e8b43a;
+  --accent-3: #b4ab78;
   --accent-soft: #1f3b28;
 }
 
 :root[data-palette="kaki"] {
-  --accent: #b03f16;
-  --accent-2: #551c68;
+  --accent: #b65115;
+  --accent-2: #3a9764;
+  --accent-3: #ffe100;
   --accent-soft: #f7dccd;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"])[data-palette="kaki"] {
     --accent: #f1947c;
-    --accent-2: #b48ad0;
+    --accent-2: #6fc38f;
+    --accent-3: #ffe45a;
     --accent-soft: #4d2a20;
   }
 }
 :root[data-theme="dark"][data-palette="kaki"] {
   --accent: #f1947c;
-  --accent-2: #b48ad0;
+  --accent-2: #6fc38f;
+  --accent-3: #ffe45a;
   --accent-soft: #4d2a20;
 }
 
@@ -220,6 +251,7 @@
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
   --color-accent-2: var(--accent-2);
+  --color-accent-3: var(--accent-3);
   --color-highlight: var(--highlight);
   --font-sans: var(--font-inter), var(--font-noto-sans-jp), system-ui, sans-serif;
   --font-jp: var(--font-noto-sans-jp), "Hiragino Sans", sans-serif;

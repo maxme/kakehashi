@@ -20,21 +20,20 @@ export const PALETTES = [
 export type Palette = (typeof PALETTES)[number];
 
 /**
- * Light-mode colours of each colour theme, shown as the two-colour swatch on the profile page:
- * accent and secondary. Sakura, Kurenai, Kikyō, Asagi, Tokiwa, Kaki, Indigo, Yuzu and Sumi take
- * their pairs from the traditional combinations (Wada's Dictionary of Colour Combinations, as in
- * the Traditional Japanese Colors palette, combinations 48, 35, 116, 85, 38, 37, 42, 212 and 27).
- * Matcha is the house default.
+ * Light-mode colours of each colour theme, as the three-colour swatch on the profile page and the
+ * rule under the header: accent, secondary and tertiary. Each theme is one traditional combination
+ * from Wada's Dictionary of Colour Combinations (as in the Traditional Japanese Colors palette),
+ * combinations 170, 125, 212, 139, 228, 196, 131, 146 and 198 (Matcha is the house default).
  */
-export const PALETTE_SWATCH: Record<Palette, [string, string]> = {
-  matcha: ["#3a6330", "#8c8e58"],
-  sakura: ["#b8356d", "#00558e"],
-  ai: ["#443580", "#e5bc2a"],
-  yuzu: ["#a37821", "#b31831"],
-  sumi: ["#2c424a", "#f6bdc1"],
-  kurenai: ["#ad242f", "#c1a19e"],
-  kikyo: ["#614498", "#e5bcbc"],
-  asagi: ["#006e93", "#cb6012"],
-  tokiwa: ["#00873a", "#033983"],
-  kaki: ["#b03f16", "#551c68"],
+export const PALETTE_SWATCH: Record<Palette, [string, string, string]> = {
+  matcha: ["#3a6330", "#8c8e58", "#dcab77"],
+  sakura: ["#b8356d", "#f9b900", "#551c68"],
+  ai: ["#373f68", "#008ea5", "#d6b8aa"],
+  yuzu: ["#a37821", "#b31831", "#a2b2cd"],
+  sumi: ["#001231", "#a2b2cd", "#c0c7c6"],
+  kurenai: ["#ad242f", "#c0c7c6", "#fff3b2"],
+  kikyo: ["#614498", "#b4dae9", "#b7bc21"],
+  asagi: ["#00737c", "#c37608", "#d86310"],
+  tokiwa: ["#00733a", "#c49007", "#6c6037"],
+  kaki: ["#b65115", "#3a9764", "#ffe100"],
 };
