@@ -24,16 +24,18 @@ export type Palette = (typeof PALETTES)[number];
  * rule under the header: accent, secondary and tertiary. Each theme is one traditional combination
  * from Wada's Dictionary of Colour Combinations (as in the Traditional Japanese Colors palette),
  * combinations 170, 125, 212, 139, 228, 196, 131, 146 and 198 (Matcha is the house default).
+ * The Sakura, Yuzu and Kaki accents are slightly darkened from the originals so that small accent
+ * text stays readable (WCAG AA, 4.5:1) on the paper and on the pale accent tint.
  */
 export const PALETTE_SWATCH: Record<Palette, [string, string, string]> = {
   matcha: ["#3a6330", "#8c8e58", "#dcab77"],
-  sakura: ["#b8356d", "#f9b900", "#551c68"],
+  sakura: ["#b2336a", "#f9b900", "#551c68"],
   ai: ["#373f68", "#008ea5", "#d6b8aa"],
-  yuzu: ["#a37821", "#b31831", "#a2b2cd"],
+  yuzu: ["#86621b", "#b31831", "#a2b2cd"],
   sumi: ["#001231", "#a2b2cd", "#c0c7c6"],
   kurenai: ["#ad242f", "#c0c7c6", "#fff3b2"],
   kikyo: ["#614498", "#b4dae9", "#b7bc21"],
   asagi: ["#00737c", "#c37608", "#d86310"],
   tokiwa: ["#00733a", "#c49007", "#6c6037"],
-  kaki: ["#b65115", "#3a9764", "#ffe100"],
+  kaki: ["#a24813", "#3a9764", "#ffe100"],
 };

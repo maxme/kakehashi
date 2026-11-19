@@ -172,10 +172,10 @@ function ResultLink({
       replace
       aria-current={selected ? "true" : undefined}
       data-result
-      className={`group block rounded-2xl border p-4 transition ${
+      className={`group relative block overflow-hidden rounded-2xl bg-surface p-4 transition ${
         selected
-          ? "border-line bg-surface hover:border-accent/40 lg:border-accent/60 lg:ring-1 lg:ring-accent/30"
-          : "border-line bg-surface hover:border-accent/40"
+          ? "shadow-(--shadow-card) lg:shadow-(--shadow-lift) lg:before:absolute lg:before:inset-y-3 lg:before:left-0 lg:before:w-1 lg:before:rounded-r-full lg:before:bg-accent"
+          : "shadow-(--shadow-card) hover:-translate-y-px hover:shadow-(--shadow-lift)"
       }`}
     >
       {children}
