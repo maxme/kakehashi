@@ -21,11 +21,32 @@ export function Badge({
   );
 }
 
-export function SectionTitle({ children, aside }: { children: ReactNode; aside?: ReactNode }) {
+/**
+ * A section heading: the Japanese name of the section in brush-like serif (意味, 例文…), the
+ * interface-language title beside it, and a rule that fades out.
+ */
+export function SectionTitle({
+  children,
+  ja,
+  aside,
+}: {
+  children: ReactNode;
+  /** The section's name in Japanese, shown as the heading's ornament. */
+  ja?: string;
+  aside?: ReactNode;
+}) {
   return (
-    <div className="mb-4 flex items-baseline justify-between gap-4 border-b border-line pb-2">
-      <h2 className="text-xs font-bold tracking-[0.15em] text-muted uppercase">{children}</h2>
-      {aside && <span className="text-xs text-muted">{aside}</span>}
+    <div className="mb-5 flex items-center gap-3">
+      <h2 className="flex shrink-0 items-baseline gap-2.5">
+        {ja && (
+          <span lang="ja" aria-hidden className="font-serif-jp text-lg font-bold text-accent">
+            {ja}
+          </span>
+        )}
+        <span className="text-xs font-bold tracking-[0.15em] text-muted uppercase">{children}</span>
+      </h2>
+      <span aria-hidden className="h-px flex-1 bg-gradient-to-r from-line to-transparent" />
+      {aside && <span className="shrink-0 text-xs text-muted">{aside}</span>}
     </div>
   );
 }
@@ -56,5 +77,30 @@ export function Highlight({ text, forms }: { text: string; forms: string[] }) {
         ),
       )}
     </>
+  );
+}
+
+/**
+ * Decoration at the top of the detail pane: a band of seigaiha waves fading downwards and, when
+ * given, one large faint character as a watermark. Place it first in a `relative isolate` header.
+ */
+export function PaneOrnament({ char }: { char?: string }) {
+  return (
+    <div
+      aria-hidden
+      className="pointer-events-none absolute -inset-x-4 -top-4 -z-10 h-56 overflow-hidden sm:-inset-x-6 lg:-inset-x-8 lg:-top-8 lg:rounded-t-3xl"
+    >
+      <div className="absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent_85%)]">
+        <div className="seigaiha absolute inset-0 text-accent opacity-[0.14]" />
+      </div>
+      {char && (
+        <span
+          lang="ja"
+          className="absolute -top-10 right-2 font-serif-jp text-[13rem] leading-none font-bold text-accent opacity-[0.08] lg:right-6"
+        >
+          {char}
+        </span>
+      )}
+    </div>
   );
 }

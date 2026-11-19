@@ -3,7 +3,7 @@ import { strokePaths } from "@kakehashi/db";
 import Link from "next/link";
 import { SpeakButton } from "@/components/speak-button";
 import { StrokeOrder } from "@/components/stroke-order";
-import { Badge, SectionTitle } from "@/components/ui";
+import { Badge, PaneOrnament, SectionTitle } from "@/components/ui";
 import { kanji } from "@/lib/data";
 import { messages } from "@/lib/i18n";
 import { modelLabel } from "@/lib/labels";
@@ -36,13 +36,14 @@ export async function KanjiDetails({
 
   return (
     <article className="space-y-12">
-      <header className="grid items-start gap-8 xl:grid-cols-[minmax(0,20rem)_1fr]">
+      <header className="relative isolate grid items-start gap-8 xl:grid-cols-[minmax(0,20rem)_1fr]">
+        <PaneOrnament />
         {strokes.length > 0 ? (
           <StrokeOrder strokes={strokes} label={literal} lang={lang} />
         ) : (
           <div
             lang="ja"
-            className="flex aspect-square items-center justify-center rounded-2xl border border-line bg-surface font-serif-jp text-[9rem]"
+            className="flex aspect-square items-center justify-center rounded-2xl bg-surface font-serif-jp text-[9rem] shadow-(--shadow-card)"
           >
             {literal}
           </div>
@@ -101,7 +102,7 @@ export async function KanjiDetails({
 
       {k.componentTree && k.componentTree.children.length > 0 && (
         <section>
-          <SectionTitle>{m.kanjiPanel.components}</SectionTitle>
+          <SectionTitle ja="部品">{m.kanjiPanel.components}</SectionTitle>
           <ComponentTree
             node={k.componentTree}
             linked={new Set(k.linkedComponents)}
@@ -113,13 +114,13 @@ export async function KanjiDetails({
 
       {k.words.length > 0 && (
         <section>
-          <SectionTitle>{m.kanjiPanel.commonWords}</SectionTitle>
+          <SectionTitle ja="熟語">{m.kanjiPanel.commonWords}</SectionTitle>
           <ul className="grid grid-cols-2 gap-2 md:grid-cols-3 2xl:grid-cols-4">
             {k.words.map((w) => (
               <li key={w.id}>
                 <Link
                   href={`/search?q=${encodeURIComponent(w.text)}&id=${w.id}`}
-                  className="flex items-baseline gap-2 rounded-xl border border-line bg-surface px-3 py-2 transition hover:border-accent/40"
+                  className="flex items-baseline gap-2 rounded-xl bg-surface px-3 py-2 shadow-(--shadow-card) transition hover:-translate-y-px hover:shadow-(--shadow-lift)"
                 >
                   <span lang="ja" className="shrink-0 whitespace-nowrap text-lg font-medium">
                     {w.text}
@@ -187,7 +188,7 @@ function ComponentTree({
     <ul className="flex flex-wrap gap-3">
       {node.children.map((c, i) => (
         // biome-ignore lint/suspicious/noArrayIndexKey: the same component can appear twice
-        <li key={i} className="rounded-2xl border border-line bg-surface p-3">
+        <li key={i} className="rounded-2xl bg-surface p-3 shadow-(--shadow-card)">
           <ComponentLabel node={c} linked={linked} kanjiHref={kanjiHref} lang={lang} />
           {c.children.length > 0 && (
             <div className="mt-3 border-t border-line pt-3">

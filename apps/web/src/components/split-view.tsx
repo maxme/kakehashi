@@ -24,13 +24,13 @@ export function SplitView({
   return (
     <div className="lg:grid lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)] lg:items-start lg:gap-10">
       <aside
-        className={`lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto lg:pr-1 ${focus === "detail" ? "hidden lg:block" : ""}`}
+        className={`lg:sticky lg:top-24 lg:-mx-2 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto lg:px-2 lg:pb-4 ${focus === "detail" ? "hidden lg:block" : ""}`}
       >
         {sidebar}
       </aside>
       <div
         key={detailKey}
-        className={`lg:sticky lg:top-24 lg:mt-0 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto lg:rounded-3xl lg:border lg:border-line lg:bg-surface lg:p-8 ${focus === "list" ? "hidden lg:block" : ""} ${focus === "detail" ? "mt-0" : "mt-10"}`}
+        className={`lg:sticky lg:top-24 lg:mt-0 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto lg:rounded-3xl lg:bg-surface lg:p-8 lg:shadow-(--shadow-pane) ${focus === "list" ? "hidden lg:block" : ""} ${focus === "detail" ? "mt-0" : "mt-10"}`}
       >
         {detail}
       </div>
