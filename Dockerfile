@@ -17,7 +17,8 @@ ENV BASE_PATH=$BASE_PATH
 # Version shown in the footer (number of commits); the build context has no .git to count them.
 ARG APP_VERSION=""
 ENV APP_VERSION=$APP_VERSION
-RUN pnpm install --frozen-lockfile
+# The pnpm store lives in a build cache, so the install is quick even when the source changed.
+RUN --mount=type=cache,target=/pnpm/store pnpm install --frozen-lockfile --store-dir /pnpm/store
 ENV NEXT_TELEMETRY_DISABLED=1
 # Better Auth refuses the default secret in production, and the build evaluates it. The placeholder
 # only exists for this RUN line (it is not an ENV, so it is not in the image); the real secret is
