@@ -174,7 +174,7 @@ function ResultLink({
       data-result
       className={`group block rounded-2xl border p-4 transition ${
         selected
-          ? "border-line bg-surface hover:border-accent/40 lg:border-accent/60 lg:bg-accent-soft/40 lg:ring-1 lg:ring-accent/30"
+          ? "border-line bg-surface hover:border-accent/40 lg:border-accent/60 lg:ring-1 lg:ring-accent/30"
           : "border-line bg-surface hover:border-accent/40"
       }`}
     >
