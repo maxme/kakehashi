@@ -56,14 +56,13 @@ export function PalettePicker({ lang }: { lang: Lang }) {
             }`}
           >
             <span aria-hidden className="flex">
-              <span
-                className="size-4 rounded-full border border-line"
-                style={{ background: PALETTE_SWATCH[palette][0] }}
-              />
-              <span
-                className="-ml-1.5 size-4 rounded-full border border-line"
-                style={{ background: PALETTE_SWATCH[palette][1] }}
-              />
+              {PALETTE_SWATCH[palette].map((color, i) => (
+                <span
+                  key={color}
+                  className={`size-4 rounded-full border border-line ${i > 0 ? "-ml-1.5" : ""}`}
+                  style={{ background: color }}
+                />
+              ))}
             </span>
             {m.palettes[palette]}
           </button>
