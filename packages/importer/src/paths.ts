@@ -3,6 +3,12 @@ import { fileURLToPath } from "node:url";
 /** Raw dictionary files live in <repo>/data/raw (git-ignored). */
 export const RAW_DIR = fileURLToPath(new URL("../../../data/raw/", import.meta.url));
 
+/**
+ * Copies of source files that GitHub Actions runners cannot download (ftp.edrdg.org), committed
+ * in the repo. download.ts copies these instead of fetching them when they are present.
+ */
+export const MIRROR_DIR = fileURLToPath(new URL("../../../data/mirror/", import.meta.url));
+
 /** Saved machine translations live in <repo>/data/translations (versioned). */
 export const TRANSLATIONS_DIR = fileURLToPath(
   new URL("../../../data/translations/", import.meta.url),
