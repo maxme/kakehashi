@@ -46,6 +46,10 @@ services:
     build:
       context: ..
       dockerfile: Dockerfile
+      # Same build arguments as web, so both images share their build layers.
+      args:
+        BASE_PATH: ${BASE_PATH:-}
+        APP_VERSION: ${APP_VERSION:-}
     command: ["pnpm", "--filter", "@kakehashi/integrations", "worker"]
     restart: unless-stopped
     depends_on:
