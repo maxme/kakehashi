@@ -39,11 +39,6 @@ export function AccountMenu({ lang }: { lang: Lang }) {
       <Link href="/lists" className="hover:text-accent">
         {m.nav.lists}
       </Link>
-      {session.user.role === "admin" && (
-        <Link href="/admin" className="hover:text-accent">
-          {m.admin.nav}
-        </Link>
-      )}
       <div ref={profile} className="relative">
         <button
           type="button"
@@ -73,6 +68,11 @@ export function AccountMenu({ lang }: { lang: Lang }) {
             >
               WaniKani
             </Link>
+            {session.user.role === "admin" && (
+              <Link role="menuitem" href="/admin" className={item} onClick={() => setOpen(false)}>
+                {m.admin.nav}
+              </Link>
+            )}
             <button
               role="menuitem"
               type="button"
