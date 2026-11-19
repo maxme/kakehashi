@@ -1,27 +1,28 @@
 @import "tailwindcss";
 
-/* Paper and ink, with a matcha green accent (抹茶). Light by default, dark when the system
-   prefers it, or when the reader picks it with the toggle (data-theme set on <html>). */
+/* A neutral base shared by every colour theme. The theme only sets the accent (and its pale
+   tint): links, primary buttons, the active state, focus and the rule under the header. Light by
+   default, dark when the system prefers it or when the reader picks it with the toggle. */
 :root {
   color-scheme: light;
-  --paper: #e6eadb;
-  --surface: #f3f6ec;
-  --ink: #1b1f17;
-  --muted: #545d4a;
-  --line: #cbd3bd;
+  --paper: #f5f3ee;
+  --surface: #fffefb;
+  --ink: #1e1c18;
+  --muted: #6b675d;
+  --line: #dfdbd0;
   --accent: #3a6330;
-  --accent-soft: #d6e5c9;
-  --highlight: #fff1c2;
+  --accent-soft: #dfe9d4;
+  --highlight: #f7e7a6;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --paper: #121510;
-    --surface: #1a1f17;
-    --ink: #e8ede1;
-    --muted: #a3ad98;
-    --line: #2e3529;
+    --paper: #14130f;
+    --surface: #1d1c17;
+    --ink: #ebe8df;
+    --muted: #a39f92;
+    --line: #33312a;
     --accent: #9bcf86;
     --accent-soft: #26331f;
     --highlight: #4a3d12;
@@ -30,333 +31,153 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #121510;
-  --surface: #1a1f17;
-  --ink: #e8ede1;
-  --muted: #a3ad98;
-  --line: #2e3529;
+  --paper: #14130f;
+  --surface: #1d1c17;
+  --ink: #ebe8df;
+  --muted: #a39f92;
+  --line: #33312a;
   --accent: #9bcf86;
   --accent-soft: #26331f;
   --highlight: #4a3d12;
 }
 
-/* Colour themes: each sets its own paper, ink and accent, in light and dark. Matcha is the
-   default above. A light rule, a system-dark rule and an explicit dark rule per theme: the dark
-   rules are more specific than the light ones, so the system dark mode and the toggle both win. */
+/* Colour themes: accent and its pale tint, in light and dark. Matcha is the default above. A
+   light rule, a system-dark rule and an explicit dark rule per theme: the dark rules are more
+   specific than the light ones, so the system dark mode and the toggle both win. */
 
 :root[data-palette="sakura"] {
-  --paper: #f8ecef;
-  --surface: #fdf6f8;
-  --ink: #3a2430;
-  --muted: #7a5a68;
-  --line: #e6cdd6;
   --accent: #b0446a;
-  --accent-soft: #f6d9e4;
-  --highlight: #fde3ea;
+  --accent-soft: #f6e0e8;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"])[data-palette="sakura"] {
-    color-scheme: dark;
-    --paper: #1f1418;
-    --surface: #281b21;
-    --ink: #f5e6ec;
-    --muted: #c4a3b1;
-    --line: #4a3038;
     --accent: #f3a6c3;
-    --accent-soft: #4a2433;
-    --highlight: #5a2e3e;
+    --accent-soft: #3d2630;
   }
 }
 :root[data-theme="dark"][data-palette="sakura"] {
-  color-scheme: dark;
-  --paper: #1f1418;
-  --surface: #281b21;
-  --ink: #f5e6ec;
-  --muted: #c4a3b1;
-  --line: #4a3038;
   --accent: #f3a6c3;
-  --accent-soft: #4a2433;
-  --highlight: #5a2e3e;
+  --accent-soft: #3d2630;
 }
 
 :root[data-palette="ai"] {
-  --paper: #e8ecf5;
-  --surface: #f3f5fb;
-  --ink: #1a2238;
-  --muted: #4f5b7a;
-  --line: #c5cde0;
   --accent: #2f4a8a;
-  --accent-soft: #d5ddf2;
-  --highlight: #dfe7ff;
+  --accent-soft: #dfe6f6;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"])[data-palette="ai"] {
-    color-scheme: dark;
-    --paper: #0f1426;
-    --surface: #161d33;
-    --ink: #e4e9f7;
-    --muted: #9aa6c7;
-    --line: #2a3556;
     --accent: #9db4ec;
     --accent-soft: #1f2a48;
-    --highlight: #2b3a66;
   }
 }
 :root[data-theme="dark"][data-palette="ai"] {
-  color-scheme: dark;
-  --paper: #0f1426;
-  --surface: #161d33;
-  --ink: #e4e9f7;
-  --muted: #9aa6c7;
-  --line: #2a3556;
   --accent: #9db4ec;
   --accent-soft: #1f2a48;
-  --highlight: #2b3a66;
 }
 
 :root[data-palette="yuzu"] {
-  --paper: #faf5dc;
-  --surface: #fffbea;
-  --ink: #2e2a14;
-  --muted: #6b6236;
-  --line: #e3d9a8;
   --accent: #9a6a00;
-  --accent-soft: #f7e7b5;
-  --highlight: #fff0a8;
+  --accent-soft: #f6ecc4;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"])[data-palette="yuzu"] {
-    color-scheme: dark;
-    --paper: #1e1a0b;
-    --surface: #27230f;
-    --ink: #f6efcf;
-    --muted: #b9b07f;
-    --line: #4a4220;
     --accent: #f0cf6a;
-    --accent-soft: #4a3a12;
-    --highlight: #5a4b15;
+    --accent-soft: #3d3112;
   }
 }
 :root[data-theme="dark"][data-palette="yuzu"] {
-  color-scheme: dark;
-  --paper: #1e1a0b;
-  --surface: #27230f;
-  --ink: #f6efcf;
-  --muted: #b9b07f;
-  --line: #4a4220;
   --accent: #f0cf6a;
-  --accent-soft: #4a3a12;
-  --highlight: #5a4b15;
+  --accent-soft: #3d3112;
 }
 
 :root[data-palette="sumi"] {
-  --paper: #ececea;
-  --surface: #f6f6f4;
-  --ink: #1d1d1d;
-  --muted: #5c5c5a;
-  --line: #cfcfcb;
   --accent: #3d3d3d;
-  --accent-soft: #e0e0dc;
-  --highlight: #e4e4e0;
+  --accent-soft: #e4e4e0;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"])[data-palette="sumi"] {
-    color-scheme: dark;
-    --paper: #111111;
-    --surface: #1b1b1b;
-    --ink: #ededeb;
-    --muted: #a3a3a0;
-    --line: #333333;
     --accent: #d0d0cc;
     --accent-soft: #2e2e2e;
-    --highlight: #3a3a3a;
   }
 }
 :root[data-theme="dark"][data-palette="sumi"] {
-  color-scheme: dark;
-  --paper: #111111;
-  --surface: #1b1b1b;
-  --ink: #ededeb;
-  --muted: #a3a3a0;
-  --line: #333333;
   --accent: #d0d0cc;
   --accent-soft: #2e2e2e;
-  --highlight: #3a3a3a;
 }
 
 :root[data-palette="kurenai"] {
-  --paper: #f7e9e9;
-  --surface: #fcf4f4;
-  --ink: #3b1a1d;
-  --muted: #7a4a4e;
-  --line: #e6c9cb;
   --accent: #ad242f;
-  --accent-soft: #f6bdc1;
-  --highlight: #fbe0c4;
+  --accent-soft: #f6d2d6;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"])[data-palette="kurenai"] {
-    color-scheme: dark;
-    --paper: #1d1011;
-    --surface: #26161a;
-    --ink: #f7e6e7;
-    --muted: #c49da0;
-    --line: #4a2a2e;
     --accent: #f09082;
     --accent-soft: #4a2622;
-    --highlight: #5a3a20;
   }
 }
 :root[data-theme="dark"][data-palette="kurenai"] {
-  color-scheme: dark;
-  --paper: #1d1011;
-  --surface: #26161a;
-  --ink: #f7e6e7;
-  --muted: #c49da0;
-  --line: #4a2a2e;
   --accent: #f09082;
   --accent-soft: #4a2622;
-  --highlight: #5a3a20;
 }
 
 :root[data-palette="kikyo"] {
-  --paper: #efeaf6;
-  --surface: #f8f5fc;
-  --ink: #26193a;
-  --muted: #62557d;
-  --line: #d2c8e3;
   --accent: #614498;
-  --accent-soft: #dcd3ee;
-  --highlight: #ebe2f8;
+  --accent-soft: #e2dcf0;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"])[data-palette="kikyo"] {
-    color-scheme: dark;
-    --paper: #15111f;
-    --surface: #1e1929;
-    --ink: #ece7f7;
-    --muted: #aa9fc8;
-    --line: #3a3050;
     --accent: #c0b8db;
     --accent-soft: #2d2640;
-    --highlight: #3d3358;
   }
 }
 :root[data-theme="dark"][data-palette="kikyo"] {
-  color-scheme: dark;
-  --paper: #15111f;
-  --surface: #1e1929;
-  --ink: #ece7f7;
-  --muted: #aa9fc8;
-  --line: #3a3050;
   --accent: #c0b8db;
   --accent-soft: #2d2640;
-  --highlight: #3d3358;
 }
 
 :root[data-palette="asagi"] {
-  --paper: #e5f1f2;
-  --surface: #f2f9f9;
-  --ink: #123238;
-  --muted: #3f6b71;
-  --line: #bcdadd;
   --accent: #00737c;
-  --accent-soft: #c3e8ea;
-  --highlight: #d4f1ef;
+  --accent-soft: #cdeeee;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"])[data-palette="asagi"] {
-    color-scheme: dark;
-    --paper: #0c1d20;
-    --surface: #132a2e;
-    --ink: #e0f2f3;
-    --muted: #8fbfc4;
-    --line: #24474d;
     --accent: #83ccd2;
     --accent-soft: #173a3e;
-    --highlight: #1f4d52;
   }
 }
 :root[data-theme="dark"][data-palette="asagi"] {
-  color-scheme: dark;
-  --paper: #0c1d20;
-  --surface: #132a2e;
-  --ink: #e0f2f3;
-  --muted: #8fbfc4;
-  --line: #24474d;
   --accent: #83ccd2;
   --accent-soft: #173a3e;
-  --highlight: #1f4d52;
 }
 
 :root[data-palette="tokiwa"] {
-  --paper: #e6f2e9;
-  --surface: #f2f9f3;
-  --ink: #13291b;
-  --muted: #3f6b4c;
-  --line: #bcdbc5;
   --accent: #00733a;
-  --accent-soft: #c3e8d2;
-  --highlight: #d9f2d0;
+  --accent-soft: #cfeedb;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"])[data-palette="tokiwa"] {
-    color-scheme: dark;
-    --paper: #0d1a12;
-    --surface: #142519;
-    --ink: #e1f2e6;
-    --muted: #94bfa2;
-    --line: #26432f;
     --accent: #a0d2a8;
     --accent-soft: #1f3b28;
-    --highlight: #2a4d33;
   }
 }
 :root[data-theme="dark"][data-palette="tokiwa"] {
-  color-scheme: dark;
-  --paper: #0d1a12;
-  --surface: #142519;
-  --ink: #e1f2e6;
-  --muted: #94bfa2;
-  --line: #26432f;
   --accent: #a0d2a8;
   --accent-soft: #1f3b28;
-  --highlight: #2a4d33;
 }
 
 :root[data-palette="kaki"] {
-  --paper: #f8ece4;
-  --surface: #fdf6f0;
-  --ink: #3a2316;
-  --muted: #7a5241;
-  --line: #e8cdbd;
   --accent: #b03f16;
-  --accent-soft: #f6d5c7;
-  --highlight: #fbe2b8;
+  --accent-soft: #f7dccd;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"])[data-palette="kaki"] {
-    color-scheme: dark;
-    --paper: #1f130d;
-    --surface: #2a1b13;
-    --ink: #f8e9df;
-    --muted: #c49f8a;
-    --line: #4d3327;
     --accent: #f1947c;
     --accent-soft: #4d2a20;
-    --highlight: #5a3d18;
   }
 }
 :root[data-theme="dark"][data-palette="kaki"] {
-  color-scheme: dark;
-  --paper: #1f130d;
-  --surface: #2a1b13;
-  --ink: #f8e9df;
-  --muted: #c49f8a;
-  --line: #4d3327;
   --accent: #f1947c;
   --accent-soft: #4d2a20;
-  --highlight: #5a3d18;
 }
 
 @theme inline {
