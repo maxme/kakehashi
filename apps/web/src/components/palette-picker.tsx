@@ -55,11 +55,16 @@ export function PalettePicker({ lang }: { lang: Lang }) {
                 : "border-line text-muted hover:border-accent/40 hover:text-ink"
             }`}
           >
-            <span
-              aria-hidden
-              className="size-4 rounded-full border border-line"
-              style={{ background: PALETTE_SWATCH[palette] }}
-            />
+            <span aria-hidden className="flex">
+              <span
+                className="size-4 rounded-full border border-line"
+                style={{ background: PALETTE_SWATCH[palette][0] }}
+              />
+              <span
+                className="-ml-1.5 size-4 rounded-full border border-line"
+                style={{ background: PALETTE_SWATCH[palette][1] }}
+              />
+            </span>
             {m.palettes[palette]}
           </button>
         ))}
