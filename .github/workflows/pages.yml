@@ -52,7 +52,10 @@ jobs:
       # Word frequency: BCCWJ newspapers (NINJAL) and Jiten's anime and novel lists (CC BY-SA 4.0).
       - run: pnpm download:frequency
       - run: pnpm import:frequency
+      # The export holds the whole dictionary in memory; Node's default heap limit (about 2 GB) is too small.
       - run: pnpm export:static
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
       - run: pnpm --filter @kakehashi/static build
         env:
           GITHUB_PAGES: "true"
