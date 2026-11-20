@@ -386,16 +386,21 @@ function Ruby({ segments }: { segments: FuriganaSegment[] }) {
     }
     // A group of several kanji that could not be split: its reading is spread over the whole word.
     if ([...s.text].length > 1) {
+      // The reading sits above the kanji (positioned, so the group keeps the kanji's baseline and
+      // lines up with the rest of the word); the top margin leaves it room like <rt>.
       return (
         // biome-ignore lint/suspicious/noArrayIndexKey: segments have no id
-        <span key={i} className="inline-flex flex-col">
-          <span aria-hidden className="flex justify-between text-[0.42em] leading-none text-muted">
+        <span key={i} className="relative mt-[0.45em] inline-block">
+          <span
+            aria-hidden
+            className="absolute inset-x-0 bottom-full flex justify-between text-[0.42em] leading-none text-muted"
+          >
             {[...s.reading].map((c, j) => (
               // biome-ignore lint/suspicious/noArrayIndexKey: characters have no id
               <span key={j}>{c}</span>
             ))}
           </span>
-          <span>{s.text}</span>
+          {s.text}
         </span>
       );
     }
