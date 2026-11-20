@@ -255,7 +255,12 @@ export function searchDictionary(
   const parsed = parseFilters(input);
   const query = normalizeQuery(parsed.text);
   const accept = (entry: number) =>
-    matchesFilters(parsed.filters, index.partsOfSpeech[entry] ?? [], index.misc[entry] ?? []);
+    matchesFilters(
+      parsed.filters,
+      index.partsOfSpeech[entry] ?? [],
+      index.misc[entry] ?? [],
+      index.entries[entry]?.rank,
+    );
   // A part-of-speech filter alone ("#exp") lists those entries, the most frequent first.
   if (!parsed.text) {
     if (parsed.filters.length === 0) return { query, results: [] };

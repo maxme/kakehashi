@@ -66,3 +66,19 @@ describe("the yoji filter reads misc tags", () => {
     expect(matchesFilters(["yoji"], ["yoji"], [])).toBe(false);
   });
 });
+
+describe("the common filter reads the entry rank", () => {
+  it("parses #commun and keeps entries whose JMdict priority rank is below 1000", () => {
+    expect(parseFilters("neko #commun")).toEqual({ text: "neko", filters: ["common"] });
+    expect(parseFilters("#Commun")).toEqual({ text: "", filters: ["common"] });
+    expect(matchesFilters(["common"], ["n"], [], 50)).toBe(true);
+    expect(matchesFilters(["common"], ["n"], [], 100)).toBe(true);
+    expect(matchesFilters(["common"], ["n"], [], 1000)).toBe(false);
+  });
+
+  it("combines with a part-of-speech filter", () => {
+    expect(matchesFilters(["noun", "common"], ["n"], [], 50)).toBe(true);
+    expect(matchesFilters(["noun", "common"], ["n"], [], 1000)).toBe(false);
+    expect(matchesFilters(["noun", "common"], ["v1"], [], 50)).toBe(false);
+  });
+});

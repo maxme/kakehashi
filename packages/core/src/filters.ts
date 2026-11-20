@@ -4,9 +4,11 @@
  * so the same pattern can run in JavaScript (static index) and in PostgreSQL (`~`). A filter
  * needs all its conditions; each may be met by any sense of the entry.
  */
-type Condition = { field: "partsOfSpeech" | "misc"; tag: string };
+type Condition = { field: "partsOfSpeech" | "misc"; tag: string } | { field: "rank"; max: number };
 
 const FILTERS = {
+  /** A common word: JMdict gives it a priority tag (news1, ichi1, nf01…), so its rank is below 1000. */
+  common: { words: ["commun"], conditions: [{ field: "rank", max: 999 }] },
   expression: { words: ["exp"], conditions: [{ field: "partsOfSpeech", tag: "^exp$" }] },
   noun: { words: ["noun"], conditions: [{ field: "partsOfSpeech", tag: "^n(-|$)" }] },
   verb: { words: ["verb"], conditions: [{ field: "partsOfSpeech", tag: "^v" }] },
@@ -70,11 +72,13 @@ export function matchesFilters(
   filters: FilterName[],
   partsOfSpeech: string[],
   misc: string[] = [],
+  rank = 1000,
 ): boolean {
   return filters.every((name) =>
-    FILTERS[name].conditions.every(({ field, tag }) => {
-      const pattern = new RegExp(tag);
-      const tags = field === "misc" ? misc : partsOfSpeech;
+    FILTERS[name].conditions.every((condition) => {
+      if (condition.field === "rank") return rank <= condition.max;
+      const pattern = new RegExp(condition.tag);
+      const tags = condition.field === "misc" ? misc : partsOfSpeech;
       return tags.some((t) => pattern.test(t));
     }),
   );

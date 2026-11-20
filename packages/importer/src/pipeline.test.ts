@@ -580,6 +580,13 @@ describe("a part-of-speech filter alone", () => {
 });
 
 describe("the yoji filter", () => {
+  it("keeps only common words, those with a JMdict priority rank (#commun)", async () => {
+    const common = await top("#commun");
+    expect(common.length).toBeGreaterThan(0);
+    expect(common.every((r) => r.rank < 1000)).toBe(true);
+    expect((await top("cat #commun")).map((r) => r.kanji[0])).toContain("猫");
+  });
+
   it("lists the four-character idioms (#yoji), which JMdict tags as misc", async () => {
     const results = await top("#yoji");
     expect(results.map((r) => r.kanji[0])).toEqual(["一石二鳥"]);

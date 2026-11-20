@@ -236,6 +236,13 @@ describe("hashtag filters", () => {
   it("returns nothing when no entry matches both filters", () => {
     expect(searchDictionary(index, "cat #exp").results).toEqual([]);
   });
+
+  it("keeps only common words, those with a JMdict priority rank", () => {
+    const results = searchDictionary(index, "#commun").results;
+    expect(results.length).toBeGreaterThan(0);
+    expect(results.every((r) => r.rank < 1000)).toBe(true);
+    expect(searchDictionary(index, "cat #commun").results.map((r) => r.id)).toEqual([1467640]);
+  });
 });
 
 describe("ordering by frequency", () => {
