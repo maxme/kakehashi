@@ -43,6 +43,7 @@ const EN = {
       adv: "Adverb",
       yoji: "Four-character idiom",
       idiom: "Idiom",
+      common: "Common word",
     },
   },
   licenses: {
@@ -336,6 +337,7 @@ const FR: Messages = {
       adv: "Adverbe",
       yoji: "Idiome en quatre caractères",
       idiom: "Expression idiomatique",
+      common: "Mot courant",
     },
   },
   licenses: {

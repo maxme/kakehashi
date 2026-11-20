@@ -181,11 +181,15 @@ function hasFilters(entryId: SQL | Column, filters: FilterName[]): SQL {
   if (filters.length === 0) return sql`TRUE`;
   return sql`(${sql.join(
     filters.flatMap((name) =>
-      filterConditions(name).map(({ field, tag }) => {
+      filterConditions(name).map((condition) => {
+        if (condition.field === "rank") {
+          // Aliased: the outer query may already be on `entries`, which would shadow it.
+          return sql`(SELECT er.rank FROM ${entries} er WHERE er.id = ${entryId}) <= ${condition.max}`;
+        }
         // The column is one of two fixed names, never user input.
-        const column = sql.raw(field === "misc" ? "misc" : "parts_of_speech");
+        const column = sql.raw(condition.field === "misc" ? "misc" : "parts_of_speech");
         return sql`EXISTS (SELECT 1 FROM ${senses} fs, unnest(fs.${column}) AS fp
-          WHERE fs.entry_id = ${entryId} AND fp ~ ${tag})`;
+          WHERE fs.entry_id = ${entryId} AND fp ~ ${condition.tag})`;
       }),
     ),
     sql` AND `,
@@ -244,12 +248,24 @@ async function findJapanese(
   const ids = hits.map((h) => h.entryId);
   const pos = await partsOfSpeech(db, ids);
   const misc = await miscTags(db, ids);
+  const rankRows = await db
+    .select({ id: entries.id, rank: entries.rank })
+    .from(entries)
+    .where(inArray(entries.id, ids));
+  const ranks = new Map(rankRows.map((r) => [r.id, r.rank]));
   const result = new Map<number, Match>();
   for (const hit of hits) {
     for (const c of candidates) {
       if (c.term !== hit.text && katakanaToHiragana(c.term) !== hit.text) continue;
       if (!matchesPartOfSpeech(c.types, pos.get(hit.entryId) ?? [])) continue;
-      if (!matchesFilters(filters, pos.get(hit.entryId) ?? [], misc.get(hit.entryId) ?? []))
+      if (
+        !matchesFilters(
+          filters,
+          pos.get(hit.entryId) ?? [],
+          misc.get(hit.entryId) ?? [],
+          ranks.get(hit.entryId),
+        )
+      )
         continue;
       const match: Match =
         c.reasons.length === 0
