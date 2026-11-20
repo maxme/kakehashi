@@ -2,6 +2,7 @@ import type { Lang } from "@kakehashi/core";
 import Link from "next/link";
 import { messages } from "@/lib/i18n";
 import { SplitView } from "./split-view";
+import { PaneOrnament } from "./ui";
 
 const EXAMPLES = [
   { q: "neko", note: "romaji" },
@@ -30,7 +31,7 @@ export function Examples({ lang }: { lang: Lang }) {
           <li key={e.q}>
             <Link
               href={`/search?q=${encodeURIComponent(e.q)}`}
-              className="group flex items-baseline justify-between gap-3 rounded-2xl border border-line bg-surface p-4 transition hover:border-accent/40"
+              className="group flex items-baseline justify-between gap-3 rounded-2xl bg-surface p-4 shadow-(--shadow-card) transition hover:-translate-y-px hover:shadow-(--shadow-lift)"
             >
               <span className="text-lg font-medium group-hover:text-accent">{e.q}</span>
               <span className="text-xs text-muted">{m.examples[e.note]}</span>
@@ -47,10 +48,15 @@ export function Guide({ lang }: { lang: Lang }) {
   const m = messages(lang);
   return (
     <div className="space-y-8">
-      <div>
-        <p lang="ja" className="font-serif-jp text-5xl font-bold text-accent">
+      <div className="relative isolate">
+        <PaneOrnament char="橋" />
+        <p lang="ja" className="pt-2 font-serif-jp text-6xl font-bold text-accent">
           架け橋
         </p>
+        <span
+          aria-hidden
+          className="mt-3 block h-1 w-16 rounded-full bg-gradient-to-r from-accent via-accent-2 to-accent-3"
+        />
         <p className="mt-3 max-w-prose text-lg">{m.guideTagline}</p>
       </div>
       <ul className="max-w-prose space-y-3 break-keep text-muted">
