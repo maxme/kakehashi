@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { AdminUsers } from "@/components/admin-users";
+import { SentenceStats } from "@/components/sentence-stats";
 import { auth } from "@/lib/auth";
 import { messages } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
@@ -33,6 +34,9 @@ async function Admin({ selfId }: { selfId: string }) {
         <h1 className="text-3xl font-bold">{m.title}</h1>
         <p className="mt-2 text-muted">{m.intro}</p>
       </div>
+      <Suspense fallback={null}>
+        <SentenceStats lang={lang} />
+      </Suspense>
       <AdminUsers lang={lang} selfId={selfId} />
     </div>
   );

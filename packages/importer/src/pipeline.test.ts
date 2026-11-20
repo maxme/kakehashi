@@ -2,7 +2,15 @@ import { mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { createDb, type Db, getEntry, getKanji, schema, searchEntries } from "@kakehashi/db";
+import {
+  createDb,
+  type Db,
+  getEntry,
+  getKanji,
+  schema,
+  searchEntries,
+  sentenceStats,
+} from "@kakehashi/db";
 import { asc, eq } from "drizzle-orm";
 import { migrate } from "drizzle-orm/postgres-js/migrator";
 import postgres from "postgres";
@@ -649,5 +657,14 @@ describe("sentence translations through files", () => {
       .where(eq(schema.sentences.id, 103));
     expect(await applySentenceTranslations(db)).toBe(0);
     expect((await findSentenceCandidates(db)).map((c) => c.id)).toContain(103);
+  });
+});
+
+describe("sentence statistics", () => {
+  it("count each sentence once in its French group, and verified links within linked ones", async () => {
+    const stats = await sentenceStats(db);
+    expect(stats.total).toBeGreaterThan(0);
+    expect(stats.frenchFromTatoeba + stats.frenchMachine + stats.frenchMissing).toBe(stats.total);
+    expect(stats.verifiedLinks).toBeLessThanOrEqual(stats.linkedToEntries);
   });
 });

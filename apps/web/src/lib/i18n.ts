@@ -245,6 +245,19 @@ const EN = {
   },
   admin: {
     nav: "Administration",
+    sentences: {
+      title: "Example sentences",
+      intro:
+        "Tatoeba sentences shown on word pages. French is Tatoeba's when it has one, otherwise a machine translation.",
+      total: "Sentences",
+      withEnglish: "With English",
+      frenchTatoeba: "French (Tatoeba)",
+      frenchMachine: "French (machine)",
+      frenchMissing: "Without French",
+      linked: "Linked to a word",
+      verified: "Verified links",
+      entries: "Words with a sentence",
+    },
     title: "Users",
     intro: "Accounts of the site. Administrators can change roles, ban accounts and delete them.",
     search: "Search by email",
@@ -540,6 +553,19 @@ const FR: Messages = {
   },
   admin: {
     nav: "Administration",
+    sentences: {
+      title: "Phrases d'exemple",
+      intro:
+        "Phrases Tatoeba affichées sur les fiches mot. Le français vient de Tatoeba quand il existe, sinon d'une traduction machine.",
+      total: "Phrases",
+      withEnglish: "Avec l'anglais",
+      frenchTatoeba: "Français (Tatoeba)",
+      frenchMachine: "Français (machine)",
+      frenchMissing: "Sans français",
+      linked: "Liées à un mot",
+      verified: "Liens vérifiés",
+      entries: "Mots avec une phrase",
+    },
     title: "Utilisateurs",
     intro:
       "Comptes du site. Les administrateurs peuvent changer les rôles, bannir des comptes et les supprimer.",
