@@ -25,7 +25,7 @@ export function StrokeOrder({
       type="button"
       onClick={() => setRun((r) => r + 1)}
       title={messages(lang).stroke.replay}
-      className={`group relative block aspect-square w-full rounded-2xl border border-line bg-surface transition hover:border-accent/50 ${compact ? "p-1.5" : "p-4"}`}
+      className={`group relative block aspect-square w-full rounded-2xl bg-surface shadow-(--shadow-card) transition hover:shadow-(--shadow-lift) ${compact ? "p-1.5" : "p-4"}`}
     >
       <svg
         key={run}

@@ -11,7 +11,7 @@ import { CommonsAudio } from "@/components/commons-link";
 import { SaveToLists } from "@/components/save-to-lists";
 import { SpeakButton } from "@/components/speak-button";
 import { StrokeOrder } from "@/components/stroke-order";
-import { Badge, Highlight, SectionTitle } from "@/components/ui";
+import { Badge, Highlight, PaneOrnament, SectionTitle } from "@/components/ui";
 import { messages } from "@/lib/i18n";
 import { isCommon, modelLabel, tagLabel } from "@/lib/labels";
 
@@ -44,6 +44,7 @@ export function WordDetails({
       <div className="grid gap-10 xl:grid-cols-2 xl:items-start xl:gap-x-12">
         <section>
           <SectionTitle
+            ja="意味"
             aside={
               fellBack
                 ? m.word.noFrenchShowingEnglish
@@ -71,11 +72,11 @@ export function WordDetails({
 
         {e.kanjiInfo.length > 0 && (
           <section>
-            <SectionTitle>{m.word.kanji}</SectionTitle>
+            <SectionTitle ja="漢字">{m.word.kanji}</SectionTitle>
             <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-1">
               {e.kanjiInfo.map((k) => (
                 <li key={k.literal}>
-                  <div className="flex gap-4 rounded-2xl border border-line bg-paper/50 p-3">
+                  <div className="flex gap-4 rounded-2xl bg-surface p-3 shadow-(--shadow-card)">
                     <div className="w-24 shrink-0">
                       {k.strokes.length > 0 ? (
                         <StrokeOrder strokes={k.strokes} label={k.literal} compact lang={lang} />
@@ -119,12 +120,17 @@ export function WordDetails({
 
       {e.sentences.length > 0 && (
         <section>
-          <SectionTitle aside="Tatoeba">{m.word.examples}</SectionTitle>
+          <SectionTitle ja="例文" aside="Tatoeba">
+            {m.word.examples}
+          </SectionTitle>
           <ul className="space-y-5">
             {e.sentences.map((s) => {
               const translation = (lang === "fr" ? s.fr : s.en) ?? s.en;
               return (
-                <li key={s.id} className="border-l-2 border-line pl-4">
+                <li
+                  key={s.id}
+                  className="border-l-2 border-accent/25 pl-4 transition-colors hover:border-accent"
+                >
                   <p lang="ja" className="text-lg leading-relaxed">
                     <SpeakButton text={s.ja} lang={lang}>
                       <span className="text-left">
@@ -152,13 +158,13 @@ export function WordDetails({
 
       {e.expressions.length > 0 && (
         <section>
-          <SectionTitle>{m.word.expressions}</SectionTitle>
+          <SectionTitle ja="表現">{m.word.expressions}</SectionTitle>
           <ul className="grid gap-3 md:grid-cols-2">
             {e.expressions.map((x) => (
               <li key={x.id}>
                 <Link
                   href={`/search?q=${encodeURIComponent(x.kanji ?? x.reading)}&id=${x.id}`}
-                  className="block rounded-2xl border border-line bg-paper/50 p-3 hover:border-accent"
+                  className="block rounded-2xl bg-surface p-3 shadow-(--shadow-card) transition hover:-translate-y-px hover:shadow-(--shadow-lift)"
                 >
                   <span lang="ja" className="font-serif-jp text-lg">
                     {x.kanji ?? x.reading}
@@ -177,7 +183,7 @@ export function WordDetails({
       )}
       {table && (
         <section>
-          <SectionTitle>{m.word.conjugation}</SectionTitle>
+          <SectionTitle ja="活用">{m.word.conjugation}</SectionTitle>
           <ConjugationTable forms={table} lang={lang} />
         </section>
       )}
@@ -208,11 +214,19 @@ function Headword({ entry: e, lang }: { entry: EntryDetails; lang: GlossLang }) 
         }) ?? [{ text: main, reading: reading.text }])
       : null;
 
+  // The watermark: the first kanji of the word, else its first kana.
+  const watermark = [...(main ?? reading?.text ?? "")].find((c) => /\p{Script=Han}/u.test(c));
+
   return (
-    <header>
-      <h1 lang="ja" className="font-serif-jp text-5xl font-bold leading-tight">
+    <header className="relative isolate">
+      <PaneOrnament char={watermark ?? [...(main ?? reading?.text ?? "")][0]} />
+      <h1 lang="ja" className="pt-2 font-serif-jp text-6xl font-bold leading-tight">
         {segments ? <Ruby segments={segments} /> : main || reading?.text}
       </h1>
+      <span
+        aria-hidden
+        className="mt-3 block h-1 w-16 rounded-full bg-gradient-to-r from-accent via-accent-2 to-accent-3"
+      />
       <div className="mt-4 flex flex-wrap items-center gap-2">
         {reading && <span className="text-muted italic">{reading.romaji}</span>}
         {reading && <SpeakButton text={reading.text} lang={lang} />}
@@ -339,8 +353,8 @@ function Senses({ senses, lang }: { senses: Sense[]; lang: GlossLang }) {
               </p>
             )}
             <div className="flex gap-3">
-              <span className="w-5 shrink-0 pt-0.5 text-right text-sm text-muted tabular-nums">
-                {i + 1}.
+              <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-accent-soft text-xs font-semibold text-accent tabular-nums">
+                {i + 1}
               </span>
               <div>
                 <p className="text-lg leading-snug">
