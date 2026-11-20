@@ -26,15 +26,15 @@ test("choose a colour theme on the profile page and keep it after a reload", asy
 
 test("each colour theme sets its accent colour", async ({ page }) => {
   const accents: Record<string, string> = {
-    sakura: "#b8356d",
+    sakura: "#b2336a",
     ai: "#373f68",
-    yuzu: "#a37821",
+    yuzu: "#86621b",
     sumi: "#001231",
     kurenai: "#ad242f",
     kikyo: "#614498",
     asagi: "#00737c",
     tokiwa: "#00733a",
-    kaki: "#b65115",
+    kaki: "#a24813",
   };
   await page.goto("/login");
   await page.evaluate(() => localStorage.setItem("theme", "light"));

@@ -56,6 +56,7 @@ test("an admin lists users and makes another user an admin", async ({ browser })
   const { context, page } = await newSignedInPage(browser, adminEmail);
   promoteToAdmin(adminEmail);
   await page.goto("/admin");
+  await expect(page.getByRole("heading", { name: "Example sentences" })).toBeVisible();
 
   const row = page.getByRole("listitem").filter({ hasText: targetEmail });
   await expect(row).toBeVisible();
