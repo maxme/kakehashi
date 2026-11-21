@@ -46,7 +46,7 @@ export async function buildStaticData(
   kanji: KanjiFile;
 }> {
   const entryRows = await db
-    .select({ id: schema.entries.id, rank: schema.entries.rank })
+    .select({ id: schema.entries.id, rank: schema.entries.rank, jlpt: schema.entries.jlpt })
     .from(schema.entries)
     .orderBy(asc(schema.entries.id));
   const kanjiRows = await db
@@ -153,6 +153,7 @@ export async function buildStaticData(
     return {
       id: row.id,
       rank: row.rank,
+      jlpt: row.jlpt,
       kanji: (kanjiByEntry.get(row.id) ?? []).map((k) => ({ text: k.text, info: k.info })),
       readings: (readingsByEntry.get(row.id) ?? []).map((r) => ({
         text: r.text,

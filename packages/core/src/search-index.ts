@@ -260,6 +260,7 @@ export function searchDictionary(
       index.partsOfSpeech[entry] ?? [],
       index.misc[entry] ?? [],
       index.entries[entry]?.rank,
+      index.entries[entry]?.jlpt ?? null,
     );
   // A part-of-speech filter alone ("#exp") lists those entries, the most frequent first.
   if (!parsed.text) {

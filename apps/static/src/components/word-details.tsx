@@ -229,6 +229,7 @@ function Headword({ entry: e, lang }: { entry: StaticEntry; lang: Lang }) {
         {reading && <SpeakButton text={reading.text} />}
         {main && <CommonsAudio words={[main, reading?.text ?? ""]} />}
         {isCommon(e.rank) && <Badge tone="accent">{m.search.common}</Badge>}
+        {e.jlpt && <Badge title="OpenJLPT">JLPT N{e.jlpt}</Badge>}
         {e.frequencies.length > 0 && <FrequencyMeter frequencies={e.frequencies} lang={lang} />}
       </div>
       {(otherForms.length > 0 || otherReadings.length > 0) && (

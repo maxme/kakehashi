@@ -33,6 +33,8 @@ export interface Sense {
 export interface EntryDetails {
   id: number;
   rank: number;
+  /** JLPT level of the word (1 = N1 … 5 = N5), from OpenJLPT's lists; null when none. */
+  jlpt: number | null;
   kanji: { text: string; info: string[] }[];
   readings: { text: string; romaji: string; noKanji: boolean; restrictTo: string[] }[];
   /** Senses per language; an entry may have no French senses. */
@@ -232,6 +234,7 @@ export async function getEntry(
   return {
     id,
     rank: entry.rank,
+    jlpt: entry.jlpt,
     kanji: kanjiRows.map((k) => ({ text: k.text, info: k.info })),
     readings: readingRows.map((r) => ({
       text: r.text,

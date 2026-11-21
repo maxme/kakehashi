@@ -44,6 +44,11 @@ const EN = {
       yoji: "Four-character idiom",
       idiom: "Idiom",
       common: "Common word",
+      jlpt1: "JLPT N1",
+      jlpt2: "JLPT N2",
+      jlpt3: "JLPT N3",
+      jlpt4: "JLPT N4",
+      jlpt5: "JLPT N5",
     },
   },
   licenses: {
@@ -70,6 +75,12 @@ const EN = {
         use: "Example sentences with English and French translations",
         licence: "CC BY 2.0 FR",
         url: "https://tatoeba.org/",
+      },
+      {
+        name: "OpenJLPT (from Jonathan Waller's JLPT lists, CC BY)",
+        use: "JLPT level of each word",
+        licence: "CC BY-SA 4.0",
+        url: "https://github.com/evanclan/OpenJLPT",
       },
       {
         name: "ja.wiktionary",
@@ -222,6 +233,11 @@ const FR: Messages = {
       yoji: "Idiome en quatre caractères",
       idiom: "Expression idiomatique",
       common: "Mot courant",
+      jlpt1: "JLPT N1",
+      jlpt2: "JLPT N2",
+      jlpt3: "JLPT N3",
+      jlpt4: "JLPT N4",
+      jlpt5: "JLPT N5",
     },
   },
   licenses: {
@@ -249,6 +265,12 @@ const FR: Messages = {
         use: "Phrases d'exemple avec traductions anglaises et françaises",
         licence: "CC BY 2.0 FR",
         url: "https://tatoeba.org/",
+      },
+      {
+        name: "OpenJLPT (listes JLPT de Jonathan Waller, CC BY)",
+        use: "Niveau JLPT de chaque mot",
+        licence: "CC BY-SA 4.0",
+        url: "https://github.com/evanclan/OpenJLPT",
       },
       {
         name: "ja.wiktionary",

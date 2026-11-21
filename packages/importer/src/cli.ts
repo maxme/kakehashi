@@ -17,12 +17,13 @@ import {
   parseYomitanFrequency,
 } from "./load-frequency";
 import { loadFurigana } from "./load-furigana";
+import { loadJlpt } from "./load-jlpt";
 import { loadJmdict } from "./load-jmdict";
 import { loadKanji } from "./load-kanji";
 import { loadSentences } from "./load-sentences";
 import { loadWiktionary } from "./load-wiktionary";
 import { applyMachineTranslations } from "./machine-translations";
-import { BCCWJ_FILE, JITEN_FILES, RAW_DIR, SOURCES, TRANSLATIONS_DIR } from "./paths";
+import { BCCWJ_FILE, JITEN_FILES, MIRROR_DIR, RAW_DIR, SOURCES, TRANSLATIONS_DIR } from "./paths";
 import { loadTranslations } from "./saved-translations";
 import { applySentenceTranslations } from "./sentence-translations";
 import { parseWiktionaryDump } from "./wiktionary";
@@ -108,6 +109,8 @@ const COMMANDS: Record<string, (db: Db) => Promise<number>> = {
   },
   // Where each kanji's reading is, per word (JmdictFurigana, CC BY-SA).
   furigana: (db) => loadFurigana(db, lines("jmdictFurigana")),
+  // JLPT level per word, from OpenJLPT's vocabulary lists (committed in data/mirror, CC BY-SA 4.0).
+  jlpt: (db) => loadJlpt(db, join(MIRROR_DIR, "openjlpt")),
   sentences: async (db) => {
     const count = await loadSentences(db, {
       index: lines("tatoebaIndex"),

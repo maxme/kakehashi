@@ -30,6 +30,7 @@ const entries: StaticEntry[] = [
   {
     id: 1467640,
     rank: 1,
+    jlpt: null,
     kanji: [{ text: "猫", info: [] }],
     readings: [reading("ねこ", "ねこ", "neko", "neko")],
     senses: {
@@ -45,6 +46,7 @@ const entries: StaticEntry[] = [
   {
     id: 1358280,
     rank: 5,
+    jlpt: null,
     kanji: [{ text: "食べる", info: [] }],
     readings: [reading("たべる", "たべる", "taberu", "taberu")],
     senses: { en: [sense(["to eat"], ["v1"])], fr: [] },
@@ -57,6 +59,7 @@ const entries: StaticEntry[] = [
   {
     id: 1157170,
     rank: 10,
+    jlpt: null,
     kanji: [],
     readings: [reading("こんにちは", "こんにちは", "konnichiwa", looseKana("こんにちは"))],
     senses: { en: [sense(["hello", "good day"], ["exp"])], fr: [] },
@@ -69,6 +72,7 @@ const entries: StaticEntry[] = [
   {
     id: 1167670,
     rank: 20,
+    jlpt: null,
     kanji: [{ text: "犬", info: [] }],
     readings: [reading("いぬ", "いぬ", "inu", "inu")],
     senses: {
@@ -84,6 +88,7 @@ const entries: StaticEntry[] = [
   {
     id: 1600001,
     rank: 300,
+    jlpt: null,
     kanji: [{ text: "地中海", info: [] }],
     readings: [reading("ちちゅうかい", "ちちゅうかい", "chichuukai", looseKana("ちちゅうかい"))],
     senses: {
@@ -99,6 +104,7 @@ const entries: StaticEntry[] = [
   {
     id: 1384830,
     rank: 2,
+    jlpt: null,
     kanji: [{ text: "切る", info: [] }],
     readings: [reading("きる", "きる", "kiru", "kiru")],
     senses: { en: [sense(["to cut"], ["v5r"])], fr: [] },
@@ -111,6 +117,7 @@ const entries: StaticEntry[] = [
   {
     id: 1384860,
     rank: 30,
+    jlpt: null,
     kanji: [{ text: "切れる", info: [] }],
     readings: [reading("きれる", "きれる", "kireru", "kireru")],
     senses: { en: [sense(["to be cut", "to run out"], ["v1"])], fr: [] },
@@ -253,6 +260,7 @@ describe("ordering by frequency", () => {
   ): StaticEntry => ({
     id,
     rank: 50,
+    jlpt: null,
     kanji: [{ text: kanji, info: [] }],
     readings: [reading(kanji, kanji, kanji, looseKana(kanji))],
     senses: { en: [sense(["quickly"], ["adv"])], fr: [] },
@@ -345,6 +353,7 @@ describe("accents in glosses", () => {
   const accented = (id: number, kanji: string, fr: string[]): StaticEntry => ({
     id,
     rank: 1000 + id,
+    jlpt: null,
     kanji: [{ text: kanji, info: [] }],
     readings: [reading("かくじつ", "かくじつ", "kakujitsu", looseKana("かくじつ"))],
     senses: { en: [sense(["surely"], ["adv"])], fr: [sense(fr, ["adv"])] },
@@ -380,6 +389,7 @@ describe("one spelling mistake in a kana query", () => {
   const lazy: StaticEntry = {
     id: 4001,
     rank: 1000,
+    jlpt: null,
     kanji: [{ text: "怠け者", info: [] }],
     readings: [reading("なまけもの", "なまけもの", "namakemono", looseKana("なまけもの"))],
     senses: { en: [sense(["lazy person"], ["n"])], fr: [] },

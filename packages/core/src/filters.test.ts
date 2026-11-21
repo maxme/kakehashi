@@ -82,3 +82,18 @@ describe("the common filter reads the entry rank", () => {
     expect(matchesFilters(["noun", "common"], ["v1"], [], 50)).toBe(false);
   });
 });
+
+describe("the JLPT filters read the entry's level", () => {
+  it("parses #jlpt1 to #jlpt5, with digits after the letters", () => {
+    expect(parseFilters("neko #jlpt5")).toEqual({ text: "neko", filters: ["jlpt5"] });
+    expect(parseFilters("#JLPT1 #jlpt2")).toEqual({ text: "", filters: ["jlpt1", "jlpt2"] });
+  });
+
+  it("keeps only the words of that level, and no word without one", () => {
+    expect(matchesFilters(["jlpt5"], ["n"], [], 1000, 5)).toBe(true);
+    expect(matchesFilters(["jlpt5"], ["n"], [], 1000, 1)).toBe(false);
+    expect(matchesFilters(["jlpt5"], ["n"], [], 1000, null)).toBe(false);
+    expect(matchesFilters(["jlpt5", "noun"], ["n"], [], 1000, 5)).toBe(true);
+    expect(matchesFilters(["jlpt5", "verb"], ["n"], [], 1000, 5)).toBe(false);
+  });
+});

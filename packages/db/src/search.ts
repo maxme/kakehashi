@@ -186,6 +186,9 @@ function hasFilters(entryId: SQL | Column, filters: FilterName[]): SQL {
           // Aliased: the outer query may already be on `entries`, which would shadow it.
           return sql`(SELECT er.rank FROM ${entries} er WHERE er.id = ${entryId}) <= ${condition.max}`;
         }
+        if (condition.field === "jlpt") {
+          return sql`(SELECT er.jlpt FROM ${entries} er WHERE er.id = ${entryId}) = ${condition.level}`;
+        }
         // The column is one of two fixed names, never user input.
         const column = sql.raw(condition.field === "misc" ? "misc" : "parts_of_speech");
         return sql`EXISTS (SELECT 1 FROM ${senses} fs, unnest(fs.${column}) AS fp
@@ -248,11 +251,12 @@ async function findJapanese(
   const ids = hits.map((h) => h.entryId);
   const pos = await partsOfSpeech(db, ids);
   const misc = await miscTags(db, ids);
-  const rankRows = await db
-    .select({ id: entries.id, rank: entries.rank })
+  const entryRows = await db
+    .select({ id: entries.id, rank: entries.rank, jlpt: entries.jlpt })
     .from(entries)
     .where(inArray(entries.id, ids));
-  const ranks = new Map(rankRows.map((r) => [r.id, r.rank]));
+  const ranks = new Map(entryRows.map((r) => [r.id, r.rank]));
+  const levels = new Map(entryRows.map((r) => [r.id, r.jlpt]));
   const result = new Map<number, Match>();
   for (const hit of hits) {
     for (const c of candidates) {
@@ -264,6 +268,7 @@ async function findJapanese(
           pos.get(hit.entryId) ?? [],
           misc.get(hit.entryId) ?? [],
           ranks.get(hit.entryId),
+          levels.get(hit.entryId) ?? null,
         )
       )
         continue;

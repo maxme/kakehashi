@@ -32,6 +32,8 @@ export interface StaticReading {
 export interface StaticEntry {
   id: number;
   rank: number;
+  /** JLPT level of the word from OpenJLPT's lists: 1 is N1 (the hardest), 5 is N5; null when none. */
+  jlpt: number | null;
   kanji: { text: string; info: string[] }[];
   readings: StaticReading[];
   /** Senses per language; an entry may have no French senses. */
@@ -155,6 +157,8 @@ export type CompactEntry = [
   readings: CompactReading[],
   senses: [en: CompactSense[], fr: CompactSense[]],
   frequencies: CompactFrequency[],
+  /** JLPT level (see StaticEntry.jlpt); absent in exports made before it existed. */
+  jlpt?: number | null,
 ];
 
 /**
@@ -189,6 +193,7 @@ export function encodeEntry(e: StaticEntry): CompactEntry {
     e.readings.map((r) => [r.text, r.hiragana, r.romaji, r.loose, r.noKanji ? 1 : 0, r.restrictTo]),
     [e.senses.en.map(compactSense), e.senses.fr.map(compactSense)],
     e.frequencies.map((f) => [f.source, f.rank, f.usage]),
+    e.jlpt,
   ];
 }
 
@@ -200,6 +205,7 @@ export function decodeEntry([
   readings,
   senses,
   frequencies,
+  jlpt,
 ]: CompactEntry): StaticEntry {
   const sense = ([partsOfSpeech, glosses, misc, fields, info, machineModel]: CompactSense) => ({
     partsOfSpeech,
@@ -212,6 +218,7 @@ export function decodeEntry([
   return {
     id,
     rank,
+    jlpt: jlpt ?? null,
     kanji: kanji.map(([text, info]) => ({ text, info })),
     readings: readings.map(([text, hiragana, romaji, loose, noKanji, restrictTo]) => ({
       text,
