@@ -1,15 +1,20 @@
 import { describe, expect, it } from "vitest";
-import { kanjiQueryLiteral } from "./kanji-query";
+import { kanjiQueryLiterals } from "./kanji-query";
 
-describe("kanjiQueryLiteral", () => {
+describe("kanjiQueryLiterals", () => {
   it.each(["猫 #kanji", "猫#kanji", "  猫  #KANJI  "])("reads %j as the kanji 猫", (input) => {
-    expect(kanjiQueryLiteral(input)).toBe("猫");
+    expect(kanjiQueryLiterals(input)).toEqual(["猫"]);
+  });
+
+  it("reads each kanji of the list, in order, once", () => {
+    expect(kanjiQueryLiterals("梅香 #kanji")).toEqual(["梅", "香"]);
+    expect(kanjiQueryLiterals("猫猫 #kanji")).toEqual(["猫"]);
   });
 
   it("is null for ordinary queries", () => {
-    expect(kanjiQueryLiteral("neko")).toBeNull();
-    expect(kanjiQueryLiteral("猫")).toBeNull();
-    expect(kanjiQueryLiteral("猫猫 #kanji")).toBeNull();
-    expect(kanjiQueryLiteral("ね #kanji")).toBeNull();
+    expect(kanjiQueryLiterals("neko")).toBeNull();
+    expect(kanjiQueryLiterals("猫")).toBeNull();
+    expect(kanjiQueryLiterals("ね #kanji")).toBeNull();
+    expect(kanjiQueryLiterals("猫 neko #kanji")).toBeNull();
   });
 });
