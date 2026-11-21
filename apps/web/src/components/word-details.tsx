@@ -232,6 +232,7 @@ function Headword({ entry: e, lang }: { entry: EntryDetails; lang: GlossLang }) 
         {reading && <SpeakButton text={reading.text} lang={lang} />}
         {main && <CommonsAudio words={[main, reading?.text ?? ""]} lang={lang} />}
         {isCommon(e.rank) && <Badge tone="accent">{m.search.common}</Badge>}
+        {e.jlpt && <Badge title="OpenJLPT">JLPT N{e.jlpt}</Badge>}
         {e.frequencies.length > 0 && <FrequencyMeter frequencies={e.frequencies} lang={lang} />}
         <div className="ml-auto">
           <SaveToLists entryId={e.id} lang={lang} />

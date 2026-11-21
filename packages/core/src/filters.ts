@@ -4,11 +4,25 @@
  * so the same pattern can run in JavaScript (static index) and in PostgreSQL (`~`). A filter
  * needs all its conditions; each may be met by any sense of the entry.
  */
-type Condition = { field: "partsOfSpeech" | "misc"; tag: string } | { field: "rank"; max: number };
+type Condition =
+  | { field: "partsOfSpeech" | "misc"; tag: string }
+  | { field: "rank"; max: number }
+  | { field: "jlpt"; level: number };
+
+const jlptFilter = (level: number) => ({
+  words: [`jlpt${level}`],
+  conditions: [{ field: "jlpt", level }] as const,
+});
 
 const FILTERS = {
   /** A common word: JMdict gives it a priority tag (news1, ichi1, nf01…), so its rank is below 1000. */
   common: { words: ["commun"], conditions: [{ field: "rank", max: 999 }] },
+  /** A word of one JLPT level (OpenJLPT's lists): jlpt1 is N1, the hardest. */
+  jlpt1: jlptFilter(1),
+  jlpt2: jlptFilter(2),
+  jlpt3: jlptFilter(3),
+  jlpt4: jlptFilter(4),
+  jlpt5: jlptFilter(5),
   expression: { words: ["exp"], conditions: [{ field: "partsOfSpeech", tag: "^exp$" }] },
   noun: { words: ["noun"], conditions: [{ field: "partsOfSpeech", tag: "^n(-|$)" }] },
   verb: { words: ["verb"], conditions: [{ field: "partsOfSpeech", tag: "^v" }] },
@@ -53,7 +67,7 @@ export function filterConditions(name: FilterName): readonly Condition[] {
 export function parseFilters(input: string): { text: string; filters: FilterName[] } {
   const filters: FilterName[] = [];
   const text = input
-    .replace(/#(\p{L}+)/gu, (whole, word: string) => {
+    .replace(/#(\p{L}[\p{L}\p{N}]*)/gu, (whole, word: string) => {
       const name = WORD_TO_FILTER.get(word.toLowerCase());
       if (!name) return whole;
       if (!filters.includes(name)) filters.push(name);
@@ -73,10 +87,12 @@ export function matchesFilters(
   partsOfSpeech: string[],
   misc: string[] = [],
   rank = 1000,
+  jlpt: number | null = null,
 ): boolean {
   return filters.every((name) =>
     FILTERS[name].conditions.every((condition) => {
       if (condition.field === "rank") return rank <= condition.max;
+      if (condition.field === "jlpt") return jlpt === condition.level;
       const pattern = new RegExp(condition.tag);
       const tags = condition.field === "misc" ? misc : partsOfSpeech;
       return tags.some((t) => pattern.test(t));

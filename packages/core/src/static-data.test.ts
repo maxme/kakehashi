@@ -27,6 +27,7 @@ const word = (
 ): StaticEntry => ({
   id,
   rank,
+  jlpt: null,
   kanji: kanji.map((text) => ({ text, info: [] })),
   readings: [
     {
