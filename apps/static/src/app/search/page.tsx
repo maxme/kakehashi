@@ -30,7 +30,9 @@ export default function SearchPage() {
 function Results() {
   const params = useSearchParams();
   const input = (params.get("q") ?? "").trim();
-  const literal = (params.get("k") ?? "").trim();
+  // "梅香 #kanji" lists each kanji (ks) in the results; the first one, or k, is open.
+  const kanjiList = [...new Set([...(params.get("ks") ?? "").trim()])];
+  const literal = (params.get("k") ?? "").trim() || (kanjiList[0] ?? "");
   const requested = Number(params.get("id"));
   const lang = useLang();
   const searched = useSearch(input, lang);
@@ -82,13 +84,30 @@ function Results() {
       focus={wordOpen ? "detail" : input ? "list" : undefined}
       detailKey={literal ? `k-${literal}` : selected?.id}
       sidebar={
-        <Sidebar
-          input={input}
-          search={search}
-          error={searched.error}
-          lang={lang}
-          selectedId={selected?.id}
-        />
+        kanjiList.length > 1 ? (
+          <ul className="space-y-2">
+            {kanjiList.map((ch) => (
+              <li key={ch}>
+                <ResultLink
+                  selected={ch === literal}
+                  href={`/search?k=${encodeURIComponent(ch)}&ks=${encodeURIComponent(kanjiList.join(""))}`}
+                >
+                  <span lang="ja" className="text-3xl leading-none">
+                    {ch}
+                  </span>
+                </ResultLink>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <Sidebar
+            input={input}
+            search={search}
+            error={searched.error}
+            lang={lang}
+            selectedId={selected?.id}
+          />
+        )
       }
       detail={detail}
     />

@@ -62,7 +62,7 @@ export function filterConditions(name: FilterName): readonly Condition[] {
 
 /**
  * Pulls the known "#filter" words out of a query. Unknown hashtags (and "#kanji", which is a
- * navigation shortcut, see kanjiQueryLiteral) stay in the text.
+ * navigation shortcut, see kanjiQueryLiterals) stay in the text.
  */
 export function parseFilters(input: string): { text: string; filters: FilterName[] } {
   const filters: FilterName[] = [];

@@ -1,6 +1,6 @@
 "use client";
 
-import { kanjiQueryLiteral, type Lang } from "@kakehashi/core";
+import { kanjiQueryLiterals, type Lang } from "@kakehashi/core";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { FilterMenu } from "@/components/filter-menu";
@@ -36,12 +36,13 @@ export function SearchBox({ lang }: { lang: Lang }) {
   const go = (q: string) => {
     const query = q.trim();
     if (!query || query === lastSent.current) return;
-    const kanji = kanjiQueryLiteral(query);
-    // "猫 #kanji" opens the kanji's details, the same page as a kanji link. Nothing is searched,
-    // so the URL has no query to follow and the box keeps what was typed.
-    lastSent.current = kanji ? "" : query;
-    const url = kanji
-      ? `/search?k=${encodeURIComponent(kanji)}`
+    const kanjis = kanjiQueryLiterals(query);
+    // "猫 #kanji" opens the kanji's details, the same page as a kanji link; "梅香 #kanji" lists
+    // each kanji and opens the first. Nothing is searched, so the URL has no query to follow and
+    // the box keeps what was typed.
+    lastSent.current = kanjis ? "" : query;
+    const url = kanjis
+      ? `/search?k=${encodeURIComponent(kanjis[0] ?? "")}${kanjis.length > 1 ? `&ks=${encodeURIComponent(kanjis.join(""))}` : ""}`
       : `/search?q=${encodeURIComponent(query)}`;
     if (pathname === "/search") router.replace(url, { scroll: false });
     else router.push(url);

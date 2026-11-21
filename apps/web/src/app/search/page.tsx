@@ -30,9 +30,11 @@ export default function SearchPage({ searchParams }: PageProps<"/search">) {
 }
 
 async function Results({ searchParams }: Pick<PageProps<"/search">, "searchParams">) {
-  const { q, id, k } = await searchParams;
+  const { q, id, k, ks } = await searchParams;
   const input = typeof q === "string" ? q.trim() : "";
-  const literal = typeof k === "string" ? k.trim() : "";
+  // "梅香 #kanji" lists each kanji (ks) in the results; the first one, or k, is open.
+  const kanjiList = typeof ks === "string" ? [...new Set([...ks.trim()])] : [];
+  const literal = (typeof k === "string" ? k.trim() : "") || (kanjiList[0] ?? "");
   const requested = typeof id === "string" ? Number(id) : Number.NaN;
   const lang = await getLang();
   const searched = input ? await search(input, lang) : null;
@@ -84,47 +86,64 @@ async function Results({ searchParams }: Pick<PageProps<"/search">, "searchParam
       focus={wordOpen ? "detail" : input ? "list" : undefined}
       detailKey={literal ? `k-${literal}` : selected?.id}
       sidebar={
-        <>
-          {input && <RecordSearch query={input} lang={lang} />}
-          {input ? (
-            <>
-              <p className="mb-4 text-sm text-muted">
-                {results.length === 0
-                  ? `${messages(lang).search.noResultsFor} `
-                  : `${messages(lang).search.resultCount(results.length, "").trimEnd()} `}
-                <span className="font-medium text-ink">{searched?.query.raw}</span>
-                {searched?.query.script === "romaji" && searched.query.japanese[0] && (
-                  <>
-                    {" "}
-                    · {messages(lang).search.readAs}{" "}
-                    <span lang="ja" className="font-medium text-ink">
-                      {searched.query.japanese[0]}
-                    </span>
-                  </>
+        kanjiList.length > 1 ? (
+          <ul className="space-y-2">
+            {kanjiList.map((ch) => (
+              <li key={ch}>
+                <ResultLink
+                  selected={ch === literal}
+                  href={`/search?k=${encodeURIComponent(ch)}&ks=${encodeURIComponent(kanjiList.join(""))}`}
+                >
+                  <span lang="ja" className="text-3xl leading-none">
+                    {ch}
+                  </span>
+                </ResultLink>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <>
+            {input && <RecordSearch query={input} lang={lang} />}
+            {input ? (
+              <>
+                <p className="mb-4 text-sm text-muted">
+                  {results.length === 0
+                    ? `${messages(lang).search.noResultsFor} `
+                    : `${messages(lang).search.resultCount(results.length, "").trimEnd()} `}
+                  <span className="font-medium text-ink">{searched?.query.raw}</span>
+                  {searched?.query.script === "romaji" && searched.query.japanese[0] && (
+                    <>
+                      {" "}
+                      · {messages(lang).search.readAs}{" "}
+                      <span lang="ja" className="font-medium text-ink">
+                        {searched.query.japanese[0]}
+                      </span>
+                    </>
+                  )}
+                </p>
+                {results.length === 0 ? (
+                  <NoResults lang={lang} />
+                ) : (
+                  <ul className="space-y-2">
+                    <ResultKeys />
+                    {results.map((r) => (
+                      <li key={r.id}>
+                        <ResultLink
+                          selected={r.id === selected?.id}
+                          href={searchHref(input, { id: r.id })}
+                        >
+                          <ResultCard result={r} query={searched?.query.raw ?? input} lang={lang} />
+                        </ResultLink>
+                      </li>
+                    ))}
+                  </ul>
                 )}
-              </p>
-              {results.length === 0 ? (
-                <NoResults lang={lang} />
-              ) : (
-                <ul className="space-y-2">
-                  <ResultKeys />
-                  {results.map((r) => (
-                    <li key={r.id}>
-                      <ResultLink
-                        selected={r.id === selected?.id}
-                        href={searchHref(input, { id: r.id })}
-                      >
-                        <ResultCard result={r} query={searched?.query.raw ?? input} lang={lang} />
-                      </ResultLink>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </>
-          ) : (
-            <Examples lang={lang} />
-          )}
-        </>
+              </>
+            ) : (
+              <Examples lang={lang} />
+            )}
+          </>
+        )
       }
       detail={detail}
     />

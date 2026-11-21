@@ -20,6 +20,13 @@ test("a kanji query opens the kanji details", async ({ page }) => {
   await page.waitForURL(/\/search\?k=%E7%8C%AB$/);
 });
 
+test("several kanji in a kanji query are all listed, the first open", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("searchbox", { name: "Search the dictionary" }).fill("梅香 #kanji");
+  await page.waitForURL(/\/search\?k=%E6%A2%85&ks=%E6%A2%85%E9%A6%99$/);
+  await expect(page.locator('a[href*="k=%E9%A6%99"]').first()).toBeVisible();
+});
+
 test("a misspelled word still finds its entry (manakemono → namakemono)", async ({ page }) => {
   await page.goto("/search?q=manakemono");
   await expect(page.locator('a[href*="&id="]').first()).toBeVisible();
