@@ -217,6 +217,8 @@ function ResultCard({
             </Badge>
           )}
           {isCommon(r.rank) && <Badge tone="accent">{messages(lang).search.common}</Badge>}
+          {r.frequency && <Badge title="Best rank in the frequency lists">top {r.frequency}</Badge>}
+          {r.jlpt && <Badge title="OpenJLPT">JLPT N{r.jlpt}</Badge>}
           {r.glossLang !== lang && <Badge title={messages(lang).search.noFrench}>EN</Badge>}
           {r.glossLang === lang && r.senses.some((s) => s.machineModel) && (
             <Badge

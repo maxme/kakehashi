@@ -37,6 +37,10 @@ export interface SearchResult {
   glossLang: Lang;
   /** Commonness; lower is more common. */
   rank: number;
+  /** JLPT level (1 = N1 … 5 = N5); null when none. */
+  jlpt: number | null;
+  /** Best rank in any frequency corpus (1 is the most common); null when none. */
+  frequency: number | null;
   match: Match;
 }
 
@@ -348,6 +352,8 @@ function toResult(e: StaticEntry, lang: Lang): Omit<SearchResult, "match" | "ran
   const glossLang: Lang = e.senses[lang].length > 0 ? lang : "en";
   return {
     id: e.id,
+    jlpt: e.jlpt,
+    frequency: e.frequencies.length > 0 ? Math.min(...e.frequencies.map((f) => f.rank)) : null,
     kanji: e.kanji.map((k) => k.text),
     readings: e.readings.map((r) => r.text),
     senses: e.senses[glossLang].map((s) => ({

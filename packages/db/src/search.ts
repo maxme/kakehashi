@@ -47,6 +47,10 @@ export interface SearchResult {
   glossLang: GlossLang;
   /** Commonness from JMdict priority tags; lower is more common (see rankFromPriorities). */
   rank: number;
+  /** JLPT level (1 = N1 … 5 = N5) from OpenJLPT; null when none. */
+  jlpt: number | null;
+  /** Best rank in any frequency corpus (1 is the most common); null when none. */
+  frequency: number | null;
   match: Match;
 }
 
@@ -490,6 +494,16 @@ async function loadEntries(
       .orderBy(asc(senses.position), asc(glosses.position)),
   ]);
 
+  const [levelRows, frequencyRows] = await Promise.all([
+    db.select({ id: entries.id, jlpt: entries.jlpt }).from(entries).where(inArray(entries.id, ids)),
+    db
+      .select({ id: entryFrequencies.entryId, rank: sql<number>`min(${entryFrequencies.rank})` })
+      .from(entryFrequencies)
+      .where(inArray(entryFrequencies.entryId, ids))
+      .groupBy(entryFrequencies.entryId),
+  ]);
+  const levels = new Map(levelRows.map((r) => [r.id, r.jlpt]));
+  const bestFrequency = new Map(frequencyRows.map((r) => [r.id, Number(r.rank)]));
   const result = new Map<number, Omit<SearchResult, "match" | "rank">>();
   for (const id of ids) {
     const own = glossRows.filter((g) => g.entryId === id);
@@ -513,6 +527,8 @@ async function loadEntries(
       bySense.set(g.senseId, sense);
     }
     result.set(id, {
+      jlpt: levels.get(id) ?? null,
+      frequency: bestFrequency.get(id) ?? null,
       id,
       kanji: kanjiRows.filter((k) => k.entryId === id).map((k) => k.text),
       readings: readingRows.filter((r) => r.entryId === id).map((r) => r.text),
