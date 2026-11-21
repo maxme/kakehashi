@@ -15,7 +15,9 @@ import { messages } from "@/lib/i18n";
 import { isCommon, modelLabel, reasonsLabel, tagLabel } from "@/lib/labels";
 import { getLang } from "@/lib/lang";
 
-export const metadata: Metadata = { title: "Search" };
+// Search pages link to endless other searches (each word, each kanji): keep crawlers out of
+// them, they would render the whole dictionary page by page. The home page stays indexable.
+export const metadata: Metadata = { title: "Search", robots: { index: false, follow: false } };
 
 /**
  * The search results sit in a sidebar that is always shown. The detail pane beside it shows
