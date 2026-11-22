@@ -65,7 +65,7 @@ export function ListView({ listId, lang }: { listId: number; lang: Lang }) {
                 href={`/search?q=${encodeURIComponent(w.reading)}&id=${w.entryId}`}
                 className="flex flex-1 items-baseline gap-3 hover:text-accent"
               >
-                <span lang="ja" className="font-serif-jp text-xl font-bold">
+                <span lang="ja" className="font-word-jp text-xl font-bold">
                   {w.kanji ?? w.reading}
                 </span>
                 {w.kanji && (

@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("choose a colour theme on the profile page and keep it after a reload", async ({ page }) => {
+test("choose a colour theme on the settings page and keep it after a reload", async ({ page }) => {
   const email = `e2e-profile-${Date.now()}-${Math.random().toString(36).slice(2, 8)}@example.test`;
   await page.goto("/login");
   await page.getByRole("button", { name: "Create account" }).first().click();
@@ -10,7 +10,7 @@ test("choose a colour theme on the profile page and keep it after a reload", asy
   await page.locator("form").getByRole("button", { name: "Create account" }).click();
   await expect(page).toHaveURL(/\/lists$/);
 
-  await page.goto("/profile");
+  await page.goto("/settings");
   await page.getByRole("button", { name: "Sakura" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-palette", "sakura");
   await page.reload();
@@ -46,4 +46,15 @@ test("each colour theme sets its accent colour", async ({ page }) => {
     );
     expect(value, name).toBe(accent);
   }
+});
+
+test("choose Japanese fonts for words and examples, kept after a reload", async ({ page }) => {
+  await page.goto("/settings");
+  await page.getByRole("button", { name: "Sans-serif (Gothic)" }).first().click();
+  await expect(page.locator("html")).toHaveAttribute("data-jafont-word", "gothic");
+  await page.getByRole("button", { name: "System" }).nth(1).click();
+  await expect(page.locator("html")).toHaveAttribute("data-jafont-example", "system");
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-jafont-word", "gothic");
+  await expect(page.locator("html")).toHaveAttribute("data-jafont-example", "system");
 });

@@ -39,3 +39,18 @@ export const PALETTE_SWATCH: Record<Palette, [string, string, string]> = {
   tokiwa: ["#00733a", "#c49007", "#6c6037"],
   kaki: ["#a24813", "#3a9764", "#ffe100"],
 };
+
+/** localStorage key for the Japanese font of words (headwords, readings, glosses in Japanese). */
+export const WORD_FONT_KEY = "jafont-word";
+/** localStorage key for the Japanese font of example sentences. */
+export const EXAMPLE_FONT_KEY = "jafont-example";
+
+/**
+ * Japanese typefaces the reader can pick. "mincho" is the serif face (Noto Serif JP), "gothic"
+ * the sans-serif (Noto Sans JP), "system" the face the operating system uses for Japanese.
+ */
+export const JA_FONTS = ["mincho", "gothic", "system"] as const;
+export type JaFont = (typeof JA_FONTS)[number];
+/** Words are shown in the serif face and example sentences in the sans-serif one, as before. */
+export const DEFAULT_WORD_FONT: JaFont = "mincho";
+export const DEFAULT_EXAMPLE_FONT: JaFont = "gothic";

@@ -131,7 +131,7 @@ export function WordDetails({
                   key={s.id}
                   className="border-l-2 border-accent/25 pl-4 transition-colors hover:border-accent"
                 >
-                  <p lang="ja" className="text-lg leading-relaxed">
+                  <p lang="ja" className="font-example-jp text-lg leading-relaxed">
                     <SpeakButton text={s.ja} lang={lang}>
                       <span className="text-left">
                         <Highlight text={s.ja} forms={forms} />
@@ -166,7 +166,7 @@ export function WordDetails({
                   href={`/search?q=${encodeURIComponent(x.kanji ?? x.reading)}&id=${x.id}`}
                   className="block rounded-2xl bg-surface p-3 shadow-(--shadow-card) transition hover:-translate-y-px hover:shadow-(--shadow-lift)"
                 >
-                  <span lang="ja" className="font-serif-jp text-lg">
+                  <span lang="ja" className="font-word-jp text-lg">
                     {x.kanji ?? x.reading}
                   </span>
                   {x.kanji && (
@@ -220,7 +220,7 @@ function Headword({ entry: e, lang }: { entry: EntryDetails; lang: GlossLang }) 
   return (
     <header className="relative isolate">
       <PaneOrnament char={watermark ?? [...(main ?? reading?.text ?? "")][0]} />
-      <h1 lang="ja" className="pt-2 font-serif-jp text-6xl font-bold leading-tight">
+      <h1 lang="ja" className="pt-2 font-word-jp text-6xl font-bold leading-tight">
         {segments ? <Ruby segments={segments} /> : main || reading?.text}
       </h1>
       <span
@@ -279,7 +279,7 @@ function ConjugationTable({ forms, lang }: { forms: ConjugatedForm[]; lang: Glos
           <dt className="text-xs text-muted">
             {labels[f.label as keyof typeof labels] ?? f.label}
           </dt>
-          <dd lang="ja" className="font-serif-jp text-base">
+          <dd lang="ja" className="font-word-jp text-base">
             {f.written ?? f.form}
             {f.written && <span className="block font-sans text-xs text-muted">{f.form}</span>}
           </dd>

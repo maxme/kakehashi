@@ -133,7 +133,7 @@ export function WordDetails({
               const translation = (lang === "fr" ? s.fr : s.en) ?? s.en;
               return (
                 <li key={s.id} className="border-l-2 border-line pl-4">
-                  <p lang="ja" className="text-lg leading-relaxed">
+                  <p lang="ja" className="font-example-jp text-lg leading-relaxed">
                     <SpeakButton text={s.ja}>
                       <span className="text-left">
                         <Highlight text={s.ja} forms={forms} />
@@ -169,7 +169,7 @@ export function WordDetails({
                     href={`/search?q=${encodeURIComponent(x.kanji ?? x.reading)}&id=${x.id}`}
                     className="block rounded-2xl border border-line bg-paper/50 p-3 hover:border-accent"
                   >
-                    <span lang="ja" className="font-serif-jp text-lg">
+                    <span lang="ja" className="font-word-jp text-lg">
                       {x.kanji ?? x.reading}
                     </span>
                     {x.kanji && (
@@ -221,7 +221,7 @@ function Headword({ entry: e, lang }: { entry: StaticEntry; lang: Lang }) {
 
   return (
     <header>
-      <h1 lang="ja" className="font-serif-jp text-5xl font-bold leading-tight">
+      <h1 lang="ja" className="font-word-jp text-5xl font-bold leading-tight">
         {segments ? <Ruby segments={segments} /> : main || reading?.text}
       </h1>
       <div className="mt-4 flex flex-wrap items-center gap-2">
@@ -273,7 +273,7 @@ function ConjugationTable({ forms, lang }: { forms: ConjugatedForm[]; lang: Lang
           <dt className="text-xs text-muted">
             {labels[f.label as keyof typeof labels] ?? f.label}
           </dt>
-          <dd lang="ja" className="font-serif-jp text-base">
+          <dd lang="ja" className="font-word-jp text-base">
             {f.written ?? f.form}
             {f.written && <span className="block font-sans text-xs text-muted">{f.form}</span>}
           </dd>
