@@ -17,6 +17,14 @@ export function HomeLink() {
   );
 }
 
+/** A link to the settings page (colour theme, Japanese fonts), in the footer. */
 export function SiteFooter() {
-  return <footer className="py-3" />;
+  const lang = useLang();
+  return (
+    <footer className="py-3 text-sm">
+      <Link href="/settings" className="text-muted hover:text-accent hover:underline">
+        {messages(lang).settings.title}
+      </Link>
+    </footer>
+  );
 }

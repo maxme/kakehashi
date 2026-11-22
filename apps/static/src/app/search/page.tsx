@@ -249,7 +249,7 @@ function ResultCard({
   return (
     <>
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <span lang="ja" className="font-serif-jp text-2xl font-bold group-hover:text-accent">
+        <span lang="ja" className="font-word-jp text-2xl font-bold group-hover:text-accent">
           {headword}
         </span>
         {reading && (

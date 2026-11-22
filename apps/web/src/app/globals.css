@@ -378,3 +378,37 @@ ruby rt {
     stroke-dashoffset: 0;
   }
 }
+
+/*
+ * Japanese typefaces chosen in the settings: words (.font-word-jp) and example sentences
+ * (.font-example-jp). The defaults are the faces the interface always used.
+ */
+:root {
+  --jp-word-font: var(--font-serif-jp);
+  --jp-example-font: var(--font-jp);
+}
+:root[data-jafont-word="gothic"] {
+  --jp-word-font: var(--font-jp);
+}
+:root[data-jafont-word="system"] {
+  --jp-word-font: var(--font-system-jp);
+}
+:root[data-jafont-example="mincho"] {
+  --jp-example-font: var(--font-serif-jp);
+}
+:root[data-jafont-example="system"] {
+  --jp-example-font: var(--font-system-jp);
+}
+.font-word-jp {
+  font-family: var(--jp-word-font);
+}
+.font-example-jp {
+  font-family: var(--jp-example-font);
+}
+/* The operating system's Japanese face. */
+:root {
+  --font-system-jp: system-ui, "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+}
+.font-system-jp {
+  font-family: var(--font-system-jp);
+}

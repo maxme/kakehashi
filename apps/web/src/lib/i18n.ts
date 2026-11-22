@@ -230,6 +230,15 @@ const EN = {
     confirmClearHistory: "Clear your search history?",
   },
   nav: { account: "Account", lists: "Lists", history: "History", profile: "Profile" },
+  settings: {
+    title: "Settings",
+    intro: "How the dictionary looks on this browser. Choices are remembered here.",
+    japaneseFonts: "Japanese fonts",
+    japaneseFontsIntro: "The typeface of words and of example sentences.",
+    fontWords: "Words",
+    fontExamples: "Example sentences",
+    fonts: { mincho: "Serif (Mincho)", gothic: "Sans-serif (Gothic)", system: "System" },
+  },
   profile: {
     title: "Profile",
     intro: "Your account details.",
@@ -549,6 +558,15 @@ const FR: Messages = {
     confirmClearHistory: "Effacer l'historique de recherche ?",
   },
   nav: { account: "Compte", lists: "Listes", history: "Historique", profile: "Profil" },
+  settings: {
+    title: "Paramètres",
+    intro: "L'apparence du dictionnaire sur ce navigateur. Les choix sont mémorisés ici.",
+    japaneseFonts: "Polices japonaises",
+    japaneseFontsIntro: "La police des mots et celle des phrases d'exemple.",
+    fontWords: "Mots",
+    fontExamples: "Phrases d'exemple",
+    fonts: { mincho: "Serif (Mincho)", gothic: "Sans-serif (Gothic)", system: "Système" },
+  },
   profile: {
     title: "Profil",
     intro: "Les informations de votre compte.",
