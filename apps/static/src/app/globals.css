@@ -329,6 +329,24 @@ ruby rt {
 .font-example-jp {
   font-family: var(--jp-example-font);
 }
+/* A rounded gothic face (Zen Maru Gothic, loaded in the root layout). */
+:root {
+  --font-maru-jp: var(--font-zen-maru), var(--font-jp);
+}
+.font-maru-jp {
+  font-family: var(--font-maru-jp);
+}
+:root[data-jafont-word="maru"] {
+  --jp-word-font: var(--font-maru-jp);
+}
+:root[data-jafont-example="maru"] {
+  --jp-example-font: var(--font-maru-jp);
+}
+/* Previews of the typefaces: the same apparent size whatever the face's proportions. */
+.jafont-preview {
+  font-size-adjust: 0.5;
+}
+
 /* The operating system's Japanese face. */
 :root {
   --font-system-jp: system-ui, "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;

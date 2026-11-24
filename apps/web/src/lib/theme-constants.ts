@@ -47,9 +47,10 @@ export const EXAMPLE_FONT_KEY = "jafont-example";
 
 /**
  * Japanese typefaces the reader can pick. "mincho" is the serif face (Noto Serif JP), "gothic"
- * the sans-serif (Noto Sans JP), "system" the face the operating system uses for Japanese.
+ * the sans-serif (Noto Sans JP), "maru" a rounded sans-serif (Zen Maru Gothic), "system" the face
+ * the operating system uses for Japanese.
  */
-export const JA_FONTS = ["mincho", "gothic", "system"] as const;
+export const JA_FONTS = ["mincho", "gothic", "maru", "system"] as const;
 export type JaFont = (typeof JA_FONTS)[number];
 /** Words are shown in the serif face and example sentences in the sans-serif one, as before. */
 export const DEFAULT_WORD_FONT: JaFont = "mincho";

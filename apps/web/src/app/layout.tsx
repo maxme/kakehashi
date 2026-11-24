@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Noto_Sans_JP, Noto_Serif_JP } from "next/font/google";
+import { Inter, Noto_Sans_JP, Noto_Serif_JP, Zen_Maru_Gothic } from "next/font/google";
 import { Suspense } from "react";
 import { AccountMenu } from "@/components/account-menu";
 import { LangToggle } from "@/components/lang-toggle";
@@ -13,6 +13,11 @@ import "./globals.css";
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 const notoSans = Noto_Sans_JP({
   variable: "--font-noto-sans-jp",
+  weight: ["400", "500", "700"],
+  preload: false,
+});
+const zenMaru = Zen_Maru_Gothic({
+  variable: "--font-zen-maru",
   weight: ["400", "500", "700"],
   preload: false,
 });
@@ -50,7 +55,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${notoSans.variable} ${notoSerif.variable} h-full antialiased`}
+      className={`${inter.variable} ${notoSans.variable} ${notoSerif.variable} ${zenMaru.variable} h-full antialiased`}
     >
       <head>
         {/* biome-ignore lint/security/noDangerouslySetInnerHtml: a constant script, no user input */}

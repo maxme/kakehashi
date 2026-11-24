@@ -237,7 +237,12 @@ const EN = {
     japaneseFontsIntro: "The typeface of words and of example sentences.",
     fontWords: "Words",
     fontExamples: "Example sentences",
-    fonts: { mincho: "Serif (Mincho)", gothic: "Sans-serif (Gothic)", system: "System" },
+    fonts: {
+      mincho: "Serif (Mincho)",
+      gothic: "Sans-serif (Gothic)",
+      maru: "Rounded (Maru)",
+      system: "System",
+    },
   },
   profile: {
     title: "Profile",
@@ -565,7 +570,12 @@ const FR: Messages = {
     japaneseFontsIntro: "La police des mots et celle des phrases d'exemple.",
     fontWords: "Mots",
     fontExamples: "Phrases d'exemple",
-    fonts: { mincho: "Serif (Mincho)", gothic: "Sans-serif (Gothic)", system: "Système" },
+    fonts: {
+      mincho: "Serif (Mincho)",
+      gothic: "Sans-serif (Gothic)",
+      maru: "Arrondi (Maru)",
+      system: "Système",
+    },
   },
   profile: {
     title: "Profil",
