@@ -76,7 +76,7 @@ export function JapaneseFontPicker({ lang }: { lang: Lang }) {
                 : "border-line text-muted hover:border-accent/40 hover:text-ink"
             }`}
           >
-            <span lang="ja" className={`${fontClass(font)} text-base text-ink`}>
+            <span lang="ja" className={`jafont-preview ${fontClass(font)} text-base text-ink`}>
               {sample}
             </span>
             {m.fonts[font]}
@@ -102,5 +102,8 @@ export function JapaneseFontPicker({ lang }: { lang: Lang }) {
 
 /** Previews show each option's own face, whatever the saved setting is. */
 function fontClass(font: JaFont): string {
-  return font === "mincho" ? "font-serif-jp" : font === "gothic" ? "font-jp" : "font-system-jp";
+  if (font === "mincho") return "font-serif-jp";
+  if (font === "gothic") return "font-jp";
+  if (font === "maru") return "font-maru-jp";
+  return "font-system-jp";
 }
