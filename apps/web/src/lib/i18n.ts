@@ -144,6 +144,24 @@ const EN = {
     backToResults: "← Results",
   },
   word: {
+    report: {
+      button: "Report an error",
+      title: "Report an error in this word",
+      kind: "What is wrong",
+      kinds: {
+        translation: "A meaning or translation",
+        reading: "A reading",
+        example: "An example sentence",
+        other: "Something else",
+      },
+      message: "Details",
+      messagePlaceholder: "What should it say instead?",
+      send: "Send the report",
+      sending: "Sending…",
+      sent: "Thank you. The report was sent to the administrators.",
+      failed: "The report could not be sent. Try again.",
+      signIn: "Sign in to report an error.",
+    },
     meanings: "Meanings",
     kanji: "Kanji",
     examples: "Examples",
@@ -270,6 +288,25 @@ const EN = {
   },
   admin: {
     nav: "Administration",
+    reports: {
+      title: "Error reports",
+      intro: "What readers reported about words. Resolve a report once the entry is fixed.",
+      tabs: { open: "Open", resolved: "Resolved", dismissed: "Dismissed", all: "All" },
+      empty: "No reports here.",
+      word: "Word",
+      reporter: "Reported by",
+      anonymous: "deleted account",
+      kinds: {
+        translation: "Meaning or translation",
+        reading: "Reading",
+        example: "Example sentence",
+        other: "Other",
+      },
+      resolve: "Mark resolved",
+      dismiss: "Dismiss",
+      reopen: "Reopen",
+      noWord: "(no word)",
+    },
     sentences: {
       title: "Example sentences",
       intro:
@@ -477,6 +514,24 @@ const FR: Messages = {
     backToResults: "← Résultats",
   },
   word: {
+    report: {
+      button: "Signaler une erreur",
+      title: "Signaler une erreur sur ce mot",
+      kind: "Ce qui ne va pas",
+      kinds: {
+        translation: "Un sens ou une traduction",
+        reading: "Une lecture",
+        example: "Une phrase d'exemple",
+        other: "Autre chose",
+      },
+      message: "Détails",
+      messagePlaceholder: "Que faudrait-il lire à la place ?",
+      send: "Envoyer le signalement",
+      sending: "Envoi…",
+      sent: "Merci. Le signalement a été envoyé aux administrateurs.",
+      failed: "Le signalement n'a pas pu être envoyé. Réessayez.",
+      signIn: "Connectez-vous pour signaler une erreur.",
+    },
     meanings: "Sens",
     kanji: "Kanji",
     examples: "Exemples",
@@ -603,6 +658,26 @@ const FR: Messages = {
   },
   admin: {
     nav: "Administration",
+    reports: {
+      title: "Signalements d'erreurs",
+      intro:
+        "Ce que les lecteurs ont signalé sur les mots. Marquez-les résolus une fois l'entrée corrigée.",
+      tabs: { open: "Ouverts", resolved: "Résolus", dismissed: "Écartés", all: "Tous" },
+      empty: "Aucun signalement ici.",
+      word: "Mot",
+      reporter: "Signalé par",
+      anonymous: "compte supprimé",
+      kinds: {
+        translation: "Sens ou traduction",
+        reading: "Lecture",
+        example: "Phrase d'exemple",
+        other: "Autre",
+      },
+      resolve: "Marquer résolu",
+      dismiss: "Écarter",
+      reopen: "Rouvrir",
+      noWord: "(sans mot)",
+    },
     sentences: {
       title: "Phrases d'exemple",
       intro:
