@@ -219,7 +219,7 @@ function Headword({ entry: e, lang }: { entry: EntryDetails; lang: GlossLang }) 
 
   return (
     <header className="relative isolate">
-      <PaneOrnament char={watermark ?? [...(main ?? reading?.text ?? "")][0]} />
+      <PaneOrnament char={watermark ?? [...(main ?? reading?.text ?? "")][0]} font="font-word-jp" />
       <h1 lang="ja" className="pt-2 font-word-jp text-6xl font-bold leading-tight">
         {segments ? <Ruby segments={segments} /> : main || reading?.text}
       </h1>
