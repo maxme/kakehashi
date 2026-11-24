@@ -61,7 +61,7 @@ body {
 
 /* In the base layer so that font utilities (font-serif-jp) still apply. */
 @layer base {
-  :lang(ja) {
+  [lang="ja"] {
     font-family: var(--font-jp);
   }
 
