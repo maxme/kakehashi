@@ -84,7 +84,14 @@ export function Highlight({ text, forms }: { text: string; forms: string[] }) {
  * Decoration at the top of the detail pane: a band of seigaiha waves fading downwards and, when
  * given, one large faint character as a watermark. Place it first in a `relative isolate` header.
  */
-export function PaneOrnament({ char }: { char?: string }) {
+export function PaneOrnament({
+  char,
+  font = "font-serif-jp",
+}: {
+  char?: string;
+  /** The Japanese typeface class of the watermark: serif for kanji, the word typeface for words. */
+  font?: string;
+}) {
   return (
     <div
       aria-hidden
@@ -96,7 +103,7 @@ export function PaneOrnament({ char }: { char?: string }) {
       {char && (
         <span
           lang="ja"
-          className="absolute -top-10 right-2 font-serif-jp text-[13rem] leading-none font-bold text-accent opacity-[0.08] lg:right-6"
+          className={`absolute -top-10 right-2 ${font} text-[13rem] leading-none font-bold text-accent opacity-[0.08] lg:right-6`}
         >
           {char}
         </span>
