@@ -2,21 +2,27 @@ import {
   addToList,
   clearSearchHistory,
   connectedAccount,
+  createErrorReport,
   createList,
   type Db,
   deleteAccount,
   deleteList,
   getEntry,
   getKanji,
+  isAdmin,
   listEntries,
+  listErrorReports,
   listsContaining,
   listsOf,
   progressCount,
+  REPORT_KINDS,
+  REPORT_STATUSES,
   recordSearch,
   removeFromList,
   saveAccount,
   searchEntries,
   searchHistoryOf,
+  setErrorReportStatus,
   syncSearchHistory,
 } from "@kakehashi/db";
 import { encryptToken, providers, syncAccount } from "@kakehashi/integrations";
@@ -137,6 +143,33 @@ const integrations = t.router({
   ),
 });
 
+/** Only administrators; the role is read from the database, not from the session. */
+const adminProcedure = protectedProcedure.use(async ({ ctx, next }) => {
+  if (!(await isAdmin(ctx.db, ctx.userId))) throw new TRPCError({ code: "FORBIDDEN" });
+  return next({ ctx });
+});
+
+/** Errors readers report on words: any signed-in reader files one, administrators handle them. */
+const reports = t.router({
+  create: protectedProcedure
+    .input(
+      z.object({
+        entryId: entryId.nullable(),
+        kind: z.enum(REPORT_KINDS),
+        message: z.string().trim().min(3).max(1000),
+      }),
+    )
+    .mutation(({ ctx, input }) => createErrorReport(ctx.db, ctx.userId, input)),
+
+  list: adminProcedure
+    .input(z.object({ status: z.enum([...REPORT_STATUSES, "all"] as const).default("open") }))
+    .query(({ ctx, input }) => listErrorReports(ctx.db, input.status)),
+
+  setStatus: adminProcedure
+    .input(z.object({ id: z.number().int().positive(), status: z.enum(REPORT_STATUSES) }))
+    .mutation(({ ctx, input }) => setErrorReportStatus(ctx.db, input.id, input.status)),
+});
+
 const history = t.router({
   list: protectedProcedure
     .input(z.object({ limit: z.number().int().min(1).max(200).default(50) }))
@@ -189,6 +222,7 @@ export const appRouter = t.router({
 
   lists,
   history,
+  reports,
   integrations,
 });
 

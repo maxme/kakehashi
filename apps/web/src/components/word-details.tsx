@@ -8,6 +8,7 @@ import {
 import type { EntryDetails, GlossLang, Sense } from "@kakehashi/db";
 import Link from "next/link";
 import { CommonsAudio } from "@/components/commons-link";
+import { ReportError } from "@/components/report-error";
 import { SaveToLists } from "@/components/save-to-lists";
 import { SpeakButton } from "@/components/speak-button";
 import { StrokeOrder } from "@/components/stroke-order";
@@ -238,6 +239,7 @@ function Headword({ entry: e, lang }: { entry: EntryDetails; lang: GlossLang }) 
           <SaveToLists entryId={e.id} lang={lang} />
         </div>
       </div>
+      <ReportError entryId={e.id} lang={lang} />
       {(otherForms.length > 0 || otherReadings.length > 0) && (
         <dl className="mt-4 space-y-1 text-sm">
           {otherForms.length > 0 && (

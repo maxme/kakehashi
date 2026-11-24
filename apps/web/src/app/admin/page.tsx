@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { AdminReports } from "@/components/admin-reports";
 import { AdminUsers } from "@/components/admin-users";
 import { SentenceStats } from "@/components/sentence-stats";
 import { auth } from "@/lib/auth";
@@ -34,6 +35,7 @@ async function Admin({ selfId }: { selfId: string }) {
         <h1 className="text-3xl font-bold">{m.title}</h1>
         <p className="mt-2 text-muted">{m.intro}</p>
       </div>
+      <AdminReports lang={lang} />
       <Suspense fallback={null}>
         <SentenceStats lang={lang} />
       </Suspense>

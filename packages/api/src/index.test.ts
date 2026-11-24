@@ -50,6 +50,52 @@ afterAll(async () => {
 
 const as = (userId: string | null) => createCaller({ db, userId, integrationKey: null });
 
+describe("error reports", () => {
+  beforeAll(async () => {
+    await db.insert(schema.users).values({
+      id: "carol",
+      name: "Carol",
+      email: "carol@example.test",
+      role: "admin",
+    });
+  });
+
+  it("lets a signed-in reader report a word, and refuses anonymous ones", async () => {
+    await expect(
+      as(null).reports.create({ entryId: ENTRY, kind: "reading", message: "wrong reading" }),
+    ).rejects.toMatchObject({ code: "UNAUTHORIZED" });
+    const id = await as("alice").reports.create({
+      entryId: ENTRY,
+      kind: "reading",
+      message: "should be byō",
+    });
+    expect(id).toBeGreaterThan(0);
+  });
+
+  it("keeps the reports from non-administrators", async () => {
+    await expect(as("alice").reports.list({ status: "open" })).rejects.toMatchObject({
+      code: "FORBIDDEN",
+    });
+    await expect(as("bob").reports.setStatus({ id: 1, status: "resolved" })).rejects.toMatchObject({
+      code: "FORBIDDEN",
+    });
+  });
+
+  it("lists reports for an administrator, with their word and reporter, and sets their status", async () => {
+    const open = await as("carol").reports.list({ status: "open" });
+    expect(open.length).toBeGreaterThan(0);
+    const report = open.find((r) => r.message === "should be byō");
+    expect(report?.word).toMatchObject({ entryId: ENTRY, kanji: "猫", reading: "ねこ" });
+    expect(report?.reporter?.email).toBe("alice@example.test");
+
+    await as("carol").reports.setStatus({ id: report?.id ?? 0, status: "resolved" });
+    const resolved = await as("carol").reports.list({ status: "resolved" });
+    expect(resolved.some((r) => r.id === report?.id)).toBe(true);
+    const stillOpen = await as("carol").reports.list({ status: "open" });
+    expect(stillOpen.some((r) => r.id === report?.id)).toBe(false);
+  });
+});
+
 describe("lists and history", () => {
   it("refuses anonymous requests to the account routes", async () => {
     await expect(as(null).lists.list()).rejects.toMatchObject({ code: "UNAUTHORIZED" });

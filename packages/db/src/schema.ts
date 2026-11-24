@@ -406,6 +406,26 @@ export const searchHistory = pgTable(
   (t) => [index("search_history_user_idx").on(t.userId, t.createdAt.desc())],
 );
 
+/**
+ * An error a reader reported on a word, for the admin page. `kind` is what is wrong ("translation",
+ * "reading", "example" or "other"); `status` is "open" until an administrator resolves or dismisses
+ * it. The user is kept (set to null) when their account is deleted, the report stays.
+ */
+export const errorReports = pgTable(
+  "error_reports",
+  {
+    id: serial("id").primaryKey(),
+    userId: text("user_id").references(() => users.id, { onDelete: "set null" }),
+    entryId: integer("entry_id").references(() => entries.id, { onDelete: "cascade" }),
+    kind: text("kind").notNull(),
+    message: text("message").notNull(),
+    status: text("status").notNull().default("open"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    resolvedAt: timestamp("resolved_at", { withTimezone: true }),
+  },
+  (t) => [index("error_reports_status_idx").on(t.status, t.createdAt.desc())],
+);
+
 // ---------- Integrations (read-only) ----------
 
 export const integrationAccounts = pgTable(
