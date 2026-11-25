@@ -60,6 +60,7 @@ export function JapaneseFontPicker({ lang }: { lang: Lang }) {
     current: JaFont,
     set: (f: JaFont) => void,
     sample: string,
+    sizeClass: string,
   ) => (
     <div className="space-y-2">
       <p className="text-sm font-medium">{title}</p>
@@ -76,7 +77,7 @@ export function JapaneseFontPicker({ lang }: { lang: Lang }) {
                 : "border-line text-muted hover:border-accent/40 hover:text-ink"
             }`}
           >
-            <span lang="ja" className={`jafont-preview ${fontClass(font)} text-base text-ink`}>
+            <span lang="ja" className={`jafont-preview ${fontClass(font)} ${sizeClass} text-ink`}>
               {sample}
             </span>
             {m.fonts[font]}
@@ -94,8 +95,8 @@ export function JapaneseFontPicker({ lang }: { lang: Lang }) {
         </h2>
         <p className="text-sm text-muted">{m.japaneseFontsIntro}</p>
       </div>
-      {group(m.fontWords, WORDS, words, setWords, "猫 ねこ")}
-      {group(m.fontExamples, EXAMPLES, examples, setExamples, "猫が好きです。")}
+      {group(m.fontWords, WORDS, words, setWords, "猫 ねこ", "text-3xl")}
+      {group(m.fontExamples, EXAMPLES, examples, setExamples, "猫が好きです。", "text-2xl")}
     </section>
   );
 }
