@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test";
 test("typing in the search box updates the URL and shows results", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("searchbox", { name: "Search the dictionary" }).fill("neko");
+  await page.keyboard.press("Enter");
   await page.waitForURL(/\/search\?q=neko$/);
   await expect(page.locator('a[href*="&id="]').first()).toBeVisible();
 });
@@ -17,12 +18,14 @@ test("a result opens the word page with its kanji", async ({ page }) => {
 test("a kanji query opens the kanji details", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("searchbox", { name: "Search the dictionary" }).fill("猫 #kanji");
+  await page.keyboard.press("Enter");
   await page.waitForURL(/\/search\?k=%E7%8C%AB$/);
 });
 
 test("several kanji in a kanji query are all listed, the first open", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("searchbox", { name: "Search the dictionary" }).fill("梅香 #kanji");
+  await page.keyboard.press("Enter");
   await page.waitForURL(/\/search\?k=%E6%A2%85&ks=%E6%A2%85%E9%A6%99$/);
   await expect(page.locator('a[href*="k=%E9%A6%99"]').first()).toBeVisible();
 });

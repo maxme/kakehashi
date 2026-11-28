@@ -6,11 +6,9 @@ import { useEffect, useRef, useState } from "react";
 import { FilterMenu } from "@/components/filter-menu";
 import { messages } from "@/lib/i18n";
 
-const DEBOUNCE_MS = 200;
-
 /**
- * Search-as-you-type input in the header. Updates /search?q=… after a short pause, but
- * never while an IME composition is in progress (typing Japanese). Focused on arrival when
+ * Search box in the header. The search runs when Enter is pressed, never while typing (nor during
+ * an IME composition, typing Japanese). Focused on arrival when
  * there is no query yet; focus it any time with "/" or ⌘K / Ctrl+K.
  */
 export function SearchBox({ lang }: { lang: Lang }) {
@@ -48,13 +46,6 @@ export function SearchBox({ lang }: { lang: Lang }) {
     else router.push(url);
   };
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: debounce on typing only; go reads the current route
-  useEffect(() => {
-    if (composing) return;
-    const timer = setTimeout(() => go(value), DEBOUNCE_MS);
-    return () => clearTimeout(timer);
-  }, [value, composing]);
-
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const typing = e.target instanceof HTMLElement && e.target.closest("input, textarea");
@@ -73,7 +64,8 @@ export function SearchBox({ lang }: { lang: Lang }) {
       <form
         onSubmit={(e) => {
           e.preventDefault();
-          go(value);
+          // Enter only: nothing is searched while typing, and not while an IME is composing.
+          if (!composing) go(value);
         }}
         className="relative min-w-0 flex-1"
       >
