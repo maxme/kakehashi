@@ -1,6 +1,6 @@
 "use client";
 
-import { kanjiQueryLiterals, type Lang } from "@kakehashi/core";
+import { hiraganaHint, kanjiQueryLiterals, type Lang } from "@kakehashi/core";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { FilterMenu } from "@/components/filter-menu";
@@ -101,6 +101,15 @@ export function SearchBox({ lang }: { lang: Lang }) {
         >
           /
         </kbd>
+        {hiraganaHint(value) && (
+          <p
+            lang="ja"
+            aria-live="polite"
+            className="absolute top-full left-4 z-20 mt-1.5 rounded-lg border border-line bg-surface px-2.5 py-1 font-word-jp text-sm text-ink shadow-sm"
+          >
+            {hiraganaHint(value)}
+          </p>
+        )}
       </form>
       <FilterMenu
         lang={lang}
