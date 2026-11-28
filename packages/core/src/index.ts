@@ -5,6 +5,7 @@ export * from "./examples";
 export * from "./filters";
 export * from "./frequency";
 export * from "./furigana";
+export * from "./hiragana-hint";
 export * from "./kana";
 export * from "./kanji";
 export * from "./kanji-query";
