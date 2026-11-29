@@ -1,0 +1,65 @@
+package org.kakehashi.android
+
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertThrows
+import org.junit.Test
+import org.kakehashi.android.data.ApiException
+import org.kakehashi.android.data.SearchResponse
+import org.kakehashi.android.data.decodeTrpcResponse
+import org.kakehashi.android.data.trpcQueryUrl
+
+private val json = Json { ignoreUnknownKeys = true }
+
+class TrpcTest {
+    @Test
+    fun `builds a batched query URL with the input encoded`() {
+        val input = buildJsonObject {
+            put("q", "猫")
+            put("lang", "en")
+        }
+        val url = trpcQueryUrl("http://10.0.2.2:3000/", "search", input)
+        assertEquals(
+            "http://10.0.2.2:3000/api/trpc/search?batch=1&input=" +
+                "%7B%220%22%3A%7B%22q%22%3A%22%E7%8C%AB%22%2C%22lang%22%3A%22en%22%7D%7D",
+            url,
+        )
+    }
+
+    @Test
+    fun `reads the search results of a batched answer`() {
+        val body = """[{"result":{"data":{"query":{"raw":"neko"},"results":[
+            {"id":1467640,"kanji":["猫"],"readings":["ねこ"],
+             "senses":[{"partsOfSpeech":["n"],"glosses":["cat"],"machineModel":null,"info":null}],
+             "glossLang":"en","rank":50,"jlpt":5,"frequency":1504,"match":{"kind":"exact"}}
+        ]}}}]"""
+        val response = decodeTrpcResponse(body, json, SearchResponse.serializer())
+        val word = response.results.single()
+        assertEquals(1467640, word.id)
+        assertEquals("猫", word.kanji.single())
+        assertEquals(5, word.jlpt)
+        assertEquals(1504, word.frequency)
+        assertEquals(listOf("cat"), word.senses.single().glosses)
+    }
+
+    @Test
+    fun `missing optional fields take their defaults`() {
+        val body = """[{"result":{"data":{"results":[{"id":1}]}}}]"""
+        val word = decodeTrpcResponse(body, json, SearchResponse.serializer()).results.single()
+        assertEquals(1000, word.rank)
+        assertNull(word.jlpt)
+        assertEquals(emptyList<String>(), word.kanji)
+    }
+
+    @Test
+    fun `an error answer becomes an ApiException with the server message`() {
+        val body = """[{"error":{"json":{"message":"Not found","code":-32004}}}]"""
+        val error = assertThrows(ApiException::class.java) {
+            decodeTrpcResponse(body, json, SearchResponse.serializer())
+        }
+        assertEquals("Not found", error.message)
+    }
+}

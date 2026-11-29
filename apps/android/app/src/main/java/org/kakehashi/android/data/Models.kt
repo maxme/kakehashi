@@ -1,0 +1,92 @@
+package org.kakehashi.android.data
+
+import kotlinx.serialization.Serializable
+
+/** One sense as the search returns it: parts of speech, glosses in the requested language. */
+@Serializable
+data class SearchSense(
+    val partsOfSpeech: List<String> = emptyList(),
+    val glosses: List<String> = emptyList(),
+    val machineModel: String? = null,
+    val info: String? = null,
+)
+
+/** A word in a search result (the list shows these, the word page loads the details). */
+@Serializable
+data class SearchResult(
+    val id: Int,
+    val kanji: List<String> = emptyList(),
+    val readings: List<String> = emptyList(),
+    val senses: List<SearchSense> = emptyList(),
+    val glossLang: String = "en",
+    val rank: Int = 1000,
+    val jlpt: Int? = null,
+    val frequency: Int? = null,
+)
+
+@Serializable
+data class SearchResponse(val results: List<SearchResult> = emptyList())
+
+/** A word's details: all its forms, senses, example sentences and kanji. */
+@Serializable
+data class EntryDetails(
+    val id: Int,
+    val rank: Int = 1000,
+    val jlpt: Int? = null,
+    val kanji: List<KanjiForm> = emptyList(),
+    val readings: List<ReadingForm> = emptyList(),
+    val senses: Map<String, List<FullSense>> = emptyMap(),
+    val kanjiInfo: List<KanjiInfo> = emptyList(),
+    val sentences: List<ExampleSentence> = emptyList(),
+    val frequencies: List<Frequency> = emptyList(),
+    val expressions: List<Expression> = emptyList(),
+)
+
+@Serializable
+data class KanjiForm(val text: String, val info: List<String> = emptyList())
+
+@Serializable
+data class ReadingForm(
+    val text: String,
+    val romaji: String = "",
+    val noKanji: Boolean = false,
+    val restrictTo: List<String> = emptyList(),
+)
+
+@Serializable
+data class FullSense(
+    val partsOfSpeech: List<String> = emptyList(),
+    val fields: List<String> = emptyList(),
+    val misc: List<String> = emptyList(),
+    val info: String? = null,
+    val glosses: List<String> = emptyList(),
+    val machineModel: String? = null,
+)
+
+@Serializable
+data class KanjiInfo(
+    val literal: String,
+    val meanings: List<String> = emptyList(),
+    val onReadings: List<String> = emptyList(),
+    val kunReadings: List<String> = emptyList(),
+)
+
+@Serializable
+data class ExampleSentence(
+    val id: Int,
+    val ja: String,
+    val en: String? = null,
+    val fr: String? = null,
+    val frModel: String? = null,
+)
+
+@Serializable
+data class Frequency(val source: String, val rank: Int, val usage: Double? = null)
+
+@Serializable
+data class Expression(
+    val id: Int,
+    val kanji: String? = null,
+    val reading: String,
+    val gloss: String? = null,
+)

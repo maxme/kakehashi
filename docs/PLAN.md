@@ -17,7 +17,8 @@ Monorepo **pnpm + Turborepo** :
 ```
 apps/
   web/        Next.js 15 (App Router), Tailwind, shadcn/ui — sert aussi l'API
-  mobile/     Expo (React Native, expo-router), consomme la même API
+  android/    Kotlin natif (Jetpack Compose), consomme la même API tRPC (lecture)
+  mobile/     (abandonné au profit de android/ : Kotlin natif choisi)
 packages/
   core/       logique pure partagée : normalisation de requête, kana/romaji (wanakana),
               déinflexion des verbes/adjectifs, types du domaine
@@ -104,7 +105,7 @@ Limites connues :
 3. **Web** : accueil, résultats, fiche mot, fiche kanji, design system. Recherche anonyme utilisable sans compte.
 4. **Comptes** : Better Auth, listes, historique (sync des recherches anonymes à la connexion).
 5. **Intégrations** : WaniKani puis Bunpro, worker pg-boss, badges et filtres.
-6. **Mobile** : app Expo réutilisant `core`, `api` (client), `ui-tokens`.
+6. **Mobile** : app Android en Kotlin natif (`apps/android`, Jetpack Compose) : recherche, fiche mot, adresse du serveur. Reste : comptes, listes, historique, iOS éventuel.
 7. **Finitions** : PWA, export CSV/Anki des listes, page licences, perf.
 
 ## Vérification
