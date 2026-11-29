@@ -23,6 +23,7 @@ import {
   searchEntries,
   searchHistoryOf,
   setErrorReportStatus,
+  suggestHeadwords,
   syncSearchHistory,
 } from "@kakehashi/db";
 import { encryptToken, providers, syncAccount } from "@kakehashi/integrations";
@@ -203,6 +204,10 @@ export const appRouter = t.router({
   search: t.procedure
     .input(z.object({ q: z.string().trim().min(1).max(100), lang }))
     .query(({ ctx, input }) => searchEntries(ctx.db, input.q, { lang: input.lang })),
+
+  suggest: t.procedure
+    .input(z.object({ prefix: z.string().trim().min(1).max(20) }))
+    .query(({ ctx, input }) => suggestHeadwords(ctx.db, input.prefix)),
 
   entry: t.procedure
     .input(z.object({ id: z.number().int().positive(), lang }))

@@ -62,6 +62,14 @@ export function runSearch(q: string, lang: Lang) {
   }>({ op: "search", q, lang });
 }
 
+/** Words that start with the prefix (a reading or kanji), for suggestions while typing. */
+export function runSuggest(prefix: string) {
+  return ask<{ entryId: number; kanji: string | null; reading: string }[]>({
+    op: "suggest",
+    prefix,
+  });
+}
+
 /** A word with its details (sentences, expressions, furigana), or null when it is unknown. */
 export function loadEntry(id: number): Promise<StaticEntry | null> {
   return ask<StaticEntry | null>({ op: "entry", id });
