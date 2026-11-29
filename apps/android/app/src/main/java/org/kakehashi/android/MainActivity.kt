@@ -3,14 +3,20 @@ package org.kakehashi.android
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
@@ -20,7 +26,10 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import org.kakehashi.android.data.KakehashiApi
 import org.kakehashi.android.data.ServerSettings
+import org.kakehashi.android.ui.AccountScreen
 import org.kakehashi.android.ui.KakehashiTheme
+import org.kakehashi.android.ui.ListDetailScreen
+import org.kakehashi.android.ui.ListsScreen
 import org.kakehashi.android.ui.SearchScreen
 import org.kakehashi.android.ui.SearchViewModel
 import org.kakehashi.android.ui.SettingsScreen
@@ -30,7 +39,10 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val settings = ServerSettings(applicationContext)
-        val api = KakehashiApi(serverUrl = { settings.serverUrl })
+        val api = KakehashiApi(
+            serverUrl = { settings.serverUrl },
+            sessionCookie = { settings.sessionCookie },
+        )
         setContent {
             KakehashiTheme {
                 KakehashiApp(api = api, settings = settings)
@@ -41,19 +53,29 @@ class MainActivity : ComponentActivity() {
 
 private const val SEARCH = "search"
 private const val WORD = "word/{id}"
+private const val LISTS = "lists"
+private const val LIST = "list/{id}"
+private const val LOGIN = "login"
 private const val SETTINGS = "settings"
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun KakehashiApp(api: KakehashiApi, settings: ServerSettings) {
     val navController = rememberNavController()
+    // Recomputed on each navigation (the screens below read it when they are shown).
+    var signedIn by remember { mutableStateOf(settings.sessionCookie != null) }
+    val signIn = { navController.navigate(LOGIN) }
+
     Scaffold(
         modifier = Modifier.fillMaxSize(),
         topBar = {
             TopAppBar(
                 title = { Text("架け橋 Kakehashi") },
                 actions = {
-                    TextButton(onClick = { navController.navigate(SETTINGS) }) { Text("Paramètres") }
+                    Row {
+                        TextButton(onClick = { navController.navigate(LISTS) }) { Text("Listes") }
+                        TextButton(onClick = { navController.navigate(SETTINGS) }) { Text("Paramètres") }
+                    }
                 },
             )
         },
@@ -67,10 +89,33 @@ fun KakehashiApp(api: KakehashiApi, settings: ServerSettings) {
             }
             composable(WORD) { entry ->
                 val id = entry.arguments?.getString("id")?.toIntOrNull() ?: 0
-                WordScreen(api, id)
+                WordScreen(api, id, signedIn = signedIn, onSignIn = signIn)
+            }
+            composable(LISTS) {
+                ListsScreen(
+                    api = api,
+                    signedIn = signedIn,
+                    onSignIn = signIn,
+                    onOpenList = { id -> navController.navigate("list/$id") },
+                )
+            }
+            composable(LIST) { entry ->
+                val id = entry.arguments?.getString("id")?.toIntOrNull() ?: 0
+                ListDetailScreen(api, id, onOpenWord = { wordId -> navController.navigate("word/$wordId") })
+            }
+            composable(LOGIN) {
+                AccountScreen(api, settings, onSignedIn = {
+                    signedIn = true
+                    navController.popBackStack()
+                })
             }
             composable(SETTINGS) {
-                SettingsScreen(settings, onSaved = { navController.popBackStack() })
+                SettingsScreen(
+                    settings = settings,
+                    api = api,
+                    onSaved = { navController.popBackStack() },
+                    onSignedOut = { signedIn = false; navController.popBackStack() },
+                )
             }
         }
     }

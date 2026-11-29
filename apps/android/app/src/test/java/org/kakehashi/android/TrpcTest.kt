@@ -9,7 +9,10 @@ import org.junit.Assert.assertThrows
 import org.junit.Test
 import org.kakehashi.android.data.ApiException
 import org.kakehashi.android.data.SearchResponse
+import org.kakehashi.android.data.checkTrpcResponse
 import org.kakehashi.android.data.decodeTrpcResponse
+import org.kakehashi.android.data.NotSignedInException
+import org.kakehashi.android.data.trpcMutationBody
 import org.kakehashi.android.data.trpcQueryUrl
 
 private val json = Json { ignoreUnknownKeys = true }
@@ -61,5 +64,22 @@ class TrpcTest {
             decodeTrpcResponse(body, json, SearchResponse.serializer())
         }
         assertEquals("Not found", error.message)
+    }
+
+    @Test
+    fun `a procedure that returns nothing is accepted`() {
+        checkTrpcResponse("""[{"result":{}}]""", json)
+    }
+
+    @Test
+    fun `an unauthorized answer tells the reader to sign in`() {
+        val body = """[{"error":{"json":{"message":"UNAUTHORIZED","data":{"code":"UNAUTHORIZED"}}}}]"""
+        assertThrows(NotSignedInException::class.java) { checkTrpcResponse(body, json) }
+    }
+
+    @Test
+    fun `a mutation body holds its input under the batch key`() {
+        val input = buildJsonObject { put("listId", 3) }
+        assertEquals("""{"0":{"listId":3}}""", trpcMutationBody(input))
     }
 }
