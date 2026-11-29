@@ -1,0 +1,132 @@
+package org.kakehashi.android.ui
+
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Card
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import kotlinx.coroutines.launch
+import org.kakehashi.android.data.KakehashiApi
+import org.kakehashi.android.data.SearchResult
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import androidx.lifecycle.ViewModel
+
+/** Search state: the results of the last search run (on Enter, as in the web app). */
+class SearchViewModel(private val api: KakehashiApi) : ViewModel() {
+    private val _results = MutableStateFlow<List<SearchResult>>(emptyList())
+    val results: StateFlow<List<SearchResult>> = _results.asStateFlow()
+    private val _loading = MutableStateFlow(false)
+    val loading: StateFlow<Boolean> = _loading.asStateFlow()
+    private val _error = MutableStateFlow<String?>(null)
+    val error: StateFlow<String?> = _error.asStateFlow()
+
+    suspend fun search(query: String) {
+        val q = query.trim()
+        if (q.isEmpty()) {
+            _results.value = emptyList()
+            return
+        }
+        _loading.value = true
+        _error.value = null
+        try {
+            _results.value = api.search(q, "en")
+        } catch (e: Exception) {
+            _error.value = e.message ?: "search failed"
+        } finally {
+            _loading.value = false
+        }
+    }
+}
+
+@Composable
+fun SearchScreen(viewModel: SearchViewModel, onOpenWord: (Int) -> Unit) {
+    var query by remember { mutableStateOf("") }
+    val results by viewModel.results.collectAsState()
+    val loading by viewModel.loading.collectAsState()
+    val error by viewModel.error.collectAsState()
+    val scope = rememberCoroutineScope()
+
+    Column(Modifier.fillMaxSize().padding(16.dp)) {
+        OutlinedTextField(
+            value = query,
+            onValueChange = { query = it },
+            modifier = Modifier.fillMaxWidth(),
+            singleLine = true,
+            placeholder = { Text("neko, ねこ, 猫, cat…") },
+            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+            // The search runs on Enter, as on the web: nothing is searched while typing.
+            keyboardActions = KeyboardActions(onSearch = { scope.launch { viewModel.search(query) } }),
+        )
+        Text(
+            text = when {
+                loading -> "Recherche…"
+                error != null -> error ?: ""
+                results.isEmpty() && query.isNotBlank() -> "Aucun résultat pour « ${query.trim()} »"
+                results.isNotEmpty() -> "${results.size} résultats"
+                else -> "Tapez un mot puis Entrée."
+            },
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(top = 12.dp, bottom = 8.dp),
+        )
+        if (loading) {
+            CircularProgressIndicator(Modifier.padding(8.dp))
+        }
+        LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            items(results, key = { it.id }) { result ->
+                ResultCard(result, onClick = { onOpenWord(result.id) })
+            }
+        }
+    }
+}
+
+@Composable
+private fun ResultCard(result: SearchResult, onClick: () -> Unit) {
+    val headword = result.kanji.firstOrNull() ?: result.readings.firstOrNull() ?: ""
+    val reading = if (result.kanji.isNotEmpty()) result.readings.firstOrNull() else null
+    Card(Modifier.fillMaxWidth().clickable(onClick = onClick)) {
+        Column(Modifier.padding(12.dp)) {
+            Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(headword, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+                if (reading != null) {
+                    Text(reading, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+            val badges = badges(result.rank, result.jlpt, result.frequency)
+            if (badges.isNotEmpty()) {
+                Text(badges.joinToString(" · "), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
+            }
+            val first = result.senses.firstOrNull()
+            if (first != null) {
+                Text(senseLabel(first), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(first.glosses.take(3).joinToString("; "), style = MaterialTheme.typography.bodyLarge)
+            }
+        }
+    }
+}
