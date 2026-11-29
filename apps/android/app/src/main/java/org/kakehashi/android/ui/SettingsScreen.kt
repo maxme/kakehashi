@@ -13,11 +13,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
+import org.kakehashi.android.data.KakehashiApi
 import org.kakehashi.android.data.ServerSettings
 
 /** Where the app finds the Kakehashi server (the web app's address). */
 @Composable
-fun SettingsScreen(settings: ServerSettings, onSaved: () -> Unit) {
+fun SettingsScreen(settings: ServerSettings, api: KakehashiApi, onSaved: () -> Unit, onSignedOut: () -> Unit) {
+    val scope = rememberCoroutineScope()
     var url by remember { mutableStateOf(settings.serverUrl) }
     Column(Modifier.fillMaxWidth().padding(16.dp)) {
         Text("Adresse du serveur")
@@ -36,6 +40,22 @@ fun SettingsScreen(settings: ServerSettings, onSaved: () -> Unit) {
             modifier = Modifier.padding(top = 12.dp),
         ) {
             Text("Enregistrer")
+        }
+        if (settings.sessionCookie != null) {
+            Text("Connecté : ${settings.accountEmail.orEmpty()}", modifier = Modifier.padding(top = 24.dp))
+            Button(
+                onClick = {
+                    scope.launch {
+                        api.signOut()
+                        settings.sessionCookie = null
+                        settings.accountEmail = null
+                        onSignedOut()
+                    }
+                },
+                modifier = Modifier.padding(top = 8.dp),
+            ) {
+                Text("Se déconnecter")
+            }
         }
     }
 }

@@ -90,3 +90,14 @@ data class Expression(
     val reading: String,
     val gloss: String? = null,
 )
+
+/** One of the reader's lists, with how many words it holds. */
+@Serializable
+data class ListSummary(val id: Int, val name: String, val isDefault: Boolean = false, val count: Int = 0)
+
+/** A word in a list: its first kanji form and first reading, for display. */
+@Serializable
+data class Headword(val entryId: Int, val kanji: String? = null, val reading: String)
+
+@Serializable
+data class AuthUser(val name: String = "", val email: String = "")

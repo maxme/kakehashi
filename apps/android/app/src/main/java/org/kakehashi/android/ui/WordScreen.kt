@@ -26,7 +26,7 @@ import org.kakehashi.android.data.KakehashiApi
 
 /** The word page: headword and readings, its senses by part of speech, example sentences and kanji. */
 @Composable
-fun WordScreen(api: KakehashiApi, id: Int) {
+fun WordScreen(api: KakehashiApi, id: Int, signedIn: Boolean, onSignIn: () -> Unit) {
     val state by produceState<Result<EntryDetails>?>(initialValue = null, id) {
         value = runCatching { api.entry(id, "en") }
     }
@@ -37,12 +37,12 @@ fun WordScreen(api: KakehashiApi, id: Int) {
             "Impossible de charger ce mot : ${result.exceptionOrNull()?.message}",
             modifier = Modifier.padding(16.dp),
         )
-        else -> WordContent(result.getOrThrow())
+        else -> WordContent(result.getOrThrow(), api, signedIn, onSignIn)
     }
 }
 
 @Composable
-private fun WordContent(entry: EntryDetails) {
+private fun WordContent(entry: EntryDetails, api: KakehashiApi, signedIn: Boolean, onSignIn: () -> Unit) {
     val headword = entry.kanji.firstOrNull()?.text ?: entry.readings.firstOrNull()?.text ?: ""
     val reading = if (entry.kanji.isNotEmpty()) entry.readings.firstOrNull()?.text else null
     val senses = entry.senses["en"].orEmpty()
@@ -95,6 +95,8 @@ private fun WordContent(entry: EntryDetails) {
                 }
             }
         }
+
+        SaveToListsSection(api, entry.id, signedIn, onSignIn)
 
         if (entry.kanjiInfo.isNotEmpty()) {
             Text("Kanji", style = MaterialTheme.typography.titleMedium)
