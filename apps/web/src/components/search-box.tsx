@@ -1,10 +1,16 @@
 "use client";
 
-import { hiraganaHint, kanjiQueryLiterals, type Lang } from "@kakehashi/core";
+import { hiraganaHint, kanjiQueryLiterals, type Lang, suggestionPrefix } from "@kakehashi/core";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { FilterMenu } from "@/components/filter-menu";
 import { messages } from "@/lib/i18n";
+import { trpc } from "@/lib/trpc";
+
+type Suggestion = Awaited<ReturnType<typeof trpc.suggest.query>>[number];
+
+/** How long the reader must pause before the suggestions are asked for. */
+const SUGGEST_DELAY_MS = 150;
 
 /**
  * Search box in the header. The search runs when Enter is pressed, never while typing (nor during
@@ -20,6 +26,8 @@ export function SearchBox({ lang }: { lang: Lang }) {
 
   const [value, setValue] = useState(urlQuery);
   const [composing, setComposing] = useState(false);
+  const [suggestions, setSuggestions] = useState<Suggestion[]>([]);
+  const [open, setOpen] = useState(false);
   const input = useRef<HTMLInputElement>(null);
   const lastSent = useRef(urlQuery);
 
@@ -46,6 +54,42 @@ export function SearchBox({ lang }: { lang: Lang }) {
     else router.push(url);
   };
 
+  // Suggestions while typing: words that start with the reading or kanji typed. This only lists
+  // them (it is not the search, which waits for Enter), and nothing is asked during an IME.
+  useEffect(() => {
+    const prefix = composing ? null : suggestionPrefix(value);
+    if (!prefix) {
+      setSuggestions([]);
+      return;
+    }
+    let stale = false;
+    const timer = setTimeout(() => {
+      trpc.suggest
+        .query({ prefix })
+        .then((found) => {
+          if (!stale) setSuggestions(found);
+        })
+        .catch(() => {
+          if (!stale) setSuggestions([]);
+        });
+    }, SUGGEST_DELAY_MS);
+    return () => {
+      stale = true;
+      clearTimeout(timer);
+    };
+  }, [value, composing]);
+
+  // Opens the word itself (not a search): its page with the word selected.
+  const choose = (word: Suggestion) => {
+    const query = word.kanji ?? word.reading;
+    lastSent.current = query;
+    setOpen(false);
+    setSuggestions([]);
+    const url = `/search?q=${encodeURIComponent(query)}&id=${word.entryId}`;
+    if (pathname === "/search") router.replace(url, { scroll: false });
+    else router.push(url);
+  };
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const typing = e.target instanceof HTMLElement && e.target.closest("input, textarea");
@@ -62,6 +106,9 @@ export function SearchBox({ lang }: { lang: Lang }) {
   return (
     <search className="flex w-full items-center gap-2">
       <form
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpen(false);
+        }}
         onSubmit={(e) => {
           e.preventDefault();
           // Enter only: nothing is searched while typing, and not while an IME is composing.
@@ -88,7 +135,14 @@ export function SearchBox({ lang }: { lang: Lang }) {
           autoCapitalize="off"
           spellCheck={false}
           value={value}
-          onChange={(e) => setValue(e.target.value)}
+          onChange={(e) => {
+            setValue(e.target.value);
+            setOpen(true);
+          }}
+          onFocus={() => setOpen(true)}
+          onKeyDown={(e) => {
+            if (e.key === "Escape") setOpen(false);
+          }}
           onCompositionStart={() => setComposing(true)}
           onCompositionEnd={(e) => {
             setComposing(false);
@@ -101,14 +155,37 @@ export function SearchBox({ lang }: { lang: Lang }) {
         >
           /
         </kbd>
-        {hiraganaHint(value) && (
-          <p
-            lang="ja"
-            aria-live="polite"
-            className="absolute top-full left-4 z-20 mt-1.5 rounded-lg border border-line bg-surface px-2.5 py-1 font-word-jp text-sm text-ink shadow-sm"
-          >
-            {hiraganaHint(value)}
-          </p>
+        {open && (hiraganaHint(value) || suggestions.length > 0) && (
+          <div className="absolute top-full right-0 left-0 z-20 mt-1.5 overflow-hidden rounded-2xl border border-line bg-surface py-1 shadow-lg">
+            {hiraganaHint(value) && (
+              <p
+                lang="ja"
+                aria-live="polite"
+                className="px-4 py-1.5 font-word-jp text-sm text-muted"
+              >
+                {hiraganaHint(value)}
+              </p>
+            )}
+            {suggestions.map((word) => (
+              <button
+                key={word.entryId}
+                type="button"
+                // Keeps the focus in the box, so the list stays open until a word is chosen.
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => choose(word)}
+                className="flex w-full items-baseline gap-3 px-4 py-2 text-left transition hover:bg-accent-soft"
+              >
+                <span lang="ja" className="font-word-jp text-base text-ink">
+                  {word.kanji ?? word.reading}
+                </span>
+                {word.kanji && (
+                  <span lang="ja" className="text-sm text-muted">
+                    {word.reading}
+                  </span>
+                )}
+              </button>
+            ))}
+          </div>
         )}
       </form>
       <FilterMenu

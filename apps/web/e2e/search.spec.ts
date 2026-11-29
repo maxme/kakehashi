@@ -34,3 +34,16 @@ test("a misspelled word still finds its entry (manakemono → namakemono)", asyn
   await page.goto("/search?q=manakemono");
   await expect(page.locator('a[href*="&id="]').first()).toBeVisible();
 });
+
+test("suggestions of words starting with the typed reading appear while typing, without a search", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const box = page.getByRole("searchbox", { name: "Search the dictionary" });
+  await box.pressSequentially("neko", { delay: 50 });
+  const suggestion = page.locator("form button").filter({ hasText: "ねこ" }).first();
+  await expect(suggestion).toBeVisible();
+  expect(new URL(page.url()).search).toBe("");
+  await suggestion.click();
+  await page.waitForURL(/\/search\?q=.*&id=\d+/);
+});

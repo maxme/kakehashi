@@ -17,4 +17,5 @@ export * from "./integrations";
 export * as schema from "./schema";
 export * from "./search";
 export * from "./sentence-stats";
+export * from "./suggest";
 export * from "./user-data";
