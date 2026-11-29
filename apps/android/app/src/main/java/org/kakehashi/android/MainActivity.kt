@@ -1,5 +1,6 @@
 package org.kakehashi.android
 
+import android.net.Uri
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -7,7 +8,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -21,12 +21,15 @@ import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import org.kakehashi.android.data.KakehashiApi
 import org.kakehashi.android.data.ServerSettings
 import org.kakehashi.android.ui.AccountScreen
+import org.kakehashi.android.ui.HistoryScreen
 import org.kakehashi.android.ui.KakehashiTheme
 import org.kakehashi.android.ui.ListDetailScreen
 import org.kakehashi.android.ui.ListsScreen
@@ -51,8 +54,9 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private const val SEARCH = "search"
+private const val SEARCH = "search?q={q}"
 private const val WORD = "word/{id}"
+private const val HISTORY = "history"
 private const val LISTS = "lists"
 private const val LIST = "list/{id}"
 private const val LOGIN = "login"
@@ -62,7 +66,7 @@ private const val SETTINGS = "settings"
 @Composable
 fun KakehashiApp(api: KakehashiApi, settings: ServerSettings) {
     val navController = rememberNavController()
-    // Recomputed on each navigation (the screens below read it when they are shown).
+    // Read by the screens each time they are shown; updated on sign-in and sign-out.
     var signedIn by remember { mutableStateOf(settings.sessionCookie != null) }
     val signIn = { navController.navigate(LOGIN) }
 
@@ -73,6 +77,7 @@ fun KakehashiApp(api: KakehashiApi, settings: ServerSettings) {
                 title = { Text("架け橋 Kakehashi") },
                 actions = {
                     Row {
+                        TextButton(onClick = { navController.navigate(HISTORY) }) { Text("Historique") }
                         TextButton(onClick = { navController.navigate(LISTS) }) { Text("Listes") }
                         TextButton(onClick = { navController.navigate(SETTINGS) }) { Text("Paramètres") }
                     }
@@ -81,15 +86,27 @@ fun KakehashiApp(api: KakehashiApi, settings: ServerSettings) {
         },
     ) { padding ->
         NavHost(navController, startDestination = SEARCH, modifier = Modifier.padding(padding)) {
-            composable(SEARCH) {
+            composable(SEARCH, arguments = listOf(navArgument("q") { type = NavType.StringType; defaultValue = "" })) { entry ->
                 val model: SearchViewModel = viewModel(
-                    factory = viewModelFactory { initializer { SearchViewModel(api) } },
+                    factory = viewModelFactory { initializer { SearchViewModel(api) { signedIn } } },
                 )
-                SearchScreen(model, onOpenWord = { id -> navController.navigate("word/$id") })
+                SearchScreen(
+                    viewModel = model,
+                    initialQuery = entry.arguments?.getString("q").orEmpty(),
+                    onOpenWord = { id -> navController.navigate("word/$id") },
+                )
             }
             composable(WORD) { entry ->
                 val id = entry.arguments?.getString("id")?.toIntOrNull() ?: 0
                 WordScreen(api, id, signedIn = signedIn, onSignIn = signIn)
+            }
+            composable(HISTORY) {
+                HistoryScreen(
+                    api = api,
+                    signedIn = signedIn,
+                    onSignIn = signIn,
+                    onOpenSearch = { query -> navController.navigate("search?q=${Uri.encode(query)}") },
+                )
             }
             composable(LISTS) {
                 ListsScreen(

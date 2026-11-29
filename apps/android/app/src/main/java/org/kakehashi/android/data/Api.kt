@@ -41,6 +41,26 @@ class KakehashiApi(
         query("entry", input, EntryDetails.serializer())
     }
 
+    /** Words that start with the reading or kanji typed (not a search: nothing is listed as results). */
+    suspend fun suggest(prefix: String): List<Headword> = withContext(Dispatchers.IO) {
+        query("suggest", buildJsonObject { put("prefix", prefix) }, ListSerializer(Headword.serializer()))
+    }
+
+    suspend fun history(limit: Int = 50): List<SearchHistoryItem> = withContext(Dispatchers.IO) {
+        query("history.list", buildJsonObject { put("limit", limit) }, ListSerializer(SearchHistoryItem.serializer()))
+    }
+
+    suspend fun recordSearch(query: String, lang: String) = withContext(Dispatchers.IO) {
+        mutateVoid("history.record", buildJsonObject {
+            put("query", query)
+            put("lang", lang)
+        })
+    }
+
+    suspend fun clearHistory() = withContext(Dispatchers.IO) {
+        mutateVoid("history.clear", JsonObject(emptyMap()))
+    }
+
     suspend fun myLists(): List<ListSummary> = withContext(Dispatchers.IO) {
         query("lists.list", JsonObject(emptyMap()), ListSerializer(ListSummary.serializer()))
     }
