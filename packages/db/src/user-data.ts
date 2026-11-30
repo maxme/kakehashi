@@ -1,6 +1,16 @@
 import { and, asc, desc, eq, inArray, sql } from "drizzle-orm";
 import type { Db } from "./index";
-import { entryKanji, entryReadings, listItems, lists, searchHistory } from "./schema";
+import {
+  entries,
+  entryFrequencies,
+  entryKanji,
+  entryReadings,
+  glosses,
+  listItems,
+  lists,
+  searchHistory,
+  wordFurigana,
+} from "./schema";
 import type { GlossLang } from "./search";
 
 /** Name of the list every account starts with; it cannot be deleted. */
@@ -68,8 +78,24 @@ export async function deleteList(db: Db, userId: string, listId: number) {
     .where(and(eq(lists.id, listId), eq(lists.userId, userId), eq(lists.isDefault, false)));
 }
 
-/** The dictionary entries in a list, with the headword shown for each. */
-export async function listEntries(db: Db, userId: string, listId: number) {
+/** A word in a list: its headword, badges (commonness, JLPT, frequency), a gloss and its furigana. */
+export interface ListWord extends Headword {
+  rank: number;
+  jlpt: number | null;
+  frequency: number | null;
+  /** The first gloss in the requested language (English when the word has none in it). */
+  gloss: string | null;
+  /** Furigana segments of the headword, or null when it has none (kana words). */
+  furigana: { text: string; reading?: string }[] | null;
+}
+
+/** The dictionary entries in a list, most recently added first, with what a list row shows. */
+export async function listEntries(
+  db: Db,
+  userId: string,
+  listId: number,
+  lang: GlossLang = "en",
+): Promise<ListWord[] | null> {
   if (!(await ownedList(db, userId, listId))) return null;
   const items = await db
     .select({ entryId: listItems.entryId })
@@ -77,10 +103,60 @@ export async function listEntries(db: Db, userId: string, listId: number) {
     .where(eq(listItems.listId, listId))
     .orderBy(desc(listItems.addedAt));
   const ids = items.flatMap((i) => (i.entryId === null ? [] : [i.entryId]));
-  const heads = await headwords(db, ids);
+  if (ids.length === 0) return [];
+  const [heads, levels, frequencies, glossRows, furiganaRows] = await Promise.all([
+    headwords(db, ids),
+    db
+      .select({ id: entries.id, rank: entries.rank, jlpt: entries.jlpt })
+      .from(entries)
+      .where(inArray(entries.id, ids)),
+    db
+      .select({ id: entryFrequencies.entryId, rank: sql<number>`min(${entryFrequencies.rank})` })
+      .from(entryFrequencies)
+      .where(inArray(entryFrequencies.entryId, ids))
+      .groupBy(entryFrequencies.entryId),
+    db
+      .select({
+        entryId: glosses.entryId,
+        senseId: glosses.senseId,
+        lang: glosses.lang,
+        text: glosses.text,
+        position: glosses.position,
+      })
+      .from(glosses)
+      .where(inArray(glosses.entryId, ids))
+      .orderBy(asc(glosses.senseId), asc(glosses.position)),
+    db
+      .select({
+        kanji: wordFurigana.kanji,
+        reading: wordFurigana.reading,
+        segments: wordFurigana.segments,
+      })
+      .from(wordFurigana),
+  ]);
+  const level = new Map(levels.map((r) => [r.id, r]));
+  const frequency = new Map(frequencies.map((r) => [r.id, Number(r.rank)]));
+  const furigana = new Map(
+    furiganaRows.map((r) => [`${r.kanji}\n${r.reading}`, r.segments as ListWord["furigana"]]),
+  );
   return ids.flatMap((id) => {
     const head = heads.get(id);
-    return head ? [head] : [];
+    if (!head) return [];
+    const own = glossRows.filter((g) => g.entryId === id);
+    const pick = (l: GlossLang) => own.find((g) => g.lang === l && g.text !== null)?.text ?? null;
+    const shown = pick(lang) ?? (lang === "en" ? null : pick("en"));
+    const lv = level.get(id);
+    const withKanji = head.kanji !== null;
+    return [
+      {
+        ...head,
+        rank: lv?.rank ?? 1000,
+        jlpt: lv?.jlpt ?? null,
+        frequency: frequency.get(id) ?? null,
+        gloss: shown,
+        furigana: withKanji ? (furigana.get(`${head.kanji}\n${head.reading}`) ?? null) : null,
+      },
+    ];
   });
 }
 

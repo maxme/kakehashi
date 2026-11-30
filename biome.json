@@ -14,7 +14,10 @@
       "!**/.claude",
       "!data/raw",
       "!**/test-results",
-      "!**/playwright-report"
+      "!**/playwright-report",
+      "!apps/android/**/build",
+      "!apps/android/.gradle",
+      "!apps/android/gradle"
     ]
   },
   "formatter": {

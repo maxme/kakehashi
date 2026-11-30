@@ -4,11 +4,12 @@ import type { Lang } from "@kakehashi/core";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { SignInPrompt } from "@/components/sign-in-prompt";
+import { Badge } from "@/components/ui";
 import { authClient } from "@/lib/auth-client";
 import { messages } from "@/lib/i18n";
 import { trpc } from "@/lib/trpc";
 
-type Word = { entryId: number; kanji: string | null; reading: string };
+type Word = Awaited<ReturnType<typeof trpc.lists.entries.query>>[number];
 
 /** The words in one list, with a link to each and a way to remove it. */
 export function ListView({ listId, lang }: { listId: number; lang: Lang }) {
@@ -23,14 +24,14 @@ export function ListView({ listId, lang }: { listId: number; lang: Lang }) {
     try {
       const [lists, entries] = await Promise.all([
         trpc.lists.list.query(),
-        trpc.lists.entries.query({ id: listId }),
+        trpc.lists.entries.query({ id: listId, lang }),
       ]);
       setName(lists.find((l) => l.id === listId)?.name ?? null);
       setWords(entries);
     } catch {
       setMissing(true);
     }
-  }, [listId]);
+  }, [listId, lang]);
 
   useEffect(() => {
     if (signedIn && Number.isInteger(listId)) load();
@@ -63,16 +64,15 @@ export function ListView({ listId, lang }: { listId: number; lang: Lang }) {
             <li key={w.entryId} className="flex items-center gap-4 px-4 py-3">
               <Link
                 href={`/search?q=${encodeURIComponent(w.reading)}&id=${w.entryId}`}
-                className="flex flex-1 items-baseline gap-3 hover:text-accent"
+                className="flex min-w-0 flex-1 flex-col gap-1 hover:text-accent"
               >
-                <span lang="ja" className="font-word-jp text-xl font-bold">
-                  {w.kanji ?? w.reading}
+                <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <ListHeadword word={w} />
+                  {w.rank < 1000 && <Badge tone="accent">{m.search.common}</Badge>}
+                  {w.frequency !== null && <Badge>{`top ${w.frequency}`}</Badge>}
+                  {w.jlpt !== null && <Badge title="OpenJLPT">{`JLPT N${w.jlpt}`}</Badge>}
                 </span>
-                {w.kanji && (
-                  <span lang="ja" className="text-muted">
-                    {w.reading}
-                  </span>
-                )}
+                {w.gloss && <span className="truncate text-sm text-muted">{w.gloss}</span>}
               </Link>
               <button
                 type="button"
@@ -86,5 +86,36 @@ export function ListView({ listId, lang }: { listId: number; lang: Lang }) {
         </ul>
       )}
     </div>
+  );
+}
+
+/**
+ * The headword with its furigana above the kanji (as in the word page). A kana word has no
+ * furigana, so it is shown as it is.
+ */
+function ListHeadword({ word }: { word: Word }) {
+  const className = "font-word-jp text-xl font-bold";
+  if (word.kanji === null || word.furigana === null) {
+    return (
+      <span lang="ja" className={className}>
+        {word.kanji ?? word.reading}
+      </span>
+    );
+  }
+  return (
+    <span lang="ja" className={className}>
+      {word.furigana.map((segment, i) =>
+        segment.reading ? (
+          // biome-ignore lint/suspicious/noArrayIndexKey: segments have no id
+          <ruby key={i}>
+            {segment.text}
+            <rt className="text-[0.5em] font-normal text-muted">{segment.reading}</rt>
+          </ruby>
+        ) : (
+          // biome-ignore lint/suspicious/noArrayIndexKey: segments have no id
+          <span key={i}>{segment.text}</span>
+        ),
+      )}
+    </span>
   );
 }
