@@ -62,11 +62,13 @@ const lists = t.router({
     .input(z.object({ id: listId }))
     .mutation(({ ctx, input }) => deleteList(ctx.db, ctx.userId, input.id)),
 
-  entries: protectedProcedure.input(z.object({ id: listId })).query(async ({ ctx, input }) => {
-    const items = await listEntries(ctx.db, ctx.userId, input.id);
-    if (!items) throw new TRPCError({ code: "NOT_FOUND" });
-    return items;
-  }),
+  entries: protectedProcedure
+    .input(z.object({ id: listId, lang }))
+    .query(async ({ ctx, input }) => {
+      const items = await listEntries(ctx.db, ctx.userId, input.id, input.lang);
+      if (!items) throw new TRPCError({ code: "NOT_FOUND" });
+      return items;
+    }),
 
   add: protectedProcedure.input(z.object({ listId, entryId })).mutation(async ({ ctx, input }) => {
     if (!(await addToList(ctx.db, ctx.userId, input.listId, input.entryId))) {
