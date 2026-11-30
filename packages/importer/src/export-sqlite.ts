@@ -1,0 +1,162 @@
+import { mkdirSync, rmSync, statSync } from "node:fs";
+import { dirname } from "node:path";
+import { DatabaseSync } from "node:sqlite";
+import { fileURLToPath } from "node:url";
+import { createDb } from "@kakehashi/db";
+
+/**
+ * Writes the offline dictionary of the Android app: one SQLite file with the words, readings,
+ * senses (English and French glosses), kanji, furigana, JLPT and frequency badges, and example
+ * sentences. The app reads it with SQL; the search logic is in apps/android.
+ *
+ * Usage: pnpm export:android   (env: DATABASE_URL, ANDROID_OUT, SENTENCES_PER_ENTRY)
+ */
+const outFile = process.env.ANDROID_OUT
+  ? process.env.ANDROID_OUT
+  : fileURLToPath(
+      new URL("../../../apps/android/app/src/main/assets/dictionary.db", import.meta.url),
+    );
+const sentencesPerEntry = Number(process.env.SENTENCES_PER_ENTRY ?? 3);
+/** Array columns are stored joined by this separator (never found in dictionary text). */
+const SEP = "\u001f";
+
+const db = createDb();
+const pg = db.$client;
+
+mkdirSync(dirname(outFile), { recursive: true });
+rmSync(outFile, { force: true });
+const out = new DatabaseSync(outFile);
+out.exec(`
+  PRAGMA journal_mode = OFF;
+  PRAGMA synchronous = OFF;
+  CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT);
+  CREATE TABLE entries(id INTEGER PRIMARY KEY, rank INTEGER NOT NULL, jlpt INTEGER, frequency INTEGER);
+  CREATE TABLE kanji(entry_id INTEGER NOT NULL, position INTEGER NOT NULL, text TEXT NOT NULL, info TEXT NOT NULL);
+  CREATE INDEX kanji_text ON kanji(text);
+  CREATE INDEX kanji_entry ON kanji(entry_id);
+  CREATE TABLE readings(entry_id INTEGER NOT NULL, position INTEGER NOT NULL, text TEXT NOT NULL,
+    hiragana TEXT NOT NULL, romaji TEXT NOT NULL, no_kanji INTEGER NOT NULL, restrict_to TEXT NOT NULL);
+  CREATE INDEX readings_hiragana ON readings(hiragana);
+  CREATE INDEX readings_entry ON readings(entry_id);
+  CREATE TABLE senses(id INTEGER PRIMARY KEY, entry_id INTEGER NOT NULL, position INTEGER NOT NULL,
+    pos TEXT NOT NULL, misc TEXT NOT NULL, info TEXT);
+  CREATE INDEX senses_entry ON senses(entry_id);
+  CREATE TABLE glosses(sense_id INTEGER NOT NULL, entry_id INTEGER NOT NULL, lang TEXT NOT NULL,
+    position INTEGER NOT NULL, text TEXT NOT NULL);
+  CREATE INDEX glosses_entry ON glosses(entry_id);
+  CREATE INDEX glosses_text ON glosses(text COLLATE NOCASE);
+  CREATE TABLE kanji_info(literal TEXT PRIMARY KEY, meanings_en TEXT NOT NULL, meanings_fr TEXT NOT NULL,
+    on_readings TEXT NOT NULL, kun_readings TEXT NOT NULL, jlpt INTEGER, grade INTEGER, stroke_count INTEGER);
+  CREATE TABLE furigana(kanji TEXT NOT NULL, reading TEXT NOT NULL, segments TEXT NOT NULL,
+    PRIMARY KEY(kanji, reading));
+  CREATE TABLE sentences(id INTEGER PRIMARY KEY, ja TEXT NOT NULL, en TEXT, fr TEXT);
+  CREATE TABLE entry_sentences(entry_id INTEGER NOT NULL, sentence_id INTEGER NOT NULL, verified INTEGER NOT NULL);
+  CREATE INDEX entry_sentences_entry ON entry_sentences(entry_id);
+`);
+
+const arr = (values: unknown): string => (Array.isArray(values) ? values.join(SEP) : "");
+let count = 0;
+
+/** Streams a Postgres query into a prepared SQLite insert, in one transaction. */
+async function copy(
+  query: string,
+  params: unknown[],
+  insert: string,
+  map: (row: Record<string, unknown>) => unknown[],
+) {
+  const statement = out.prepare(insert);
+  for await (const chunk of pg.unsafe(query, params as never[]).cursor(2000)) {
+    for (const row of chunk) {
+      statement.run(...(map(row) as never[]));
+      count++;
+    }
+  }
+}
+
+out.exec("BEGIN");
+await copy(
+  `SELECT e.id, e.rank, e.jlpt, (SELECT min(f.rank) FROM entry_frequencies f WHERE f.entry_id = e.id) AS frequency FROM entries e`,
+  [],
+  "INSERT INTO entries VALUES (?, ?, ?, ?)",
+  (r) => [r.id, r.rank, r.jlpt, r.frequency],
+);
+await copy(
+  `SELECT entry_id, position, text, info FROM entry_kanji ORDER BY entry_id, position`,
+  [],
+  "INSERT INTO kanji VALUES (?, ?, ?, ?)",
+  (r) => [r.entry_id, r.position, r.text, arr(r.info)],
+);
+await copy(
+  `SELECT entry_id, position, text, hiragana, romaji, no_kanji, restrict_to FROM entry_readings ORDER BY entry_id, position`,
+  [],
+  "INSERT INTO readings VALUES (?, ?, ?, ?, ?, ?, ?)",
+  (r) => [
+    r.entry_id,
+    r.position,
+    r.text,
+    r.hiragana,
+    r.romaji,
+    r.no_kanji ? 1 : 0,
+    arr(r.restrict_to),
+  ],
+);
+await copy(
+  `SELECT id, entry_id, position, parts_of_speech, misc, info FROM senses`,
+  [],
+  "INSERT INTO senses VALUES (?, ?, ?, ?, ?, ?)",
+  (r) => [r.id, r.entry_id, r.position, arr(r.parts_of_speech), arr(r.misc), r.info],
+);
+await copy(
+  `SELECT sense_id, entry_id, lang, position, text FROM glosses WHERE lang IN ('en', 'fr') ORDER BY sense_id, position`,
+  [],
+  "INSERT INTO glosses VALUES (?, ?, ?, ?, ?)",
+  (r) => [r.sense_id, r.entry_id, r.lang, r.position, r.text],
+);
+await copy(
+  `SELECT literal, meanings_en, meanings_fr, on_readings, kun_readings, jlpt, grade, stroke_count FROM kanji`,
+  [],
+  "INSERT INTO kanji_info VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+  (r) => [
+    r.literal,
+    arr(r.meanings_en),
+    arr(r.meanings_fr),
+    arr(r.on_readings),
+    arr(r.kun_readings),
+    r.jlpt,
+    r.grade,
+    r.stroke_count,
+  ],
+);
+await copy(
+  `SELECT kanji, reading, segments FROM word_furigana`,
+  [],
+  "INSERT INTO furigana VALUES (?, ?, ?)",
+  (r) => [r.kanji, r.reading, JSON.stringify(r.segments)],
+);
+// The sentences of each entry (verified ones first), a few per entry, as on the static site.
+await copy(
+  `SELECT entry_id, sentence_id, verified FROM (
+     SELECT es.entry_id, es.sentence_id, es.verified,
+            row_number() OVER (PARTITION BY es.entry_id ORDER BY es.verified DESC, es.sentence_id) AS n
+     FROM entry_sentences es) t WHERE n <= $1`,
+  [sentencesPerEntry],
+  "INSERT INTO entry_sentences VALUES (?, ?, ?)",
+  (r) => [r.entry_id, r.sentence_id, r.verified ? 1 : 0],
+);
+await copy(
+  `SELECT DISTINCT s.id, s.ja, s.en, s.fr FROM sentences s
+   JOIN entry_sentences es ON es.sentence_id = s.id`,
+  [],
+  "INSERT INTO sentences VALUES (?, ?, ?, ?)",
+  (r) => [r.id, r.ja, r.en, r.fr],
+);
+out.exec("COMMIT");
+
+out.prepare("INSERT INTO meta VALUES ('generated_at', ?)").run(new Date().toISOString());
+out.prepare("INSERT INTO meta VALUES ('schema', '1')").run();
+out.exec("VACUUM");
+out.close();
+await pg.end();
+
+const mb = (bytes: number) => `${(bytes / 1024 / 1024).toFixed(1)} MB`;
+console.log(`${count} rows → ${outFile} (${mb(statSync(outFile).size)})`);

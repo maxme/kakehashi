@@ -40,7 +40,12 @@ data class EntryDetails(
     val sentences: List<ExampleSentence> = emptyList(),
     val frequencies: List<Frequency> = emptyList(),
     val expressions: List<Expression> = emptyList(),
+    /** Where the reading of each kanji group is (JmdictFurigana); null when the word has none. */
+    val furigana: List<FuriganaSegment>? = null,
 )
+
+@Serializable
+data class FuriganaSegment(val text: String, val reading: String? = null)
 
 @Serializable
 data class KanjiForm(val text: String, val info: List<String> = emptyList())

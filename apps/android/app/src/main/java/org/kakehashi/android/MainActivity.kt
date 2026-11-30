@@ -27,6 +27,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import org.kakehashi.android.data.KakehashiApi
+import org.kakehashi.android.data.OfflineDatabase
+import org.kakehashi.android.data.OfflineDictionary
 import org.kakehashi.android.data.ServerSettings
 import org.kakehashi.android.ui.AccountScreen
 import org.kakehashi.android.ui.HistoryScreen
@@ -46,9 +48,10 @@ class MainActivity : ComponentActivity() {
             serverUrl = { settings.serverUrl },
             sessionCookie = { settings.sessionCookie },
         )
+        val dictionary = OfflineDictionary(OfflineDatabase(applicationContext))
         setContent {
             KakehashiTheme {
-                KakehashiApp(api = api, settings = settings)
+                KakehashiApp(api = api, dictionary = dictionary, settings = settings)
             }
         }
     }
@@ -64,7 +67,7 @@ private const val SETTINGS = "settings"
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun KakehashiApp(api: KakehashiApi, settings: ServerSettings) {
+fun KakehashiApp(api: KakehashiApi, dictionary: OfflineDictionary, settings: ServerSettings) {
     val navController = rememberNavController()
     // Read by the screens each time they are shown; updated on sign-in and sign-out.
     var signedIn by remember { mutableStateOf(settings.sessionCookie != null) }
@@ -88,7 +91,7 @@ fun KakehashiApp(api: KakehashiApi, settings: ServerSettings) {
         NavHost(navController, startDestination = SEARCH, modifier = Modifier.padding(padding)) {
             composable(SEARCH, arguments = listOf(navArgument("q") { type = NavType.StringType; defaultValue = "" })) { entry ->
                 val model: SearchViewModel = viewModel(
-                    factory = viewModelFactory { initializer { SearchViewModel(api) { signedIn } } },
+                    factory = viewModelFactory { initializer { SearchViewModel(api, dictionary) { signedIn } } },
                 )
                 SearchScreen(
                     viewModel = model,
@@ -98,7 +101,7 @@ fun KakehashiApp(api: KakehashiApi, settings: ServerSettings) {
             }
             composable(WORD) { entry ->
                 val id = entry.arguments?.getString("id")?.toIntOrNull() ?: 0
-                WordScreen(api, id, signedIn = signedIn, onSignIn = signIn)
+                WordScreen(dictionary, api, id, signedIn = signedIn, onSignIn = signIn)
             }
             composable(HISTORY) {
                 HistoryScreen(

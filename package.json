@@ -25,6 +25,7 @@
     "data:update": "pnpm db:migrate && pnpm import:download && pnpm import:all && pnpm download:frequency && pnpm import:frequency",
     "import:sentences": "pnpm --filter @kakehashi/importer load sentences",
     "import:all": "pnpm --filter @kakehashi/importer load all",
+    "export:android": "pnpm --filter @kakehashi/importer export-android",
     "export:static": "pnpm --filter @kakehashi/importer export",
     "dev": "pnpm --filter @kakehashi/web dev",
     "translate": "pnpm --filter @kakehashi/importer translate",

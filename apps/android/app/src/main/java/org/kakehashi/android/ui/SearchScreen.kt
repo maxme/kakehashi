@@ -31,7 +31,9 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.ViewModel
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -39,13 +41,18 @@ import kotlinx.coroutines.launch
 import org.kakehashi.android.data.Headword
 import org.kakehashi.android.data.Kana
 import org.kakehashi.android.data.KakehashiApi
+import org.kakehashi.android.data.OfflineDictionary
 import org.kakehashi.android.data.SearchResult
 
 /**
  * Search state. The search runs on Enter (and is recorded in the history when signed in); the
  * suggestions are only listed while typing, and are not a search.
  */
-class SearchViewModel(private val api: KakehashiApi, private val signedIn: () -> Boolean) : ViewModel() {
+class SearchViewModel(
+    private val api: KakehashiApi,
+    private val dictionary: OfflineDictionary,
+    private val signedIn: () -> Boolean,
+) : ViewModel() {
     private val _results = MutableStateFlow<List<SearchResult>>(emptyList())
     val results: StateFlow<List<SearchResult>> = _results.asStateFlow()
     private val _suggestions = MutableStateFlow<List<Headword>>(emptyList())
@@ -65,7 +72,7 @@ class SearchViewModel(private val api: KakehashiApi, private val signedIn: () ->
         _loading.value = true
         _error.value = null
         try {
-            _results.value = api.search(q, "en")
+            _results.value = withContext(Dispatchers.IO) { dictionary.search(q, "en") }
             if (signedIn()) runCatching { api.recordSearch(q, "en") }
         } catch (e: Exception) {
             _error.value = e.message ?: "search failed"
@@ -76,7 +83,8 @@ class SearchViewModel(private val api: KakehashiApi, private val signedIn: () ->
 
     suspend fun suggest(query: String) {
         val prefix = Kana.suggestionPrefix(query)
-        _suggestions.value = if (prefix == null) emptyList() else runCatching { api.suggest(prefix) }.getOrDefault(emptyList())
+        _suggestions.value = if (prefix == null) emptyList()
+        else withContext(Dispatchers.IO) { dictionary.suggest(prefix) }
     }
 }
 

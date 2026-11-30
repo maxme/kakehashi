@@ -10,7 +10,8 @@
     "download:frequency": "tsx src/download-frequency.ts",
     "load": "tsx src/cli.ts",
     "translate": "tsx src/translate-cli.ts",
-    "export": "tsx src/export-static-cli.ts"
+    "export": "tsx src/export-static-cli.ts",
+    "export-android": "tsx src/export-sqlite.ts"
   },
   "dependencies": {
     "@kakehashi/core": "workspace:*",
