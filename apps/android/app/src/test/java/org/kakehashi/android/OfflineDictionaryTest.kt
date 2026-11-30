@@ -1,0 +1,67 @@
+package org.kakehashi.android
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
+import org.junit.Assume.assumeTrue
+import org.junit.Before
+import org.junit.Test
+import org.kakehashi.android.data.JdbcOfflineSql
+import org.kakehashi.android.data.OfflineDictionary
+import java.io.File
+
+/** Runs the offline search on the real dictionary.db (made by `pnpm --filter @kakehashi/importer exec tsx src/export-sqlite.ts`). */
+class OfflineDictionaryTest {
+    private lateinit var dictionary: OfflineDictionary
+
+    @Before
+    fun open() {
+        val file = File("src/main/assets/dictionary.db")
+        assumeTrue("dictionary.db not generated yet", file.exists())
+        dictionary = OfflineDictionary(JdbcOfflineSql(file.absolutePath))
+    }
+
+    @Test
+    fun `a kana or kanji word finds its entry first`() {
+        assertEquals(1467640, dictionary.search("ねこ", "en").first().id)
+        assertEquals(1467640, dictionary.search("猫", "en").first().id)
+        assertEquals(1467640, dictionary.search("ネコ", "en").first().id)
+    }
+
+    @Test
+    fun `romaji is read as hiragana to find words`() {
+        assertEquals(1467640, dictionary.search("neko", "en").first().id)
+    }
+
+    @Test
+    fun `an English word finds the words whose gloss has it`() {
+        val results = dictionary.search("cat", "en")
+        assertTrue(results.any { it.id == 1467640 })
+    }
+
+    @Test
+    fun `results carry the badges and the glosses of the language`() {
+        val cat = dictionary.search("猫", "en").first { it.id == 1467640 }
+        assertEquals(listOf("猫"), cat.kanji)
+        assertTrue(cat.senses.first().glosses.any { it.startsWith("cat") })
+        assertEquals(5, cat.jlpt)
+        assertTrue(cat.rank < 1000)
+    }
+
+    @Test
+    fun `suggestions list the words starting with the reading typed`() {
+        val suggestions = dictionary.suggest("ねこ")
+        assertEquals(1467640, suggestions.first().entryId)
+        assertTrue(suggestions.all { it.reading.startsWith("ねこ") })
+    }
+
+    @Test
+    fun `a word page has its senses, kanji and the furigana of its kanji`() {
+        val eat = dictionary.search("食べる", "en").first()
+        val entry = dictionary.entry(eat.id, "en")
+        assertNotNull(entry)
+        assertTrue(entry!!.senses["en"].orEmpty().any { it.glosses.any { g -> g.contains("eat") } })
+        assertEquals("食", entry.furigana!!.first().text)
+        assertEquals("た", entry.furigana!!.first().reading)
+    }
+}

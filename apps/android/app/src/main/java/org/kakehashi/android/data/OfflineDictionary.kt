@@ -1,0 +1,247 @@
+package org.kakehashi.android.data
+
+import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.json.Json
+
+/**
+ * Search and word pages without a network, over dictionary.db (see packages/importer, export-sqlite).
+ * Results have the same shape as the server's, so the screens do not care where they come from.
+ */
+class OfflineDictionary(private val sql: OfflineSql) {
+
+    /** Words matching what was typed: kana or kanji, romaji read as hiragana, or a word of the gloss. */
+    fun search(query: String, lang: String, limit: Int = 30): List<SearchResult> {
+        val q = query.trim()
+        if (q.isEmpty()) return emptyList()
+        val ids = LinkedHashSet<Int>()
+        val japanese = Kana.katakanaToHiragana(q)
+        if (isJapanese(q)) {
+            ids += idsOf(exactJapanese(q, japanese), limit)
+            if (ids.size < limit) ids += idsOf(prefixJapanese(q, japanese), limit - ids.size)
+        } else {
+            Kana.hiraganaHint(q)?.let { reading ->
+                ids += idsOf(exactReading(reading), limit)
+            }
+        }
+        if (ids.size < limit) ids += idsOf(glossMatches(q, lang), limit - ids.size)
+        if (ids.isEmpty()) return emptyList()
+        return resultsFor(ids.toList(), lang)
+    }
+
+    /** Words whose kanji or reading starts with the prefix, most common first. */
+    fun suggest(prefix: String, limit: Int = 8): List<Headword> {
+        val p = prefix.trim()
+        if (p.isEmpty()) return emptyList()
+        val hasKanji = p.any { it.code in 0x4E00..0x9FFF }
+        val ids = if (hasKanji) idsOf(prefixKanji(p), limit) else idsOf(prefixReading(Kana.katakanaToHiragana(p)), limit)
+        return ids.mapNotNull { id -> headwordOf(id) }
+    }
+
+    /** A word's details: forms, senses in both languages, kanji, furigana and example sentences. */
+    fun entry(id: Int, lang: String): EntryDetails? {
+        val row = sql.rows("SELECT rank, jlpt, frequency FROM entries WHERE id = ?", listOf(id.toString())).firstOrNull()
+            ?: return null
+        val kanji = sql.rows("SELECT text, info FROM kanji WHERE entry_id = ? ORDER BY position", listOf(id.toString()))
+            .map { KanjiForm(it.getValue("text").orEmpty(), splitList(it["info"])) }
+        val readings = sql.rows(
+            "SELECT text, romaji, no_kanji, restrict_to FROM readings WHERE entry_id = ? ORDER BY position",
+            listOf(id.toString()),
+        ).map {
+            ReadingForm(
+                text = it.getValue("text").orEmpty(),
+                romaji = it.getValue("romaji").orEmpty(),
+                noKanji = it["no_kanji"] == "1",
+                restrictTo = splitList(it["restrict_to"]),
+            )
+        }
+        val own = sensesOf(listOf(id)).getOrDefault(id, emptyMap()).values.toList()
+        val kanjiInfo = kanji.flatMap { it.text.map(Char::toString) }.distinct().mapNotNull { literal ->
+            sql.rows(
+                "SELECT meanings_en, meanings_fr, on_readings, kun_readings FROM kanji_info WHERE literal = ?",
+                listOf(literal),
+            ).firstOrNull()?.let { info ->
+                KanjiInfo(
+                    literal = literal,
+                    meanings = splitList(info[if (lang == "fr") "meanings_fr" else "meanings_en"]),
+                    onReadings = splitList(info["on_readings"]),
+                    kunReadings = splitList(info["kun_readings"]),
+                )
+            }
+        }
+        val main = kanji.firstOrNull()?.text
+        val shownReading = readings.firstOrNull { it.restrictTo.isEmpty() || (main != null && main in it.restrictTo) }?.text
+        return EntryDetails(
+            id = id,
+            rank = row["rank"]?.toIntOrNull() ?: 1000,
+            jlpt = row["jlpt"]?.toIntOrNull(),
+            kanji = kanji,
+            readings = readings,
+            senses = mapOf(
+                "en" to own.filter { it.en.isNotEmpty() || it.partsOfSpeech.isNotEmpty() }.map { it.toFull("en") },
+                "fr" to own.filter { it.fr.isNotEmpty() }.map { it.toFull("fr") },
+            ),
+            kanjiInfo = kanjiInfo,
+            sentences = sentencesOf(id),
+            frequencies = row["frequency"]?.toIntOrNull()?.let { listOf(Frequency("best", it, null)) }.orEmpty(),
+            furigana = if (main != null && shownReading != null) furiganaOf(main, shownReading) else null,
+        )
+    }
+
+    // ---- queries -------------------------------------------------------------------------------
+
+    private fun exactJapanese(q: String, hiragana: String): List<Row> = sql.rows(
+        """SELECT e.id, e.rank FROM entries e
+           WHERE e.id IN (SELECT entry_id FROM kanji WHERE text = ?)
+              OR e.id IN (SELECT entry_id FROM readings WHERE hiragana = ?)
+           ORDER BY e.rank, e.id LIMIT 200""",
+        listOf(q, hiragana),
+    )
+
+    private fun prefixJapanese(q: String, hiragana: String): List<Row> = sql.rows(
+        """SELECT e.id, e.rank FROM entries e
+           WHERE e.id IN (SELECT entry_id FROM kanji WHERE text LIKE ? || '%')
+              OR e.id IN (SELECT entry_id FROM readings WHERE hiragana LIKE ? || '%')
+           ORDER BY e.rank, e.id LIMIT 200""",
+        listOf(q, hiragana),
+    )
+
+    private fun exactReading(hiragana: String): List<Row> = sql.rows(
+        """SELECT e.id, e.rank FROM entries e
+           WHERE e.id IN (SELECT entry_id FROM readings WHERE hiragana = ?)
+           ORDER BY e.rank, e.id LIMIT 200""",
+        listOf(hiragana),
+    )
+
+    private fun prefixKanji(p: String): List<Row> = sql.rows(
+        """SELECT e.id, e.rank FROM entries e
+           WHERE e.id IN (SELECT entry_id FROM kanji WHERE text LIKE ? || '%')
+           ORDER BY e.rank, e.id LIMIT 200""",
+        listOf(p),
+    )
+
+    private fun prefixReading(p: String): List<Row> = sql.rows(
+        """SELECT e.id, e.rank FROM entries e
+           WHERE e.id IN (SELECT entry_id FROM readings WHERE hiragana LIKE ? || '%')
+           ORDER BY e.rank, e.id LIMIT 200""",
+        listOf(p),
+    )
+
+    /** Words with a gloss that is the query, starts with it, or contains it as a word. */
+    private fun glossMatches(q: String, lang: String): List<Row> = sql.rows(
+        """SELECT e.id, e.rank FROM entries e
+           WHERE e.id IN (
+             SELECT DISTINCT entry_id FROM glosses
+             WHERE lang = ? AND (text LIKE ? || '%' OR text LIKE '% ' || ? || '%' OR text LIKE '%(' || ? || '%'))
+           ORDER BY e.rank, e.id LIMIT 200""",
+        listOf(lang, q, q, q),
+    )
+
+    private fun furiganaOf(kanji: String, reading: String): List<FuriganaSegment>? {
+        val segments = sql.rows(
+            "SELECT segments FROM furigana WHERE kanji = ? AND reading = ?",
+            listOf(kanji, reading),
+        ).firstOrNull()?.get("segments") ?: return null
+        return Json.decodeFromString(ListSerializer(FuriganaSegment.serializer()), segments)
+    }
+
+    private fun sentencesOf(id: Int): List<ExampleSentence> = sql.rows(
+        """SELECT s.id, s.ja, s.en, s.fr FROM entry_sentences es JOIN sentences s ON s.id = es.sentence_id
+           WHERE es.entry_id = ? ORDER BY es.verified DESC, s.id""",
+        listOf(id.toString()),
+    ).map { ExampleSentence(id = it.getValue("id")!!.toInt(), ja = it.getValue("ja").orEmpty(), en = it["en"], fr = it["fr"]) }
+
+    private fun idsOf(rows: List<Row>, limit: Int): List<Int> =
+        rows.take(limit).mapNotNull { it["id"]?.toIntOrNull() }
+
+    private fun headwordOf(id: Int): Headword? {
+        val kanji = sql.rows("SELECT text FROM kanji WHERE entry_id = ? ORDER BY position LIMIT 1", listOf(id.toString()))
+            .firstOrNull()?.get("text")
+        val reading = sql.rows("SELECT text FROM readings WHERE entry_id = ? ORDER BY position LIMIT 1", listOf(id.toString()))
+            .firstOrNull()?.get("text") ?: return null
+        return Headword(entryId = id, kanji = kanji, reading = reading)
+    }
+
+    /** The results for some entries, in the given order, with their forms, badges and senses. */
+    private fun resultsFor(ids: List<Int>, lang: String): List<SearchResult> {
+        val list = ids.joinToString(",")
+        val entries = sql.rows("SELECT id, rank, jlpt, frequency FROM entries WHERE id IN ($list)").associateBy { it.getValue("id")!!.toInt() }
+        val kanji = sql.rows("SELECT entry_id, text FROM kanji WHERE entry_id IN ($list) ORDER BY entry_id, position")
+            .groupBy { it.getValue("entry_id")!!.toInt() }
+        val readings = sql.rows("SELECT entry_id, text FROM readings WHERE entry_id IN ($list) ORDER BY entry_id, position")
+            .groupBy { it.getValue("entry_id")!!.toInt() }
+        val senses = sensesOf(ids)
+        return ids.mapNotNull { id ->
+            val e = entries[id] ?: return@mapNotNull null
+            val own = senses[id].orEmpty().values.toList()
+            val shown = own.filter { if (lang == "fr") it.fr.isNotEmpty() else it.en.isNotEmpty() }
+                .ifEmpty { own.filter { it.en.isNotEmpty() } }
+            val glossLang = if (own.any { if (lang == "fr") it.fr.isNotEmpty() else it.en.isNotEmpty() }) lang else "en"
+            SearchResult(
+                id = id,
+                kanji = kanji[id].orEmpty().mapNotNull { it["text"] },
+                readings = readings[id].orEmpty().mapNotNull { it["text"] },
+                senses = shown.map { s ->
+                    SearchSense(
+                        partsOfSpeech = s.partsOfSpeech,
+                        glosses = if (glossLang == "fr") s.fr else s.en,
+                        info = s.info,
+                    )
+                },
+                glossLang = glossLang,
+                rank = e["rank"]?.toIntOrNull() ?: 1000,
+                jlpt = e["jlpt"]?.toIntOrNull(),
+                frequency = e["frequency"]?.toIntOrNull(),
+            )
+        }
+    }
+
+    /** The senses of some entries, by entry id then sense id, with their glosses in each language. */
+    private fun sensesOf(ids: List<Int>): Map<Int, Map<Int, SenseData>> {
+        if (ids.isEmpty()) return emptyMap()
+        val list = ids.joinToString(",")
+        val result = LinkedHashMap<Int, LinkedHashMap<Int, SenseData>>()
+        sql.rows("SELECT id, entry_id, pos, misc, info FROM senses WHERE entry_id IN ($list) ORDER BY entry_id, position")
+            .forEach { row ->
+                val entry = row.getValue("entry_id")!!.toInt()
+                val sense = row.getValue("id")!!.toInt()
+                result.getOrPut(entry) { LinkedHashMap() }[sense] = SenseData(
+                    partsOfSpeech = splitList(row["pos"]),
+                    misc = splitList(row["misc"]),
+                    info = row["info"],
+                )
+            }
+        val glossRows = sql.rows("SELECT sense_id, entry_id, lang, text FROM glosses WHERE entry_id IN ($list) ORDER BY sense_id, position")
+        for (row in glossRows) {
+            val entry = row.getValue("entry_id")!!.toInt()
+            val sense = result[entry]?.get(row.getValue("sense_id")!!.toInt()) ?: continue
+            val text = row["text"].orEmpty()
+            if (row["lang"] == "fr") sense.fr += text else sense.en += text
+        }
+        return result
+    }
+
+    private fun isJapanese(q: String): Boolean = q.any { it.code in 0x3040..0x30FF || it.code in 0x4E00..0x9FFF }
+
+    private fun splitList(value: String?): List<String> =
+        if (value.isNullOrEmpty()) emptyList() else value.split(SEP)
+
+    private class SenseData(
+        val partsOfSpeech: List<String>,
+        val misc: List<String>,
+        val info: String?,
+    ) {
+        val en = mutableListOf<String>()
+        val fr = mutableListOf<String>()
+
+        fun toFull(language: String) = FullSense(
+            partsOfSpeech = partsOfSpeech,
+            misc = misc,
+            info = info,
+            glosses = if (language == "fr") fr else en,
+        )
+    }
+
+    companion object {
+        private const val SEP = "\u001f"
+    }
+}

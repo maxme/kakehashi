@@ -23,12 +23,18 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.kakehashi.android.data.EntryDetails
 import org.kakehashi.android.data.KakehashiApi
+import org.kakehashi.android.data.OfflineDictionary
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /** The word page: headword and readings, its senses by part of speech, example sentences and kanji. */
 @Composable
-fun WordScreen(api: KakehashiApi, id: Int, signedIn: Boolean, onSignIn: () -> Unit) {
+fun WordScreen(dictionary: OfflineDictionary, api: KakehashiApi, id: Int, signedIn: Boolean, onSignIn: () -> Unit) {
     val state by produceState<Result<EntryDetails>?>(initialValue = null, id) {
-        value = runCatching { api.entry(id, "en") }
+        value = runCatching {
+            withContext(Dispatchers.IO) { dictionary.entry(id, "en") }
+                ?: throw IllegalStateException("ce mot n'est pas dans le dictionnaire")
+        }
     }
     val result = state
     when {
