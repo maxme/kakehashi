@@ -27,9 +27,9 @@ jobs:
     env:
       DATABASE_URL: postgres://kakehashi:kakehashi@localhost:5432/kakehashi
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v5
+      - uses: actions/setup-node@v5
         with: { node-version-file: .nvmrc, cache: pnpm }
       - run: pnpm install --frozen-lockfile
       - run: pnpm db:migrate
@@ -50,11 +50,11 @@ jobs:
         run: pnpm export:android
         env:
           NODE_OPTIONS: --max-old-space-size=6144
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "17"
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v5
         with:
           build-root-directory: apps/android
       - name: Test
