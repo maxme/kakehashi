@@ -53,3 +53,12 @@ test("a ?kanji= link opens that kanji", async ({ page }) => {
   await page.waitForURL(/\/search\?k=%E7%8C%AB$/);
   await expect(page.getByText("猫").first()).toBeVisible();
 });
+
+test("Enter opens the first suggestion while the list is shown", async ({ page }) => {
+  await page.goto("/");
+  const box = page.getByRole("searchbox", { name: "Search the dictionary" });
+  await box.pressSequentially("neko", { delay: 50 });
+  await expect(page.locator("form button").filter({ hasText: "ねこ" }).first()).toBeVisible();
+  await box.press("Enter");
+  await page.waitForURL(/\/search\?q=.*&id=1467640$/);
+});
