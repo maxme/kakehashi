@@ -120,7 +120,16 @@ describe("lists and history", () => {
     await alice.lists.add({ listId, entryId: ENTRY });
     await alice.lists.add({ listId, entryId: ENTRY }); // adding twice is harmless
     expect(await alice.lists.entries({ id: listId })).toEqual([
-      { entryId: ENTRY, kanji: "猫", reading: "ねこ" },
+      {
+        entryId: ENTRY,
+        kanji: "猫",
+        reading: "ねこ",
+        furigana: null,
+        rank: 1,
+        frequency: null,
+        jlpt: null,
+        gloss: null,
+      },
     ]);
     expect(await alice.lists.containing({ entryId: ENTRY })).toEqual([listId]);
 
