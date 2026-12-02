@@ -147,6 +147,12 @@ export function SearchBox() {
           onFocus={() => setOpen(true)}
           onKeyDown={(e) => {
             if (e.key === "Escape") setOpen(false);
+            // Enter opens the first suggestion when the list is shown; otherwise it searches.
+            if (e.key === "Enter" && !composing && open && suggestions.length > 0) {
+              e.preventDefault();
+              const first = suggestions[0];
+              if (first) choose(first);
+            }
           }}
           onCompositionStart={() => setComposing(true)}
           onCompositionEnd={(e) => {
