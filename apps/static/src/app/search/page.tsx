@@ -2,8 +2,8 @@
 
 import type { Lang, SearchResult, StaticEntry, StaticKanji } from "@kakehashi/core";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
-import { type ReactNode, Suspense } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { type ReactNode, Suspense, useEffect } from "react";
 import { KanjiPanel } from "@/components/kanji-panel";
 import { ResultKeys } from "@/components/result-keys";
 import { SplitView } from "@/components/split-view";
@@ -29,6 +29,13 @@ export default function SearchPage() {
  */
 function Results() {
   const params = useSearchParams();
+  const router = useRouter();
+  // A link such as ?kanji=猫 opens that kanji, like the kanji links of the site (?k=猫).
+  const kanjiParam = (params.get("kanji") ?? "").trim();
+  useEffect(() => {
+    if (kanjiParam && !params.get("k"))
+      router.replace(`/search?k=${encodeURIComponent(kanjiParam)}`);
+  }, [kanjiParam, params, router]);
   const input = (params.get("q") ?? "").trim();
   // "梅香 #kanji" lists each kanji (ks) in the results; the first one, or k, is open.
   const kanjiList = [...new Set([...(params.get("ks") ?? "").trim()])];
