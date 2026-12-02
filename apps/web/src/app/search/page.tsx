@@ -2,6 +2,7 @@ import type { Lang } from "@kakehashi/core";
 import type { GlossLang, SearchResult } from "@kakehashi/db";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { type ReactNode, Suspense } from "react";
 import { KanjiDetails } from "@/components/kanji-details";
 import { RecordSearch } from "@/components/record-search";
@@ -32,7 +33,11 @@ export default function SearchPage({ searchParams }: PageProps<"/search">) {
 }
 
 async function Results({ searchParams }: Pick<PageProps<"/search">, "searchParams">) {
-  const { q, id, k, ks } = await searchParams;
+  const { q, id, k, ks, kanji } = await searchParams;
+  // A link such as ?kanji=猫 opens that kanji, like the kanji links of the site (?k=猫).
+  if (typeof kanji === "string" && kanji.trim() && !k) {
+    redirect(`/search?k=${encodeURIComponent(kanji.trim())}`);
+  }
   const input = typeof q === "string" ? q.trim() : "";
   // "梅香 #kanji" lists each kanji (ks) in the results; the first one, or k, is open.
   const kanjiList = typeof ks === "string" ? [...new Set([...ks.trim()])] : [];

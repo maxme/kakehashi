@@ -47,3 +47,9 @@ test("suggestions of words starting with the typed reading appear while typing, 
   await suggestion.click();
   await page.waitForURL(/\/search\?q=.*&id=\d+/);
 });
+
+test("a ?kanji= link opens that kanji", async ({ page }) => {
+  await page.goto("/search?kanji=%E7%8C%AB");
+  await page.waitForURL(/\/search\?k=%E7%8C%AB$/);
+  await expect(page.getByText("猫").first()).toBeVisible();
+});
