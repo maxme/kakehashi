@@ -116,6 +116,8 @@ export function SearchBox() {
         }}
         onSubmit={(e) => {
           e.preventDefault();
+          // Enter closes the suggestions: they come back only when the reader types again.
+          setOpen(false);
           // Enter only: nothing is searched while typing, and not while an IME is composing.
           if (!composing) go(value);
         }}
