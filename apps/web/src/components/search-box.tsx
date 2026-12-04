@@ -8,7 +8,7 @@ import {
   parseFilters,
 } from "@kakehashi/core";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { FilterMenu } from "@/components/filter-menu";
 import { messages } from "@/lib/i18n";
 
@@ -68,6 +68,15 @@ export function SearchBox({ lang }: { lang: Lang }) {
   }, []);
 
   const hint = hiraganaHint(value);
+  // The hint sits right after the typed text: its place is the width of the text (measured on a
+  // hidden copy of it), kept inside the field.
+  const typed = useRef<HTMLSpanElement>(null);
+  const field = useRef<HTMLFormElement>(null);
+  const [hintLeft, setHintLeft] = useState(0);
+  useLayoutEffect(() => {
+    const textEnd = 40 + (typed.current?.offsetWidth ?? 0) + 8;
+    setHintLeft(Math.min(textEnd, (field.current?.offsetWidth ?? 0) - 120));
+  }, [value]);
 
   return (
     <search className="flex w-full items-center gap-2">
@@ -77,6 +86,7 @@ export function SearchBox({ lang }: { lang: Lang }) {
           // Enter only: nothing is searched while typing, and not while an IME is composing.
           if (!composing) go(value);
         }}
+        ref={field}
         className="relative min-w-0 flex-1"
       >
         <svg
@@ -111,13 +121,21 @@ export function SearchBox({ lang }: { lang: Lang }) {
         >
           /
         </kbd>
+        <span
+          ref={typed}
+          aria-hidden
+          className="pointer-events-none invisible absolute top-1/2 left-10 -translate-y-1/2 whitespace-pre text-base"
+        >
+          {value}
+        </span>
         {hint && (
-          <p
+          <span
             lang="ja"
-            className="pointer-events-none absolute top-full left-4 mt-0.5 font-word-jp text-xs text-muted/80"
+            className="pointer-events-none absolute top-1/2 -translate-y-1/2 whitespace-nowrap font-word-jp text-sm text-muted/80"
+            style={{ left: hintLeft }}
           >
             {hint}
-          </p>
+          </span>
         )}
       </form>
       <FilterMenu

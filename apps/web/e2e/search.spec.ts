@@ -39,7 +39,7 @@ test("the typed romaji shows its hiragana under the box, without a search", asyn
   await page.goto("/");
   const box = page.getByRole("searchbox", { name: "Search the dictionary" });
   await box.pressSequentially("neko", { delay: 50 });
-  await expect(page.locator("form p[lang=ja]").filter({ hasText: "ねこ" })).toBeVisible();
+  await expect(page.locator("form span[lang=ja]").filter({ hasText: "ねこ" })).toBeVisible();
   await expect(page.locator("form button")).toHaveCount(0);
   expect(new URL(page.url()).search).toBe("");
 });
