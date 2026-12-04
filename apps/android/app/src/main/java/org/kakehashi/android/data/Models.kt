@@ -107,6 +107,8 @@ data class KanjiDetail(
     val meanings: List<String>,
     val onReadings: List<String>,
     val kunReadings: List<String>,
+    /** Readings used only in names (nanori), as KANJIDIC lists them. */
+    val nanori: List<String> = emptyList(),
     val jlpt: Int?,
     val grade: Int?,
     val strokeCount: Int?,

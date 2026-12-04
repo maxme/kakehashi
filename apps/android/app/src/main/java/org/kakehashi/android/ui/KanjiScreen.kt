@@ -105,11 +105,12 @@ private fun KanjiContent(detail: KanjiDetail, onOpenWord: (Int) -> Unit, onOpenK
                 Text("Touchez le tracé pour le revoir", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
-        if (detail.onReadings.isNotEmpty() || detail.kunReadings.isNotEmpty()) {
+        if (detail.onReadings.isNotEmpty() || detail.kunReadings.isNotEmpty() || detail.nanori.isNotEmpty()) {
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     ReadingRow("On", detail.onReadings, speak)
                     ReadingRow("Kun", detail.kunReadings, speak)
+                    ReadingRow("Nanori", detail.nanori, speak)
                 }
             }
         }
@@ -158,7 +159,7 @@ private fun ReadingRow(label: String, readings: List<String>, speak: (String) ->
     if (readings.isEmpty()) return
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-        Text(label, style = MaterialTheme.typography.bodyMedium, color = muted, modifier = Modifier.width(40.dp))
+        Text(label, style = MaterialTheme.typography.bodyMedium, color = muted, modifier = Modifier.width(64.dp))
         readings.forEach { reading ->
             val (stem, okurigana) = reading.split(".", limit = 2).let { it[0] to it.getOrNull(1) }
             Text(

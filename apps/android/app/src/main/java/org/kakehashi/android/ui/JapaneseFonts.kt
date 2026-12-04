@@ -8,11 +8,10 @@ import org.kakehashi.android.R
 /**
  * The Japanese typefaces of the web app's settings: Noto Serif JP (Mincho), Noto Sans JP (Gothic) and
  * Zen Maru Gothic (Maru), or the phone's own face ("system"). The three faces are bundled in res/font,
- * subset to the kana and the JIS X 0208 level-1 kanji (about 4 MB together, the glyphs Android's system
- * fallback would otherwise draw); rarer kanji fall back to the phone's Japanese font, as on the web.
- * Built from the Regular (400) instances of the Google Fonts releases (SIL Open Font License), with
- * `fontTools.varLib.instancer wght=400` then `pyftsubset --layout-features=kern,palt,vert,vrt2,locl,ccmp
- * --no-hinting` on the kana, the ASCII and Latin-1 letters, the Japanese punctuation and JIS X 0208 level 1.
+ * subset to ASCII, Latin-1, the kana and every JIS X 0208 character (levels 1 and 2, about 7,000
+ * characters, about 9 MB together). Rarer kanji fall back to the phone's Japanese font.
+ * Rebuilt by apps/android/scripts/build-japanese-fonts.sh from the Regular (400) builds of Fontsource
+ * (SIL Open Font License).
  */
 internal class JapaneseFont(val key: String, val label: String, val family: FontFamily)
 

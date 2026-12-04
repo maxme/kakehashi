@@ -46,7 +46,7 @@ out.exec(`
   CREATE INDEX glosses_entry ON glosses(entry_id);
   CREATE INDEX glosses_text ON glosses(text COLLATE NOCASE);
   CREATE TABLE kanji_info(literal TEXT PRIMARY KEY, meanings_en TEXT NOT NULL, meanings_fr TEXT NOT NULL,
-    on_readings TEXT NOT NULL, kun_readings TEXT NOT NULL, jlpt INTEGER, grade INTEGER, stroke_count INTEGER);
+    on_readings TEXT NOT NULL, kun_readings TEXT NOT NULL, nanori TEXT NOT NULL, jlpt INTEGER, grade INTEGER, stroke_count INTEGER);
   CREATE TABLE furigana(kanji TEXT NOT NULL, reading TEXT NOT NULL, segments TEXT NOT NULL,
     PRIMARY KEY(kanji, reading));
   CREATE TABLE sentences(id INTEGER PRIMARY KEY, ja TEXT NOT NULL, en TEXT, fr TEXT, furigana TEXT);
@@ -118,15 +118,16 @@ await copy(
   (r) => [r.sense_id, r.entry_id, r.lang, r.position, r.text],
 );
 await copy(
-  `SELECT literal, meanings_en, meanings_fr, on_readings, kun_readings, jlpt, grade, stroke_count FROM kanji`,
+  `SELECT literal, meanings_en, meanings_fr, on_readings, kun_readings, nanori, jlpt, grade, stroke_count FROM kanji`,
   [],
-  "INSERT INTO kanji_info VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+  "INSERT INTO kanji_info VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
   (r) => [
     r.literal,
     arr(r.meanings_en),
     arr(r.meanings_fr),
     arr(r.on_readings),
     arr(r.kun_readings),
+    arr(r.nanori),
     r.jlpt,
     r.grade,
     r.stroke_count,
