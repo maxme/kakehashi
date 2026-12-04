@@ -132,6 +132,7 @@ class OfflineDictionary(private val sql: OfflineSql) {
             kanjiInfo = kanjiInfo,
             sentences = sentencesOf(id),
             frequencies = row["frequency"]?.toIntOrNull()?.let { listOf(Frequency("best", it, null)) }.orEmpty(),
+            expressions = main?.let { expressionsOf(id, it, lang) }.orEmpty(),
             furigana = if (main != null && shownReading != null) furiganaOf(main, shownReading) else null,
         )
     }
@@ -205,6 +206,41 @@ class OfflineDictionary(private val sql: OfflineSql) {
             fr = it["fr"],
             furigana = it["furigana"]?.let { segments -> json.decodeFromString(ListSerializer(FuriganaSegment.serializer()), segments) },
         )
+    }
+
+    /**
+     * Expressions (idioms, set phrases: entries tagged "exp") that contain the word's first kanji, most
+     * common first, as the web lists them.
+     */
+    private fun expressionsOf(id: Int, mainKanji: String, lang: String): List<Expression> {
+        val ids = idsOf(
+            sql.rows(
+                """SELECT e.id, e.rank FROM entries e
+                   WHERE e.id <> ? AND e.id IN (SELECT entry_id FROM kanji WHERE instr(text, ?) > 0)
+                   ORDER BY e.rank, e.id LIMIT 200""",
+                listOf(id.toString(), mainKanji),
+            ),
+            200,
+        )
+        val senses = sensesOf(ids)
+        val found = ids.filter { e -> senses[e].orEmpty().values.any { "exp" in it.partsOfSpeech } }.take(EXPRESSION_LIMIT)
+        if (found.isEmpty()) return emptyList()
+        val list = found.joinToString(",")
+        val kanji = sql.rows("SELECT entry_id, text FROM kanji WHERE entry_id IN ($list) ORDER BY entry_id, position")
+            .groupBy { it.getValue("entry_id")!!.toInt() }
+        val readings = sql.rows("SELECT entry_id, text FROM readings WHERE entry_id IN ($list) ORDER BY entry_id, position")
+            .groupBy { it.getValue("entry_id")!!.toInt() }
+        return found.map { e ->
+            val own = senses[e].orEmpty().values
+            val gloss = own.firstNotNullOfOrNull { s -> (if (lang == "fr") s.fr else s.en).firstOrNull() }
+                ?: own.firstNotNullOfOrNull { it.en.firstOrNull() }
+            Expression(
+                id = e,
+                kanji = kanji[e]?.firstOrNull()?.get("text"),
+                reading = readings[e]?.firstOrNull()?.get("text").orEmpty(),
+                gloss = gloss,
+            )
+        }
     }
 
     /** The stroke paths of a kanji, in drawing order (empty when the kanji has no KanjiVG drawing). */
@@ -307,5 +343,6 @@ class OfflineDictionary(private val sql: OfflineSql) {
     companion object {
         private const val SEP = "\u001f"
         private val json = Json { ignoreUnknownKeys = true }
+        private const val EXPRESSION_LIMIT = 10
     }
 }

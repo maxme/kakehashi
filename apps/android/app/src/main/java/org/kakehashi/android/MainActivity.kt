@@ -156,7 +156,9 @@ fun KakehashiApp(api: KakehashiApi, dictionary: OfflineDictionary, store: LocalS
                                     modifier = Modifier.weight(0.4f),
                                 )
                                 Box(Modifier.weight(0.6f).fillMaxSize()) {
-                                    chosen?.let { id -> WordScreen(dictionary, store, api, id, settings, onOpenKanji = openKanji) }
+                                    chosen?.let { id ->
+                                        WordScreen(dictionary, store, api, id, settings, onOpenKanji = openKanji, onOpenWord = { chosen = it })
+                                    }
                                 }
                             }
                         } else {
@@ -173,6 +175,7 @@ fun KakehashiApp(api: KakehashiApi, dictionary: OfflineDictionary, store: LocalS
                     WordScreen(
                         dictionary, store, api, id, settings,
                         onOpenKanji = { literal -> navController.navigate("kanji/${literal.codePointAt(0)}") },
+                        onOpenWord = { wordId -> navController.navigate("word/$wordId") },
                     )
                 }
                 composable(HISTORY) {

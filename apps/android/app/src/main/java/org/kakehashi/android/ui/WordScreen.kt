@@ -37,6 +37,7 @@ import org.kakehashi.android.data.EntryDetails
 import org.kakehashi.android.data.FuriganaSegment
 import org.kakehashi.android.data.KakehashiApi
 import org.kakehashi.android.data.LocalStore
+import org.kakehashi.android.data.Expression
 import org.kakehashi.android.data.OfflineDictionary
 import org.kakehashi.android.data.ServerSettings
 
@@ -52,6 +53,7 @@ fun WordScreen(
     id: Int,
     settings: ServerSettings,
     onOpenKanji: (String) -> Unit,
+    onOpenWord: (Int) -> Unit,
 ) {
     var lang by remember { mutableStateOf(settings.glossLang) }
     val state by produceState<Result<EntryDetails>?>(initialValue = null, id, lang) {
@@ -79,6 +81,7 @@ fun WordScreen(
             api = api,
             settings = settings,
             onOpenKanji = onOpenKanji,
+            onOpenWord = onOpenWord,
         )
     }
 }
@@ -102,7 +105,9 @@ private fun WordContent(
     api: KakehashiApi,
     settings: ServerSettings,
     onOpenKanji: (String) -> Unit,
+    onOpenWord: (Int) -> Unit,
 ) {
+    val speak = rememberSpeak()
     val headword = entry.kanji.firstOrNull()?.text ?: entry.readings.firstOrNull()?.text ?: ""
     val reading = if (entry.kanji.isNotEmpty()) entry.readings.firstOrNull()?.text else null
     val senses = entry.senses[lang].orEmpty()
@@ -117,6 +122,7 @@ private fun WordContent(
             if (reading != null) {
                 Text(reading, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
+            Text("🔊", fontSize = 22.sp, modifier = Modifier.clickable { speak(headword) })
         }
         if (entry.kanji.size > 1 || entry.readings.size > 1) {
             Text(
@@ -156,14 +162,30 @@ private fun WordContent(
             Text("Exemples", style = MaterialTheme.typography.titleMedium)
             entry.sentences.forEach { sentence ->
                 Column(Modifier.fillMaxWidth()) {
-                    Text(
-                        sentence.furigana?.let(::furiganaText) ?: AnnotatedString(sentence.ja),
-                        style = MaterialTheme.typography.bodyLarge,
-                    )
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(
+                            sentence.furigana?.let(::furiganaText) ?: AnnotatedString(sentence.ja),
+                            style = MaterialTheme.typography.bodyLarge,
+                        )
+                        Text("🔊", modifier = Modifier.clickable { speak(sentence.ja) })
+                    }
                     val translation = if (lang == "fr") sentence.fr ?: sentence.en else sentence.en ?: sentence.fr
                     if (translation != null) {
                         Text(translation, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
+                }
+            }
+        }
+
+        if (entry.expressions.isNotEmpty()) {
+            Text("Expressions", style = MaterialTheme.typography.titleMedium)
+            entry.expressions.forEach { expression ->
+                Column(Modifier.fillMaxWidth().clickable { onOpenWord(expression.id) }) {
+                    Text(expression.kanji ?: expression.reading, style = MaterialTheme.typography.bodyLarge)
+                    if (expression.kanji != null) {
+                        Text(expression.reading, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    expression.gloss?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
                 }
             }
         }
