@@ -75,6 +75,8 @@ data class KanjiInfo(
     val meanings: List<String> = emptyList(),
     val onReadings: List<String> = emptyList(),
     val kunReadings: List<String> = emptyList(),
+    /** SVG path data of each stroke, in drawing order (KanjiVG). */
+    val strokes: List<String> = emptyList(),
 )
 
 @Serializable

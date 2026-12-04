@@ -53,9 +53,7 @@ class OfflineDictionary(private val sql: OfflineSql) {
             "SELECT meanings_en, meanings_fr, on_readings, kun_readings, jlpt, grade, stroke_count FROM kanji_info WHERE literal = ?",
             listOf(literal),
         ).firstOrNull() ?: return null
-        val strokes = sql.rows(
-            "SELECT d FROM kanji_strokes WHERE literal = ? ORDER BY position", listOf(literal),
-        ).mapNotNull { it["d"] }
+        val strokes = strokesOf(literal)
         val components = sql.rows(
             "SELECT component FROM kanji_components WHERE literal = ? ORDER BY component", listOf(literal),
         ).mapNotNull { it["component"] }
@@ -115,6 +113,7 @@ class OfflineDictionary(private val sql: OfflineSql) {
                     meanings = splitList(info[if (lang == "fr") "meanings_fr" else "meanings_en"]),
                     onReadings = splitList(info["on_readings"]),
                     kunReadings = splitList(info["kun_readings"]),
+                    strokes = strokesOf(literal),
                 )
             }
         }
@@ -207,6 +206,11 @@ class OfflineDictionary(private val sql: OfflineSql) {
             furigana = it["furigana"]?.let { segments -> json.decodeFromString(ListSerializer(FuriganaSegment.serializer()), segments) },
         )
     }
+
+    /** The stroke paths of a kanji, in drawing order (empty when the kanji has no KanjiVG drawing). */
+    private fun strokesOf(literal: String): List<String> = sql.rows(
+        "SELECT d FROM kanji_strokes WHERE literal = ? ORDER BY position", listOf(literal),
+    ).mapNotNull { it["d"] }
 
     private fun idsOf(rows: List<Row>, limit: Int): List<Int> =
         rows.take(limit).mapNotNull { it["id"]?.toIntOrNull() }

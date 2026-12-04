@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -19,6 +20,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.AnnotatedString
@@ -171,13 +173,24 @@ private fun WordContent(
         if (entry.kanjiInfo.isNotEmpty()) {
             Text("Kanji", style = MaterialTheme.typography.titleMedium)
             entry.kanjiInfo.forEach { kanji ->
-                Text(
-                    "${kanji.literal} : ${kanji.meanings.joinToString(", ")}" +
-                        kanji.onReadings.takeIf { it.isNotEmpty() }?.let { "  on: ${it.joinToString("、")}" }.orEmpty() +
-                        kanji.kunReadings.takeIf { it.isNotEmpty() }?.let { "  kun: ${it.joinToString("、")}" }.orEmpty(),
-                    style = MaterialTheme.typography.bodyMedium,
-                    modifier = Modifier.clickable { onOpenKanji(kanji.literal) },
-                )
+                Row(
+                    Modifier.fillMaxWidth().clickable { onOpenKanji(kanji.literal) },
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    StrokeOrder(kanji.strokes, kanji.literal, Modifier.size(72.dp))
+                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text(kanji.literal, fontSize = 28.sp, fontWeight = FontWeight.Bold)
+                        Text(kanji.meanings.joinToString(", "), style = MaterialTheme.typography.bodyMedium)
+                        val readings = listOfNotNull(
+                            kanji.onReadings.takeIf { it.isNotEmpty() }?.let { "on : ${it.joinToString("、")}" },
+                            kanji.kunReadings.takeIf { it.isNotEmpty() }?.let { "kun : ${it.joinToString("、")}" },
+                        )
+                        if (readings.isNotEmpty()) {
+                            Text(readings.joinToString("  "), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+                }
             }
         }
     }

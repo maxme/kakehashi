@@ -150,7 +150,7 @@ private fun KanjiContent(detail: KanjiDetail, onOpenWord: (Int) -> Unit, onOpenK
  * the drawing plays it again.
  */
 @Composable
-private fun StrokeOrder(strokes: List<String>, literal: String, modifier: Modifier) {
+internal fun StrokeOrder(strokes: List<String>, literal: String, modifier: Modifier) {
     val paths = remember(literal) { strokes.map { PathParser.createPathFromPathData(it) } }
     val progress = remember(literal) { Animatable(0f) }
     var replay by remember(literal) { mutableStateOf(0) }
