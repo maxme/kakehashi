@@ -14,7 +14,7 @@ import { Examples, Guide } from "@/components/welcome";
 import { WordDetails } from "@/components/word-details";
 import { entry, search } from "@/lib/data";
 import { messages } from "@/lib/i18n";
-import { isCommon, modelLabel, reasonsLabel, tagLabel } from "@/lib/labels";
+import { isCommon, reasonsLabel, tagLabel } from "@/lib/labels";
 import { getLang } from "@/lib/lang";
 
 // Search pages link to endless other searches (each word, each kanji): keep crawlers out of
@@ -260,15 +260,6 @@ function ResultCard({
           )}
           {r.jlpt && <Badge title="OpenJLPT">JLPT N{r.jlpt}</Badge>}
           {r.glossLang !== lang && <Badge title={messages(lang).search.noFrench}>EN</Badge>}
-          {r.glossLang === lang && r.senses.some((s) => s.machineModel) && (
-            <Badge
-              title={messages(lang).search.machineFrom(
-                modelLabel(r.senses.find((s) => s.machineModel)?.machineModel ?? ""),
-              )}
-            >
-              {messages(lang).kanjiPanel.auto}
-            </Badge>
-          )}
         </span>
       </div>
       <ol className="mt-1.5 space-y-0.5 text-base leading-relaxed">

@@ -7,7 +7,6 @@ import { Tip } from "@/components/tip";
 import { Badge, PaneOrnament, SectionTitle } from "@/components/ui";
 import { kanji } from "@/lib/data";
 import { messages } from "@/lib/i18n";
-import { modelLabel } from "@/lib/labels";
 import { getLang } from "@/lib/lang";
 
 /** One kanji: meanings, readings, stroke order, components and common words. */
@@ -58,15 +57,6 @@ export async function KanjiDetails({
           </h1>
           {lang === "fr" && k.meanings.fr.length === 0 && (
             <p className="mt-1 text-xs text-muted">{m.kanjiPanel.noFrenchMeanings}</p>
-          )}
-          {lang === "fr" && k.meanings.fr.length > 0 && k.frModel && (
-            <p className="mt-2">
-              <Tip tip={m.search.machineFrom(modelLabel(k.frModel))}>
-                <Badge>
-                  {m.word.machineTranslation} · {modelLabel(k.frModel)}
-                </Badge>
-              </Tip>
-            </p>
           )}
           <dl className="mt-6 space-y-3">
             <Readings

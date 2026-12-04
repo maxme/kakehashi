@@ -57,7 +57,7 @@ const EN = {
     title: "Licences and sources",
     intro: "The dictionary is built from these open data sources. Each one keeps its own licence.",
     machine:
-      "Machine translations (French, and some kanji meanings) come from a local language model. They are labelled as such wherever they appear.",
+      "Machine translations (French, and some kanji meanings) come from a local language model.",
     sources: [
       {
         name: "JMdict and KANJIDIC2 (EDRDG)",
@@ -139,7 +139,6 @@ const EN = {
     spelled: (reading: string) => `Spelled ${reading}`,
     common: "common",
     noFrench: "No French translation yet",
-    machineFrom: (model: string) => `Machine-translated from English by ${model}`,
     moreMeanings: (n: number) => `+${n} more meanings`,
     backToResults: "← Results",
     results: "Results",
@@ -181,7 +180,6 @@ const EN = {
     frequencyLevels: ["Rare", "Top 30,000", "Top 10,000", "Top 3,000", "Top 1,000"],
     englishMeanings: "English meanings",
     noFrenchShowingEnglish: "No French translation yet — showing English",
-    machineTranslation: "Machine translation",
     alsoWritten: "Also written",
     alsoRead: "Also read",
     conjugation: "Conjugation",
@@ -189,7 +187,6 @@ const EN = {
     details: "details →",
     commons: "Listen on Wikimedia Commons",
     jlptSource: "Estimated JLPT level, from OpenJLPT (the official exam publishes no word lists).",
-    sentenceMachine: (model: string) => `Translation machine-translated by ${model}`,
   },
   kanjiPanel: {
     notInDictionary: "Not in the dictionary.",
@@ -210,9 +207,7 @@ const EN = {
     similarAside: "by stroke shape",
     commonWords: "Common words",
     noFrenchMeanings: "No French meanings yet — showing English",
-    machineFrom: (model: string) => `Machine-translated from English by ${model}`,
     from: (literal: string) => `from ${literal}`,
-    auto: "auto",
   },
   positions: { left: "left", right: "right", top: "top", bottom: "bottom" } as Record<
     string,
@@ -438,7 +433,7 @@ const FR: Messages = {
     intro:
       "Le dictionnaire est construit à partir de ces sources de données ouvertes. Chacune garde sa propre licence.",
     machine:
-      "Les traductions automatiques (français, et certains sens de kanji) viennent d'un modèle de langue local. Elles sont signalées partout où elles apparaissent.",
+      "Les traductions automatiques (français, et certains sens de kanji) viennent d'un modèle de langue local.",
     sources: [
       {
         name: "JMdict and KANJIDIC2 (EDRDG)",
@@ -520,7 +515,6 @@ const FR: Messages = {
     spelled: (reading: string) => `Écrit ${reading}`,
     common: "courant",
     noFrench: "Pas encore de traduction française",
-    machineFrom: (model: string) => `Traduit automatiquement de l'anglais par ${model}`,
     moreMeanings: (n: number) => `+${n} autres sens`,
     backToResults: "← Résultats",
     results: "Résultats",
@@ -561,7 +555,6 @@ const FR: Messages = {
     frequencyLevels: ["Rare", "Top 30 000", "Top 10 000", "Top 3 000", "Top 1 000"],
     englishMeanings: "Sens en anglais",
     noFrenchShowingEnglish: "Pas encore de traduction française — affichage en anglais",
-    machineTranslation: "Traduction automatique",
     alsoWritten: "Écrit aussi",
     alsoRead: "Se lit aussi",
     conjugation: "Conjugaison",
@@ -570,7 +563,6 @@ const FR: Messages = {
     commons: "Écouter sur Wikimedia Commons",
     jlptSource:
       "Niveau JLPT estimé, d'après OpenJLPT (l'examen officiel ne publie pas de listes de mots).",
-    sentenceMachine: (model: string) => `Traduction automatique par ${model}`,
   },
   kanjiPanel: {
     notInDictionary: "Absent du dictionnaire.",
@@ -591,9 +583,7 @@ const FR: Messages = {
     similarAside: "par la forme des traits",
     commonWords: "Mots courants",
     noFrenchMeanings: "Pas encore de sens français — affichage en anglais",
-    machineFrom: (model: string) => `Traduit automatiquement de l'anglais par ${model}`,
     from: (literal: string) => `issu de ${literal}`,
-    auto: "auto",
   },
   positions: { left: "gauche", right: "droite", top: "haut", bottom: "bas" } as Record<
     string,

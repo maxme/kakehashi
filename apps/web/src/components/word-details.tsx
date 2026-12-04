@@ -15,7 +15,7 @@ import { StrokeOrder } from "@/components/stroke-order";
 import { Tip } from "@/components/tip";
 import { Badge, Highlight, PaneOrnament, SectionTitle } from "@/components/ui";
 import { messages } from "@/lib/i18n";
-import { isCommon, modelLabel, tagLabel } from "@/lib/labels";
+import { isCommon, tagLabel } from "@/lib/labels";
 
 /** Everything about a word: headword, meanings, kanji (with stroke order) and examples. */
 export function WordDetails({
@@ -31,7 +31,6 @@ export function WordDetails({
   const m = messages(lang);
   const senses = e.senses[lang].length > 0 ? e.senses[lang] : e.senses.en;
   const fellBack = lang === "fr" && e.senses.fr.length === 0;
-  const machineModel = fellBack ? null : (senses.find((s) => s.machineModel)?.machineModel ?? null);
   const forms = [...e.kanji.map((k) => k.text), ...e.readings.map((r) => r.text)];
   const table = conjugationTable(
     mainReading(e)?.text ?? "",
@@ -45,20 +44,7 @@ export function WordDetails({
 
       <div className="grid gap-10 xl:grid-cols-2 xl:items-start xl:gap-x-12">
         <section>
-          <SectionTitle
-            ja="意味"
-            aside={
-              fellBack
-                ? m.word.noFrenchShowingEnglish
-                : machineModel && (
-                    <Tip tip={m.search.machineFrom(modelLabel(machineModel))}>
-                      <Badge>
-                        {m.word.machineTranslation} · {modelLabel(machineModel)}
-                      </Badge>
-                    </Tip>
-                  )
-            }
-          >
+          <SectionTitle ja="意味" aside={fellBack ? m.word.noFrenchShowingEnglish : null}>
             {m.word.meanings}
           </SectionTitle>
           <Senses senses={senses} lang={lang} />
@@ -94,16 +80,7 @@ export function WordDetails({
                       )}
                     </div>
                     <div className="min-w-0 text-sm">
-                      <p className="font-medium">
-                        {k.meanings.slice(0, 4).join(", ")}
-                        {k.meaningsModel && (
-                          <span className="ml-1.5 align-middle">
-                            <Tip tip={m.search.machineFrom(k.meaningsModel)}>
-                              <Badge>{m.kanjiPanel.auto}</Badge>
-                            </Tip>
-                          </span>
-                        )}
-                      </p>
+                      <p className="font-medium">{k.meanings.slice(0, 4).join(", ")}</p>
                       <p lang="ja" className="mt-1">
                         <KanjiReadings readings={[...k.onReadings, ...k.kunReadings].slice(0, 5)} />
                       </p>
@@ -146,13 +123,6 @@ export function WordDetails({
                     <p className="mt-1 text-muted">
                       {translation}
                       {lang === "fr" && !s.fr && <span className="ml-2 text-xs">(EN)</span>}
-                      {lang === "fr" && s.fr && s.frModel && (
-                        <span className="ml-2 align-middle">
-                          <Tip tip={m.word.sentenceMachine(modelLabel(s.frModel))}>
-                            <Badge>{m.kanjiPanel.auto}</Badge>
-                          </Tip>
-                        </span>
-                      )}
                     </p>
                   )}
                 </li>

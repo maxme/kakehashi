@@ -43,7 +43,7 @@ fun LicensesScreen() {
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 Text(
-                    "Les traductions automatiques (français, et certains sens de kanji) viennent d'un modèle de langue local. Elles sont signalées partout où elles apparaissent.",
+                    "Les traductions automatiques (français, et certains sens de kanji) viennent d'un modèle de langue local.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

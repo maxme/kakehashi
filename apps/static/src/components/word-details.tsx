@@ -15,7 +15,7 @@ import { SpeakButton } from "@/components/speak-button";
 import { StrokeOrder } from "@/components/stroke-order";
 import { Badge, Highlight, SectionTitle } from "@/components/ui";
 import { messages } from "@/lib/i18n";
-import { isCommon, modelLabel, tagLabel } from "@/lib/labels";
+import { isCommon, tagLabel } from "@/lib/labels";
 
 /** Everything about a word: headword, meanings, kanji (with stroke order) and examples. */
 export function WordDetails({
@@ -33,7 +33,6 @@ export function WordDetails({
   const m = messages(lang);
   const senses = e.senses[lang].length > 0 ? e.senses[lang] : e.senses.en;
   const fellBack = lang === "fr" && e.senses.fr.length === 0;
-  const machineModel = fellBack ? null : (senses.find((s) => s.machineModel)?.machineModel ?? null);
   const forms = [...e.kanji.map((k) => k.text), ...e.readings.map((r) => r.text)];
   const table = conjugationTable(
     mainReading(e)?.text ?? "",
@@ -55,17 +54,7 @@ export function WordDetails({
 
       <div className="grid gap-10 xl:grid-cols-2 xl:items-start xl:gap-x-12">
         <section>
-          <SectionTitle
-            aside={
-              fellBack
-                ? m.word.noFrenchShowingEnglish
-                : machineModel && (
-                    <Badge title={m.search.machineFrom(modelLabel(machineModel))}>
-                      {m.word.machineTranslation} · {modelLabel(machineModel)}
-                    </Badge>
-                  )
-            }
-          >
+          <SectionTitle aside={fellBack ? m.word.noFrenchShowingEnglish : null}>
             {m.word.meanings}
           </SectionTitle>
           <Senses senses={senses} lang={lang} />
@@ -144,11 +133,6 @@ export function WordDetails({
                     <p className="mt-1 text-muted">
                       {translation}
                       {lang === "fr" && !s.fr && <span className="ml-2 text-xs">(EN)</span>}
-                      {lang === "fr" && s.fr && s.frModel && (
-                        <span className="ml-2 text-xs" title={`Machine-translated by ${s.frModel}`}>
-                          (auto)
-                        </span>
-                      )}
                     </p>
                   )}
                 </li>
