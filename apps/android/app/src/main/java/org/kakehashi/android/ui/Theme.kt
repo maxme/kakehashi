@@ -12,10 +12,10 @@ import androidx.compose.ui.graphics.Color
 internal class Tone(val accent: Long, val accent2: Long, val accent3: Long, val soft: Long)
 
 /** A colour palette of the web app (apps/web/src/app/globals.css), with its light and dark tones. */
-class Palette(val key: String, val label: String, internal val light: Tone, internal val dark: Tone)
+internal class Palette(val key: String, val label: String, internal val light: Tone, internal val dark: Tone)
 
 /** The palettes in the web app's order; "matcha" is the default. Keep them in step with globals.css. */
-val palettes: List<Palette> = listOf(
+internal val palettes: List<Palette> = listOf(
     Palette("matcha", "Matcha", Tone(0xFF3A6330, 0xFF8C8E58, 0xFFDCAB77, 0xFFDFE9D4), Tone(0xFF9BCF86, 0xFFB6B78A, 0xFFE0BD8A, 0xFF26331F)),
     Palette("sakura", "Sakura", Tone(0xFFB2336A, 0xFFF9B900, 0xFF551C68, 0xFFF6E0E8), Tone(0xFFF08DB5, 0xFFFFC84A, 0xFFB48AD0, 0xFF3D2630)),
     Palette("ai", "Indigo", Tone(0xFF373F68, 0xFF008EA5, 0xFFD6B8AA, 0xFFDFE6F6), Tone(0xFFAAB6F0, 0xFF5CCFE0, 0xFFE8D2C8, 0xFF1F2A48)),
