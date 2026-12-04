@@ -13,10 +13,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
@@ -27,6 +23,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import org.kakehashi.android.data.KakehashiApi
+import org.kakehashi.android.data.LocalDatabase
+import org.kakehashi.android.data.LocalStore
 import org.kakehashi.android.data.OfflineDatabase
 import org.kakehashi.android.data.OfflineDictionary
 import org.kakehashi.android.data.ServerSettings
@@ -49,9 +47,10 @@ class MainActivity : ComponentActivity() {
             sessionCookie = { settings.sessionCookie },
         )
         val dictionary = OfflineDictionary(OfflineDatabase(applicationContext))
+        val store = LocalStore(LocalDatabase(applicationContext))
         setContent {
             KakehashiTheme {
-                KakehashiApp(api = api, dictionary = dictionary, settings = settings)
+                KakehashiApp(api = api, dictionary = dictionary, store = store, settings = settings)
             }
         }
     }
@@ -67,10 +66,8 @@ private const val SETTINGS = "settings"
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun KakehashiApp(api: KakehashiApi, dictionary: OfflineDictionary, settings: ServerSettings) {
+fun KakehashiApp(api: KakehashiApi, dictionary: OfflineDictionary, store: LocalStore, settings: ServerSettings) {
     val navController = rememberNavController()
-    // Read by the screens each time they are shown; updated on sign-in and sign-out.
-    var signedIn by remember { mutableStateOf(settings.sessionCookie != null) }
     val signIn = { navController.navigate(LOGIN) }
 
     Scaffold(
@@ -91,7 +88,7 @@ fun KakehashiApp(api: KakehashiApi, dictionary: OfflineDictionary, settings: Ser
         NavHost(navController, startDestination = SEARCH, modifier = Modifier.padding(padding)) {
             composable(SEARCH, arguments = listOf(navArgument("q") { type = NavType.StringType; defaultValue = "" })) { entry ->
                 val model: SearchViewModel = viewModel(
-                    factory = viewModelFactory { initializer { SearchViewModel(api, dictionary) { signedIn } } },
+                    factory = viewModelFactory { initializer { SearchViewModel(dictionary, store) { settings.glossLang } } },
                 )
                 SearchScreen(
                     viewModel = model,
@@ -101,40 +98,31 @@ fun KakehashiApp(api: KakehashiApi, dictionary: OfflineDictionary, settings: Ser
             }
             composable(WORD) { entry ->
                 val id = entry.arguments?.getString("id")?.toIntOrNull() ?: 0
-                WordScreen(dictionary, api, id, signedIn = signedIn, onSignIn = signIn)
+                WordScreen(dictionary, store, id, settings)
             }
             composable(HISTORY) {
                 HistoryScreen(
-                    api = api,
-                    signedIn = signedIn,
-                    onSignIn = signIn,
+                    store = store,
                     onOpenSearch = { query -> navController.navigate("search?q=${Uri.encode(query)}") },
                 )
             }
             composable(LISTS) {
-                ListsScreen(
-                    api = api,
-                    signedIn = signedIn,
-                    onSignIn = signIn,
-                    onOpenList = { id -> navController.navigate("list/$id") },
-                )
+                ListsScreen(store = store, onOpenList = { id -> navController.navigate("list/$id") })
             }
             composable(LIST) { entry ->
                 val id = entry.arguments?.getString("id")?.toIntOrNull() ?: 0
-                ListDetailScreen(api, id, onOpenWord = { wordId -> navController.navigate("word/$wordId") })
+                ListDetailScreen(store, dictionary, id, onOpenWord = { wordId -> navController.navigate("word/$wordId") })
             }
             composable(LOGIN) {
-                AccountScreen(api, settings, onSignedIn = {
-                    signedIn = true
-                    navController.popBackStack()
-                })
+                AccountScreen(api, settings, onSignedIn = { navController.popBackStack() })
             }
             composable(SETTINGS) {
                 SettingsScreen(
                     settings = settings,
                     api = api,
                     onSaved = { navController.popBackStack() },
-                    onSignedOut = { signedIn = false; navController.popBackStack() },
+                    onSignedOut = { navController.popBackStack() },
+                    onSignIn = signIn,
                 )
             }
         }

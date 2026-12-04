@@ -105,7 +105,7 @@ Limites connues :
 3. **Web** : accueil, résultats, fiche mot, fiche kanji, design system. Recherche anonyme utilisable sans compte.
 4. **Comptes** : Better Auth, listes, historique (sync des recherches anonymes à la connexion).
 5. **Intégrations** : WaniKani puis Bunpro, worker pg-boss, badges et filtres.
-6. **Mobile** : app Android en Kotlin natif (`apps/android`, Jetpack Compose) : recherche, fiche mot, adresse du serveur. Reste : comptes, listes, historique, iOS éventuel.
+6. **Mobile** : app Android en Kotlin natif (`apps/android`, Jetpack Compose) : fonctionne hors ligne (dictionnaire SQLite dans l'APK), listes et historique sur le téléphone, définitions EN/FR au choix. Le compte ne synchronise pas encore les listes. Reste : synchro des listes avec le compte, tracés des kanji, iOS éventuel. APK publié par GitHub Actions sur les branches `android` / `android/*` (prérelease).
 7. **Finitions** : PWA, export CSV/Anki des listes, page licences, perf.
 
 ## Vérification

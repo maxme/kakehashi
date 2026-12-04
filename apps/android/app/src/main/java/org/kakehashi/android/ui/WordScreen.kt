@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -17,22 +18,29 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import org.kakehashi.android.data.EntryDetails
-import org.kakehashi.android.data.KakehashiApi
-import org.kakehashi.android.data.OfflineDictionary
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import org.kakehashi.android.data.EntryDetails
+import org.kakehashi.android.data.LocalStore
+import org.kakehashi.android.data.OfflineDictionary
+import org.kakehashi.android.data.ServerSettings
 
-/** The word page: headword and readings, its senses by part of speech, example sentences and kanji. */
+/**
+ * The word page: headword and readings, its senses by part of speech (in English or French, with a
+ * tab for each; the choice is remembered), example sentences and kanji. Everything is read from the phone.
+ */
 @Composable
-fun WordScreen(dictionary: OfflineDictionary, api: KakehashiApi, id: Int, signedIn: Boolean, onSignIn: () -> Unit) {
-    val state by produceState<Result<EntryDetails>?>(initialValue = null, id) {
+fun WordScreen(dictionary: OfflineDictionary, store: LocalStore, id: Int, settings: ServerSettings) {
+    var lang by remember { mutableStateOf(settings.glossLang) }
+    val state by produceState<Result<EntryDetails>?>(initialValue = null, id, lang) {
+        val language = lang
         value = runCatching {
-            withContext(Dispatchers.IO) { dictionary.entry(id, "en") }
+            withContext(Dispatchers.IO) { dictionary.entry(id, language) }
                 ?: throw IllegalStateException("ce mot n'est pas dans le dictionnaire")
         }
     }
@@ -43,22 +51,30 @@ fun WordScreen(dictionary: OfflineDictionary, api: KakehashiApi, id: Int, signed
             "Impossible de charger ce mot : ${result.exceptionOrNull()?.message}",
             modifier = Modifier.padding(16.dp),
         )
-        else -> WordContent(result.getOrThrow(), api, signedIn, onSignIn)
+        else -> WordContent(
+            entry = result.getOrThrow(),
+            lang = lang,
+            onLang = { chosen ->
+                settings.glossLang = chosen
+                lang = chosen
+            },
+            store = store,
+        )
     }
 }
 
 @Composable
-private fun WordContent(entry: EntryDetails, api: KakehashiApi, signedIn: Boolean, onSignIn: () -> Unit) {
+private fun WordContent(entry: EntryDetails, lang: String, onLang: (String) -> Unit, store: LocalStore) {
     val headword = entry.kanji.firstOrNull()?.text ?: entry.readings.firstOrNull()?.text ?: ""
     val reading = if (entry.kanji.isNotEmpty()) entry.readings.firstOrNull()?.text else null
-    val senses = entry.senses["en"].orEmpty()
+    val senses = entry.senses[lang].orEmpty()
     val badges = badges(entry.rank, entry.jlpt, entry.frequencies.minOfOrNull { it.rank })
 
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Row(verticalAlignment = androidx.compose.ui.Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(headword, fontSize = 40.sp, fontWeight = FontWeight.Bold)
             if (reading != null) {
                 Text(reading, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -74,6 +90,12 @@ private fun WordContent(entry: EntryDetails, api: KakehashiApi, signedIn: Boolea
             Text(badges.joinToString(" · "), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
         }
 
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            listOf("en" to "English", "fr" to "Français").forEach { (code, label) ->
+                FilterChip(selected = lang == code, onClick = { onLang(code) }, label = { Text(label) })
+            }
+        }
+
         Text("Sens", style = MaterialTheme.typography.titleMedium)
         senses.forEachIndexed { index, sense ->
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -86,7 +108,10 @@ private fun WordContent(entry: EntryDetails, api: KakehashiApi, signedIn: Boolea
             }
         }
         if (senses.isEmpty()) {
-            Text("Pas de sens en anglais pour ce mot.", style = MaterialTheme.typography.bodyMedium)
+            Text(
+                if (lang == "fr") "Pas de sens en français pour ce mot." else "Pas de sens en anglais pour ce mot.",
+                style = MaterialTheme.typography.bodyMedium,
+            )
         }
 
         if (entry.sentences.isNotEmpty()) {
@@ -94,7 +119,7 @@ private fun WordContent(entry: EntryDetails, api: KakehashiApi, signedIn: Boolea
             entry.sentences.forEach { sentence ->
                 Column(Modifier.fillMaxWidth()) {
                     Text(sentence.ja, style = MaterialTheme.typography.bodyLarge)
-                    val translation = sentence.en ?: sentence.fr
+                    val translation = if (lang == "fr") sentence.fr ?: sentence.en else sentence.en ?: sentence.fr
                     if (translation != null) {
                         Text(translation, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
@@ -102,7 +127,7 @@ private fun WordContent(entry: EntryDetails, api: KakehashiApi, signedIn: Boolea
             }
         }
 
-        SaveToListsSection(api, entry.id, signedIn, onSignIn)
+        SaveToListsSection(store, entry.id)
 
         if (entry.kanjiInfo.isNotEmpty()) {
             Text("Kanji", style = MaterialTheme.typography.titleMedium)

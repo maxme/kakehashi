@@ -2,9 +2,16 @@ package org.kakehashi.android.data
 
 import android.content.Context
 
-/** What the app remembers on the phone: the server, and the reader's session on it. */
+/** What the app remembers on the phone: the server, the reader's session on it, and the language. */
 class ServerSettings(context: Context) {
     private val prefs = context.getSharedPreferences("kakehashi", Context.MODE_PRIVATE)
+
+    /** The gloss language of searches and word pages: "en" or "fr". */
+    var glossLang: String
+        get() = prefs.getString(KEY_LANG, "en") ?: "en"
+        set(value) {
+            prefs.edit().putString(KEY_LANG, value).apply()
+        }
 
     var serverUrl: String
         get() = prefs.getString(KEY_SERVER, DEFAULT_URL) ?: DEFAULT_URL
@@ -31,5 +38,6 @@ class ServerSettings(context: Context) {
         private const val KEY_SERVER = "server_url"
         private const val KEY_SESSION = "session_cookie"
         private const val KEY_EMAIL = "account_email"
+        private const val KEY_LANG = "gloss_lang"
     }
 }

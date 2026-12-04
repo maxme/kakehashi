@@ -40,18 +40,18 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import org.kakehashi.android.data.Headword
 import org.kakehashi.android.data.Kana
-import org.kakehashi.android.data.KakehashiApi
+import org.kakehashi.android.data.LocalStore
 import org.kakehashi.android.data.OfflineDictionary
 import org.kakehashi.android.data.SearchResult
 
 /**
- * Search state. The search runs on Enter (and is recorded in the history when signed in); the
- * suggestions are only listed while typing, and are not a search.
+ * Search state. The search runs on Enter, entirely on the phone, and is recorded in the local
+ * history; the suggestions are only listed while typing, and are not a search.
  */
 class SearchViewModel(
-    private val api: KakehashiApi,
     private val dictionary: OfflineDictionary,
-    private val signedIn: () -> Boolean,
+    private val store: LocalStore,
+    private val lang: () -> String,
 ) : ViewModel() {
     private val _results = MutableStateFlow<List<SearchResult>>(emptyList())
     val results: StateFlow<List<SearchResult>> = _results.asStateFlow()
@@ -72,8 +72,11 @@ class SearchViewModel(
         _loading.value = true
         _error.value = null
         try {
-            _results.value = withContext(Dispatchers.IO) { dictionary.search(q, "en") }
-            if (signedIn()) runCatching { api.recordSearch(q, "en") }
+            val language = lang()
+            _results.value = withContext(Dispatchers.IO) {
+                store.recordSearch(q, language)
+                dictionary.search(q, language)
+            }
         } catch (e: Exception) {
             _error.value = e.message ?: "search failed"
         } finally {
