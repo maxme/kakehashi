@@ -178,9 +178,14 @@ internal fun ResultCard(result: SearchResult, onClick: () -> Unit) {
     Card(Modifier.fillMaxWidth().clickable(onClick = onClick)) {
         Column(Modifier.padding(12.dp)) {
             Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(headword, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+                Text(headword, fontSize = 22.sp, fontWeight = FontWeight.Bold, fontFamily = LocalWordFont.current)
                 if (reading != null) {
-                    Text(reading, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(
+                        reading,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontFamily = LocalWordFont.current,
+                    )
                 }
             }
             val badges = badges(result.rank, result.jlpt, result.frequency)

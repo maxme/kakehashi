@@ -20,6 +20,20 @@ class ServerSettings(context: Context) {
             prefs.edit().putString(KEY_PALETTE, value).apply()
         }
 
+    /** The Japanese typeface of words (headwords, readings): a key of the web app's fonts, "mincho" by default. */
+    var wordFont: String
+        get() = prefs.getString(KEY_WORD_FONT, "mincho") ?: "mincho"
+        set(value) {
+            prefs.edit().putString(KEY_WORD_FONT, value).apply()
+        }
+
+    /** The Japanese typeface of example sentences, "gothic" by default (the web app's defaults). */
+    var exampleFont: String
+        get() = prefs.getString(KEY_EXAMPLE_FONT, "gothic") ?: "gothic"
+        set(value) {
+            prefs.edit().putString(KEY_EXAMPLE_FONT, value).apply()
+        }
+
     /** The gloss language of searches and word pages: "en" or "fr". */
     var glossLang: String
         get() = prefs.getString(KEY_LANG, "en") ?: "en"
@@ -55,5 +69,7 @@ class ServerSettings(context: Context) {
         private const val KEY_LANG = "gloss_lang"
         private const val KEY_THEME = "theme_mode"
         private const val KEY_PALETTE = "palette"
+        private const val KEY_WORD_FONT = "jafont_word"
+        private const val KEY_EXAMPLE_FONT = "jafont_example"
     }
 }

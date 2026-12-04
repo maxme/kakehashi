@@ -26,6 +26,13 @@ private val sources = listOf(
     DataSource("BCCWJ word list (NINJAL)", "Fréquence des mots dans les journaux", "Libre pour la recherche et l'éducation", "https://clrd.ninjal.ac.jp/bccwj/"),
     DataSource("JmdictFurigana", "Découpage des lectures par kanji (ex. 手招く)", "CC BY-SA 4.0", "https://github.com/Doublevil/JmdictFurigana"),
     DataSource("Jiten frequency lists", "Fréquence des mots dans les animes et les romans", "CC BY-SA 4.0", "https://jiten.moe/"),
+    // Android only: the web app loads its fonts from Google Fonts at build time.
+    DataSource(
+        "Noto Serif JP, Noto Sans JP et Zen Maru Gothic (Google Fonts)",
+        "Polices japonaises de l'application Android (sous-ensemble)",
+        "SIL Open Font License 1.1",
+        "https://fonts.google.com/",
+    ),
 )
 
 /** Attributions of the data the dictionary is built from (required by their licences). */

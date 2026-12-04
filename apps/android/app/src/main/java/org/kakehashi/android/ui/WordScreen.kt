@@ -118,9 +118,14 @@ private fun WordContent(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(headword, fontSize = 40.sp, fontWeight = FontWeight.Bold)
+            Text(headword, fontSize = 40.sp, fontWeight = FontWeight.Bold, fontFamily = LocalWordFont.current)
             if (reading != null) {
-                Text(reading, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(
+                    reading,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontFamily = LocalWordFont.current,
+                )
             }
             Text("🔊", fontSize = 22.sp, modifier = Modifier.clickable { speak(headword) })
         }
@@ -166,6 +171,7 @@ private fun WordContent(
                         Text(
                             sentence.furigana?.let(::furiganaText) ?: AnnotatedString(sentence.ja),
                             style = MaterialTheme.typography.bodyLarge,
+                            fontFamily = LocalExampleFont.current,
                         )
                         Text("🔊", modifier = Modifier.clickable { speak(sentence.ja) })
                     }
@@ -181,9 +187,14 @@ private fun WordContent(
             Text("Expressions", style = MaterialTheme.typography.titleMedium)
             entry.expressions.forEach { expression ->
                 Column(Modifier.fillMaxWidth().clickable { onOpenWord(expression.id) }) {
-                    Text(expression.kanji ?: expression.reading, style = MaterialTheme.typography.bodyLarge)
+                    Text(expression.kanji ?: expression.reading, style = MaterialTheme.typography.bodyLarge, fontFamily = LocalWordFont.current)
                     if (expression.kanji != null) {
-                        Text(expression.reading, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(
+                            expression.reading,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            fontFamily = LocalWordFont.current,
+                        )
                     }
                     expression.gloss?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
                 }

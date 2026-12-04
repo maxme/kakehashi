@@ -112,8 +112,10 @@ fun ListDetailScreen(store: LocalStore, dictionary: OfflineDictionary, listId: I
                 items(current, key = { it.entryId }) { word ->
                     Card(Modifier.fillMaxWidth().clickable { onOpenWord(word.entryId) }) {
                         Row(Modifier.padding(12.dp), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text(word.kanji ?: word.reading, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-                            if (word.kanji != null) Text(word.reading, style = MaterialTheme.typography.bodyMedium)
+                            Text(word.kanji ?: word.reading, fontSize = 20.sp, fontWeight = FontWeight.Bold, fontFamily = LocalWordFont.current)
+                            if (word.kanji != null) {
+                                Text(word.reading, style = MaterialTheme.typography.bodyMedium, fontFamily = LocalWordFont.current)
+                            }
                         }
                     }
                 }
