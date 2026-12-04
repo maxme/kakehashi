@@ -26,6 +26,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.BaselineShift
 import androidx.compose.ui.text.withStyle
@@ -262,7 +263,7 @@ private fun WordContent(
             Text("Kanji", style = MaterialTheme.typography.titleMedium)
             entry.kanjiInfo.forEach { kanji ->
                 Row(
-                    Modifier.fillMaxWidth().clickable { onOpenKanji(kanji.literal) },
+                    Modifier.fillMaxWidth().testTag("kanji-${kanji.literal}").clickable { onOpenKanji(kanji.literal) },
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
