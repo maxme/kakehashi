@@ -137,19 +137,23 @@ fun SearchScreen(
     }
 
     Column(modifier.fillMaxSize().padding(16.dp)) {
+        // The hiragana the romaji reads as, in grey at the right end of the field (only when it converts cleanly).
+        val hint = Kana.hiraganaHint(parseFilterWords(query).first)
         OutlinedTextField(
             value = query,
             onValueChange = { query = it },
             modifier = Modifier.fillMaxWidth(),
             singleLine = true,
             placeholder = { Text("neko, ねこ, 猫, cat…") },
+            suffix = if (hint != null) {
+                { Text(hint, fontSize = 16.sp, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            } else {
+                null
+            },
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
             // The search runs on Enter, as on the web: nothing is searched while typing.
             keyboardActions = KeyboardActions(onSearch = { scope.launch { viewModel.search(query) } }),
         )
-        Kana.hiraganaHint(parseFilterWords(query).first)?.let { hint ->
-            Text(hint, fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
-        }
         val filters = parseFilterWords(query).second
         Row(
             Modifier.fillMaxWidth().padding(top = 8.dp).horizontalScroll(rememberScrollState()),
