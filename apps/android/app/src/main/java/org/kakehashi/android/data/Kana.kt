@@ -1,8 +1,8 @@
 package org.kakehashi.android.data
 
 /**
- * Kana helpers, ported from packages/core (kana.ts, hiragana-hint.ts, suggest.ts): the reading a
- * typed romaji word stands for, and the prefix to suggest words for while typing.
+ * Kana helpers, ported from packages/core (kana.ts, hiragana-hint.ts): the reading a typed romaji
+ * word stands for.
  */
 object Kana {
     private val syllables: Map<String, String> = buildMap {
@@ -76,56 +76,9 @@ object Kana {
         return romajiToHiragana(typed)
     }
 
-    private val KANA_ONLY = Regex("^[\\u3041-\\u3096\\u30A1-\\u30FA\\u30FC]+$")
-    private val LATIN_WORD = Regex("^\\p{IsLatin}{2,}$")
-
     /** Katakana to hiragana, other characters unchanged. */
     fun katakanaToHiragana(text: String): String = buildString {
         for (c in text) append(if (c.code in 0x30A1..0x30F6) (c.code - 0x60).toChar() else c)
     }
 
-    private fun hasKanji(text: String) = text.any { it.code in 0x4E00..0x9FFF || it.code in 0x3400..0x4DBF }
-
-    /**
-     * The prefix to suggest words for while typing: the hiragana of kana (katakana converted), the
-     * kanji as typed, or the hiragana a romaji word reads as. Null when no suggestion applies.
-     */
-    fun suggestionPrefix(input: String): String? {
-        val typed = suggestionQuery(input) ?: return null
-        if (hasKanji(typed) || KANA_ONLY.matches(typed)) return katakanaToHiragana(typed)
-        return hiraganaHint(typed)
-    }
-
-    /** The text to suggest for while typing: trimmed, short, with no spaces or hashtags. Null when none applies. */
-    fun suggestionQuery(input: String): String? {
-        val typed = input.trim()
-        return if (typed.isEmpty() || typed.length > 20 || typed.any { it == '#' || it.isWhitespace() }) null else typed
-    }
-
-    /** The Latin word typed, for suggestions by gloss: two letters or more, in lower case. Null for anything else. */
-    fun glossSuggestionWord(input: String): String? {
-        val typed = suggestionQuery(input) ?: return null
-        return if (LATIN_WORD.matches(typed)) typed.lowercase() else null
-    }
-
-    /**
-     * The stem of the typed word that gloss suggestions start with (packages/core search-index: no
-     * accents, no stop words, a plural or -ing/-ed ending dropped). Null for a stop word.
-     */
-    fun glossStem(word: String): String? {
-        val folded = java.text.Normalizer.normalize(word.lowercase(), java.text.Normalizer.Form.NFD)
-            .replace(Regex("\\p{M}"), "").trim()
-        if (folded.isEmpty() || folded in GLOSS_STOP_WORDS) return null
-        return when {
-            folded.length > 5 && folded.endsWith("ing") -> folded.dropLast(3)
-            folded.length > 4 && folded.endsWith("ed") -> folded.dropLast(2)
-            folded.length > 3 && folded.endsWith("s") -> folded.dropLast(1)
-            else -> folded
-        }
-    }
-
-    private val GLOSS_STOP_WORDS = setOf(
-        "a", "an", "the", "of", "to", "in", "on", "at", "for", "and", "or", "is", "it", "be",
-        "le", "la", "les", "un", "une", "des", "de", "du", "et", "en", "au", "aux",
-    )
 }

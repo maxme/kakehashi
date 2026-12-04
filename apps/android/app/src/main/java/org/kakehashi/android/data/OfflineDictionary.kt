@@ -28,25 +28,6 @@ class OfflineDictionary(private val sql: OfflineSql) {
         return resultsFor(ids.toList(), lang)
     }
 
-    /**
-     * Words whose kanji or reading starts with what was typed, most common first; when there are
-     * none, words with a gloss in `lang` that starts with the Latin word typed.
-     */
-    fun suggest(query: String, lang: String = "en", limit: Int = 8): List<Headword> {
-        val prefix = Kana.suggestionPrefix(query)
-        var ids: List<Int> = emptyList()
-        if (prefix != null) {
-            val hasKanji = prefix.any { it.code in 0x4E00..0x9FFF }
-            ids = if (hasKanji) idsOf(prefixKanji(prefix), limit) else idsOf(prefixReading(prefix), limit)
-        }
-        if (ids.isEmpty()) {
-            Kana.glossSuggestionWord(query)?.let { word ->
-                Kana.glossStem(word)?.let { stem -> ids = idsOf(glossMatches(stem, lang), limit) }
-            }
-        }
-        return ids.mapNotNull { id -> headwordOf(id) }
-    }
-
     /** A kanji's page: meanings, readings, stroke paths, components and the words that use it. */
     fun kanji(literal: String, lang: String, wordLimit: Int = 30): KanjiDetail? {
         val info = sql.rows(
@@ -161,20 +142,6 @@ class OfflineDictionary(private val sql: OfflineSql) {
            WHERE e.id IN (SELECT entry_id FROM readings WHERE hiragana = ?)
            ORDER BY e.rank, e.id LIMIT 200""",
         listOf(hiragana),
-    )
-
-    private fun prefixKanji(p: String): List<Row> = sql.rows(
-        """SELECT e.id, e.rank FROM entries e
-           WHERE e.id IN (SELECT entry_id FROM kanji WHERE text LIKE ? || '%')
-           ORDER BY e.rank, e.id LIMIT 200""",
-        listOf(p),
-    )
-
-    private fun prefixReading(p: String): List<Row> = sql.rows(
-        """SELECT e.id, e.rank FROM entries e
-           WHERE e.id IN (SELECT entry_id FROM readings WHERE hiragana LIKE ? || '%')
-           ORDER BY e.rank, e.id LIMIT 200""",
-        listOf(p),
     )
 
     /** Words with a gloss that is the query, starts with it, or contains it as a word. */

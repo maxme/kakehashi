@@ -49,13 +49,6 @@ class OfflineDictionaryTest {
     }
 
     @Test
-    fun `suggestions list the words starting with the reading typed`() {
-        val suggestions = dictionary.suggest("ねこ")
-        assertEquals(1467640, suggestions.first().entryId)
-        assertTrue(suggestions.all { it.reading.startsWith("ねこ") })
-    }
-
-    @Test
     fun `a word page has its senses, kanji and the furigana of its kanji`() {
         val eat = dictionary.search("食べる", "en").first()
         val entry = dictionary.entry(eat.id, "en")

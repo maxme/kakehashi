@@ -30,14 +30,4 @@ class KanaTest {
         assertNull(Kana.hiraganaHint("neko cat"))
     }
 
-    @Test
-    fun `the suggestion prefix is the reading or kanji typed`() {
-        assertEquals("ねこ", Kana.suggestionPrefix("ねこ"))
-        assertEquals("ねこ", Kana.suggestionPrefix("ネコ"))
-        assertEquals("猫", Kana.suggestionPrefix("猫"))
-        assertEquals("ねこ", Kana.suggestionPrefix("neko"))
-        assertNull(Kana.suggestionPrefix("cat"))
-        assertNull(Kana.suggestionPrefix("neko #noun"))
-        assertNull(Kana.suggestionPrefix(""))
-    }
 }
