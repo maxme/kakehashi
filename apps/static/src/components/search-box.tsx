@@ -77,6 +77,7 @@ export function SearchBox() {
   const typed = useRef<HTMLSpanElement>(null);
   const field = useRef<HTMLFormElement>(null);
   const [hintLeft, setHintLeft] = useState(0);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the typed text's width changes with value
   useLayoutEffect(() => {
     const textEnd = 40 + (typed.current?.offsetWidth ?? 0) + 8;
     setHintLeft(Math.min(textEnd, (field.current?.offsetWidth ?? 0) - 120));
