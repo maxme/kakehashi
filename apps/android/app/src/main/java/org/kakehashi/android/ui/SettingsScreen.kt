@@ -1,13 +1,13 @@
 package org.kakehashi.android.ui
 
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.OutlinedTextField
@@ -24,6 +24,23 @@ import kotlinx.coroutines.launch
 import org.kakehashi.android.data.KakehashiApi
 import org.kakehashi.android.data.ServerSettings
 
+/** One chip per Japanese typeface of the web app's settings; the chosen one is selected. */
+@Composable
+private fun FontChips(selected: String, onChoose: (String) -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().padding(top = 8.dp).horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        japaneseFonts.forEach { font ->
+            FilterChip(
+                selected = selected == font.key,
+                onClick = { onChoose(font.key) },
+                label = { Text(font.label) },
+            )
+        }
+    }
+}
+
 /** The server address, the gloss language, and the optional account. */
 @Composable
 fun SettingsScreen(
@@ -35,12 +52,16 @@ fun SettingsScreen(
     onThemeChange: (String) -> Unit,
     onOpenLicences: () -> Unit,
     onPaletteChange: (String) -> Unit,
+    onWordFontChange: (String) -> Unit,
+    onExampleFontChange: (String) -> Unit,
 ) {
     val scope = rememberCoroutineScope()
     var url by remember { mutableStateOf(settings.serverUrl) }
     var glossLang by remember { mutableStateOf(settings.glossLang) }
     var theme by remember { mutableStateOf(settings.themeMode) }
     var palette by remember { mutableStateOf(settings.palette) }
+    var wordFont by remember { mutableStateOf(settings.wordFont) }
+    var exampleFont by remember { mutableStateOf(settings.exampleFont) }
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(16.dp)) {
         Text("Thème")
         Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -73,6 +94,20 @@ fun SettingsScreen(
                     label = { Text(option.label) },
                 )
             }
+        }
+
+        Text("Police des mots", modifier = Modifier.padding(top = 24.dp))
+        FontChips(wordFont) {
+            wordFont = it
+            settings.wordFont = it
+            onWordFontChange(it)
+        }
+
+        Text("Police des phrases d'exemple", modifier = Modifier.padding(top = 24.dp))
+        FontChips(exampleFont) {
+            exampleFont = it
+            settings.exampleFont = it
+            onExampleFontChange(it)
         }
 
         Text("Langue des définitions", modifier = Modifier.padding(top = 24.dp))

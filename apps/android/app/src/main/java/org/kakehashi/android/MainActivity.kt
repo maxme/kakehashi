@@ -93,6 +93,8 @@ fun KakehashiApp(api: KakehashiApi, dictionary: OfflineDictionary, store: LocalS
     // Read by the theme; changed from the settings screen so the whole app repaints at once.
     var themeMode by remember { mutableStateOf(settings.themeMode) }
     var paletteKey by remember { mutableStateOf(settings.palette) }
+    var wordFont by remember { mutableStateOf(settings.wordFont) }
+    var exampleFont by remember { mutableStateOf(settings.exampleFont) }
     val backStack by navController.currentBackStackEntryAsState()
     val route = backStack?.destination?.route.orEmpty()
 
@@ -104,7 +106,7 @@ fun KakehashiApp(api: KakehashiApi, dictionary: OfflineDictionary, store: LocalS
         }
     }
 
-    KakehashiTheme(themeMode, paletteKey) {
+    KakehashiTheme(themeMode, paletteKey, wordFont, exampleFont) {
         Scaffold(
             modifier = Modifier.fillMaxSize(),
             topBar = { TopAppBar(title = { Text("架け橋 Kakehashi") }) },
@@ -234,6 +236,8 @@ fun KakehashiApp(api: KakehashiApi, dictionary: OfflineDictionary, store: LocalS
                         onThemeChange = { themeMode = it },
                         onOpenLicences = { navController.navigate(LICENCES) },
                         onPaletteChange = { paletteKey = it },
+                        onWordFontChange = { wordFont = it },
+                        onExampleFontChange = { exampleFont = it },
                     )
                 }
             }

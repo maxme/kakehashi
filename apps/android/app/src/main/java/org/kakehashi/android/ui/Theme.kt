@@ -6,6 +6,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.provides
 import androidx.compose.ui.graphics.Color
 
 /** The accent colours of a palette in one mode: the web app's --accent, --accent-2, --accent-3, --accent-soft. */
@@ -53,17 +55,29 @@ private fun schemeFor(tone: Tone, dark: Boolean): ColorScheme {
     )
 }
 
-/** Theme mode: "light", "dark", or anything else for the system's choice. Palette: a key of [palettes]. */
+/**
+ * Theme mode: "light", "dark", or anything else for the system's choice. Palette: a key of [palettes].
+ * The Japanese typefaces of words and of example sentences: keys of [japaneseFonts].
+ */
 @Composable
-fun KakehashiTheme(mode: String, paletteKey: String, content: @Composable () -> Unit) {
+fun KakehashiTheme(
+    mode: String,
+    paletteKey: String,
+    wordFont: String = "mincho",
+    exampleFont: String = "gothic",
+    content: @Composable () -> Unit,
+) {
     val dark = when (mode) {
         "dark" -> true
         "light" -> false
         else -> isSystemInDarkTheme()
     }
     val palette = palettes.firstOrNull { it.key == paletteKey } ?: palettes.first()
-    MaterialTheme(
-        colorScheme = schemeFor(if (dark) palette.dark else palette.light, dark),
-        content = content,
-    )
+    MaterialTheme(colorScheme = schemeFor(if (dark) palette.dark else palette.light, dark)) {
+        CompositionLocalProvider(
+            LocalWordFont provides japaneseFontFamily(wordFont),
+            LocalExampleFont provides japaneseFontFamily(exampleFont),
+            content = content,
+        )
+    }
 }
