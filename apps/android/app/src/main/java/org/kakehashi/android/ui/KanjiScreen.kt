@@ -1,0 +1,176 @@
+package org.kakehashi.android.ui
+
+import android.graphics.Path
+import android.graphics.PathMeasure
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.item
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.asComposePath
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.core.graphics.PathParser
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import org.kakehashi.android.data.KanjiDetail
+import org.kakehashi.android.data.OfflineDictionary
+import org.kakehashi.android.data.ServerSettings
+
+/** A kanji's page: its strokes drawn in order, meanings, readings, components and the words that use it. */
+@Composable
+fun KanjiScreen(
+    dictionary: OfflineDictionary,
+    literal: String,
+    settings: ServerSettings,
+    onOpenWord: (Int) -> Unit,
+    onOpenKanji: (String) -> Unit,
+) {
+    val state by produceState<Result<KanjiDetail?>?>(null, literal) {
+        value = runCatching { withContext(Dispatchers.IO) { dictionary.kanji(literal, settings.glossLang) } }
+    }
+    when (val result = state) {
+        null -> CircularProgressIndicator(Modifier.padding(16.dp))
+        else -> result.fold(
+            onSuccess = { detail ->
+                if (detail == null) {
+                    Text("Ce kanji n'est pas dans le dictionnaire.", modifier = Modifier.padding(16.dp))
+                } else {
+                    KanjiContent(detail, onOpenWord, onOpenKanji)
+                }
+            },
+            onFailure = { Text("Impossible de charger ce kanji : ${it.message}", modifier = Modifier.padding(16.dp)) },
+        )
+    }
+}
+
+@Composable
+private fun KanjiContent(detail: KanjiDetail, onOpenWord: (Int) -> Unit, onOpenKanji: (String) -> Unit) {
+    LazyColumn(
+        Modifier.fillMaxSize().padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        item {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                Text(detail.literal, fontSize = 72.sp, fontWeight = FontWeight.Bold)
+                Column {
+                    val facts = listOfNotNull(
+                        detail.jlpt?.let { "JLPT N$it" },
+                        detail.grade?.let { "niveau scolaire $it" },
+                        detail.strokeCount?.let { "$it traits" },
+                    )
+                    if (facts.isNotEmpty()) {
+                        Text(facts.joinToString(" · "), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                    }
+                    Text(detail.meanings.joinToString(", "), style = MaterialTheme.typography.titleMedium)
+                }
+            }
+        }
+        item {
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                StrokeOrder(detail.strokes, detail.literal, Modifier.size(180.dp))
+                Text("Touchez le tracé pour le revoir", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
+        if (detail.onReadings.isNotEmpty() || detail.kunReadings.isNotEmpty()) {
+            item {
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    if (detail.onReadings.isNotEmpty()) Text("On : ${detail.onReadings.joinToString("、")}")
+                    if (detail.kunReadings.isNotEmpty()) Text("Kun : ${detail.kunReadings.joinToString("、")}")
+                }
+            }
+        }
+        if (detail.components.isNotEmpty()) {
+            item {
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text("Composants", style = MaterialTheme.typography.titleMedium)
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        detail.components.forEach { component ->
+                            FilterChip(selected = false, onClick = { onOpenKanji(component) }, label = { Text(component) })
+                        }
+                    }
+                }
+            }
+        }
+        if (detail.words.isNotEmpty()) {
+            item { Text("Mots", style = MaterialTheme.typography.titleMedium) }
+            items(detail.words, key = { it.id }) { result ->
+                ResultCard(result, onClick = { onOpenWord(result.id) })
+            }
+        }
+    }
+}
+
+/**
+ * The strokes of a kanji, drawn one after another from the KanjiVG paths (109 units wide). Tapping
+ * the drawing plays it again.
+ */
+@Composable
+private fun StrokeOrder(strokes: List<String>, literal: String, modifier: Modifier) {
+    val paths = remember(literal) { strokes.map { PathParser.createPathFromPathData(it) } }
+    val progress = remember(literal) { Animatable(0f) }
+    var replay by remember(literal) { mutableStateOf(0) }
+    LaunchedEffect(literal, replay) {
+        progress.snapTo(0f)
+        if (paths.isNotEmpty()) {
+            progress.animateTo(paths.size.toFloat(), tween(durationMillis = paths.size * 450, easing = LinearEasing))
+        }
+    }
+    val ink = MaterialTheme.colorScheme.onSurface
+    Canvas(modifier.clickable { replay++ }) {
+        scale(size.width / 109f, pivot = Offset.Zero) {
+            val done = progress.value.toInt()
+            val fraction = progress.value - done
+            paths.forEachIndexed { index, path ->
+                val part: Path? = when {
+                    index < done -> path
+                    index == done && fraction > 0f -> partOf(path, fraction)
+                    else -> null
+                }
+                if (part != null) {
+                    drawPath(
+                        part.asComposePath(),
+                        color = ink,
+                        style = Stroke(width = 4f, cap = StrokeCap.Round, join = StrokeJoin.Round),
+                    )
+                }
+            }
+        }
+    }
+}
+
+/** The first part of a path, as long as the fraction of its length (for a stroke being drawn). */
+private fun partOf(path: Path, fraction: Float): Path {
+    val measure = PathMeasure(path, false)
+    val part = Path()
+    measure.getSegment(0f, measure.length * fraction, part, true)
+    return part
+}

@@ -1,5 +1,6 @@
 package org.kakehashi.android.ui
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -35,7 +36,13 @@ import org.kakehashi.android.data.ServerSettings
  * tab for each; the choice is remembered), example sentences and kanji. Everything is read from the phone.
  */
 @Composable
-fun WordScreen(dictionary: OfflineDictionary, store: LocalStore, id: Int, settings: ServerSettings) {
+fun WordScreen(
+    dictionary: OfflineDictionary,
+    store: LocalStore,
+    id: Int,
+    settings: ServerSettings,
+    onOpenKanji: (String) -> Unit,
+) {
     var lang by remember { mutableStateOf(settings.glossLang) }
     val state by produceState<Result<EntryDetails>?>(initialValue = null, id, lang) {
         val language = lang
@@ -59,12 +66,19 @@ fun WordScreen(dictionary: OfflineDictionary, store: LocalStore, id: Int, settin
                 lang = chosen
             },
             store = store,
+            onOpenKanji = onOpenKanji,
         )
     }
 }
 
 @Composable
-private fun WordContent(entry: EntryDetails, lang: String, onLang: (String) -> Unit, store: LocalStore) {
+private fun WordContent(
+    entry: EntryDetails,
+    lang: String,
+    onLang: (String) -> Unit,
+    store: LocalStore,
+    onOpenKanji: (String) -> Unit,
+) {
     val headword = entry.kanji.firstOrNull()?.text ?: entry.readings.firstOrNull()?.text ?: ""
     val reading = if (entry.kanji.isNotEmpty()) entry.readings.firstOrNull()?.text else null
     val senses = entry.senses[lang].orEmpty()
@@ -137,6 +151,7 @@ private fun WordContent(entry: EntryDetails, lang: String, onLang: (String) -> U
                         kanji.onReadings.takeIf { it.isNotEmpty() }?.let { "  on: ${it.joinToString("、")}" }.orEmpty() +
                         kanji.kunReadings.takeIf { it.isNotEmpty() }?.let { "  kun: ${it.joinToString("、")}" }.orEmpty(),
                     style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.clickable { onOpenKanji(kanji.literal) },
                 )
             }
         }

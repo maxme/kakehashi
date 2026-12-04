@@ -7,11 +7,14 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Card
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -41,9 +44,11 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import org.kakehashi.android.data.Headword
 import org.kakehashi.android.data.Kana
+import org.kakehashi.android.data.SearchFilter
 import org.kakehashi.android.data.LocalStore
 import org.kakehashi.android.data.OfflineDictionary
 import org.kakehashi.android.data.SearchResult
+import org.kakehashi.android.data.filterResults
 
 /**
  * Search state. The search runs on Enter, entirely on the phone, and is recorded in the local
@@ -63,6 +68,16 @@ class SearchViewModel(
     private val _error = MutableStateFlow<String?>(null)
     val error: StateFlow<String?> = _error.asStateFlow()
 
+    private var raw: List<SearchResult> = emptyList()
+    private val _filters = MutableStateFlow<Set<SearchFilter>>(emptySet())
+    val filters: StateFlow<Set<SearchFilter>> = _filters.asStateFlow()
+
+    /** Chooses or drops a filter, as the web app's filter menu does; the results are those matching all of them. */
+    fun toggleFilter(filter: SearchFilter) {
+        _filters.value = if (filter in _filters.value) _filters.value - filter else _filters.value + filter
+        _results.value = filterResults(raw, _filters.value)
+    }
+
     suspend fun search(query: String) {
         val q = query.trim()
         _suggestions.value = emptyList()
@@ -74,10 +89,12 @@ class SearchViewModel(
         _error.value = null
         try {
             val language = lang()
-            _results.value = withContext(Dispatchers.IO) {
+            val found = withContext(Dispatchers.IO) {
                 store.recordSearch(q, language)
                 dictionary.search(q, language)
             }
+            raw = found
+            _results.value = filterResults(found, _filters.value)
         } catch (e: Exception) {
             _error.value = e.message ?: "search failed"
         } finally {
@@ -100,7 +117,12 @@ class SearchViewModel(
 }
 
 @Composable
-fun SearchScreen(viewModel: SearchViewModel, initialQuery: String, onOpenWord: (Int) -> Unit) {
+fun SearchScreen(
+    viewModel: SearchViewModel,
+    initialQuery: String,
+    onOpenWord: (Int) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     var query by remember { mutableStateOf(initialQuery) }
     val results by viewModel.results.collectAsState()
     val suggestions by viewModel.suggestions.collectAsState()
@@ -118,7 +140,7 @@ fun SearchScreen(viewModel: SearchViewModel, initialQuery: String, onOpenWord: (
         viewModel.suggest(query)
     }
 
-    Column(Modifier.fillMaxSize().padding(16.dp)) {
+    Column(modifier.fillMaxSize().padding(16.dp)) {
         OutlinedTextField(
             value = query,
             onValueChange = { query = it },
@@ -131,6 +153,19 @@ fun SearchScreen(viewModel: SearchViewModel, initialQuery: String, onOpenWord: (
         )
         Kana.hiraganaHint(query)?.let { hint ->
             Text(hint, fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
+        }
+        val filters by viewModel.filters.collectAsState()
+        Row(
+            Modifier.fillMaxWidth().padding(top = 8.dp).horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            SearchFilter.entries.forEach { filter ->
+                FilterChip(
+                    selected = filter in filters,
+                    onClick = { viewModel.toggleFilter(filter) },
+                    label = { Text(filter.label) },
+                )
+            }
         }
         if (suggestions.isNotEmpty()) {
             Card(Modifier.fillMaxWidth().padding(top = 4.dp)) {
@@ -170,7 +205,7 @@ fun SearchScreen(viewModel: SearchViewModel, initialQuery: String, onOpenWord: (
 }
 
 @Composable
-private fun ResultCard(result: SearchResult, onClick: () -> Unit) {
+internal fun ResultCard(result: SearchResult, onClick: () -> Unit) {
     val headword = result.kanji.firstOrNull() ?: result.readings.firstOrNull() ?: ""
     val reading = if (result.kanji.isNotEmpty()) result.readings.firstOrNull() else null
     Card(Modifier.fillMaxWidth().clickable(onClick = onClick)) {

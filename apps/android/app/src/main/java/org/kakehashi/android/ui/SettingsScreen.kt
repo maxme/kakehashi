@@ -1,10 +1,12 @@
 package org.kakehashi.android.ui
 
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.OutlinedTextField
@@ -31,11 +33,13 @@ fun SettingsScreen(
     onSignIn: () -> Unit,
     onThemeChange: (String) -> Unit,
     onOpenLicences: () -> Unit,
+    onPaletteChange: (String) -> Unit,
 ) {
     val scope = rememberCoroutineScope()
     var url by remember { mutableStateOf(settings.serverUrl) }
     var glossLang by remember { mutableStateOf(settings.glossLang) }
     var theme by remember { mutableStateOf(settings.themeMode) }
+    var palette by remember { mutableStateOf(settings.palette) }
     Column(Modifier.fillMaxWidth().padding(16.dp)) {
         Text("Thème")
         Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -48,6 +52,24 @@ fun SettingsScreen(
                         onThemeChange(code)
                     },
                     label = { Text(label) },
+                )
+            }
+        }
+
+        Text("Couleurs", modifier = Modifier.padding(top = 24.dp))
+        Row(
+            Modifier.fillMaxWidth().padding(top = 8.dp).horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            palettes.forEach { option ->
+                FilterChip(
+                    selected = palette == option.key,
+                    onClick = {
+                        palette = option.key
+                        settings.palette = option.key
+                        onPaletteChange(option.key)
+                    },
+                    label = { Text(option.label) },
                 )
             }
         }
@@ -89,7 +111,7 @@ fun SettingsScreen(
         }
 
         Text(
-            "Le dictionnaire, les listes et l'historique restent sur ce téléphone. Le compte ne synchronise pas encore les listes.",
+            "Le dictionnaire, les listes et l'historique restent sur ce téléphone. À la connexion, vos listes sont ajoutées à votre compte ; les changements faits ensuite ne sont pas synchronisés.",
             modifier = Modifier.padding(top = 24.dp),
         )
         if (settings.sessionCookie != null) {

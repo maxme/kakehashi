@@ -52,6 +52,10 @@ out.exec(`
   CREATE TABLE sentences(id INTEGER PRIMARY KEY, ja TEXT NOT NULL, en TEXT, fr TEXT);
   CREATE TABLE entry_sentences(entry_id INTEGER NOT NULL, sentence_id INTEGER NOT NULL, verified INTEGER NOT NULL);
   CREATE INDEX entry_sentences_entry ON entry_sentences(entry_id);
+  CREATE TABLE kanji_strokes(literal TEXT NOT NULL, position INTEGER NOT NULL, d TEXT NOT NULL);
+  CREATE INDEX kanji_strokes_literal ON kanji_strokes(literal);
+  CREATE TABLE kanji_components(literal TEXT NOT NULL, component TEXT NOT NULL);
+  CREATE INDEX kanji_components_literal ON kanji_components(literal);
 `);
 
 const arr = (values: unknown): string => (Array.isArray(values) ? values.join(SEP) : "");
@@ -149,6 +153,28 @@ await copy(
   [],
   "INSERT INTO sentences VALUES (?, ?, ?, ?)",
   (r) => [r.id, r.ja, r.en, r.fr],
+);
+// Stroke order: the path data of each stroke of the KanjiVG drawing, in drawing order.
+const strokeInsert = out.prepare("INSERT INTO kanji_strokes VALUES (?, ?, ?)");
+for await (const chunk of pg
+  .unsafe("SELECT literal, stroke_svg FROM kanji WHERE stroke_svg IS NOT NULL")
+  .cursor(500)) {
+  for (const row of chunk) {
+    const paths = [...String(row.stroke_svg).matchAll(/<path[^>]*?\sd="([^"]+)"/g)].map(
+      (m) => m[1] ?? "",
+    );
+    paths.forEach((d, position) => {
+      strokeInsert.run(String(row.literal), position, d);
+      count++;
+    });
+  }
+}
+// The components of each kanji (KRADFILE), for the kanji page.
+await copy(
+  `SELECT kanji, component FROM kanji_components`,
+  [],
+  "INSERT INTO kanji_components VALUES (?, ?)",
+  (r) => [r.kanji, r.component],
 );
 out.exec("COMMIT");
 

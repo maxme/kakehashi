@@ -6,6 +6,7 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class SearchSense(
     val partsOfSpeech: List<String> = emptyList(),
+    val misc: List<String> = emptyList(),
     val glosses: List<String> = emptyList(),
     val machineModel: String? = null,
     val info: String? = null,
@@ -94,6 +95,21 @@ data class Expression(
     val kanji: String? = null,
     val reading: String,
     val gloss: String? = null,
+)
+
+/** A kanji's page, read from the offline database (not sent over the network). */
+data class KanjiDetail(
+    val literal: String,
+    val meanings: List<String>,
+    val onReadings: List<String>,
+    val kunReadings: List<String>,
+    val jlpt: Int?,
+    val grade: Int?,
+    val strokeCount: Int?,
+    /** SVG path data of each stroke, in drawing order (KanjiVG). */
+    val strokes: List<String>,
+    val components: List<String>,
+    val words: List<SearchResult>,
 )
 
 /** One of the reader's lists, with how many words it holds. */

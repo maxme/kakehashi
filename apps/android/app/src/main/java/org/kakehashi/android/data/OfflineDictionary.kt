@@ -37,6 +37,41 @@ class OfflineDictionary(private val sql: OfflineSql) {
         return ids.mapNotNull { id -> headwordOf(id) }
     }
 
+    /** A kanji's page: meanings, readings, stroke paths, components and the words that use it. */
+    fun kanji(literal: String, lang: String, wordLimit: Int = 30): KanjiDetail? {
+        val info = sql.rows(
+            "SELECT meanings_en, meanings_fr, on_readings, kun_readings, jlpt, grade, stroke_count FROM kanji_info WHERE literal = ?",
+            listOf(literal),
+        ).firstOrNull() ?: return null
+        val strokes = sql.rows(
+            "SELECT d FROM kanji_strokes WHERE literal = ? ORDER BY position", listOf(literal),
+        ).mapNotNull { it["d"] }
+        val components = sql.rows(
+            "SELECT component FROM kanji_components WHERE literal = ? ORDER BY component", listOf(literal),
+        ).mapNotNull { it["component"] }
+        val ids = idsOf(
+            sql.rows(
+                """SELECT e.id, e.rank FROM entries e
+                   WHERE e.id IN (SELECT entry_id FROM kanji WHERE text LIKE '%' || ? || '%')
+                   ORDER BY e.rank, e.id LIMIT 200""",
+                listOf(literal),
+            ),
+            wordLimit,
+        )
+        return KanjiDetail(
+            literal = literal,
+            meanings = splitList(info[if (lang == "fr") "meanings_fr" else "meanings_en"]),
+            onReadings = splitList(info["on_readings"]),
+            kunReadings = splitList(info["kun_readings"]),
+            jlpt = info["jlpt"]?.toIntOrNull(),
+            grade = info["grade"]?.toIntOrNull(),
+            strokeCount = info["stroke_count"]?.toIntOrNull(),
+            strokes = strokes,
+            components = components,
+            words = resultsFor(ids, lang),
+        )
+    }
+
     /** The headwords of some entries, in the given order (a list's words, offline). */
     fun headwords(ids: List<Int>): List<Headword> = ids.mapNotNull(::headwordOf)
 
@@ -186,6 +221,7 @@ class OfflineDictionary(private val sql: OfflineSql) {
                 senses = shown.map { s ->
                     SearchSense(
                         partsOfSpeech = s.partsOfSpeech,
+                        misc = s.misc,
                         glosses = if (glossLang == "fr") s.fr else s.en,
                         info = s.info,
                     )

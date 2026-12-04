@@ -13,6 +13,13 @@ class ServerSettings(context: Context) {
             prefs.edit().putString(KEY_THEME, value).apply()
         }
 
+    /** The colour palette: a key of the web app's palettes ("matcha" by default). */
+    var palette: String
+        get() = prefs.getString(KEY_PALETTE, "matcha") ?: "matcha"
+        set(value) {
+            prefs.edit().putString(KEY_PALETTE, value).apply()
+        }
+
     /** The gloss language of searches and word pages: "en" or "fr". */
     var glossLang: String
         get() = prefs.getString(KEY_LANG, "en") ?: "en"
@@ -47,5 +54,6 @@ class ServerSettings(context: Context) {
         private const val KEY_EMAIL = "account_email"
         private const val KEY_LANG = "gloss_lang"
         private const val KEY_THEME = "theme_mode"
+        private const val KEY_PALETTE = "palette"
     }
 }

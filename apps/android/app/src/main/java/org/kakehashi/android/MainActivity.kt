@@ -4,7 +4,12 @@ import android.net.Uri
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.weight
+import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DateRange
@@ -22,6 +27,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -33,7 +39,11 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.kakehashi.android.data.KakehashiApi
+import org.kakehashi.android.data.mergeLocalLists
 import org.kakehashi.android.data.LocalDatabase
 import org.kakehashi.android.data.LocalStore
 import org.kakehashi.android.data.OfflineDatabase
@@ -42,6 +52,7 @@ import org.kakehashi.android.data.ServerSettings
 import org.kakehashi.android.ui.AccountScreen
 import org.kakehashi.android.ui.HistoryScreen
 import org.kakehashi.android.ui.KakehashiTheme
+import org.kakehashi.android.ui.KanjiScreen
 import org.kakehashi.android.ui.LicensesScreen
 import org.kakehashi.android.ui.ListDetailScreen
 import org.kakehashi.android.ui.ListsScreen
@@ -74,6 +85,7 @@ private const val LIST = "list/{id}"
 private const val LOGIN = "login"
 private const val SETTINGS = "settings"
 private const val LICENCES = "licences"
+private const val KANJI = "kanji/{code}"
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -81,6 +93,7 @@ fun KakehashiApp(api: KakehashiApi, dictionary: OfflineDictionary, store: LocalS
     val navController = rememberNavController()
     // Read by the theme; changed from the settings screen so the whole app repaints at once.
     var themeMode by remember { mutableStateOf(settings.themeMode) }
+    var paletteKey by remember { mutableStateOf(settings.palette) }
     val backStack by navController.currentBackStackEntryAsState()
     val route = backStack?.destination?.route.orEmpty()
 
@@ -92,7 +105,7 @@ fun KakehashiApp(api: KakehashiApi, dictionary: OfflineDictionary, store: LocalS
         }
     }
 
-    KakehashiTheme(themeMode) {
+    KakehashiTheme(themeMode, paletteKey) {
         Scaffold(
             modifier = Modifier.fillMaxSize(),
             topBar = { TopAppBar(title = { Text("架け橋 Kakehashi") }) },
@@ -130,15 +143,38 @@ fun KakehashiApp(api: KakehashiApi, dictionary: OfflineDictionary, store: LocalS
                     val model: SearchViewModel = viewModel(
                         factory = viewModelFactory { initializer { SearchViewModel(dictionary, store) { settings.glossLang } } },
                     )
-                    SearchScreen(
-                        viewModel = model,
-                        initialQuery = entry.arguments?.getString("q").orEmpty(),
-                        onOpenWord = { id -> navController.navigate("word/$id") },
-                    )
+                    val initialQuery = entry.arguments?.getString("q").orEmpty()
+                    val openKanji = { literal: String -> navController.navigate("kanji/${literal.codePointAt(0)}") }
+                    // On wide screens the word opens beside the results; on phones it is a page of its own.
+                    BoxWithConstraints(Modifier.fillMaxSize()) {
+                        if (maxWidth >= 720.dp) {
+                            var chosen by remember { mutableStateOf<Int?>(null) }
+                            Row(Modifier.fillMaxSize()) {
+                                SearchScreen(
+                                    viewModel = model,
+                                    initialQuery = initialQuery,
+                                    onOpenWord = { id -> chosen = id },
+                                    modifier = Modifier.weight(0.4f),
+                                )
+                                Box(Modifier.weight(0.6f).fillMaxSize()) {
+                                    chosen?.let { id -> WordScreen(dictionary, store, id, settings, onOpenKanji = openKanji) }
+                                }
+                            }
+                        } else {
+                            SearchScreen(
+                                viewModel = model,
+                                initialQuery = initialQuery,
+                                onOpenWord = { id -> navController.navigate("word/$id") },
+                            )
+                        }
+                    }
                 }
                 composable(WORD) { entry ->
                     val id = entry.arguments?.getString("id")?.toIntOrNull() ?: 0
-                    WordScreen(dictionary, store, id, settings)
+                    WordScreen(
+                        dictionary, store, id, settings,
+                        onOpenKanji = { literal -> navController.navigate("kanji/${literal.codePointAt(0)}") },
+                    )
                 }
                 composable(HISTORY) {
                     HistoryScreen(
@@ -154,8 +190,25 @@ fun KakehashiApp(api: KakehashiApi, dictionary: OfflineDictionary, store: LocalS
                     ListDetailScreen(store, dictionary, id, onOpenWord = { wordId -> navController.navigate("word/$wordId") })
                 }
                 composable(LICENCES) { LicensesScreen() }
+                composable(KANJI) { entry ->
+                    val code = entry.arguments?.getString("code")?.toIntOrNull() ?: 0
+                    KanjiScreen(
+                        dictionary = dictionary,
+                        literal = String(Character.toChars(code)),
+                        settings = settings,
+                        onOpenWord = { wordId -> navController.navigate("word/$wordId") },
+                        onOpenKanji = { literal -> navController.navigate("kanji/${literal.codePointAt(0)}") },
+                    )
+                }
                 composable(LOGIN) {
-                    AccountScreen(api, settings, onSignedIn = { navController.popBackStack() })
+                    val scope = rememberCoroutineScope()
+                    AccountScreen(api, settings, onSignedIn = {
+                        // Like the web app, what was saved before sign-in joins the account.
+                        scope.launch {
+                            runCatching { withContext(Dispatchers.IO) { api.mergeLocalLists(store) } }
+                            navController.popBackStack()
+                        }
+                    })
                 }
                 composable(SETTINGS) {
                     SettingsScreen(
@@ -166,6 +219,7 @@ fun KakehashiApp(api: KakehashiApi, dictionary: OfflineDictionary, store: LocalS
                         onSignIn = { navController.navigate(LOGIN) },
                         onThemeChange = { themeMode = it },
                         onOpenLicences = { navController.navigate(LICENCES) },
+                        onPaletteChange = { paletteKey = it },
                     )
                 }
             }
