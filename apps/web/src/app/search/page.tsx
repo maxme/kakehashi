@@ -1,4 +1,4 @@
-import type { Lang } from "@kakehashi/core";
+import { type FilterName, filterHashtag, type Lang, parseFilters } from "@kakehashi/core";
 import type { GlossLang, SearchResult } from "@kakehashi/db";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -7,6 +7,7 @@ import { type ReactNode, Suspense } from "react";
 import { KanjiDetails } from "@/components/kanji-details";
 import { RecordSearch } from "@/components/record-search";
 import { ResultKeys } from "@/components/result-keys";
+import { BackToList, ResultLink } from "@/components/result-nav";
 import { SplitView } from "@/components/split-view";
 import { Badge } from "@/components/ui";
 import { Examples, Guide } from "@/components/welcome";
@@ -50,26 +51,44 @@ async function Results({ searchParams }: Pick<PageProps<"/search">, "searchParam
   const kanjiHref = (l: string) => searchHref(input, { id: selected?.id, k: l });
   // Phones show either the list or the open word: the word is open when the URL names one.
   const wordOpen = Boolean(literal) || !Number.isNaN(requested);
-  const backToList = (
-    <Link
-      href={searchHref(input)}
-      className="mb-4 inline-block text-sm text-accent hover:underline lg:hidden"
-    >
-      {messages(lang).search.backToResults}
-    </Link>
-  );
+  const m = messages(lang);
 
   let detail: ReactNode;
   if (literal) {
+    const word = selected && (selected.kanji[0] ?? selected.readings[0]);
     detail = (
       <>
-        {backToList}
-        <Link
-          href={searchHref(input, { id: selected?.id })}
-          className="mb-6 inline-block text-sm text-accent hover:underline"
-        >
-          {messages(lang).search.back}
-        </Link>
+        {/* Where this kanji was opened from: the results (phones only, the list is beside it on
+            wide screens), then the word. */}
+        {(input || word) && (
+          <nav aria-label={m.search.breadcrumb} className="mb-6 text-sm">
+            <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              {input && (
+                <li className="flex items-center gap-2 lg:hidden">
+                  <BackToList href={searchHref(input)} className="text-accent hover:underline">
+                    {m.search.results}
+                  </BackToList>
+                  <Separator />
+                </li>
+              )}
+              {word && (
+                <li className="flex items-center gap-2">
+                  <Link
+                    href={searchHref(input, { id: selected.id })}
+                    lang="ja"
+                    className="text-accent hover:underline"
+                  >
+                    {word}
+                  </Link>
+                  <Separator />
+                </li>
+              )}
+              <li lang="ja" aria-current="page" className="text-muted">
+                {literal}
+              </li>
+            </ol>
+          </nav>
+        )}
         <Suspense fallback={<div className="h-80 animate-pulse rounded-2xl bg-surface" />}>
           <KanjiDetails literal={literal} kanjiHref={kanjiHref} />
         </Suspense>
@@ -78,7 +97,14 @@ async function Results({ searchParams }: Pick<PageProps<"/search">, "searchParam
   } else if (selected) {
     detail = (
       <>
-        {backToList}
+        {input && (
+          <BackToList
+            href={searchHref(input)}
+            className="mb-4 inline-block text-sm text-accent hover:underline lg:hidden"
+          >
+            {m.search.backToResults}
+          </BackToList>
+        )}
         <Suspense fallback={<div className="h-64 animate-pulse rounded-2xl bg-paper" />}>
           <SelectedWord id={selected.id} lang={lang} kanjiHref={kanjiHref} />
         </Suspense>
@@ -99,6 +125,7 @@ async function Results({ searchParams }: Pick<PageProps<"/search">, "searchParam
               <li key={ch}>
                 <ResultLink
                   selected={ch === literal}
+                  replace
                   href={`/search?k=${encodeURIComponent(ch)}&ks=${encodeURIComponent(kanjiList.join(""))}`}
                 >
                   <span lang="ja" className="text-3xl leading-none">
@@ -128,8 +155,9 @@ async function Results({ searchParams }: Pick<PageProps<"/search">, "searchParam
                     </>
                   )}
                 </p>
+                <ActiveFilters input={input} lang={lang} />
                 {results.length === 0 ? (
-                  <NoResults lang={lang} />
+                  <NoResults input={input} lang={lang} />
                 ) : (
                   <ul className="space-y-2">
                     <ResultKeys />
@@ -137,6 +165,7 @@ async function Results({ searchParams }: Pick<PageProps<"/search">, "searchParam
                       <li key={r.id}>
                         <ResultLink
                           selected={r.id === selected?.id}
+                          replace={wordOpen}
                           href={searchHref(input, { id: r.id })}
                         >
                           <ResultCard result={r} query={searched?.query.raw ?? input} lang={lang} />
@@ -181,31 +210,12 @@ async function SelectedWord({
   return <WordDetails entry={e} lang={lang} kanjiHref={kanjiHref} />;
 }
 
-/** Selects a result: shown beside the list on wide screens, instead of it on phones. */
-function ResultLink({
-  selected,
-  href,
-  children,
-}: {
-  selected: boolean;
-  href: string;
-  children: ReactNode;
-}) {
+/** The "›" between the steps of the breadcrumb. */
+function Separator() {
   return (
-    <Link
-      href={href}
-      scroll={false}
-      replace
-      aria-current={selected ? "true" : undefined}
-      data-result
-      className={`group relative block overflow-hidden rounded-2xl bg-surface p-4 transition ${
-        selected
-          ? "shadow-(--shadow-card) lg:shadow-(--shadow-lift) lg:before:absolute lg:before:inset-y-3 lg:before:left-0 lg:before:w-1 lg:before:rounded-r-full lg:before:bg-accent"
-          : "shadow-(--shadow-card) hover:-translate-y-px hover:shadow-(--shadow-lift)"
-      }`}
-    >
-      {children}
-    </Link>
+    <span aria-hidden className="text-muted">
+      ›
+    </span>
   );
 }
 
@@ -243,7 +253,11 @@ function ResultCard({
             </Badge>
           )}
           {isCommon(r.rank) && <Badge tone="accent">{messages(lang).search.common}</Badge>}
-          {r.frequency && <Badge title="Best rank in the frequency lists">top {r.frequency}</Badge>}
+          {r.frequency && (
+            <Badge title={messages(lang).search.frequencyTopTitle}>
+              {messages(lang).search.frequencyTop(r.frequency)}
+            </Badge>
+          )}
           {r.jlpt && <Badge title="OpenJLPT">JLPT N{r.jlpt}</Badge>}
           {r.glossLang !== lang && <Badge title={messages(lang).search.noFrench}>EN</Badge>}
           {r.glossLang === lang && r.senses.some((s) => s.machineModel) && (
@@ -282,10 +296,68 @@ function ResultCard({
   );
 }
 
-function NoResults({ lang }: { lang: Lang }) {
+/** The query without one filter (or without all of them): its other words and hashtags. */
+function withoutFilter(input: string, removed?: FilterName) {
+  const { text, filters } = parseFilters(input);
+  const kept = removed ? filters.filter((f) => f !== removed) : [];
+  return [text, ...kept.map(filterHashtag)].join(" ").trim();
+}
+
+/** The filters of the search (#noun…), each with a button that removes it. */
+function ActiveFilters({ input, lang }: { input: string; lang: Lang }) {
+  const m = messages(lang);
+  const { filters } = parseFilters(input);
+  if (filters.length === 0) return null;
   return (
-    <div className="rounded-2xl border border-dashed border-line p-8 text-center text-muted">
-      <p>{messages(lang).search.nothingFound}</p>
+    <div className="mb-4 flex flex-wrap items-center gap-2 text-sm">
+      <span className="text-muted">{m.search.activeFilters}</span>
+      {filters.map((f) => (
+        <Link
+          key={f}
+          href={searchHref(withoutFilter(input, f))}
+          aria-label={m.search.removeFilter(filterHashtag(f))}
+          className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft py-1 pr-2 pl-3 font-medium text-accent transition hover:bg-accent hover:text-paper"
+        >
+          {filterHashtag(f)}
+          <span aria-hidden className="text-base leading-none">
+            ×
+          </span>
+        </Link>
+      ))}
+    </div>
+  );
+}
+
+/** Nothing found: a hint, and the searches that may find something. */
+function NoResults({ input, lang }: { input: string; lang: Lang }) {
+  const m = messages(lang);
+  const { filters } = parseFilters(input);
+  const unfiltered = filters.length > 0 ? withoutFilter(input) : "";
+  const kanjis = [...new Set(input.match(/\p{Script=Han}/gu) ?? [])];
+  const ideas = [
+    unfiltered && { href: searchHref(unfiltered), label: m.search.withoutFilters },
+    kanjis.length > 0 && {
+      href: `/search?k=${encodeURIComponent(kanjis[0] ?? "")}${kanjis.length > 1 ? `&ks=${encodeURIComponent(kanjis.join(""))}` : ""}`,
+      label: m.search.seeKanji,
+    },
+  ].filter((idea) => idea !== false && idea !== "");
+  return (
+    <div className="rounded-2xl border border-dashed border-line p-6 text-muted">
+      <p>{m.search.nothingFound}</p>
+      {ideas.length > 0 && (
+        <>
+          <p className="mt-4 text-sm">{m.search.otherIdeas}</p>
+          <ul className="mt-2 space-y-1.5">
+            {ideas.map((idea) => (
+              <li key={idea.href}>
+                <Link href={idea.href} className="text-accent hover:underline">
+                  {idea.label} →
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
     </div>
   );
 }
