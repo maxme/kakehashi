@@ -43,6 +43,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import org.kakehashi.android.data.Kana
 import org.kakehashi.android.data.SearchFilter
+import org.kakehashi.android.data.parseFilterWords
 import org.kakehashi.android.data.LocalStore
 import org.kakehashi.android.data.OfflineDictionary
 import org.kakehashi.android.data.SearchResult
@@ -64,20 +65,13 @@ class SearchViewModel(
     private val _error = MutableStateFlow<String?>(null)
     val error: StateFlow<String?> = _error.asStateFlow()
 
-    private var raw: List<SearchResult> = emptyList()
-    private val _filters = MutableStateFlow<Set<SearchFilter>>(emptySet())
-    val filters: StateFlow<Set<SearchFilter>> = _filters.asStateFlow()
-
-    /** Chooses or drops a filter, as the web app's filter menu does; the results are those matching all of them. */
-    fun toggleFilter(filter: SearchFilter) {
-        _filters.value = if (filter in _filters.value) _filters.value - filter else _filters.value + filter
-        _results.value = filterResults(raw, _filters.value)
-    }
-
-    /** Runs the search; `record` adds it to the history (Enter does, typing does not). */
+    /**
+     * Runs the search on the text of the query; its "#tag" words are the filters, which keep the
+     * results with all of them. `record` adds the query to the history (Enter does, typing does not).
+     */
     suspend fun search(query: String, record: Boolean = true) {
-        val q = query.trim()
-        if (q.isEmpty()) {
+        val (text, filters) = parseFilterWords(query)
+        if (text.isEmpty()) {
             _results.value = emptyList()
             return
         }
@@ -85,12 +79,12 @@ class SearchViewModel(
         _error.value = null
         try {
             val language = lang()
-            val found = withContext(Dispatchers.IO) {
-                if (record) store.recordSearch(q, language)
-                dictionary.search(q, language)
+            _results.value = withContext(Dispatchers.IO) {
+                if (record) store.recordSearch(query.trim(), language)
+                // With filters, look at more words first: a filter keeps only some of them.
+                val found = dictionary.search(text, language, limit = if (filters.isEmpty()) 30 else 300)
+                filterResults(found, filters).take(30)
             }
-            raw = found
-            _results.value = filterResults(found, _filters.value)
         } catch (e: Exception) {
             _error.value = e.message ?: "search failed"
         } finally {
@@ -145,10 +139,10 @@ fun SearchScreen(
             // The search runs on Enter, as on the web: nothing is searched while typing.
             keyboardActions = KeyboardActions(onSearch = { scope.launch { viewModel.search(query) } }),
         )
-        Kana.hiraganaHint(query)?.let { hint ->
+        Kana.hiraganaHint(parseFilterWords(query).first)?.let { hint ->
             Text(hint, fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
         }
-        val filters by viewModel.filters.collectAsState()
+        val filters = parseFilterWords(query).second
         Row(
             Modifier.fillMaxWidth().padding(top = 8.dp).horizontalScroll(rememberScrollState()),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -156,7 +150,12 @@ fun SearchScreen(
             SearchFilter.entries.forEach { filter ->
                 FilterChip(
                     selected = filter in filters,
-                    onClick = { viewModel.toggleFilter(filter) },
+                    onClick = {
+                        // As on the web, the filter is a hashtag in the query: added, or taken out when there.
+                        val (text, current) = parseFilterWords(query)
+                        val next = if (filter in current) current - filter else current + filter
+                        query = (listOf(text) + next.map { "#${it.tag}" }).filter { it.isNotEmpty() }.joinToString(" ") + " "
+                    },
                     label = { Text(filter.label) },
                 )
             }
