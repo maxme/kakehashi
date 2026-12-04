@@ -41,9 +41,9 @@ class KakehashiApi(
         query("entry", input, EntryDetails.serializer())
     }
 
-    /** Words that start with the reading or kanji typed (not a search: nothing is listed as results). */
-    suspend fun suggest(prefix: String): List<Headword> = withContext(Dispatchers.IO) {
-        query("suggest", buildJsonObject { put("prefix", prefix) }, ListSerializer(Headword.serializer()))
+    /** Words for what is typed: those that start with the reading or kanji, else with a gloss (not a search). */
+    suspend fun suggest(q: String, lang: String): List<Headword> = withContext(Dispatchers.IO) {
+        query("suggest", buildJsonObject { put("q", q); put("lang", lang) }, ListSerializer(Headword.serializer()))
     }
 
     suspend fun history(limit: Int = 50): List<SearchHistoryItem> = withContext(Dispatchers.IO) {

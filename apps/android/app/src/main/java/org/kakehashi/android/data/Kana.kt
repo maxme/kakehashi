@@ -77,6 +77,7 @@ object Kana {
     }
 
     private val KANA_ONLY = Regex("^[\\u3041-\\u3096\\u30A1-\\u30FA\\u30FC]+$")
+    private val LATIN_WORD = Regex("^\\p{IsLatin}{2,}$")
 
     /** Katakana to hiragana, other characters unchanged. */
     fun katakanaToHiragana(text: String): String = buildString {
@@ -90,9 +91,20 @@ object Kana {
      * kanji as typed, or the hiragana a romaji word reads as. Null when no suggestion applies.
      */
     fun suggestionPrefix(input: String): String? {
-        val typed = input.trim()
-        if (typed.isEmpty() || typed.length > 20 || typed.any { it == '#' || it.isWhitespace() }) return null
+        val typed = suggestionQuery(input) ?: return null
         if (hasKanji(typed) || KANA_ONLY.matches(typed)) return katakanaToHiragana(typed)
         return hiraganaHint(typed)
+    }
+
+    /** The text to suggest for while typing: trimmed, short, with no spaces or hashtags. Null when none applies. */
+    fun suggestionQuery(input: String): String? {
+        val typed = input.trim()
+        return if (typed.isEmpty() || typed.length > 20 || typed.any { it == '#' || it.isWhitespace() }) null else typed
+    }
+
+    /** The Latin word typed, for suggestions by gloss: two letters or more, in lower case. Null for anything else. */
+    fun glossSuggestionWord(input: String): String? {
+        val typed = suggestionQuery(input) ?: return null
+        return if (LATIN_WORD.matches(typed)) typed.lowercase() else null
     }
 }

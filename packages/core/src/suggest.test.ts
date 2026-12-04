@@ -1,9 +1,13 @@
 import { describe, expect, it } from "vitest";
 import {
   buildDictionaryIndex,
+  glossSuggestions,
+  glossSuggestionWord,
   prefixSuggestions,
   type StaticEntry,
+  suggestEntries,
   suggestionPrefix,
+  suggestionQuery,
 } from "./index";
 
 const sense = (glosses: string[]) => ({
@@ -73,6 +77,71 @@ describe("prefixSuggestions", () => {
 
   it("limits the number of suggestions", () => {
     expect(prefixSuggestions(index, "ね", 2)).toHaveLength(2);
+  });
+});
+
+describe("glossSuggestions", () => {
+  const gloss = (word: string, lang: "en" | "fr" = "en") =>
+    glossSuggestions(index, word, lang).map((i) => index.entries[i]?.id);
+
+  it("lists the entries with a gloss that starts with the word typed, most common first", () => {
+    expect(gloss("sleep")).toEqual([3, 2]);
+    expect(gloss("cat")).toEqual([1]);
+  });
+
+  it("matches the stem of the word: a plural or -ing form finds the same entries", () => {
+    expect(gloss("sleeping")).toEqual([3, 2]);
+    expect(gloss("cats")).toEqual([1]);
+  });
+
+  it("only looks at the glosses of the language asked for", () => {
+    expect(gloss("cat", "fr")).toEqual([]);
+  });
+
+  it("returns nothing for a stop word or an unknown word", () => {
+    expect(gloss("the")).toEqual([]);
+    expect(gloss("zebra")).toEqual([]);
+  });
+});
+
+describe("suggestEntries", () => {
+  const ids2 = (q: string, lang: "en" | "fr" = "en") =>
+    suggestEntries(index, q, lang).map((i) => index.entries[i]?.id);
+
+  it("suggests by reading or kanji first, and by gloss only when none matches", () => {
+    expect(ids2("ne")).toEqual([5, 3, 1, 2, 4]);
+    expect(ids2("猫")).toEqual([1]);
+    expect(ids2("sleep")).toEqual([3, 2]);
+  });
+
+  it("suggests nothing for a word that matches neither a reading nor a gloss", () => {
+    expect(ids2("zebra")).toEqual([]);
+    expect(ids2("the house")).toEqual([]);
+  });
+});
+
+describe("glossSuggestionWord", () => {
+  it("takes a Latin word of two letters or more, in lower case", () => {
+    expect(glossSuggestionWord("Chat")).toBe("chat");
+    expect(glossSuggestionWord(" house ")).toBe("house");
+    expect(glossSuggestionWord("école")).toBe("école");
+  });
+
+  it("takes nothing else: one letter, several words, punctuation, kana or kanji", () => {
+    expect(glossSuggestionWord("a")).toBeNull();
+    expect(glossSuggestionWord("the house")).toBeNull();
+    expect(glossSuggestionWord("chat!")).toBeNull();
+    expect(glossSuggestionWord("猫")).toBeNull();
+    expect(glossSuggestionWord("ねこ")).toBeNull();
+  });
+});
+
+describe("suggestionQuery", () => {
+  it("trims the text typed, and takes nothing for an empty, long, spaced or hashtag input", () => {
+    expect(suggestionQuery("  ねこ ")).toBe("ねこ");
+    expect(suggestionQuery("")).toBeNull();
+    expect(suggestionQuery("neko #noun")).toBeNull();
+    expect(suggestionQuery("a".repeat(21))).toBeNull();
   });
 });
 

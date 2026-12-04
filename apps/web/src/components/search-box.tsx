@@ -6,7 +6,7 @@ import {
   kanjiQueryLiterals,
   type Lang,
   parseFilters,
-  suggestionPrefix,
+  suggestionQuery,
 } from "@kakehashi/core";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
@@ -69,18 +69,19 @@ export function SearchBox({ lang }: { lang: Lang }) {
     router.push(url, { scroll: pathname !== "/search" });
   };
 
-  // Suggestions while typing: words that start with the reading or kanji typed. This only lists
-  // them (it is not the search, which waits for Enter), and nothing is asked during an IME.
+  // Suggestions while typing: words that start with the reading or kanji typed, or, when none
+  // does, with a French or English gloss starting with the word typed. This only lists them (it is
+  // not the search, which waits for Enter), and nothing is asked during an IME.
   useEffect(() => {
-    const prefix = composing ? null : suggestionPrefix(value);
-    if (!prefix) {
+    const q = composing ? null : suggestionQuery(value);
+    if (!q) {
       setSuggestions([]);
       return;
     }
     let stale = false;
     const timer = setTimeout(() => {
       trpc.suggest
-        .query({ prefix })
+        .query({ q, lang })
         .then((found) => {
           if (!stale) {
             setSuggestions(found);
@@ -95,7 +96,7 @@ export function SearchBox({ lang }: { lang: Lang }) {
       stale = true;
       clearTimeout(timer);
     };
-  }, [value, composing]);
+  }, [value, composing, lang]);
 
   // Opens the word itself (not a search): its page with the word selected.
   const choose = (word: Suggestion) => {

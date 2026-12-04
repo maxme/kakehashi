@@ -62,11 +62,12 @@ export function runSearch(q: string, lang: Lang) {
   }>({ op: "search", q, lang });
 }
 
-/** Words that start with the prefix (a reading or kanji), for suggestions while typing. */
-export function runSuggest(prefix: string) {
+/** Words for suggestions while typing (see suggestEntries in @kakehashi/core). */
+export function runSuggest(q: string, lang: Lang) {
   return ask<{ entryId: number; kanji: string | null; reading: string }[]>({
     op: "suggest",
-    prefix,
+    q,
+    lang,
   });
 }
 

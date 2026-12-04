@@ -1,6 +1,6 @@
 "use client";
 
-import { hiraganaHint, kanjiQueryLiterals, suggestionPrefix } from "@kakehashi/core";
+import { hiraganaHint, kanjiQueryLiterals, suggestionQuery } from "@kakehashi/core";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { FilterMenu } from "@/components/filter-menu";
@@ -47,17 +47,18 @@ export function SearchBox() {
     }
   }, [urlQuery]);
 
-  // Suggestions while typing: words that start with the reading or kanji typed (not a search,
-  // which waits for Enter). Nothing is asked during an IME composition.
+  // Suggestions while typing: words that start with the reading or kanji typed, or with a French
+  // or English gloss when none does (not a search, which waits for Enter). Nothing is asked during
+  // an IME composition.
   useEffect(() => {
-    const prefix = composing ? null : suggestionPrefix(value);
-    if (!prefix) {
+    const q = composing ? null : suggestionQuery(value);
+    if (!q) {
       setSuggestions([]);
       return;
     }
     let stale = false;
     const timer = setTimeout(() => {
-      runSuggest(prefix)
+      runSuggest(q, lang)
         .then((found) => {
           if (!stale) setSuggestions(found);
         })
@@ -69,7 +70,7 @@ export function SearchBox() {
       stale = true;
       clearTimeout(timer);
     };
-  }, [value, composing]);
+  }, [value, composing, lang]);
 
   // Opens the chosen word on its page, selected.
   const choose = (word: { entryId: number; kanji: string | null; reading: string }) => {

@@ -104,10 +104,10 @@ class SearchViewModel(
 
     /** Suggestions are a convenience: a failure to read them shows none instead of crashing. */
     suspend fun suggest(query: String) {
-        val prefix = Kana.suggestionPrefix(query)
-        _suggestions.value = if (prefix == null) emptyList()
+        val typed = Kana.suggestionQuery(query)
+        _suggestions.value = if (typed == null) emptyList()
         else try {
-            withContext(Dispatchers.IO) { dictionary.suggest(prefix) }
+            withContext(Dispatchers.IO) { dictionary.suggest(typed, lang()) }
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {

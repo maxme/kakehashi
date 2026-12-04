@@ -28,12 +28,18 @@ class OfflineDictionary(private val sql: OfflineSql) {
         return resultsFor(ids.toList(), lang)
     }
 
-    /** Words whose kanji or reading starts with the prefix, most common first. */
-    fun suggest(prefix: String, limit: Int = 8): List<Headword> {
-        val p = prefix.trim()
-        if (p.isEmpty()) return emptyList()
-        val hasKanji = p.any { it.code in 0x4E00..0x9FFF }
-        val ids = if (hasKanji) idsOf(prefixKanji(p), limit) else idsOf(prefixReading(Kana.katakanaToHiragana(p)), limit)
+    /**
+     * Words whose kanji or reading starts with what was typed, most common first; when there are
+     * none, words with a gloss in `lang` that starts with the Latin word typed.
+     */
+    fun suggest(query: String, lang: String = "en", limit: Int = 8): List<Headword> {
+        val prefix = Kana.suggestionPrefix(query)
+        var ids: List<Int> = emptyList()
+        if (prefix != null) {
+            val hasKanji = prefix.any { it.code in 0x4E00..0x9FFF }
+            ids = if (hasKanji) idsOf(prefixKanji(prefix), limit) else idsOf(prefixReading(prefix), limit)
+        }
+        if (ids.isEmpty()) Kana.glossSuggestionWord(query)?.let { word -> ids = idsOf(glossMatches(word, lang), limit) }
         return ids.mapNotNull { id -> headwordOf(id) }
     }
 
