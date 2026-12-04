@@ -27,7 +27,9 @@ jobs:
     env:
       DATABASE_URL: postgres://kakehashi:kakehashi@localhost:5432/kakehashi
     steps:
+      # Full history: the version is the number of commits, as the web app shows it (git rev-list --count HEAD).
       - uses: actions/checkout@v5
+        with: { fetch-depth: 0 }
       - uses: pnpm/action-setup@v5
       - uses: actions/setup-node@v5
         with: { node-version-file: .nvmrc, cache: pnpm }
@@ -67,10 +69,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          # One release per build: the tag is the branch (slashes replaced) and the run number.
-          build="android-${GITHUB_REF_NAME//\//-}-${GITHUB_RUN_NUMBER}"
-          cp apps/android/app/build/outputs/apk/debug/app-debug.apk "$build.apk"
-          gh release create "$build" "$build.apk" \
+          # One release per build. The APK is named after the app version (the commit count, as the web shows
+          # it): kakehashi-v224.apk. The tag adds the run number, since several branches can share a version.
+          version="$(git rev-list --count HEAD)"
+          tag="kakehashi-v${version}-${GITHUB_RUN_NUMBER}"
+          cp apps/android/app/build/outputs/apk/debug/app-debug.apk "kakehashi-v${version}.apk"
+          gh release create "$tag" "kakehashi-v${version}.apk" \
             --target "$GITHUB_SHA" --prerelease \
-            --title "Kakehashi Android ($GITHUB_REF_NAME, build $GITHUB_RUN_NUMBER)" \
+            --title "Kakehashi v${version} (Android, branche $GITHUB_REF_NAME, build $GITHUB_RUN_NUMBER)" \
             --notes "Debug build of the native Android app from branch \`$GITHUB_REF_NAME\`, with the offline dictionary inside. Install it with \"Install unknown apps\" enabled. The APK is about 80 MB and needs about 200 MB of free space on first launch."
