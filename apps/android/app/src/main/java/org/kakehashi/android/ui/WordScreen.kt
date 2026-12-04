@@ -4,6 +4,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
@@ -33,6 +34,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import org.kakehashi.android.data.ConjugatedForm
+import org.kakehashi.android.data.Conjugation
 import org.kakehashi.android.data.EntryDetails
 import org.kakehashi.android.data.FuriganaSegment
 import org.kakehashi.android.data.KakehashiApi
@@ -92,6 +95,45 @@ private fun furiganaText(segments: List<FuriganaSegment>): AnnotatedString = bui
         append(segment.text)
         segment.reading?.let { reading ->
             withStyle(SpanStyle(fontSize = 10.sp, baselineShift = BaselineShift.Superscript)) { append(reading) }
+        }
+    }
+}
+
+private val conjugationLabels = mapOf(
+    "Dictionary form" to "Forme du dictionnaire",
+    "Polite" to "Polie",
+    "Negative" to "Négative",
+    "Past" to "Passé",
+    "Past negative" to "Passé négatif",
+    "Te-form" to "Forme te",
+    "Potential" to "Potentiel",
+    "Passive" to "Passive",
+    "Causative" to "Causative",
+    "Volitional" to "Volitive",
+    "Imperative" to "Impérative",
+    "Conditional" to "Conditionnelle",
+)
+
+/** The common inflections of a verb, two per row; each as written (with its kanji) above its kana. */
+@Composable
+private fun ConjugationSection(forms: List<ConjugatedForm>) {
+    Text("Conjugaison", style = MaterialTheme.typography.titleMedium)
+    forms.chunked(2).forEach { pair ->
+        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            pair.forEach { f ->
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        conjugationLabels[f.label] ?: f.label,
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Text(f.written ?: f.form, style = MaterialTheme.typography.bodyLarge)
+                    if (f.written != null) {
+                        Text(f.form, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+            }
+            if (pair.size == 1) Spacer(Modifier.weight(1f))
         }
     }
 }
@@ -189,6 +231,16 @@ private fun WordContent(
                 }
             }
         }
+
+        // As on the web: the main reading, and the senses in this language (English when there are none).
+        val main = entry.kanji.firstOrNull()?.text
+        val mainReading = entry.readings.firstOrNull { it.restrictTo.isEmpty() || (main != null && main in it.restrictTo) }
+        val conjugation = Conjugation.table(
+            mainReading?.text.orEmpty(),
+            entry.senses[lang].orEmpty().ifEmpty { entry.senses["en"].orEmpty() }.flatMap { it.partsOfSpeech },
+            main,
+        )
+        if (conjugation != null) ConjugationSection(conjugation)
 
         SaveToListsSection(store, api, settings, entry.id)
 
