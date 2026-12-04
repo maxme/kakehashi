@@ -1,6 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <title>Kakehashi</title>
-  <rect width="64" height="64" rx="14" fill="#3f6b32"/>
-  <path d="M12 42 Q32 12 52 42" fill="none" stroke="#fbf7f2" stroke-width="6" stroke-linecap="round"/>
-  <path d="M12 50 H52" stroke="#fbf7f2" stroke-width="5" stroke-linecap="round"/>
+  <rect width="512" height="512" rx="112" fill="#373F68"/>
+  <path d="M256 180 C206 128 136 124 84 160 L84 340 C136 306 206 312 256 352 Z" fill="#FBF7F2"/>
+  <path d="M256 180 C306 128 376 124 428 160 L428 340 C376 306 306 312 256 352 Z" fill="#FBF7F2"/>
+  <path d="M256 180 V352" stroke="#373F68" stroke-width="10" stroke-linecap="round"/>
+  <path d="M120 404 H392" stroke="#F08A6C" stroke-width="22" stroke-linecap="round"/>
 </svg>
