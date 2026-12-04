@@ -35,6 +35,7 @@ const EN = {
   filter: {
     button: "Filters",
     hint: "Add a part-of-speech filter to your search",
+    active: (n: number) => `${n} active`,
     names: {
       expression: "Expression",
       noun: "Noun",
@@ -140,8 +141,16 @@ const EN = {
     noFrench: "No French translation yet",
     machineFrom: (model: string) => `Machine-translated from English by ${model}`,
     moreMeanings: (n: number) => `+${n} more meanings`,
-    back: "← Back",
     backToResults: "← Results",
+    results: "Results",
+    breadcrumb: "Breadcrumb",
+    frequencyTop: (n: number) => `top ${n}`,
+    frequencyTopTitle: "Best rank in the frequency lists",
+    activeFilters: "Filters:",
+    removeFilter: (tag: string) => `Remove the ${tag} filter`,
+    withoutFilters: "Search without the filters",
+    seeKanji: "See each kanji of the search",
+    otherIdeas: "You can also:",
   },
   word: {
     report: {
@@ -179,6 +188,8 @@ const EN = {
     conjugationLabel: "Conjugation",
     details: "details →",
     commons: "Listen on Wikimedia Commons",
+    jlptSource: "Estimated JLPT level, from OpenJLPT (the official exam publishes no word lists).",
+    sentenceMachine: (model: string) => `Translation machine-translated by ${model}`,
   },
   kanjiPanel: {
     notInDictionary: "Not in the dictionary.",
@@ -404,6 +415,7 @@ const FR: Messages = {
   filter: {
     button: "Filtres",
     hint: "Ajouter un filtre de nature à la recherche",
+    active: (n: number) => `${n} actif${n > 1 ? "s" : ""}`,
     names: {
       expression: "Expression",
       noun: "Nom",
@@ -510,8 +522,16 @@ const FR: Messages = {
     noFrench: "Pas encore de traduction française",
     machineFrom: (model: string) => `Traduit automatiquement de l'anglais par ${model}`,
     moreMeanings: (n: number) => `+${n} autres sens`,
-    back: "← Retour",
     backToResults: "← Résultats",
+    results: "Résultats",
+    breadcrumb: "Fil d'Ariane",
+    frequencyTop: (n: number) => `top ${n}`,
+    frequencyTopTitle: "Meilleur rang dans les listes de fréquence",
+    activeFilters: "Filtres :",
+    removeFilter: (tag: string) => `Retirer le filtre ${tag}`,
+    withoutFilters: "Chercher sans les filtres",
+    seeKanji: "Voir chaque kanji de la recherche",
+    otherIdeas: "Vous pouvez aussi :",
   },
   word: {
     report: {
@@ -548,6 +568,9 @@ const FR: Messages = {
     conjugationLabel: "Conjugaison",
     details: "détails →",
     commons: "Écouter sur Wikimedia Commons",
+    jlptSource:
+      "Niveau JLPT estimé, d'après OpenJLPT (l'examen officiel ne publie pas de listes de mots).",
+    sentenceMachine: (model: string) => `Traduction automatique par ${model}`,
   },
   kanjiPanel: {
     notInDictionary: "Absent du dictionnaire.",

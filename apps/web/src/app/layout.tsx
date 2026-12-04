@@ -7,6 +7,7 @@ import { SearchBox } from "@/components/search-box";
 import { HomeLink, SiteFooter } from "@/components/site-chrome";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { getLang } from "@/lib/lang";
+import { langScript } from "@/lib/lang-script";
 import { themeScript } from "@/lib/theme-script";
 import "./globals.css";
 
@@ -58,8 +59,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${inter.variable} ${notoSans.variable} ${notoSerif.variable} ${zenMaru.variable} h-full antialiased`}
     >
       <head>
-        {/* biome-ignore lint/security/noDangerouslySetInnerHtml: a constant script, no user input */}
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {/* biome-ignore lint/security/noDangerouslySetInnerHtml: constant scripts, no user input */}
+        <script dangerouslySetInnerHTML={{ __html: themeScript + langScript }} />
       </head>
       <body className="flex min-h-full flex-col font-sans">
         <header className="sticky -top-11 z-10 sm:top-0 bg-paper/85 backdrop-blur">

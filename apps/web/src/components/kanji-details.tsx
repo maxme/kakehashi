@@ -3,6 +3,7 @@ import { strokePaths } from "@kakehashi/db";
 import Link from "next/link";
 import { SpeakButton } from "@/components/speak-button";
 import { StrokeOrder } from "@/components/stroke-order";
+import { Tip } from "@/components/tip";
 import { Badge, PaneOrnament, SectionTitle } from "@/components/ui";
 import { kanji } from "@/lib/data";
 import { messages } from "@/lib/i18n";
@@ -60,9 +61,11 @@ export async function KanjiDetails({
           )}
           {lang === "fr" && k.meanings.fr.length > 0 && k.frModel && (
             <p className="mt-2">
-              <Badge title={m.search.machineFrom(k.frModel)}>
-                {m.word.machineTranslation} · {modelLabel(k.frModel)}
-              </Badge>
+              <Tip tip={m.search.machineFrom(modelLabel(k.frModel))}>
+                <Badge>
+                  {m.word.machineTranslation} · {modelLabel(k.frModel)}
+                </Badge>
+              </Tip>
             </p>
           )}
           <dl className="mt-6 space-y-3">
@@ -89,12 +92,14 @@ export async function KanjiDetails({
             <Badge>{m.kanjiPanel.strokes(k.strokeCount)}</Badge>
             {k.grade && <Badge>{m.kanjiPanel.grade(k.grade)}</Badge>}
             {k.jlpt && (
-              <Badge title={m.kanjiPanel.oldJlptTitle}>{m.kanjiPanel.oldJlpt(k.jlpt)}</Badge>
+              <Tip tip={m.kanjiPanel.oldJlptTitle}>
+                <Badge>{m.kanjiPanel.oldJlpt(k.jlpt)}</Badge>
+              </Tip>
             )}
             {k.frequency && (
-              <Badge title={m.kanjiPanel.frequencyTitle}>
-                {m.kanjiPanel.frequency(k.frequency)}
-              </Badge>
+              <Tip tip={m.kanjiPanel.frequencyTitle}>
+                <Badge>{m.kanjiPanel.frequency(k.frequency)}</Badge>
+              </Tip>
             )}
           </div>
         </div>
@@ -152,8 +157,9 @@ function Readings({
   if (readings.length === 0) return null;
   return (
     <div className="flex gap-4">
-      <dt className="w-24 shrink-0 pt-1 text-sm text-muted" title={hint}>
+      <dt className="w-24 shrink-0 pt-1 text-sm text-muted">
         {label}
+        <span className="block text-xs text-muted/80">{hint}</span>
       </dt>
       <dd lang="ja" className="flex flex-wrap gap-x-4 gap-y-1 text-xl">
         {readings.map((r) => (
