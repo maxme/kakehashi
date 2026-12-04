@@ -1,8 +1,15 @@
 "use client";
 
-import { hiraganaHint, kanjiQueryLiterals, type Lang, suggestionPrefix } from "@kakehashi/core";
+import {
+  filterHashtag,
+  hiraganaHint,
+  kanjiQueryLiterals,
+  type Lang,
+  parseFilters,
+  suggestionPrefix,
+} from "@kakehashi/core";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { FilterMenu } from "@/components/filter-menu";
 import { messages } from "@/lib/i18n";
 import { trpc } from "@/lib/trpc";
@@ -16,6 +23,10 @@ const SUGGEST_DELAY_MS = 150;
  * Search box in the header. The search runs when Enter is pressed, never while typing (nor during
  * an IME composition, typing Japanese). Focused on arrival when
  * there is no query yet; focus it any time with "/" or ⌘K / Ctrl+K.
+ *
+ * While suggestions are listed (a combobox), the first one is highlighted and Enter opens it;
+ * ↑/↓ move the highlight, and ↑ from the first one (or Escape) leaves the list, so Enter searches
+ * the text typed. Each search is a new history entry, so the back button returns to the last one.
  */
 export function SearchBox({ lang }: { lang: Lang }) {
   const m = messages(lang);
@@ -28,6 +39,9 @@ export function SearchBox({ lang }: { lang: Lang }) {
   const [composing, setComposing] = useState(false);
   const [suggestions, setSuggestions] = useState<Suggestion[]>([]);
   const [open, setOpen] = useState(false);
+  // The highlighted suggestion; -1 when none is (Enter then searches the text typed).
+  const [active, setActive] = useState(0);
+  const listId = useId();
   // Enter pressed while an IME composes (it confirms the conversion): the list closes when it ends.
   const enterDuringComposition = useRef(false);
   const input = useRef<HTMLInputElement>(null);
@@ -52,8 +66,7 @@ export function SearchBox({ lang }: { lang: Lang }) {
     const url = kanjis
       ? `/search?k=${encodeURIComponent(kanjis[0] ?? "")}${kanjis.length > 1 ? `&ks=${encodeURIComponent(kanjis.join(""))}` : ""}`
       : `/search?q=${encodeURIComponent(query)}`;
-    if (pathname === "/search") router.replace(url, { scroll: false });
-    else router.push(url);
+    router.push(url, { scroll: pathname !== "/search" });
   };
 
   // Suggestions while typing: words that start with the reading or kanji typed. This only lists
@@ -69,7 +82,10 @@ export function SearchBox({ lang }: { lang: Lang }) {
       trpc.suggest
         .query({ prefix })
         .then((found) => {
-          if (!stale) setSuggestions(found);
+          if (!stale) {
+            setSuggestions(found);
+            setActive(0);
+          }
         })
         .catch(() => {
           if (!stale) setSuggestions([]);
@@ -87,9 +103,9 @@ export function SearchBox({ lang }: { lang: Lang }) {
     lastSent.current = query;
     setOpen(false);
     setSuggestions([]);
-    const url = `/search?q=${encodeURIComponent(query)}&id=${word.entryId}`;
-    if (pathname === "/search") router.replace(url, { scroll: false });
-    else router.push(url);
+    router.push(`/search?q=${encodeURIComponent(query)}&id=${word.entryId}`, {
+      scroll: pathname !== "/search",
+    });
   };
 
   useEffect(() => {
@@ -104,6 +120,10 @@ export function SearchBox({ lang }: { lang: Lang }) {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
+
+  const listed = open && suggestions.length > 0;
+  const hint = hiraganaHint(value);
+  const optionId = (i: number) => `${listId}-${i}`;
 
   return (
     <search className="flex w-full items-center gap-2">
@@ -131,7 +151,12 @@ export function SearchBox({ lang }: { lang: Lang }) {
         <input
           ref={input}
           type="search"
+          role="combobox"
           aria-label={m.searchLabel}
+          aria-expanded={listed}
+          aria-controls={listId}
+          aria-autocomplete="list"
+          aria-activedescendant={listed && active >= 0 ? optionId(active) : undefined}
           placeholder="neko, ねこ, 猫, cat, chat…"
           // biome-ignore lint/a11y/noAutofocus: a dictionary opens ready to type a search
           autoFocus={!urlQuery}
@@ -147,11 +172,22 @@ export function SearchBox({ lang }: { lang: Lang }) {
           onKeyDown={(e) => {
             if (e.key === "Escape") setOpen(false);
             if (e.key === "Enter" && composing) enterDuringComposition.current = true;
-            // Enter opens the first suggestion when the list is shown; otherwise it searches.
-            if (e.key === "Enter" && !composing && open && suggestions.length > 0) {
+            if (composing || !listed) return;
+            // The arrows move in the suggestions (not between the results, see ResultKeys).
+            if (e.key === "ArrowDown" || e.key === "ArrowUp") {
               e.preventDefault();
-              const first = suggestions[0];
-              if (first) choose(first);
+              e.stopPropagation();
+              setActive((a) =>
+                e.key === "ArrowDown"
+                  ? Math.min(a + 1, suggestions.length - 1)
+                  : Math.max(a - 1, -1),
+              );
+            }
+            // Enter opens the highlighted suggestion; with none highlighted, it searches.
+            const chosen = suggestions[active];
+            if (e.key === "Enter" && chosen) {
+              e.preventDefault();
+              choose(chosen);
             }
           }}
           onCompositionStart={() => setComposing(true)}
@@ -170,43 +206,59 @@ export function SearchBox({ lang }: { lang: Lang }) {
         >
           /
         </kbd>
-        {open && (hiraganaHint(value) || suggestions.length > 0) && (
+        {open && (hint || suggestions.length > 0) && (
           <div className="absolute top-full right-0 left-0 z-20 mt-1.5 overflow-hidden rounded-2xl border border-line bg-surface py-1 shadow-lg">
-            {hiraganaHint(value) && (
+            {hint && (
               <p
                 lang="ja"
                 aria-live="polite"
                 className="px-4 py-1.5 font-word-jp text-sm text-muted"
               >
-                {hiraganaHint(value)}
+                {hint}
               </p>
             )}
-            {suggestions.map((word) => (
-              <button
-                key={word.entryId}
-                type="button"
-                // Keeps the focus in the box, so the list stays open until a word is chosen.
-                onMouseDown={(e) => e.preventDefault()}
-                onClick={() => choose(word)}
-                className="flex w-full items-baseline gap-3 px-4 py-2 text-left transition hover:bg-accent-soft"
-              >
-                <span lang="ja" className="font-word-jp text-base text-ink">
-                  {word.kanji ?? word.reading}
-                </span>
-                {word.kanji && (
-                  <span lang="ja" className="text-sm text-muted">
-                    {word.reading}
+            <div id={listId} role="listbox" aria-label={m.searchLabel}>
+              {suggestions.map((word, i) => (
+                // biome-ignore lint/a11y/useKeyWithClickEvents: the keyboard picks options from the search box (aria-activedescendant)
+                <div
+                  key={word.entryId}
+                  id={optionId(i)}
+                  role="option"
+                  aria-selected={i === active}
+                  tabIndex={-1}
+                  // Keeps the focus in the box, so the list stays open until a word is chosen.
+                  onMouseDown={(e) => e.preventDefault()}
+                  onMouseMove={() => setActive(i)}
+                  onClick={() => choose(word)}
+                  className={`flex w-full cursor-pointer items-baseline gap-3 px-4 py-2 text-left transition ${
+                    i === active ? "bg-accent-soft" : ""
+                  }`}
+                >
+                  <span lang="ja" className="font-word-jp text-base text-ink">
+                    {word.kanji ?? word.reading}
                   </span>
-                )}
-              </button>
-            ))}
+                  {word.kanji && (
+                    <span lang="ja" className="text-sm text-muted">
+                      {word.reading}
+                    </span>
+                  )}
+                </div>
+              ))}
+            </div>
           </div>
         )}
       </form>
       <FilterMenu
         lang={lang}
-        onPick={(hashtag) => {
-          setValue((current) => `${current.trimEnd()}${current.trim() ? " " : ""}${hashtag} `);
+        active={parseFilters(value).filters}
+        onToggle={(name) => {
+          // Adds the filter's hashtag to the text, or takes it out when it is there.
+          const { text, filters } = parseFilters(value);
+          const next = filters.includes(name)
+            ? filters.filter((f) => f !== name)
+            : [...filters, name];
+          const query = [text, ...next.map(filterHashtag)].join(" ").trim();
+          setValue(query ? `${query} ` : "");
           input.current?.focus();
         }}
       />
