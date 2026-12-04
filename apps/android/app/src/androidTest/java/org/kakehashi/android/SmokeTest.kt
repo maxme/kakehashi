@@ -59,8 +59,8 @@ class SmokeTest {
         rule.waitUntil(timeoutMillis = 15_000) {
             rule.onAllNodesWithText("Kanji").fetchSemanticsNodes().isNotEmpty()
         }
-        // The kanji section is below the fold of the word page: scroll to its line before tapping it.
-        rule.onAllNodesWithText("猫 :", substring = true).onFirst().performScrollTo().performClick()
+        // The kanji section is below the fold of the word page: scroll to its on-reading line before tapping it.
+        rule.onAllNodesWithText("on :", substring = true).onFirst().performScrollTo().performClick()
         rule.waitUntil(timeoutMillis = 15_000) {
             rule.onAllNodesWithText("Mots").fetchSemanticsNodes().isNotEmpty()
         }
