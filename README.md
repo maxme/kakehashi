@@ -29,7 +29,7 @@ The database URL defaults to the Docker instance (`postgres://kakehashi:kakehash
 
 ### French machine translations (optional, free)
 
-JMdict has French meanings for only part of the dictionary. The rest can be machine-translated from English by a local model, for free, through any OpenAI-compatible server: [MTPLX](https://github.com/youssofal/MTPLX) (fastest on Apple Silicon), Ollama, LM Studio or `mlx_lm.server`. Translations are stored apart from the dictionary tables, so they survive re-imports and are only computed once; the site labels them "machine translation".
+JMdict has French meanings for only part of the dictionary. The rest can be machine-translated from English by a local model, for free, through any OpenAI-compatible server: [MTPLX](https://github.com/youssofal/MTPLX) (fastest on Apple Silicon), Ollama, LM Studio or `mlx_lm.server`. Translations are stored apart from the dictionary tables, so they survive re-imports and are only computed once.
 
 ```bash
 brew install youssofal/mtplx/mtplx
@@ -187,7 +187,7 @@ flowchart LR
 | BCCWJ word list (NINJAL) | Newspaper word frequency (normalised share of the newspaper sample) | Word pages | Free for research and education (see clrd.ninjal.ac.jp/bccwj) |
 | Jiten frequency lists | Anime and novel word frequency (rank) | Word pages | CC BY-SA 4.0 (see jiten.moe) |
 | JmdictFurigana | Where each kanji reading is in a word (e.g. 手招く, 今日) | Word pages, both apps | CC BY-SA 4.0 (see github.com/Doublevil/JmdictFurigana) |
-| Local model | French machine translations of entries and kanji meanings, labelled as such | Both apps, when JMdict has no French | Model output, see the model's licence |
+| Local model | French machine translations of entries and kanji meanings | Both apps, when JMdict has no French | Model output, see the model's licence |
 | WaniKani | Learning progress (read-only, planned for the account page) | Not connected to the UI yet | Service terms |
 
 ## Data licences

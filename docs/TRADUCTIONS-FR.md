@@ -38,8 +38,8 @@ d'où vient le français de Kakehashi, comment on comble les manques, et ce qu'i
   traductions à jour dans `senses`/`glosses` avec `machine = true` et `machine_model`. Une traduction
   n'écrase jamais un français humain ; si l'anglais de JMdict a changé (hash différent), elle est
   ignorée et le mot redevient à traduire.
-- Le site affiche « Machine translation · <modèle> » dans le détail du mot et un badge `auto` dans
-  la liste. Les gloses automatiques sont cherchables comme les autres.
+- Le site n'étiquette plus les traductions automatiques (ni dans la liste, ni dans le détail du mot).
+  Les gloses automatiques sont cherchables comme les autres.
 
 ### Ce qu'on envoie au traducteur
 
@@ -74,8 +74,7 @@ Même principe, par fichiers uniquement : `pnpm translate --kanji --export <doss
 sens anglais mais sans français KANJIDIC2 ; jōyō d'abord, puis par fréquence ; lots de 250) et
 `pnpm translate --kanji --import <dossier> --model <nom>`. Les traductions sont gardées dans
 `kanji_translations` et recopiées dans `kanji.meanings_fr` avec `meanings_fr_model` (aussi après
-chaque `pnpm import:kanji`). Le site affiche « Machine translation · <modèle> » sur la fiche kanji et
-un badge `auto` sur les cartes de kanji.
+chaque `pnpm import:kanji`). Le site n'étiquette plus les traductions automatiques de kanji.
 
 Fait : les 8 318 kanji qui avaient un sens anglais sans français, par claude-haiku-5-5 (34 lots de
 250, quatre sous-agents ; deux ont été coupés par la limite d'usage hebdomadaire et ont repris
@@ -142,7 +141,7 @@ le mauvais homographe comme courant (ビート « betterave »), ses phrases von
 
 Les phrases d'exemple sans français de Tatoeba ont été traduites le 2026-11-16 par des sous-agents
 Claude Haiku 5.5 (`pnpm translate --sentences --export/--import`, lots de 200, modèle
-`claude-haiku-5-5`), enregistrées dans `data/translations/sentences-fr.jsonl` et marquées « (auto) »
+`claude-haiku-5-5`), enregistrées dans `data/translations/sentences-fr.jsonl` et affichées sans étiquette
 dans l'interface. Consignes ajoutées en cours de route : garder les prénoms tels quels, titres
 M./Mme/Mlle, noms de lieux usuels en français (Venise, la Tamise), ne pas deviner un genre absent
 du japonais.

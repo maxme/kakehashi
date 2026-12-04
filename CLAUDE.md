@@ -67,7 +67,7 @@ Node is pinned to 24 via `engines` in the root `package.json` (Vercel reads it t
 - Raw downloaded dictionary files go in `data/raw/` (git-ignored).
 - Add tests for any change to search, romaji or deinflection logic.
 - Machine translations live in `entry_translations` (survives re-imports) and are copied into
-  `glosses` with `machine = true` by `applyMachineTranslations`; always label them in the UI. See docs/TRADUCTIONS-FR.md.
+  `glosses` with `machine = true` by `applyMachineTranslations`. See docs/TRADUCTIONS-FR.md.
 
 --
 
