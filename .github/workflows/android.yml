@@ -1,12 +1,12 @@
 name: Android
 
-# Publishes the Android app when a tag "android-*" is pushed (for example android-0.1.0). The job
-# builds the offline dictionary (dictionary.db, bundled in the APK) from the same data as the
-# website, runs the Android unit tests, builds the debug APK and creates a GitHub release with it.
-# Nothing runs on ordinary pushes or pull requests.
+# Builds the Android app when a branch named "android" or "android/*" is pushed. The job builds the
+# offline dictionary (dictionary.db, bundled in the APK) from the same data as the website, runs the
+# Android unit tests, builds the debug APK and publishes it as a prerelease tagged with the branch
+# and the run number. Nothing runs on pushes to other branches, on tags or on pull requests.
 on:
   push:
-    tags: ["android-*"]
+    branches: ["android", "android/**"]
 
 permissions:
   contents: write
@@ -67,7 +67,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp apps/android/app/build/outputs/apk/debug/app-debug.apk "kakehashi-${GITHUB_REF_NAME#android-}.apk"
-          gh release create "$GITHUB_REF_NAME" "kakehashi-${GITHUB_REF_NAME#android-}.apk" \
-            --title "Kakehashi Android ${GITHUB_REF_NAME#android-}" \
-            --notes "Debug build of the native Android app, with the offline dictionary inside. Install it with \"Install unknown apps\" enabled. The APK is about 80 MB and needs about 200 MB of free space on first launch."
+          # One release per build: the tag is the branch (slashes replaced) and the run number.
+          build="android-${GITHUB_REF_NAME//\//-}-${GITHUB_RUN_NUMBER}"
+          cp apps/android/app/build/outputs/apk/debug/app-debug.apk "$build.apk"
+          gh release create "$build" "$build.apk" \
+            --target "$GITHUB_SHA" --prerelease \
+            --title "Kakehashi Android ($GITHUB_REF_NAME, build $GITHUB_RUN_NUMBER)" \
+            --notes "Debug build of the native Android app from branch \`$GITHUB_REF_NAME\`, with the offline dictionary inside. Install it with \"Install unknown apps\" enabled. The APK is about 80 MB and needs about 200 MB of free space on first launch."

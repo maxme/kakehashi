@@ -20,43 +20,43 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import org.kakehashi.android.data.KakehashiApi
-import org.kakehashi.android.data.SearchHistoryItem
+import kotlinx.coroutines.withContext
+import org.kakehashi.android.data.LocalStore
 
-/** The reader's recent searches; tapping one searches it again. */
+/** The reader's recent searches, kept on the phone; tapping one searches it again. */
 @Composable
-fun HistoryScreen(api: KakehashiApi, signedIn: Boolean, onSignIn: () -> Unit, onOpenSearch: (String) -> Unit) {
-    if (!signedIn) {
-        SignInPrompt(onSignIn)
-        return
-    }
+fun HistoryScreen(store: LocalStore, onOpenSearch: (String) -> Unit) {
     var reload by remember { mutableStateOf(0) }
-    val state by produceState<Result<List<SearchHistoryItem>>?>(null, reload) {
-        value = runCatching { api.history() }
+    val queries by produceState<List<String>?>(null, reload) {
+        value = withContext(Dispatchers.IO) { store.history() }
     }
     val scope = rememberCoroutineScope()
     Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        when (val result = state) {
-            null -> Text("Chargement…")
-            else -> result.fold(
-                onSuccess = { history ->
-                    if (history.isEmpty()) Text("Aucune recherche pour l'instant.")
-                    else Button(onClick = { scope.launch { runCatching { api.clearHistory() }; reload++ } }) {
-                        Text("Effacer l'historique")
+        val current = queries
+        when {
+            current == null -> Text("Chargement…")
+            current.isEmpty() -> Text("Aucune recherche pour l'instant.")
+            else -> {
+                Button(onClick = {
+                    scope.launch {
+                        withContext(Dispatchers.IO) { store.clearHistory() }
+                        reload++
                     }
-                    LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        items(history, key = { it.id }) { item ->
-                            Card(Modifier.fillMaxWidth().clickable { onOpenSearch(item.query) }) {
-                                Column(Modifier.padding(12.dp)) {
-                                    Text(item.query)
-                                }
+                }) {
+                    Text("Effacer l'historique")
+                }
+                LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    items(current, key = { it }) { query ->
+                        Card(Modifier.fillMaxWidth().clickable { onOpenSearch(query) }) {
+                            Column(Modifier.padding(12.dp)) {
+                                Text(query)
                             }
                         }
                     }
-                },
-                onFailure = { Text("Impossible de charger l'historique : ${it.message}") },
-            )
+                }
+            }
         }
     }
 }

@@ -37,6 +37,9 @@ class OfflineDictionary(private val sql: OfflineSql) {
         return ids.mapNotNull { id -> headwordOf(id) }
     }
 
+    /** The headwords of some entries, in the given order (a list's words, offline). */
+    fun headwords(ids: List<Int>): List<Headword> = ids.mapNotNull(::headwordOf)
+
     /** A word's details: forms, senses in both languages, kanji, furigana and example sentences. */
     fun entry(id: Int, lang: String): EntryDetails? {
         val row = sql.rows("SELECT rank, jlpt, frequency FROM entries WHERE id = ?", listOf(id.toString())).firstOrNull()

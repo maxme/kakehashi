@@ -14,7 +14,6 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -27,35 +26,23 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.kakehashi.android.data.Headword
-import org.kakehashi.android.data.KakehashiApi
 import org.kakehashi.android.data.ListSummary
-import org.kakehashi.android.data.NotSignedInException
+import org.kakehashi.android.data.LocalStore
+import org.kakehashi.android.data.OfflineDictionary
 
-/** Shown instead of a list when the reader is not signed in. */
+/** The reader's lists on the phone, and a field to create one. */
 @Composable
-fun SignInPrompt(onSignIn: () -> Unit) {
-    Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text("Connectez-vous pour sauvegarder des mots dans vos listes.")
-        Button(onClick = onSignIn) { Text("Se connecter") }
-    }
-}
-
-/** The reader's lists, and a field to create one. */
-@Composable
-fun ListsScreen(api: KakehashiApi, signedIn: Boolean, onSignIn: () -> Unit, onOpenList: (Int) -> Unit) {
-    if (!signedIn) {
-        SignInPrompt(onSignIn)
-        return
-    }
+fun ListsScreen(store: LocalStore, onOpenList: (Int) -> Unit) {
     var reload by remember { mutableStateOf(0) }
-    val state by produceState<Result<List<ListSummary>>?>(null, reload) {
-        value = runCatching { api.myLists() }
+    val lists by produceState<List<ListSummary>?>(null, reload) {
+        value = withContext(Dispatchers.IO) { store.lists() }
     }
     var newName by remember { mutableStateOf("") }
     val scope = rememberCoroutineScope()
-    var error by remember { mutableStateOf<String?>(null) }
 
     Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -69,111 +56,91 @@ fun ListsScreen(api: KakehashiApi, signedIn: Boolean, onSignIn: () -> Unit, onOp
             Button(
                 enabled = newName.isNotBlank(),
                 onClick = {
+                    val name = newName.trim()
                     scope.launch {
-                        runCatching { api.createList(newName.trim()) }
-                            .onSuccess { newName = ""; reload++ }
-                            .onFailure { error = it.message }
+                        withContext(Dispatchers.IO) { store.createList(name) }
+                        newName = ""
+                        reload++
                     }
                 },
             ) { Text("Créer") }
         }
-        error?.let { Text(it) }
-        when (val result = state) {
-            null -> Text("Chargement…")
-            else -> result.fold(
-                onSuccess = { lists ->
-                    LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        items(lists, key = { it.id }) { list ->
-                            Card(Modifier.fillMaxWidth().clickable { onOpenList(list.id) }) {
-                                Column(Modifier.padding(12.dp)) {
-                                    Text(list.name, style = MaterialTheme.typography.titleMedium)
-                                    Text("${list.count} mot${if (list.count == 1) "" else "s"}", style = MaterialTheme.typography.bodySmall)
-                                }
-                            }
+        val current = lists
+        if (current == null) {
+            Text("Chargement…")
+        } else {
+            LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                items(current, key = { it.id }) { list ->
+                    Card(Modifier.fillMaxWidth().clickable { onOpenList(list.id) }) {
+                        Column(Modifier.padding(12.dp)) {
+                            Text(list.name, style = MaterialTheme.typography.titleMedium)
+                            Text("${list.count} mot${if (list.count == 1) "" else "s"}", style = MaterialTheme.typography.bodySmall)
                         }
                     }
-                },
-                onFailure = { e ->
-                    if (e is NotSignedInException) SignInPrompt(onSignIn)
-                    else Text("Impossible de charger les listes : ${e.message}")
-                },
-            )
+                }
+            }
         }
     }
 }
 
 /** The words of one list; each opens its word page. */
 @Composable
-fun ListDetailScreen(api: KakehashiApi, listId: Int, onOpenWord: (Int) -> Unit) {
-    val state by produceState<Result<List<Headword>>?>(null, listId) {
-        value = runCatching { api.listEntries(listId) }
+fun ListDetailScreen(store: LocalStore, dictionary: OfflineDictionary, listId: Int, onOpenWord: (Int) -> Unit) {
+    val words by produceState<List<Headword>?>(null, listId) {
+        value = withContext(Dispatchers.IO) { dictionary.headwords(store.entryIds(listId)) }
     }
     Column(Modifier.fillMaxSize().padding(16.dp)) {
-        when (val result = state) {
-            null -> Text("Chargement…")
-            else -> result.fold(
-                onSuccess = { words ->
-                    if (words.isEmpty()) Text("Cette liste est vide.")
-                    LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        items(words, key = { it.entryId }) { word ->
-                            Card(Modifier.fillMaxWidth().clickable { onOpenWord(word.entryId) }) {
-                                Row(Modifier.padding(12.dp), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                    Text(word.kanji ?: word.reading, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-                                    if (word.kanji != null) Text(word.reading, style = MaterialTheme.typography.bodyMedium)
-                                }
-                            }
+        val current = words
+        if (current == null) {
+            Text("Chargement…")
+        } else {
+            if (current.isEmpty()) Text("Cette liste est vide.")
+            LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                items(current, key = { it.entryId }) { word ->
+                    Card(Modifier.fillMaxWidth().clickable { onOpenWord(word.entryId) }) {
+                        Row(Modifier.padding(12.dp), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text(word.kanji ?: word.reading, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                            if (word.kanji != null) Text(word.reading, style = MaterialTheme.typography.bodyMedium)
                         }
                     }
-                },
-                onFailure = { Text("Impossible de charger la liste : ${it.message}") },
-            )
+                }
+            }
         }
     }
 }
 
 /** The lists of one word, as checkboxes: ticking one adds the word to it, unticking removes it. */
 @Composable
-fun SaveToListsSection(api: KakehashiApi, entryId: Int, signedIn: Boolean, onSignIn: () -> Unit) {
-    if (!signedIn) {
-        TextButton(onClick = onSignIn) { Text("Se connecter pour sauvegarder ce mot") }
-        return
-    }
+fun SaveToListsSection(store: LocalStore, entryId: Int) {
     var reload by remember { mutableStateOf(0) }
-    val data by produceState<Result<Pair<List<ListSummary>, List<Int>>>?>(null, entryId, reload) {
-        value = runCatching { api.myLists() to api.listsContaining(entryId) }
+    val data by produceState<Pair<List<ListSummary>, Set<Int>>?>(null, entryId, reload) {
+        value = withContext(Dispatchers.IO) { store.lists() to store.listsContaining(entryId) }
     }
     val scope = rememberCoroutineScope()
-    var message by remember { mutableStateOf<String?>(null) }
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text("Listes", style = MaterialTheme.typography.titleMedium)
-        when (val result = data) {
-            null -> Text("Chargement…")
-            else -> result.fold(
-                onSuccess = { (lists, containing) ->
-                    lists.forEach { list ->
-                        val saved = list.id in containing
-                        Row(
-                            Modifier.fillMaxWidth().clickable {
-                                scope.launch {
-                                    runCatching {
-                                        if (saved) api.removeFromList(list.id, entryId) else api.addToList(list.id, entryId)
-                                    }.onSuccess { reload++ }
-                                        .onFailure { message = it.message }
-                                }
-                            },
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Text(if (saved) "☑" else "☐", fontSize = 20.sp, modifier = Modifier.padding(end = 8.dp))
-                            Text(list.name)
+        val current = data
+        if (current == null) {
+            Text("Chargement…")
+        } else {
+            val (lists, containing) = current
+            lists.forEach { list ->
+                val saved = list.id in containing
+                Row(
+                    Modifier.fillMaxWidth().clickable {
+                        scope.launch {
+                            withContext(Dispatchers.IO) {
+                                if (saved) store.remove(list.id, entryId) else store.add(list.id, entryId)
+                            }
+                            reload++
                         }
-                    }
-                },
-                onFailure = { e ->
-                    if (e is NotSignedInException) TextButton(onClick = onSignIn) { Text("Se connecter") }
-                    else Text("Listes indisponibles : ${e.message}")
-                },
-            )
+                    },
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(if (saved) "☑" else "☐", fontSize = 20.sp, modifier = Modifier.padding(end = 8.dp))
+                    Text(list.name)
+                }
+            }
         }
-        message?.let { Text(it) }
     }
 }

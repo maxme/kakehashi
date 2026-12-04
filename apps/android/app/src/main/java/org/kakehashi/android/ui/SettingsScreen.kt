@@ -1,30 +1,54 @@
 package org.kakehashi.android.ui
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.launch
 import org.kakehashi.android.data.KakehashiApi
 import org.kakehashi.android.data.ServerSettings
 
-/** Where the app finds the Kakehashi server (the web app's address). */
+/** The server address, the gloss language, and the optional account. */
 @Composable
-fun SettingsScreen(settings: ServerSettings, api: KakehashiApi, onSaved: () -> Unit, onSignedOut: () -> Unit) {
+fun SettingsScreen(
+    settings: ServerSettings,
+    api: KakehashiApi,
+    onSaved: () -> Unit,
+    onSignedOut: () -> Unit,
+    onSignIn: () -> Unit,
+) {
     val scope = rememberCoroutineScope()
     var url by remember { mutableStateOf(settings.serverUrl) }
+    var glossLang by remember { mutableStateOf(settings.glossLang) }
     Column(Modifier.fillMaxWidth().padding(16.dp)) {
-        Text("Adresse du serveur")
+        Text("Langue des définitions")
+        Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            listOf("en" to "English", "fr" to "Français").forEach { (code, label) ->
+                FilterChip(
+                    selected = glossLang == code,
+                    onClick = {
+                        glossLang = code
+                        settings.glossLang = code
+                    },
+                    label = { Text(label) },
+                )
+            }
+        }
+
+        Text("Adresse du serveur", modifier = Modifier.padding(top = 24.dp))
         OutlinedTextField(
             value = url,
             onValueChange = { url = it },
@@ -41,8 +65,13 @@ fun SettingsScreen(settings: ServerSettings, api: KakehashiApi, onSaved: () -> U
         ) {
             Text("Enregistrer")
         }
+
+        Text(
+            "Le dictionnaire, les listes et l'historique restent sur ce téléphone. Le compte ne synchronise pas encore les listes.",
+            modifier = Modifier.padding(top = 24.dp),
+        )
         if (settings.sessionCookie != null) {
-            Text("Connecté : ${settings.accountEmail.orEmpty()}", modifier = Modifier.padding(top = 24.dp))
+            Text("Connecté : ${settings.accountEmail.orEmpty()}", modifier = Modifier.padding(top = 12.dp))
             Button(
                 onClick = {
                     scope.launch {
@@ -55,6 +84,10 @@ fun SettingsScreen(settings: ServerSettings, api: KakehashiApi, onSaved: () -> U
                 modifier = Modifier.padding(top = 8.dp),
             ) {
                 Text("Se déconnecter")
+            }
+        } else {
+            Button(onClick = onSignIn, modifier = Modifier.padding(top = 12.dp)) {
+                Text("Se connecter")
             }
         }
     }
