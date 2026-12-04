@@ -38,6 +38,7 @@ import org.kakehashi.android.data.OfflineDictionary
 import org.kakehashi.android.data.ServerSettings
 import org.kakehashi.android.data.pullLists
 import org.kakehashi.android.data.mirrorChange
+import org.kakehashi.android.data.mirrorDelete
 
 /** The reader's lists on the phone, and a field to create one. */
 @Composable
@@ -48,6 +49,13 @@ fun ListsScreen(store: LocalStore, api: KakehashiApi, settings: ServerSettings, 
     }
     var newName by remember { mutableStateOf("") }
     val scope = rememberCoroutineScope()
+    val deleteList: (ListSummary) -> Unit = { list ->
+        scope.launch {
+            withContext(Dispatchers.IO) { store.deleteList(list.id) }
+            api.mirrorDelete(settings, list.name)
+            reload++
+        }
+    }
     // When signed in, the account's lists are brought here each time this page opens.
     LaunchedEffect(Unit) {
         if (settings.sessionCookie != null) {
@@ -85,9 +93,19 @@ fun ListsScreen(store: LocalStore, api: KakehashiApi, settings: ServerSettings, 
             LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(current, key = { it.id }) { list ->
                     Card(Modifier.fillMaxWidth().clickable { onOpenList(list.id) }) {
-                        Column(Modifier.padding(12.dp)) {
-                            Text(list.name, style = MaterialTheme.typography.titleMedium)
-                            Text("${list.count} mot${if (list.count == 1) "" else "s"}", style = MaterialTheme.typography.bodySmall)
+                        Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Column(Modifier.weight(1f)) {
+                                Text(list.name, style = MaterialTheme.typography.titleMedium)
+                                Text("${list.count} mot${if (list.count == 1) "" else "s"}", style = MaterialTheme.typography.bodySmall)
+                            }
+                            if (!list.isDefault) {
+                                Text(
+                                    "Supprimer",
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.error,
+                                    modifier = Modifier.clickable { deleteList(list) }.padding(8.dp),
+                                )
+                            }
                         }
                     }
                 }
@@ -98,10 +116,19 @@ fun ListsScreen(store: LocalStore, api: KakehashiApi, settings: ServerSettings, 
 
 /** The words of one list; each opens its word page. */
 @Composable
-fun ListDetailScreen(store: LocalStore, dictionary: OfflineDictionary, listId: Int, onOpenWord: (Int) -> Unit) {
-    val words by produceState<List<Headword>?>(null, listId) {
+fun ListDetailScreen(
+    store: LocalStore,
+    dictionary: OfflineDictionary,
+    api: KakehashiApi,
+    settings: ServerSettings,
+    listId: Int,
+    onOpenWord: (Int) -> Unit,
+) {
+    var reload by remember { mutableStateOf(0) }
+    val words by produceState<List<Headword>?>(null, listId, reload) {
         value = withContext(Dispatchers.IO) { dictionary.headwords(store.entryIds(listId)) }
     }
+    val scope = rememberCoroutineScope()
     Column(Modifier.fillMaxSize().padding(16.dp)) {
         val current = words
         if (current == null) {
@@ -111,9 +138,28 @@ fun ListDetailScreen(store: LocalStore, dictionary: OfflineDictionary, listId: I
             LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(current, key = { it.entryId }) { word ->
                     Card(Modifier.fillMaxWidth().clickable { onOpenWord(word.entryId) }) {
-                        Row(Modifier.padding(12.dp), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text(word.kanji ?: word.reading, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-                            if (word.kanji != null) Text(word.reading, style = MaterialTheme.typography.bodyMedium)
+                        Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Row(Modifier.weight(1f), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Text(word.kanji ?: word.reading, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                                if (word.kanji != null) Text(word.reading, style = MaterialTheme.typography.bodyMedium)
+                            }
+                            Text(
+                                "Retirer",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.clickable {
+                                    scope.launch {
+                                        val name = withContext(Dispatchers.IO) {
+                                            store.remove(listId, word.entryId)
+                                            store.lists().firstOrNull { it.id == listId }?.name
+                                        }
+                                        if (name != null) {
+                                            api.mirrorChange(settings, name, create = false) { removeFromList(it, word.entryId) }
+                                        }
+                                        reload++
+                                    }
+                                }.padding(8.dp),
+                            )
                         }
                     }
                 }

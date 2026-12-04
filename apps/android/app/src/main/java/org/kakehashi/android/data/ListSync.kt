@@ -31,11 +31,25 @@ suspend fun KakehashiApi.pullLists(store: LocalStore) {
     }
 }
 
-/** Mirrors a change to one list into the account, when signed in. Best effort: the local change stands even if this fails. */
-suspend fun KakehashiApi.mirrorChange(settings: ServerSettings, listName: String, change: suspend KakehashiApi.(Int) -> Unit) {
+/**
+ * Mirrors a change to one list into the account, when signed in: the remote list of the same name is
+ * used, and created when missing (unless `create` is false). Best effort: the local change stands even if this fails.
+ */
+suspend fun KakehashiApi.mirrorChange(
+    settings: ServerSettings,
+    listName: String,
+    create: Boolean = true,
+    change: suspend KakehashiApi.(Int) -> Unit,
+) {
     if (settings.sessionCookie == null) return
     runCatching {
-        val remoteId = myLists().firstOrNull { it.name == listName }?.id ?: createList(listName).id
+        val remoteId = myLists().firstOrNull { it.name == listName }?.id ?: if (create) createList(listName).id else return
         this.change(remoteId)
     }
+}
+
+/** Deletes a list in the account too, when signed in, so the next sign-in does not bring it back. */
+suspend fun KakehashiApi.mirrorDelete(settings: ServerSettings, listName: String) {
+    if (settings.sessionCookie == null) return
+    runCatching { myLists().firstOrNull { it.name == listName }?.let { deleteList(it.id) } }
 }

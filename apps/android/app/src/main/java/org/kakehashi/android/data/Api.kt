@@ -69,6 +69,10 @@ class KakehashiApi(
         mutate("lists.create", buildJsonObject { put("name", name) }, ListSummary.serializer())
     }
 
+    suspend fun deleteList(listId: Int) = withContext(Dispatchers.IO) {
+        mutateVoid("lists.delete", buildJsonObject { put("id", listId) })
+    }
+
     suspend fun listEntries(listId: Int): List<Headword> = withContext(Dispatchers.IO) {
         query("lists.entries", buildJsonObject { put("id", listId) }, ListSerializer(Headword.serializer()))
     }

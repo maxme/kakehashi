@@ -194,7 +194,14 @@ fun KakehashiApp(api: KakehashiApi, dictionary: OfflineDictionary, store: LocalS
                 }
                 composable(LIST) { entry ->
                     val id = entry.arguments?.getString("id")?.toIntOrNull() ?: 0
-                    ListDetailScreen(store, dictionary, id, onOpenWord = { wordId -> navController.navigate("word/$wordId") })
+                    ListDetailScreen(
+                        store = store,
+                        dictionary = dictionary,
+                        api = api,
+                        settings = settings,
+                        listId = id,
+                        onOpenWord = { wordId -> navController.navigate("word/$wordId") },
+                    )
                 }
                 composable(LICENCES) { LicensesScreen() }
                 composable(KANJI) { entry ->
