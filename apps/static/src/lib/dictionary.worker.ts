@@ -15,7 +15,6 @@ import {
   restoreDictionaryIndex,
   type StaticEntry,
   searchDictionary,
-  suggestEntries,
   withDetails,
 } from "@kakehashi/core";
 import { fetchDataBytes } from "./data-files";
@@ -25,7 +24,6 @@ type Request =
   | { rid: number; op: "init"; site: Site }
   | { rid: number; op: "load" }
   | { rid: number; op: "search"; q: string; lang: Lang }
-  | { rid: number; op: "suggest"; q: string; lang: Lang }
   | { rid: number; op: "entry"; id: number };
 
 let site: Site | null = null;
@@ -80,16 +78,6 @@ self.onmessage = async (event: MessageEvent<Request>) => {
       result = null;
     } else if (request.op === "search") {
       result = searchDictionary(await load(), request.q, { lang: request.lang });
-    } else if (request.op === "suggest") {
-      const dictionary = await load();
-      result = suggestEntries(dictionary, request.q, request.lang).map((i) => {
-        const e = dictionary.entries[i] as StaticEntry;
-        return {
-          entryId: e.id,
-          kanji: e.kanji[0]?.text ?? null,
-          reading: e.readings[0]?.text ?? "",
-        };
-      });
     } else {
       result = await entry(request.id);
     }

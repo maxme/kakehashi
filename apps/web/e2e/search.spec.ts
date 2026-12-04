@@ -35,30 +35,17 @@ test("a misspelled word still finds its entry (manakemono → namakemono)", asyn
   await expect(page.locator('a[href*="&id="]').first()).toBeVisible();
 });
 
-test("suggestions of words starting with the typed reading appear while typing, without a search", async ({
-  page,
-}) => {
+test("the typed romaji shows its hiragana under the box, without a search", async ({ page }) => {
   await page.goto("/");
   const box = page.getByRole("searchbox", { name: "Search the dictionary" });
   await box.pressSequentially("neko", { delay: 50 });
-  const suggestion = page.locator("form button").filter({ hasText: "ねこ" }).first();
-  await expect(suggestion).toBeVisible();
+  await expect(page.locator("form p[lang=ja]").filter({ hasText: "ねこ" })).toBeVisible();
+  await expect(page.locator("form button")).toHaveCount(0);
   expect(new URL(page.url()).search).toBe("");
-  await suggestion.click();
-  await page.waitForURL(/\/search\?q=.*&id=\d+/);
 });
 
 test("a ?kanji= link opens that kanji", async ({ page }) => {
   await page.goto("/search?kanji=%E7%8C%AB");
   await page.waitForURL(/\/search\?k=%E7%8C%AB$/);
   await expect(page.getByText("猫").first()).toBeVisible();
-});
-
-test("Enter opens the first suggestion while the list is shown", async ({ page }) => {
-  await page.goto("/");
-  const box = page.getByRole("searchbox", { name: "Search the dictionary" });
-  await box.pressSequentially("neko", { delay: 50 });
-  await expect(page.locator("form button").filter({ hasText: "ねこ" }).first()).toBeVisible();
-  await box.press("Enter");
-  await page.waitForURL(/\/search\?q=.*&id=1467640$/);
 });

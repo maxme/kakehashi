@@ -62,15 +62,6 @@ export function runSearch(q: string, lang: Lang) {
   }>({ op: "search", q, lang });
 }
 
-/** Words for suggestions while typing (see suggestEntries in @kakehashi/core). */
-export function runSuggest(q: string, lang: Lang) {
-  return ask<{ entryId: number; kanji: string | null; reading: string }[]>({
-    op: "suggest",
-    q,
-    lang,
-  });
-}
-
 /** A word with its details (sentences, expressions, furigana), or null when it is unknown. */
 export function loadEntry(id: number): Promise<StaticEntry | null> {
   return ask<StaticEntry | null>({ op: "entry", id });
