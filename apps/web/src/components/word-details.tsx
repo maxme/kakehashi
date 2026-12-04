@@ -12,6 +12,7 @@ import { ReportError } from "@/components/report-error";
 import { SaveToLists } from "@/components/save-to-lists";
 import { SpeakButton } from "@/components/speak-button";
 import { StrokeOrder } from "@/components/stroke-order";
+import { Tip } from "@/components/tip";
 import { Badge, Highlight, PaneOrnament, SectionTitle } from "@/components/ui";
 import { messages } from "@/lib/i18n";
 import { isCommon, modelLabel, tagLabel } from "@/lib/labels";
@@ -50,9 +51,11 @@ export function WordDetails({
               fellBack
                 ? m.word.noFrenchShowingEnglish
                 : machineModel && (
-                    <Badge title={m.search.machineFrom(modelLabel(machineModel))}>
-                      {m.word.machineTranslation} · {modelLabel(machineModel)}
-                    </Badge>
+                    <Tip tip={m.search.machineFrom(modelLabel(machineModel))}>
+                      <Badge>
+                        {m.word.machineTranslation} · {modelLabel(machineModel)}
+                      </Badge>
+                    </Tip>
                   )
             }
           >
@@ -95,9 +98,9 @@ export function WordDetails({
                         {k.meanings.slice(0, 4).join(", ")}
                         {k.meaningsModel && (
                           <span className="ml-1.5 align-middle">
-                            <Badge title={m.search.machineFrom(k.meaningsModel)}>
-                              {m.kanjiPanel.auto}
-                            </Badge>
+                            <Tip tip={m.search.machineFrom(k.meaningsModel)}>
+                              <Badge>{m.kanjiPanel.auto}</Badge>
+                            </Tip>
                           </span>
                         )}
                       </p>
@@ -144,8 +147,10 @@ export function WordDetails({
                       {translation}
                       {lang === "fr" && !s.fr && <span className="ml-2 text-xs">(EN)</span>}
                       {lang === "fr" && s.fr && s.frModel && (
-                        <span className="ml-2 text-xs" title={`Machine-translated by ${s.frModel}`}>
-                          (auto)
+                        <span className="ml-2 align-middle">
+                          <Tip tip={m.word.sentenceMachine(modelLabel(s.frModel))}>
+                            <Badge>{m.kanjiPanel.auto}</Badge>
+                          </Tip>
                         </span>
                       )}
                     </p>
@@ -233,7 +238,11 @@ function Headword({ entry: e, lang }: { entry: EntryDetails; lang: GlossLang }) 
         {reading && <SpeakButton text={reading.text} lang={lang} />}
         {main && <CommonsAudio words={[main, reading?.text ?? ""]} lang={lang} />}
         {isCommon(e.rank) && <Badge tone="accent">{m.search.common}</Badge>}
-        {e.jlpt && <Badge title="OpenJLPT">JLPT N{e.jlpt}</Badge>}
+        {e.jlpt && (
+          <Tip tip={m.word.jlptSource}>
+            <Badge>JLPT N{e.jlpt}</Badge>
+          </Tip>
+        )}
         {e.frequencies.length > 0 && <FrequencyMeter frequencies={e.frequencies} lang={lang} />}
         <div className="ml-auto">
           <SaveToLists entryId={e.id} lang={lang} />
@@ -307,7 +316,7 @@ function KanjiReadings({ readings }: { readings: string[] }) {
 
 /**
  * How common the word is: five bars for its best rank in any frequency list. Its rank in each
- * list is in the tooltip (and read by screen readers).
+ * list is in the tip (shown on hover, focus or tap, and read by screen readers).
  */
 function FrequencyMeter({
   frequencies,
@@ -320,22 +329,20 @@ function FrequencyMeter({
   const level = frequencyLevel(Math.min(...frequencies.map((f) => f.rank)));
   const ranks = frequencies.map((f) => m.word.frequency(f.source, f.rank)).join(" · ");
   return (
-    <span
-      title={`${ranks}\n${m.word.frequencyHint}`}
-      className="inline-flex items-center gap-1.5 text-xs text-muted"
-    >
-      <span aria-hidden className="flex items-end gap-0.5">
-        {[1, 2, 3, 4, 5].map((n) => (
-          <span
-            key={n}
-            className={`w-1 rounded-sm ${n <= level ? "bg-accent" : "bg-line"}`}
-            style={{ height: `${4 + n * 2}px` }}
-          />
-        ))}
+    <Tip tip={`${ranks}\n${m.word.frequencyHint}`}>
+      <span className="inline-flex items-center gap-1.5 text-xs text-muted">
+        <span aria-hidden className="flex items-end gap-0.5">
+          {[1, 2, 3, 4, 5].map((n) => (
+            <span
+              key={n}
+              className={`w-1 rounded-sm ${n <= level ? "bg-accent" : "bg-line"}`}
+              style={{ height: `${4 + n * 2}px` }}
+            />
+          ))}
+        </span>
+        {m.word.frequencyLevels[level - 1]}
       </span>
-      {m.word.frequencyLevels[level - 1]}
-      <span className="sr-only">{ranks}</span>
-    </span>
+    </Tip>
   );
 }
 

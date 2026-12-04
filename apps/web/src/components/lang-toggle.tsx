@@ -15,10 +15,14 @@ export function LangToggle({ lang: serverLang }: { lang: "en" | "fr" }) {
   const [pending, startTransition] = useTransition();
   // Local state: router.refresh() re-renders the page but not always this layout slot.
   const [lang, setLang] = useState(serverLang);
-  useEffect(() => setLang(serverLang), [serverLang]);
+  useEffect(() => {
+    setLang(serverLang);
+    document.documentElement.lang = serverLang;
+  }, [serverLang]);
 
   const choose = (code: "en" | "fr") => {
     setLang(code);
+    document.documentElement.lang = code;
     // biome-ignore lint/suspicious/noDocumentCookie: the Cookie Store API is not available in every browser yet
     document.cookie = `lang=${code}; path=/; max-age=31536000; samesite=lax`;
     startTransition(() => router.refresh());
