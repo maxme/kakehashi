@@ -34,7 +34,6 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.ViewModel
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
@@ -42,7 +41,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import org.kakehashi.android.data.Headword
 import org.kakehashi.android.data.Kana
 import org.kakehashi.android.data.SearchFilter
 import org.kakehashi.android.data.LocalStore
@@ -51,8 +49,8 @@ import org.kakehashi.android.data.SearchResult
 import org.kakehashi.android.data.filterResults
 
 /**
- * Search state. The search runs on Enter, entirely on the phone, and is recorded in the local
- * history; the suggestions are only listed while typing, and are not a search.
+ * Search state, entirely on the phone. The results follow the typing; Enter also records the search
+ * in the local history (typing alone does not).
  */
 class SearchViewModel(
     private val dictionary: OfflineDictionary,
@@ -61,8 +59,6 @@ class SearchViewModel(
 ) : ViewModel() {
     private val _results = MutableStateFlow<List<SearchResult>>(emptyList())
     val results: StateFlow<List<SearchResult>> = _results.asStateFlow()
-    private val _suggestions = MutableStateFlow<List<Headword>>(emptyList())
-    val suggestions: StateFlow<List<Headword>> = _suggestions.asStateFlow()
     private val _loading = MutableStateFlow(false)
     val loading: StateFlow<Boolean> = _loading.asStateFlow()
     private val _error = MutableStateFlow<String?>(null)
@@ -78,9 +74,9 @@ class SearchViewModel(
         _results.value = filterResults(raw, _filters.value)
     }
 
-    suspend fun search(query: String) {
+    /** Runs the search; `record` adds it to the history (Enter does, typing does not). */
+    suspend fun search(query: String, record: Boolean = true) {
         val q = query.trim()
-        _suggestions.value = emptyList()
         if (q.isEmpty()) {
             _results.value = emptyList()
             return
@@ -90,7 +86,7 @@ class SearchViewModel(
         try {
             val language = lang()
             val found = withContext(Dispatchers.IO) {
-                store.recordSearch(q, language)
+                if (record) store.recordSearch(q, language)
                 dictionary.search(q, language)
             }
             raw = found
@@ -102,18 +98,6 @@ class SearchViewModel(
         }
     }
 
-    /** Suggestions are a convenience: a failure to read them shows none instead of crashing. */
-    suspend fun suggest(query: String) {
-        val typed = Kana.suggestionQuery(query)
-        _suggestions.value = if (typed == null) emptyList()
-        else try {
-            withContext(Dispatchers.IO) { dictionary.suggest(typed, lang()) }
-        } catch (e: CancellationException) {
-            throw e
-        } catch (e: Exception) {
-            emptyList()
-        }
-    }
 }
 
 @Composable
@@ -125,7 +109,6 @@ fun SearchScreen(
 ) {
     var query by remember { mutableStateOf(initialQuery) }
     val results by viewModel.results.collectAsState()
-    val suggestions by viewModel.suggestions.collectAsState()
     val loading by viewModel.loading.collectAsState()
     val error by viewModel.error.collectAsState()
     val scope = rememberCoroutineScope()
@@ -134,10 +117,10 @@ fun SearchScreen(
     LaunchedEffect(initialQuery) {
         if (initialQuery.isNotBlank()) viewModel.search(initialQuery)
     }
-    // Suggestions appear a moment after the reader stops typing.
+    // On a phone the results follow the typing: a short pause, then the words that match appear.
     LaunchedEffect(query) {
-        delay(150)
-        viewModel.suggest(query)
+        delay(250)
+        viewModel.search(query, record = false)
     }
 
     Column(modifier.fillMaxSize().padding(16.dp)) {
@@ -167,29 +150,13 @@ fun SearchScreen(
                 )
             }
         }
-        if (suggestions.isNotEmpty()) {
-            Card(Modifier.fillMaxWidth().padding(top = 4.dp)) {
-                Column {
-                    suggestions.forEach { word ->
-                        Row(
-                            Modifier.fillMaxWidth().clickable { onOpenWord(word.entryId) }.padding(12.dp),
-                            verticalAlignment = Alignment.Bottom,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        ) {
-                            Text(word.kanji ?: word.reading, fontWeight = FontWeight.Medium)
-                            if (word.kanji != null) Text(word.reading, style = MaterialTheme.typography.bodySmall)
-                        }
-                    }
-                }
-            }
-        }
         Text(
             text = when {
                 loading -> "Recherche…"
                 error != null -> error ?: ""
                 results.isEmpty() && query.isNotBlank() && !loading -> ""
                 results.isNotEmpty() -> "${results.size} résultats"
-                else -> "Tapez un mot puis Entrée."
+                else -> "Tapez un mot pour voir les résultats."
             },
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
