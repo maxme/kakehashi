@@ -30,6 +30,7 @@ fun SettingsScreen(
     onSignedOut: () -> Unit,
     onSignIn: () -> Unit,
     onThemeChange: (String) -> Unit,
+    onOpenLicences: () -> Unit,
 ) {
     val scope = rememberCoroutineScope()
     var url by remember { mutableStateOf(settings.serverUrl) }
@@ -81,6 +82,10 @@ fun SettingsScreen(
             modifier = Modifier.padding(top = 12.dp),
         ) {
             Text("Enregistrer")
+        }
+
+        Button(onClick = onOpenLicences, modifier = Modifier.padding(top = 12.dp)) {
+            Text("Licences et sources")
         }
 
         Text(

@@ -42,6 +42,7 @@ import org.kakehashi.android.data.ServerSettings
 import org.kakehashi.android.ui.AccountScreen
 import org.kakehashi.android.ui.HistoryScreen
 import org.kakehashi.android.ui.KakehashiTheme
+import org.kakehashi.android.ui.LicensesScreen
 import org.kakehashi.android.ui.ListDetailScreen
 import org.kakehashi.android.ui.ListsScreen
 import org.kakehashi.android.ui.SearchScreen
@@ -72,6 +73,7 @@ private const val LISTS = "lists"
 private const val LIST = "list/{id}"
 private const val LOGIN = "login"
 private const val SETTINGS = "settings"
+private const val LICENCES = "licences"
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -151,6 +153,7 @@ fun KakehashiApp(api: KakehashiApi, dictionary: OfflineDictionary, store: LocalS
                     val id = entry.arguments?.getString("id")?.toIntOrNull() ?: 0
                     ListDetailScreen(store, dictionary, id, onOpenWord = { wordId -> navController.navigate("word/$wordId") })
                 }
+                composable(LICENCES) { LicensesScreen() }
                 composable(LOGIN) {
                     AccountScreen(api, settings, onSignedIn = { navController.popBackStack() })
                 }
@@ -162,6 +165,7 @@ fun KakehashiApp(api: KakehashiApi, dictionary: OfflineDictionary, store: LocalS
                         onSignedOut = { navController.popBackStack() },
                         onSignIn = { navController.navigate(LOGIN) },
                         onThemeChange = { themeMode = it },
+                        onOpenLicences = { navController.navigate(LICENCES) },
                     )
                 }
             }
