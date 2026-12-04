@@ -31,6 +31,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.ViewModel
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
@@ -84,10 +85,17 @@ class SearchViewModel(
         }
     }
 
+    /** Suggestions are a convenience: a failure to read them shows none instead of crashing. */
     suspend fun suggest(query: String) {
         val prefix = Kana.suggestionPrefix(query)
         _suggestions.value = if (prefix == null) emptyList()
-        else withContext(Dispatchers.IO) { dictionary.suggest(prefix) }
+        else try {
+            withContext(Dispatchers.IO) { dictionary.suggest(prefix) }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            emptyList()
+        }
     }
 }
 

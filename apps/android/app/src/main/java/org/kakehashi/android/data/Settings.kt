@@ -6,6 +6,13 @@ import android.content.Context
 class ServerSettings(context: Context) {
     private val prefs = context.getSharedPreferences("kakehashi", Context.MODE_PRIVATE)
 
+    /** The colour theme: "system", "light" or "dark" (the web app's toggle). */
+    var themeMode: String
+        get() = prefs.getString(KEY_THEME, "system") ?: "system"
+        set(value) {
+            prefs.edit().putString(KEY_THEME, value).apply()
+        }
+
     /** The gloss language of searches and word pages: "en" or "fr". */
     var glossLang: String
         get() = prefs.getString(KEY_LANG, "en") ?: "en"
@@ -39,5 +46,6 @@ class ServerSettings(context: Context) {
         private const val KEY_SESSION = "session_cookie"
         private const val KEY_EMAIL = "account_email"
         private const val KEY_LANG = "gloss_lang"
+        private const val KEY_THEME = "theme_mode"
     }
 }

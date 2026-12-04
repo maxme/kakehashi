@@ -4,15 +4,25 @@ import android.net.Uri
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.DateRange
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
@@ -20,6 +30,7 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import org.kakehashi.android.data.KakehashiApi
@@ -49,9 +60,7 @@ class MainActivity : ComponentActivity() {
         val dictionary = OfflineDictionary(OfflineDatabase(applicationContext))
         val store = LocalStore(LocalDatabase(applicationContext))
         setContent {
-            KakehashiTheme {
-                KakehashiApp(api = api, dictionary = dictionary, store = store, settings = settings)
-            }
+            KakehashiApp(api = api, dictionary = dictionary, store = store, settings = settings)
         }
     }
 }
@@ -68,62 +77,93 @@ private const val SETTINGS = "settings"
 @Composable
 fun KakehashiApp(api: KakehashiApi, dictionary: OfflineDictionary, store: LocalStore, settings: ServerSettings) {
     val navController = rememberNavController()
-    val signIn = { navController.navigate(LOGIN) }
+    // Read by the theme; changed from the settings screen so the whole app repaints at once.
+    var themeMode by remember { mutableStateOf(settings.themeMode) }
+    val backStack by navController.currentBackStackEntryAsState()
+    val route = backStack?.destination?.route.orEmpty()
 
-    Scaffold(
-        modifier = Modifier.fillMaxSize(),
-        topBar = {
-            TopAppBar(
-                title = { Text("架け橋 Kakehashi") },
-                actions = {
-                    Row {
-                        TextButton(onClick = { navController.navigate(HISTORY) }) { Text("Historique") }
-                        TextButton(onClick = { navController.navigate(LISTS) }) { Text("Listes") }
-                        TextButton(onClick = { navController.navigate(SETTINGS) }) { Text("Paramètres") }
-                    }
-                },
-            )
-        },
-    ) { padding ->
-        NavHost(navController, startDestination = SEARCH, modifier = Modifier.padding(padding)) {
-            composable(SEARCH, arguments = listOf(navArgument("q") { type = NavType.StringType; defaultValue = "" })) { entry ->
-                val model: SearchViewModel = viewModel(
-                    factory = viewModelFactory { initializer { SearchViewModel(dictionary, store) { settings.glossLang } } },
-                )
-                SearchScreen(
-                    viewModel = model,
-                    initialQuery = entry.arguments?.getString("q").orEmpty(),
-                    onOpenWord = { id -> navController.navigate("word/$id") },
-                )
-            }
-            composable(WORD) { entry ->
-                val id = entry.arguments?.getString("id")?.toIntOrNull() ?: 0
-                WordScreen(dictionary, store, id, settings)
-            }
-            composable(HISTORY) {
-                HistoryScreen(
-                    store = store,
-                    onOpenSearch = { query -> navController.navigate("search?q=${Uri.encode(query)}") },
-                )
-            }
-            composable(LISTS) {
-                ListsScreen(store = store, onOpenList = { id -> navController.navigate("list/$id") })
-            }
-            composable(LIST) { entry ->
-                val id = entry.arguments?.getString("id")?.toIntOrNull() ?: 0
-                ListDetailScreen(store, dictionary, id, onOpenWord = { wordId -> navController.navigate("word/$wordId") })
-            }
-            composable(LOGIN) {
-                AccountScreen(api, settings, onSignedIn = { navController.popBackStack() })
-            }
-            composable(SETTINGS) {
-                SettingsScreen(
-                    settings = settings,
-                    api = api,
-                    onSaved = { navController.popBackStack() },
-                    onSignedOut = { navController.popBackStack() },
-                    onSignIn = signIn,
-                )
+    // The bottom bar keeps search one tap away from every screen, as the web header does.
+    fun open(target: String) {
+        navController.navigate(target) {
+            popUpTo(SEARCH) { inclusive = false }
+            launchSingleTop = true
+        }
+    }
+
+    KakehashiTheme(themeMode) {
+        Scaffold(
+            modifier = Modifier.fillMaxSize(),
+            topBar = { TopAppBar(title = { Text("架け橋 Kakehashi") }) },
+            bottomBar = {
+                NavigationBar {
+                    NavigationBarItem(
+                        selected = route == SEARCH || route == WORD,
+                        onClick = { open("search?q=") },
+                        icon = { Icon(Icons.Default.Search, contentDescription = null) },
+                        label = { Text("Recherche") },
+                    )
+                    NavigationBarItem(
+                        selected = route == HISTORY,
+                        onClick = { open(HISTORY) },
+                        icon = { Icon(Icons.Default.DateRange, contentDescription = null) },
+                        label = { Text("Historique") },
+                    )
+                    NavigationBarItem(
+                        selected = route == LISTS || route == LIST,
+                        onClick = { open(LISTS) },
+                        icon = { Icon(Icons.Default.Star, contentDescription = null) },
+                        label = { Text("Listes") },
+                    )
+                    NavigationBarItem(
+                        selected = route == SETTINGS || route == LOGIN,
+                        onClick = { open(SETTINGS) },
+                        icon = { Icon(Icons.Default.Settings, contentDescription = null) },
+                        label = { Text("Réglages") },
+                    )
+                }
+            },
+        ) { padding ->
+            NavHost(navController, startDestination = SEARCH, modifier = Modifier.padding(padding)) {
+                composable(SEARCH, arguments = listOf(navArgument("q") { type = NavType.StringType; defaultValue = "" })) { entry ->
+                    val model: SearchViewModel = viewModel(
+                        factory = viewModelFactory { initializer { SearchViewModel(dictionary, store) { settings.glossLang } } },
+                    )
+                    SearchScreen(
+                        viewModel = model,
+                        initialQuery = entry.arguments?.getString("q").orEmpty(),
+                        onOpenWord = { id -> navController.navigate("word/$id") },
+                    )
+                }
+                composable(WORD) { entry ->
+                    val id = entry.arguments?.getString("id")?.toIntOrNull() ?: 0
+                    WordScreen(dictionary, store, id, settings)
+                }
+                composable(HISTORY) {
+                    HistoryScreen(
+                        store = store,
+                        onOpenSearch = { query -> navController.navigate("search?q=${Uri.encode(query)}") },
+                    )
+                }
+                composable(LISTS) {
+                    ListsScreen(store = store, onOpenList = { id -> navController.navigate("list/$id") })
+                }
+                composable(LIST) { entry ->
+                    val id = entry.arguments?.getString("id")?.toIntOrNull() ?: 0
+                    ListDetailScreen(store, dictionary, id, onOpenWord = { wordId -> navController.navigate("word/$wordId") })
+                }
+                composable(LOGIN) {
+                    AccountScreen(api, settings, onSignedIn = { navController.popBackStack() })
+                }
+                composable(SETTINGS) {
+                    SettingsScreen(
+                        settings = settings,
+                        api = api,
+                        onSaved = { navController.popBackStack() },
+                        onSignedOut = { navController.popBackStack() },
+                        onSignIn = { navController.navigate(LOGIN) },
+                        onThemeChange = { themeMode = it },
+                    )
+                }
             }
         }
     }
