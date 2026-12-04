@@ -107,4 +107,25 @@ object Kana {
         val typed = suggestionQuery(input) ?: return null
         return if (LATIN_WORD.matches(typed)) typed.lowercase() else null
     }
+
+    /**
+     * The stem of the typed word that gloss suggestions start with (packages/core search-index: no
+     * accents, no stop words, a plural or -ing/-ed ending dropped). Null for a stop word.
+     */
+    fun glossStem(word: String): String? {
+        val folded = java.text.Normalizer.normalize(word.lowercase(), java.text.Normalizer.Form.NFD)
+            .replace(Regex("\\p{M}"), "").trim()
+        if (folded.isEmpty() || folded in GLOSS_STOP_WORDS) return null
+        return when {
+            folded.length > 5 && folded.endsWith("ing") -> folded.dropLast(3)
+            folded.length > 4 && folded.endsWith("ed") -> folded.dropLast(2)
+            folded.length > 3 && folded.endsWith("s") -> folded.dropLast(1)
+            else -> folded
+        }
+    }
+
+    private val GLOSS_STOP_WORDS = setOf(
+        "a", "an", "the", "of", "to", "in", "on", "at", "for", "and", "or", "is", "it", "be",
+        "le", "la", "les", "un", "une", "des", "de", "du", "et", "en", "au", "aux",
+    )
 }

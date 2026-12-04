@@ -39,7 +39,11 @@ class OfflineDictionary(private val sql: OfflineSql) {
             val hasKanji = prefix.any { it.code in 0x4E00..0x9FFF }
             ids = if (hasKanji) idsOf(prefixKanji(prefix), limit) else idsOf(prefixReading(prefix), limit)
         }
-        if (ids.isEmpty()) Kana.glossSuggestionWord(query)?.let { word -> ids = idsOf(glossMatches(word, lang), limit) }
+        if (ids.isEmpty()) {
+            Kana.glossSuggestionWord(query)?.let { word ->
+                Kana.glossStem(word)?.let { stem -> ids = idsOf(glossMatches(stem, lang), limit) }
+            }
+        }
         return ids.mapNotNull { id -> headwordOf(id) }
     }
 
@@ -74,6 +78,8 @@ class OfflineDictionary(private val sql: OfflineSql) {
             strokeCount = info["stroke_count"]?.toIntOrNull(),
             strokes = strokes,
             components = components,
+            tree = sql.rows("SELECT tree FROM kanji_trees WHERE literal = ?", listOf(literal))
+                .firstOrNull()?.get("tree")?.let { json.decodeFromString(ComponentNode.serializer(), it) },
             words = resultsFor(ids, lang),
         )
     }
@@ -185,14 +191,22 @@ class OfflineDictionary(private val sql: OfflineSql) {
             "SELECT segments FROM furigana WHERE kanji = ? AND reading = ?",
             listOf(kanji, reading),
         ).firstOrNull()?.get("segments") ?: return null
-        return Json.decodeFromString(ListSerializer(FuriganaSegment.serializer()), segments)
+        return json.decodeFromString(ListSerializer(FuriganaSegment.serializer()), segments)
     }
 
     private fun sentencesOf(id: Int): List<ExampleSentence> = sql.rows(
-        """SELECT s.id, s.ja, s.en, s.fr FROM entry_sentences es JOIN sentences s ON s.id = es.sentence_id
+        """SELECT s.id, s.ja, s.en, s.fr, s.furigana FROM entry_sentences es JOIN sentences s ON s.id = es.sentence_id
            WHERE es.entry_id = ? ORDER BY es.verified DESC, s.id""",
         listOf(id.toString()),
-    ).map { ExampleSentence(id = it.getValue("id")!!.toInt(), ja = it.getValue("ja").orEmpty(), en = it["en"], fr = it["fr"]) }
+    ).map {
+        ExampleSentence(
+            id = it.getValue("id")!!.toInt(),
+            ja = it.getValue("ja").orEmpty(),
+            en = it["en"],
+            fr = it["fr"],
+            furigana = it["furigana"]?.let { segments -> json.decodeFromString(ListSerializer(FuriganaSegment.serializer()), segments) },
+        )
+    }
 
     private fun idsOf(rows: List<Row>, limit: Int): List<Int> =
         rows.take(limit).mapNotNull { it["id"]?.toIntOrNull() }
@@ -288,5 +302,6 @@ class OfflineDictionary(private val sql: OfflineSql) {
 
     companion object {
         private const val SEP = "\u001f"
+        private val json = Json { ignoreUnknownKeys = true }
     }
 }

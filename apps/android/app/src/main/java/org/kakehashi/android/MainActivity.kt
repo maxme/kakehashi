@@ -156,7 +156,7 @@ fun KakehashiApp(api: KakehashiApi, dictionary: OfflineDictionary, store: LocalS
                                     modifier = Modifier.weight(0.4f),
                                 )
                                 Box(Modifier.weight(0.6f).fillMaxSize()) {
-                                    chosen?.let { id -> WordScreen(dictionary, store, id, settings, onOpenKanji = openKanji) }
+                                    chosen?.let { id -> WordScreen(dictionary, store, api, id, settings, onOpenKanji = openKanji) }
                                 }
                             }
                         } else {
@@ -171,7 +171,7 @@ fun KakehashiApp(api: KakehashiApi, dictionary: OfflineDictionary, store: LocalS
                 composable(WORD) { entry ->
                     val id = entry.arguments?.getString("id")?.toIntOrNull() ?: 0
                     WordScreen(
-                        dictionary, store, id, settings,
+                        dictionary, store, api, id, settings,
                         onOpenKanji = { literal -> navController.navigate("kanji/${literal.codePointAt(0)}") },
                     )
                 }
@@ -182,7 +182,12 @@ fun KakehashiApp(api: KakehashiApi, dictionary: OfflineDictionary, store: LocalS
                     )
                 }
                 composable(LISTS) {
-                    ListsScreen(store = store, onOpenList = { id -> navController.navigate("list/$id") })
+                    ListsScreen(
+                        store = store,
+                        api = api,
+                        settings = settings,
+                        onOpenList = { id -> navController.navigate("list/$id") },
+                    )
                 }
                 composable(LIST) { entry ->
                     val id = entry.arguments?.getString("id")?.toIntOrNull() ?: 0

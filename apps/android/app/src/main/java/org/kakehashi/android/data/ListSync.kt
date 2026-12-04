@@ -15,3 +15,27 @@ suspend fun KakehashiApi.mergeLocalLists(store: LocalStore) {
         }
     }
 }
+
+/**
+ * Brings the account's lists onto the phone, when signed in: a list missing here is created with its
+ * words. Additive, like the copy at sign-in; nothing is removed on either side.
+ */
+suspend fun KakehashiApi.pullLists(store: LocalStore) {
+    val local = store.lists().associateBy { it.name }
+    for (remote in myLists()) {
+        val localId = local[remote.name]?.id ?: store.createList(remote.name)
+        val known = store.entryIds(localId).toSet()
+        for (word in listEntries(remote.id)) {
+            if (word.entryId !in known) store.add(localId, word.entryId)
+        }
+    }
+}
+
+/** Mirrors a change to one list into the account, when signed in. Best effort: the local change stands even if this fails. */
+suspend fun KakehashiApi.mirrorChange(settings: ServerSettings, listName: String, change: suspend KakehashiApi.(Int) -> Unit) {
+    if (settings.sessionCookie == null) return
+    runCatching {
+        val remoteId = myLists().firstOrNull { it.name == listName }?.id ?: createList(listName).id
+        this.change(remoteId)
+    }
+}

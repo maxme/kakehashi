@@ -84,6 +84,8 @@ data class ExampleSentence(
     val en: String? = null,
     val fr: String? = null,
     val frModel: String? = null,
+    /** Reading of each segment of `ja` (Tatoeba sentences with a furigana); null when there is none. */
+    val furigana: List<FuriganaSegment>? = null,
 )
 
 @Serializable
@@ -109,7 +111,19 @@ data class KanjiDetail(
     /** SVG path data of each stroke, in drawing order (KanjiVG). */
     val strokes: List<String>,
     val components: List<String>,
+    /** How the kanji is built from its components, null when not recorded. */
+    val tree: ComponentNode? = null,
     val words: List<SearchResult>,
+)
+
+/** A node of a kanji's decomposition: an element, and the parts it is made of. */
+@Serializable
+data class ComponentNode(
+    val element: String,
+    /** For a variant form (⺨), the character it stands for (犬). */
+    val original: String? = null,
+    val position: String? = null,
+    val children: List<ComponentNode> = emptyList(),
 )
 
 /** One of the reader's lists, with how many words it holds. */

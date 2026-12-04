@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.sp
 import androidx.core.graphics.PathParser
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import org.kakehashi.android.data.ComponentNode
 import org.kakehashi.android.data.KanjiDetail
 import org.kakehashi.android.data.OfflineDictionary
 import org.kakehashi.android.data.ServerSettings
@@ -119,6 +120,22 @@ private fun KanjiContent(detail: KanjiDetail, onOpenWord: (Int) -> Unit, onOpenK
                 }
             }
         }
+        detail.tree?.let { tree ->
+            item { Text("Décomposition", style = MaterialTheme.typography.titleMedium) }
+            items(flattenTree(tree)) { (depth, node) ->
+                // Only a character opens its page; the IDS operators (⿰, ⿱…) do not.
+                val openable = node.element.length == 1 && node.element[0].code !in 0x2FF0..0x2FFF
+                Row(
+                    Modifier.padding(start = (depth * 20).dp)
+                        .then(if (openable) Modifier.clickable { onOpenKanji(node.element) } else Modifier),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Text(node.element, fontSize = 20.sp)
+                    node.original?.let { Text("= $it", style = MaterialTheme.typography.bodyMedium) }
+                }
+            }
+        }
         if (detail.words.isNotEmpty()) {
             item { Text("Mots", style = MaterialTheme.typography.titleMedium) }
             items(detail.words, key = { it.id }) { result ->
@@ -165,6 +182,10 @@ private fun StrokeOrder(strokes: List<String>, literal: String, modifier: Modifi
         }
     }
 }
+
+/** The nodes of a decomposition in reading order, each with its depth (0 for the kanji itself). */
+private fun flattenTree(node: ComponentNode, depth: Int = 0): List<Pair<Int, ComponentNode>> =
+    listOf(depth to node) + node.children.flatMap { flattenTree(it, depth + 1) }
 
 /** The first part of a path, as long as the fraction of its length (for a stroke being drawn). */
 private fun partOf(path: Path, fraction: Float): Path {

@@ -15,6 +15,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -30,19 +31,30 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.kakehashi.android.data.Headword
+import org.kakehashi.android.data.KakehashiApi
 import org.kakehashi.android.data.ListSummary
 import org.kakehashi.android.data.LocalStore
 import org.kakehashi.android.data.OfflineDictionary
+import org.kakehashi.android.data.ServerSettings
+import org.kakehashi.android.data.pullLists
+import org.kakehashi.android.data.mirrorChange
 
 /** The reader's lists on the phone, and a field to create one. */
 @Composable
-fun ListsScreen(store: LocalStore, onOpenList: (Int) -> Unit) {
+fun ListsScreen(store: LocalStore, api: KakehashiApi, settings: ServerSettings, onOpenList: (Int) -> Unit) {
     var reload by remember { mutableStateOf(0) }
     val lists by produceState<List<ListSummary>?>(null, reload) {
         value = withContext(Dispatchers.IO) { store.lists() }
     }
     var newName by remember { mutableStateOf("") }
     val scope = rememberCoroutineScope()
+    // When signed in, the account's lists are brought here each time this page opens.
+    LaunchedEffect(Unit) {
+        if (settings.sessionCookie != null) {
+            runCatching { withContext(Dispatchers.IO) { api.pullLists(store) } }
+            reload++
+        }
+    }
 
     Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -59,6 +71,7 @@ fun ListsScreen(store: LocalStore, onOpenList: (Int) -> Unit) {
                     val name = newName.trim()
                     scope.launch {
                         withContext(Dispatchers.IO) { store.createList(name) }
+                        api.mirrorChange(settings, name) {}
                         newName = ""
                         reload++
                     }
@@ -111,7 +124,7 @@ fun ListDetailScreen(store: LocalStore, dictionary: OfflineDictionary, listId: I
 
 /** The lists of one word, as checkboxes: ticking one adds the word to it, unticking removes it. */
 @Composable
-fun SaveToListsSection(store: LocalStore, entryId: Int) {
+fun SaveToListsSection(store: LocalStore, api: KakehashiApi, settings: ServerSettings, entryId: Int) {
     var reload by remember { mutableStateOf(0) }
     val data by produceState<Pair<List<ListSummary>, Set<Int>>?>(null, entryId, reload) {
         value = withContext(Dispatchers.IO) { store.lists() to store.listsContaining(entryId) }
@@ -131,6 +144,9 @@ fun SaveToListsSection(store: LocalStore, entryId: Int) {
                         scope.launch {
                             withContext(Dispatchers.IO) {
                                 if (saved) store.remove(list.id, entryId) else store.add(list.id, entryId)
+                            }
+                            api.mirrorChange(settings, list.name) { remoteId ->
+                                if (saved) removeFromList(remoteId, entryId) else addToList(remoteId, entryId)
                             }
                             reload++
                         }
