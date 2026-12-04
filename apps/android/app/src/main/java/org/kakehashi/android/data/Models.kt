@@ -142,3 +142,18 @@ data class AuthUser(val name: String = "", val email: String = "")
 /** One of the reader's searches, newest first. */
 @Serializable
 data class SearchHistoryItem(val id: Int, val query: String, val lang: String? = null, val createdAt: String = "")
+
+/** The reader's WaniKani connection, as the server reports it (read only). */
+@Serializable
+data class WaniKaniStatus(
+    val connected: Boolean = false,
+    val username: String? = null,
+    val lastError: String? = null,
+    val items: Int = 0,
+)
+
+@Serializable
+data class WaniKaniConnected(val username: String)
+
+@Serializable
+data class WaniKaniSynced(val items: Int = 0)

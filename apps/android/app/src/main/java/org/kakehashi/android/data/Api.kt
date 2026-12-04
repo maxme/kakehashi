@@ -96,6 +96,33 @@ class KakehashiApi(
         })
     }
 
+    /** Reports a problem with a word to the administrators (signed-in readers only). */
+    suspend fun createReport(entryId: Int, kind: String, message: String) = withContext(Dispatchers.IO) {
+        mutateVoid("reports.create", buildJsonObject {
+            put("entryId", entryId)
+            put("kind", kind)
+            put("message", message)
+        })
+    }
+
+    suspend fun wanikaniStatus(): WaniKaniStatus = withContext(Dispatchers.IO) {
+        query("integrations.status", JsonObject(emptyMap()), WaniKaniStatus.serializer())
+    }
+
+    /** Checks the token with WaniKani, stores it encrypted and syncs at once; returns the WaniKani username. */
+    suspend fun wanikaniConnect(token: String): String = withContext(Dispatchers.IO) {
+        mutate("integrations.connect", buildJsonObject { put("token", token) }, WaniKaniConnected.serializer()).username
+    }
+
+    /** Syncs WaniKani now (the server allows it every five minutes); returns the number of items. */
+    suspend fun wanikaniSync(): Int = withContext(Dispatchers.IO) {
+        mutate("integrations.syncNow", JsonObject(emptyMap()), WaniKaniSynced.serializer()).items
+    }
+
+    suspend fun wanikaniDisconnect() = withContext(Dispatchers.IO) {
+        mutateVoid("integrations.disconnect", JsonObject(emptyMap()))
+    }
+
     /** Signs in with email and password; the session cookie is kept for the next calls. */
     suspend fun signIn(email: String, password: String): String = withContext(Dispatchers.IO) {
         val body = buildJsonObject {

@@ -36,6 +36,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.kakehashi.android.data.ConjugatedForm
 import org.kakehashi.android.data.Conjugation
+import org.kakehashi.android.data.CommonsAudio
 import org.kakehashi.android.data.EntryDetails
 import org.kakehashi.android.data.FuriganaSegment
 import org.kakehashi.android.data.KakehashiApi
@@ -43,6 +44,8 @@ import org.kakehashi.android.data.LocalStore
 import org.kakehashi.android.data.Expression
 import org.kakehashi.android.data.OfflineDictionary
 import org.kakehashi.android.data.ServerSettings
+
+private val commons = CommonsAudio()
 
 /**
  * The word page: headword and readings, its senses by part of speech (in English or French, with a
@@ -154,6 +157,10 @@ private fun WordContent(
     val reading = if (entry.kanji.isNotEmpty()) entry.readings.firstOrNull()?.text else null
     val senses = entry.senses[lang].orEmpty()
     val badges = badges(entry.rank, entry.jlpt, entry.frequencies.minOfOrNull { it.rank })
+    val commonsUrl by produceState<String?>(null, headword, reading) {
+        value = commons.audioUrl(listOf(headword, reading.orEmpty()))
+    }
+    val playCommons = rememberRemoteAudio(commonsUrl)
 
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
@@ -165,6 +172,14 @@ private fun WordContent(
                 Text(reading, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Text("🔊", fontSize = 22.sp, modifier = Modifier.clickable { speak(headword) })
+            if (commonsUrl != null) {
+                Text(
+                    "🎧 Commons",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.clickable { playCommons() },
+                )
+            }
         }
         if (entry.kanji.size > 1 || entry.readings.size > 1) {
             Text(
@@ -267,5 +282,8 @@ private fun WordContent(
                 }
             }
         }
+
+        if (settings.sessionCookie != null) ReportErrorSection(api, entry.id)
     }
 }
+

@@ -100,6 +100,17 @@ class SearchViewModel(
 
 }
 
+/** The example searches of the web home page, with what each one shows. */
+private val SEARCH_EXAMPLES = listOf(
+    "neko" to "romaji",
+    "たべる" to "hiragana",
+    "食べなかった" to "forme conjuguée",
+    "konichiwa" to "orthographe approchée",
+    "tōkyō" to "macrons",
+    "cat" to "anglais",
+    "chat" to "français",
+)
+
 @Composable
 fun SearchScreen(
     viewModel: SearchViewModel,
@@ -163,6 +174,21 @@ fun SearchScreen(
             modifier = Modifier.padding(top = 12.dp, bottom = 8.dp),
         )
         if (loading) CircularProgressIndicator(Modifier.padding(8.dp))
+        if (query.isBlank() && !loading) {
+            Text("Essayez une recherche", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            SEARCH_EXAMPLES.forEach { (example, note) ->
+                Row(
+                    Modifier.fillMaxWidth().padding(vertical = 6.dp).clickable {
+                        query = example
+                        scope.launch { viewModel.search(example) }
+                    },
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    Text(example, fontSize = 18.sp, fontWeight = FontWeight.Medium)
+                    Text(note, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+        }
         LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             items(results, key = { it.id }) { result ->
                 ResultCard(result, onClick = { onOpenWord(result.id) })

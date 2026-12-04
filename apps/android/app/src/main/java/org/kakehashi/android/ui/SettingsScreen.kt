@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.OutlinedTextField
@@ -40,7 +41,7 @@ fun SettingsScreen(
     var glossLang by remember { mutableStateOf(settings.glossLang) }
     var theme by remember { mutableStateOf(settings.themeMode) }
     var palette by remember { mutableStateOf(settings.palette) }
-    Column(Modifier.fillMaxWidth().padding(16.dp)) {
+    Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(16.dp)) {
         Text("Thème")
         Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf("system" to "Système", "light" to "Clair", "dark" to "Sombre").forEach { (code, label) ->
@@ -116,6 +117,7 @@ fun SettingsScreen(
         )
         if (settings.sessionCookie != null) {
             Text("Connecté : ${settings.accountEmail.orEmpty()}", modifier = Modifier.padding(top = 12.dp))
+            WaniKaniSection(api)
             Button(
                 onClick = {
                     scope.launch {
