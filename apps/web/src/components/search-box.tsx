@@ -28,6 +28,8 @@ export function SearchBox({ lang }: { lang: Lang }) {
   const [composing, setComposing] = useState(false);
   const [suggestions, setSuggestions] = useState<Suggestion[]>([]);
   const [open, setOpen] = useState(false);
+  // Enter pressed while an IME composes (it confirms the conversion): the list closes when it ends.
+  const enterDuringComposition = useRef(false);
   const input = useRef<HTMLInputElement>(null);
   const lastSent = useRef(urlQuery);
 
@@ -144,6 +146,7 @@ export function SearchBox({ lang }: { lang: Lang }) {
           onFocus={() => setOpen(true)}
           onKeyDown={(e) => {
             if (e.key === "Escape") setOpen(false);
+            if (e.key === "Enter" && composing) enterDuringComposition.current = true;
             // Enter opens the first suggestion when the list is shown; otherwise it searches.
             if (e.key === "Enter" && !composing && open && suggestions.length > 0) {
               e.preventDefault();
@@ -154,6 +157,10 @@ export function SearchBox({ lang }: { lang: Lang }) {
           onCompositionStart={() => setComposing(true)}
           onCompositionEnd={(e) => {
             setComposing(false);
+            if (enterDuringComposition.current) {
+              enterDuringComposition.current = false;
+              setOpen(false);
+            }
             setValue(e.currentTarget.value);
           }}
           className="h-10 w-full rounded-full border border-line bg-surface pr-10 pl-10 text-base text-ink shadow-sm outline-none transition placeholder:text-muted/70 focus:border-accent focus:ring-4 focus:ring-accent/15 [&::-webkit-search-cancel-button]:appearance-none"
