@@ -8,6 +8,7 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Rule
@@ -58,8 +59,8 @@ class SmokeTest {
         rule.waitUntil(timeoutMillis = 15_000) {
             rule.onAllNodesWithText("Kanji").fetchSemanticsNodes().isNotEmpty()
         }
-        rule.onAllNodesWithText("Kanji").onFirst().assertIsDisplayed()
-        rule.onAllNodesWithText("猫 :", substring = true).onFirst().performClick()
+        // The kanji section is below the fold of the word page: scroll to its line before tapping it.
+        rule.onAllNodesWithText("猫 :", substring = true).onFirst().performScrollTo().performClick()
         rule.waitUntil(timeoutMillis = 15_000) {
             rule.onAllNodesWithText("Mots").fetchSemanticsNodes().isNotEmpty()
         }
