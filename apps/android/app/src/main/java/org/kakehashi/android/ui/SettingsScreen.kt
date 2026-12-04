@@ -29,12 +29,30 @@ fun SettingsScreen(
     onSaved: () -> Unit,
     onSignedOut: () -> Unit,
     onSignIn: () -> Unit,
+    onThemeChange: (String) -> Unit,
+    onOpenLicences: () -> Unit,
 ) {
     val scope = rememberCoroutineScope()
     var url by remember { mutableStateOf(settings.serverUrl) }
     var glossLang by remember { mutableStateOf(settings.glossLang) }
+    var theme by remember { mutableStateOf(settings.themeMode) }
     Column(Modifier.fillMaxWidth().padding(16.dp)) {
-        Text("Langue des définitions")
+        Text("Thème")
+        Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            listOf("system" to "Système", "light" to "Clair", "dark" to "Sombre").forEach { (code, label) ->
+                FilterChip(
+                    selected = theme == code,
+                    onClick = {
+                        theme = code
+                        settings.themeMode = code
+                        onThemeChange(code)
+                    },
+                    label = { Text(label) },
+                )
+            }
+        }
+
+        Text("Langue des définitions", modifier = Modifier.padding(top = 24.dp))
         Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf("en" to "English", "fr" to "Français").forEach { (code, label) ->
                 FilterChip(
@@ -64,6 +82,10 @@ fun SettingsScreen(
             modifier = Modifier.padding(top = 12.dp),
         ) {
             Text("Enregistrer")
+        }
+
+        Button(onClick = onOpenLicences, modifier = Modifier.padding(top = 12.dp)) {
+            Text("Licences et sources")
         }
 
         Text(

@@ -3,13 +3,16 @@ package org.kakehashi.android.data
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import java.io.File
+import java.io.IOException
 
 /**
  * The offline dictionary: dictionary.db, shipped inside the APK. Android cannot read an asset as a
- * file, so it is copied once to the app's files folder (again only when the APK's copy changes).
+ * file, so it is copied once to the app's files folder, and again only after the app is installed or
+ * updated. The asset is not opened as a file descriptor: the APK compresses it, and that call fails.
  */
 class OfflineDatabase(private val context: Context) : OfflineSql {
     private val file: File by lazy { File(context.filesDir, "dictionary.db") }
+    private val marker: File by lazy { File(context.filesDir, "dictionary.version") }
 
     private val database: SQLiteDatabase by lazy {
         copyFromAssetsIfNeeded()
@@ -17,11 +20,16 @@ class OfflineDatabase(private val context: Context) : OfflineSql {
     }
 
     private fun copyFromAssetsIfNeeded() {
-        val size = context.assets.openFd(ASSET).use { it.length }
-        if (file.exists() && file.length() == size) return
+        val installed = context.packageManager.getPackageInfo(context.packageName, 0).lastUpdateTime.toString()
+        if (file.exists() && marker.exists() && marker.readText() == installed) return
+        // Copy to a partial file first, so an interrupted copy never leaves a broken dictionary.
+        val partial = File(context.filesDir, "dictionary.db.partial")
         context.assets.open(ASSET).use { input ->
-            file.outputStream().use { output -> input.copyTo(output) }
+            partial.outputStream().use { output -> input.copyTo(output) }
         }
+        file.delete()
+        if (!partial.renameTo(file)) throw IOException("could not install the offline dictionary")
+        marker.writeText(installed)
     }
 
     override fun rows(sql: String, args: List<String>): List<Row> {
