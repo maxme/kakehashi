@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { AccountMenu } from "@/components/account-menu";
 import { LangToggle } from "@/components/lang-toggle";
 import { SearchBox } from "@/components/search-box";
-import { HomeLink, SiteFooter } from "@/components/site-chrome";
+import { HomeLink } from "@/components/site-chrome";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { getLang } from "@/lib/lang";
 import { langScript } from "@/lib/lang-script";
@@ -95,7 +95,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main className="mx-auto w-full max-w-none flex-1 px-4 py-8 sm:px-6 lg:px-10">
           {children}
         </main>
-        <SiteFooter />
       </body>
     </html>
   );
