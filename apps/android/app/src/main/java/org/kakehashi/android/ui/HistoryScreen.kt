@@ -3,6 +3,7 @@ package org.kakehashi.android.ui
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -18,8 +19,12 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import java.text.DateFormat
+import java.util.Date
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -29,7 +34,7 @@ import org.kakehashi.android.data.LocalStore
 @Composable
 fun HistoryScreen(store: LocalStore, onOpenSearch: (String) -> Unit) {
     var reload by remember { mutableStateOf(0) }
-    val queries by produceState<List<String>?>(null, reload) {
+    val queries by produceState<List<LocalStore.HistoryEntry>?>(null, reload) {
         value = withContext(Dispatchers.IO) { store.history() }
     }
     val scope = rememberCoroutineScope()
@@ -48,10 +53,17 @@ fun HistoryScreen(store: LocalStore, onOpenSearch: (String) -> Unit) {
                     Text("Effacer l'historique")
                 }
                 LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    items(current, key = { it }) { query ->
-                        Card(Modifier.fillMaxWidth().clickable { onOpenSearch(query) }) {
-                            Column(Modifier.padding(12.dp)) {
-                                Text(query)
+                    items(current, key = { it.query }) { entry ->
+                        Card(Modifier.fillMaxWidth().clickable { onOpenSearch(entry.query) }) {
+                            Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                                Text(entry.query, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
+                                Text(entry.lang.uppercase(), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text(
+                                    DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(entry.createdAt)),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.padding(start = 8.dp),
+                                )
                             }
                         }
                     }

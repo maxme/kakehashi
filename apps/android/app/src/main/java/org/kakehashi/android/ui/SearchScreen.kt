@@ -105,6 +105,14 @@ private val SEARCH_EXAMPLES = listOf(
     "chat" to "français",
 )
 
+/** The web's guide to the search (apps/web i18n, guide*), shown under the examples. */
+private val GUIDE = listOf(
+    "Tapez ce que vous voulez :" to "rōmaji, hiragana, katakana, kanji, ou un mot en anglais ou en français.",
+    "Les formes conjuguées et les fautes de frappe passent :" to "食べなかった trouve 食べる, konichiwa trouve こんにちは.",
+    "Touchez un kanji" to "pour voir son sens, ses lectures, l'ordre des traits et ses composants.",
+    "Sens en français :" to "choisissez Français sur la fiche du mot.",
+)
+
 @Composable
 fun SearchScreen(
     viewModel: SearchViewModel,
@@ -185,6 +193,15 @@ fun SearchScreen(
                 ) {
                     Text(example, fontSize = 18.sp, fontWeight = FontWeight.Medium)
                     Text(note, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+            // The web's guide, under the examples.
+            Column(Modifier.padding(top = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                GUIDE.forEach { (lead, text) ->
+                    Column {
+                        Text(lead, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
+                        Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
                 }
             }
         }

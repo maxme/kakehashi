@@ -67,15 +67,25 @@ class LocalStore(private val sql: LocalSql) {
     }
 
     /** The recent searches, newest first (a query searched again is listed once, at its latest use). */
-    fun history(limit: Int = 50): List<String> = sql.rows(
-        "SELECT query FROM history GROUP BY query ORDER BY MAX(id) DESC LIMIT ?", listOf(limit.toString()),
-    ).mapNotNull { it["query"] }
+    /** The reader's searches, newest first, each query once (with the language and time of its latest search). */
+    fun history(limit: Int = 50): List<HistoryEntry> = sql.rows(
+        """SELECT query, lang, created_at FROM history
+           WHERE id IN (SELECT MAX(id) FROM history GROUP BY query)
+           ORDER BY id DESC LIMIT ?""",
+        listOf(limit.toString()),
+    ).mapNotNull { row ->
+        val query = row["query"] ?: return@mapNotNull null
+        HistoryEntry(query, row["lang"].orEmpty(), row["created_at"]?.toLongOrNull() ?: 0L)
+    }
 
     fun clearHistory() = sql.exec("DELETE FROM history")
 
     companion object {
         const val DEFAULT_LIST = "Favoris"
     }
+
+    /** One of the reader's searches on the phone: its query, the gloss language, and when (epoch millis). */
+    data class HistoryEntry(val query: String, val lang: String, val createdAt: Long)
 }
 
 /** The reader's database, in the app's files folder; created on first use. */

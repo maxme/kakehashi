@@ -25,6 +25,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.Dispatchers
@@ -126,7 +127,7 @@ fun ListDetailScreen(
 ) {
     var reload by remember { mutableStateOf(0) }
     val words by produceState<List<Headword>?>(null, listId, reload) {
-        value = withContext(Dispatchers.IO) { dictionary.headwords(store.entryIds(listId)) }
+        value = withContext(Dispatchers.IO) { dictionary.headwords(store.entryIds(listId), settings.glossLang) }
     }
     val scope = rememberCoroutineScope()
     Column(Modifier.fillMaxSize().padding(16.dp)) {
@@ -139,10 +140,19 @@ fun ListDetailScreen(
                 items(current, key = { it.entryId }) { word ->
                     Card(Modifier.fillMaxWidth().clickable { onOpenWord(word.entryId) }) {
                         Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Row(Modifier.weight(1f), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Text(word.kanji ?: word.reading, fontSize = 20.sp, fontWeight = FontWeight.Bold, fontFamily = LocalWordFont.current)
-                                if (word.kanji != null) {
-                                    Text(word.reading, style = MaterialTheme.typography.bodyMedium, fontFamily = LocalWordFont.current)
+                            Column(Modifier.weight(1f)) {
+                                Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    Text(word.kanji ?: word.reading, fontSize = 20.sp, fontWeight = FontWeight.Bold, fontFamily = LocalWordFont.current)
+                                    if (word.kanji != null) {
+                                        Text(word.reading, style = MaterialTheme.typography.bodyMedium, fontFamily = LocalWordFont.current)
+                                    }
+                                }
+                                val badges = badges(word.rank, word.jlpt, word.frequency)
+                                if (badges.isNotEmpty()) {
+                                    Text(badges.joinToString(" · "), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
+                                }
+                                word.gloss?.let {
+                                    Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                 }
                             }
                             Text(

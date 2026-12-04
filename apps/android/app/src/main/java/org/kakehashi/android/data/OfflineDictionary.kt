@@ -83,7 +83,7 @@ class OfflineDictionary(private val sql: OfflineSql) {
     }
 
     /** The headwords of some entries, in the given order (a list's words, offline). */
-    fun headwords(ids: List<Int>): List<Headword> = ids.mapNotNull(::headwordOf)
+    fun headwords(ids: List<Int>, lang: String = "en"): List<Headword> = ids.mapNotNull { headwordOf(it, lang) }
 
     /** A word's details: forms, senses in both languages, kanji, furigana and example sentences. */
     fun entry(id: Int, lang: String): EntryDetails? {
@@ -251,12 +251,23 @@ class OfflineDictionary(private val sql: OfflineSql) {
     private fun idsOf(rows: List<Row>, limit: Int): List<Int> =
         rows.take(limit).mapNotNull { it["id"]?.toIntOrNull() }
 
-    private fun headwordOf(id: Int): Headword? {
+    private fun headwordOf(id: Int, lang: String = "en"): Headword? {
         val kanji = sql.rows("SELECT text FROM kanji WHERE entry_id = ? ORDER BY position LIMIT 1", listOf(id.toString()))
             .firstOrNull()?.get("text")
         val reading = sql.rows("SELECT text FROM readings WHERE entry_id = ? ORDER BY position LIMIT 1", listOf(id.toString()))
             .firstOrNull()?.get("text") ?: return null
-        return Headword(entryId = id, kanji = kanji, reading = reading)
+        val entry = sql.rows("SELECT rank, jlpt, frequency FROM entries WHERE id = ?", listOf(id.toString())).firstOrNull()
+        val gloss = sensesOf(listOf(id))[id]?.values
+            ?.firstNotNullOfOrNull { sense -> (if (lang == "fr") sense.fr else sense.en).firstOrNull() }
+        return Headword(
+            entryId = id,
+            kanji = kanji,
+            reading = reading,
+            gloss = gloss,
+            rank = entry?.get("rank")?.toIntOrNull() ?: 1000,
+            jlpt = entry?.get("jlpt")?.toIntOrNull(),
+            frequency = entry?.get("frequency")?.toIntOrNull(),
+        )
     }
 
     /** The results for some entries, in the given order, with their forms, badges and senses. */

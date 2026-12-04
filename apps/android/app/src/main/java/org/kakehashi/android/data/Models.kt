@@ -134,7 +134,16 @@ data class ListSummary(val id: Int, val name: String, val isDefault: Boolean = f
 
 /** A word in a list: its first kanji form and first reading, for display. */
 @Serializable
-data class Headword(val entryId: Int, val kanji: String? = null, val reading: String)
+data class Headword(
+    val entryId: Int,
+    val kanji: String? = null,
+    val reading: String,
+    /** The first gloss in the reader's language, and the badges of the word (commonness, JLPT, frequency). */
+    val gloss: String? = null,
+    val rank: Int = 1000,
+    val jlpt: Int? = null,
+    val frequency: Int? = null,
+)
 
 @Serializable
 data class AuthUser(val name: String = "", val email: String = "")
