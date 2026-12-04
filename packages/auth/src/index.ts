@@ -3,8 +3,16 @@ import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { admin } from "better-auth/plugins";
 
-/** Accounts that are administrators from the start; others become admins through the admin page. */
-export const DEFAULT_ADMIN_EMAILS = ["admin-one@example.org", "admin-two@example.org"];
+/**
+ * Accounts that become administrators when they are created: ADMIN_EMAILS, comma-separated. Others
+ * become admins through the admin page. Read at each sign-up, so the value is never baked in.
+ */
+function defaultAdminEmails(): string[] {
+  return (process.env.ADMIN_EMAILS ?? "")
+    .split(",")
+    .map((email) => email.trim().toLowerCase())
+    .filter(Boolean);
+}
 
 /**
  * Accounts with email and password, and the admin role. Sessions are signed with
@@ -28,7 +36,7 @@ export function createAuth(db: Db) {
           before: async (user) => ({
             data: {
               ...user,
-              role: DEFAULT_ADMIN_EMAILS.includes(user.email.toLowerCase()) ? "admin" : "user",
+              role: defaultAdminEmails().includes(user.email.toLowerCase()) ? "admin" : "user",
             },
           }),
         },

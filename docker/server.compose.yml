@@ -38,6 +38,8 @@ services:
       BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?set BETTER_AUTH_SECRET in .env}
       BETTER_AUTH_URL: ${BETTER_AUTH_URL:-http://localhost:3000}
       INTEGRATION_KEY: ${INTEGRATION_KEY:?set INTEGRATION_KEY in .env}
+      # Comma-separated emails of accounts that become administrators when they sign up (optional).
+      ADMIN_EMAILS: ${ADMIN_EMAILS:-}
     ports:
       - "3000:3000"
 
