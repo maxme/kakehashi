@@ -13,6 +13,8 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -21,8 +23,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
+import org.kakehashi.android.data.AccountProfile
 import org.kakehashi.android.data.KakehashiApi
 import org.kakehashi.android.data.ServerSettings
+import java.text.DateFormat
+import java.util.Date
+import java.util.Locale
 
 /** One chip per Japanese typeface of the web app's settings; the chosen one is selected. */
 @Composable
@@ -56,6 +62,9 @@ fun SettingsScreen(
     onExampleFontChange: (String) -> Unit,
 ) {
     val scope = rememberCoroutineScope()
+    val profile by produceState<AccountProfile?>(null, settings.sessionCookie) {
+        value = if (settings.sessionCookie != null) api.accountProfile() else null
+    }
     var url by remember { mutableStateOf(settings.serverUrl) }
     var glossLang by remember { mutableStateOf(settings.glossLang) }
     var theme by remember { mutableStateOf(settings.themeMode) }
@@ -147,11 +156,23 @@ fun SettingsScreen(
         }
 
         Text(
-            "Le dictionnaire, les listes et l'historique restent sur ce téléphone. À la connexion, vos listes sont ajoutées à votre compte ; les changements faits ensuite ne sont pas synchronisés.",
+            "Le dictionnaire et l'historique restent sur ce téléphone. Connecté, votre compte garde vos listes : les ajouts, retraits et suppressions sont envoyés au serveur, et les listes sont mises à jour à l'ouverture de la page Listes.",
             modifier = Modifier.padding(top = 24.dp),
         )
         if (settings.sessionCookie != null) {
             Text("Connecté : ${settings.accountEmail.orEmpty()}", modifier = Modifier.padding(top = 12.dp))
+            profile?.let { p ->
+                val since = p.memberSince?.let { DateFormat.getDateInstance(DateFormat.LONG, Locale.FRANCE).format(Date(it)) }
+                Text(
+                    listOfNotNull(
+                        p.name.takeIf { it.isNotBlank() },
+                        if (p.isAdmin) "administrateur" else "lecteur",
+                        since?.let { "membre depuis le $it" },
+                    ).joinToString(" · "),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
             WaniKaniSection(api)
             Button(
                 onClick = {

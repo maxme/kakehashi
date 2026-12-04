@@ -7,7 +7,12 @@ import kotlinx.serialization.builtins.serializer
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.contentOrNull
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.put
+import java.text.SimpleDateFormat
+import java.util.Locale
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -147,6 +152,22 @@ class KakehashiApi(
             .post("{}".toRequestBody(jsonType))
             .build()
         runCatching { client.newCall(request).execute().close() }
+    }
+
+    /** The signed-in account's profile, or null when there is no session (or the server cannot be reached). */
+    suspend fun accountProfile(): AccountProfile? = withContext(Dispatchers.IO) {
+        val request = authRequest("${serverUrl().trimEnd('/')}/api/auth/get-session").get().build()
+        runCatching {
+            client.newCall(request).execute().use { response ->
+                val user = json.parseToJsonElement(response.body?.string().orEmpty()).jsonObject["user"]?.jsonObject
+                    ?: return@use null
+                fun text(key: String) = user[key]?.jsonPrimitive?.contentOrNull.orEmpty()
+                val created = runCatching {
+                    SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US).parse(text("createdAt").take(19))?.time
+                }.getOrNull()
+                AccountProfile(text("name"), text("email"), text("role") == "admin", created)
+            }
+        }.getOrNull()
     }
 
     /** Returns the session cookie the server set on a successful sign-in or sign-up. */

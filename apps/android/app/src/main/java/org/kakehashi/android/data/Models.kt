@@ -148,6 +148,9 @@ data class Headword(
 @Serializable
 data class AuthUser(val name: String = "", val email: String = "")
 
+/** The signed-in account's profile, as the profile page of the web shows it. */
+data class AccountProfile(val name: String, val email: String, val isAdmin: Boolean, val memberSince: Long?)
+
 /** One of the reader's searches, newest first. */
 @Serializable
 data class SearchHistoryItem(val id: Int, val query: String, val lang: String? = null, val createdAt: String = "")

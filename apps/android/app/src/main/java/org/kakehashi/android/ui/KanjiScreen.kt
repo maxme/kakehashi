@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.CircularProgressIndicator
@@ -34,7 +35,10 @@ import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.asComposePath
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.graphics.PathParser
@@ -74,6 +78,7 @@ fun KanjiScreen(
 
 @Composable
 private fun KanjiContent(detail: KanjiDetail, onOpenWord: (Int) -> Unit, onOpenKanji: (String) -> Unit) {
+    val speak = rememberSpeak()
     LazyColumn(
         Modifier.fillMaxSize().padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -102,9 +107,9 @@ private fun KanjiContent(detail: KanjiDetail, onOpenWord: (Int) -> Unit, onOpenK
         }
         if (detail.onReadings.isNotEmpty() || detail.kunReadings.isNotEmpty()) {
             item {
-                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    if (detail.onReadings.isNotEmpty()) Text("On : ${detail.onReadings.joinToString("、")}")
-                    if (detail.kunReadings.isNotEmpty()) Text("Kun : ${detail.kunReadings.joinToString("、")}")
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    ReadingRow("On", detail.onReadings, speak)
+                    ReadingRow("Kun", detail.kunReadings, speak)
                 }
             }
         }
@@ -141,6 +146,29 @@ private fun KanjiContent(detail: KanjiDetail, onOpenWord: (Int) -> Unit, onOpenK
             items(detail.words, key = { it.id }) { result ->
                 ResultCard(result, onClick = { onOpenWord(result.id) })
             }
+        }
+    }
+}
+
+/**
+ * One kind of reading: each is tapped to hear it. Okurigana (た.べる) are written in muted colour after the dot.
+ */
+@Composable
+private fun ReadingRow(label: String, readings: List<String>, speak: (String) -> Unit) {
+    if (readings.isEmpty()) return
+    val muted = MaterialTheme.colorScheme.onSurfaceVariant
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+        Text(label, style = MaterialTheme.typography.bodyMedium, color = muted, modifier = Modifier.width(40.dp))
+        readings.forEach { reading ->
+            val (stem, okurigana) = reading.split(".", limit = 2).let { it[0] to it.getOrNull(1) }
+            Text(
+                buildAnnotatedString {
+                    append(stem)
+                    if (okurigana != null) withStyle(SpanStyle(color = muted)) { append(okurigana) }
+                },
+                fontSize = 18.sp,
+                modifier = Modifier.clickable { speak(reading.replace(Regex("[.-]"), "")) },
+            )
         }
     }
 }
