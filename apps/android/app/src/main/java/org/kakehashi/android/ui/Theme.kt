@@ -7,7 +7,6 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.provides
 import androidx.compose.ui.graphics.Color
 
 /** The accent colours of a palette in one mode: the web app's --accent, --accent-2, --accent-3, --accent-soft. */
