@@ -1,7 +1,10 @@
 package org.kakehashi.android
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasAnyDescendant
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
@@ -60,7 +63,7 @@ class SmokeTest {
             rule.onAllNodesWithText("Kanji").fetchSemanticsNodes().isNotEmpty()
         }
         // The kanji section is below the fold of the word page: scroll to its on-reading line before tapping it.
-        rule.onAllNodesWithText("on :", substring = true).onFirst().performScrollTo().performClick()
+        rule.onAllNodes(hasClickAction() and hasAnyDescendant(hasText("on :", substring = true))).onFirst().performScrollTo().performClick()
         rule.waitUntil(timeoutMillis = 15_000) {
             rule.onAllNodesWithText("Mots").fetchSemanticsNodes().isNotEmpty()
         }
