@@ -49,7 +49,8 @@ out.exec(`
     on_readings TEXT NOT NULL, kun_readings TEXT NOT NULL, jlpt INTEGER, grade INTEGER, stroke_count INTEGER);
   CREATE TABLE furigana(kanji TEXT NOT NULL, reading TEXT NOT NULL, segments TEXT NOT NULL,
     PRIMARY KEY(kanji, reading));
-  CREATE TABLE sentences(id INTEGER PRIMARY KEY, ja TEXT NOT NULL, en TEXT, fr TEXT);
+  CREATE TABLE sentences(id INTEGER PRIMARY KEY, ja TEXT NOT NULL, en TEXT, fr TEXT, furigana TEXT);
+  CREATE TABLE kanji_trees(literal TEXT PRIMARY KEY, tree TEXT NOT NULL);
   CREATE TABLE entry_sentences(entry_id INTEGER NOT NULL, sentence_id INTEGER NOT NULL, verified INTEGER NOT NULL);
   CREATE INDEX entry_sentences_entry ON entry_sentences(entry_id);
   CREATE TABLE kanji_strokes(literal TEXT NOT NULL, position INTEGER NOT NULL, d TEXT NOT NULL);
@@ -148,11 +149,11 @@ await copy(
   (r) => [r.entry_id, r.sentence_id, r.verified ? 1 : 0],
 );
 await copy(
-  `SELECT DISTINCT s.id, s.ja, s.en, s.fr FROM sentences s
+  `SELECT DISTINCT s.id, s.ja, s.en, s.fr, s.furigana FROM sentences s
    JOIN entry_sentences es ON es.sentence_id = s.id`,
   [],
-  "INSERT INTO sentences VALUES (?, ?, ?, ?)",
-  (r) => [r.id, r.ja, r.en, r.fr],
+  "INSERT INTO sentences VALUES (?, ?, ?, ?, ?)",
+  (r) => [r.id, r.ja, r.en, r.fr, r.furigana ? JSON.stringify(r.furigana) : null],
 );
 // Stroke order: the path data of each stroke of the KanjiVG drawing, in drawing order.
 const strokeInsert = out.prepare("INSERT INTO kanji_strokes VALUES (?, ?, ?)");
@@ -169,6 +170,13 @@ for await (const chunk of pg
     });
   }
 }
+// The component tree of each kanji (KanjiVG), as JSON: { element, children: [...] }.
+await copy(
+  `SELECT literal, component_tree FROM kanji WHERE component_tree IS NOT NULL`,
+  [],
+  "INSERT INTO kanji_trees VALUES (?, ?)",
+  (r) => [r.literal, JSON.stringify(r.component_tree)],
+);
 // The components of each kanji (KRADFILE), for the kanji page.
 await copy(
   `SELECT kanji, component FROM kanji_components`,
