@@ -64,6 +64,13 @@ class OfflineDictionaryTest {
     }
 
     @Test
+    fun `an inflected form finds its dictionary word`() {
+        assertTrue(dictionary.search("ochita", "en").any { it.readings.contains("おちる") })
+        assertTrue(dictionary.search("おちた", "en").any { it.readings.contains("おちる") })
+        assertTrue(dictionary.search("食べなかった", "en").any { it.readings.contains("たべる") })
+    }
+
+    @Test
     fun `results carry the badges and the glosses of the language`() {
         val cat = dictionary.search("猫", "en").first { it.id == 1467640 }
         assertEquals(listOf("猫"), cat.kanji)

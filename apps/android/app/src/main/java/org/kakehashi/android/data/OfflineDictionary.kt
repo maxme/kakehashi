@@ -17,10 +17,12 @@ class OfflineDictionary(private val sql: OfflineSql) {
         val japanese = Kana.katakanaToHiragana(q)
         if (isJapanese(q)) {
             ids += idsOf(exactJapanese(q, japanese), limit)
+            if (ids.size < limit) ids += deinflectedIds(q, limit - ids.size)
             if (ids.size < limit) ids += idsOf(prefixJapanese(q, japanese), limit - ids.size)
         } else {
             Kana.hiraganaHint(q)?.let { reading ->
                 ids += idsOf(exactReading(reading), limit)
+                if (ids.size < limit) ids += deinflectedIds(reading, limit - ids.size)
             }
         }
         if (ids.size < limit) ids += idsOf(glossMatches(q, lang), limit - ids.size)
@@ -158,6 +160,40 @@ class OfflineDictionary(private val sql: OfflineSql) {
            ORDER BY e.rank, e.id LIMIT 200""",
         listOf(q, prefixEnd(q), hiragana, prefixEnd(hiragana)),
     )
+
+    /**
+     * The words that an inflected form may come from (おちた → 落ちる, 食べなかった → 食べる), as the web finds
+     * them: a candidate must have the word's part of speech. Fewest inflections first, then most common.
+     */
+    private fun deinflectedIds(form: String, limit: Int): List<Int> {
+        val candidates = Deinflect.deinflect(form).filter { it.reasons.isNotEmpty() }
+        if (candidates.isEmpty()) return emptyList()
+        val terms = candidates.map { it.term }.distinct()
+        val kana = terms.map { Kana.katakanaToHiragana(it) }.distinct()
+        val hits = sql.rows("SELECT entry_id AS id, text FROM kanji WHERE text IN (${marks(terms.size)})", terms) +
+            sql.rows("SELECT entry_id AS id, hiragana AS text FROM readings WHERE hiragana IN (${marks(kana.size)})", kana)
+        if (hits.isEmpty()) return emptyList()
+        val ids = hits.mapNotNull { it["id"]?.toIntOrNull() }.distinct()
+        val senses = sensesOf(ids)
+        val fewest = HashMap<Int, Int>()
+        for (hit in hits) {
+            val id = hit["id"]?.toIntOrNull() ?: continue
+            val text = hit["text"] ?: continue
+            val pos = senses[id].orEmpty().values.flatMap { it.partsOfSpeech }
+            for (c in candidates) {
+                if (c.term != text && Kana.katakanaToHiragana(c.term) != text) continue
+                if (!Deinflect.matchesPartOfSpeech(c.types, pos)) continue
+                fewest.merge(id, c.reasons.size) { a, b -> minOf(a, b) }
+            }
+        }
+        val ranks = sql.rows("SELECT id, rank FROM entries WHERE id IN (${ids.joinToString(",")})")
+            .associate { it.getValue("id")!!.toInt() to (it["rank"]?.toIntOrNull() ?: 1000) }
+        return fewest.keys
+            .sortedWith(compareBy<Int>({ fewest.getValue(it) }, { ranks[it] ?: 1000 }, { it }))
+            .take(limit)
+    }
+
+    private fun marks(count: Int): String = List(count) { "?" }.joinToString(",")
 
     private fun exactReading(hiragana: String): List<Row> = sql.rows(
         """SELECT e.id, e.rank FROM entries e
