@@ -131,10 +131,10 @@ class OfflineDictionary(private val sql: OfflineSql) {
 
     private fun prefixJapanese(q: String, hiragana: String): List<Row> = sql.rows(
         """SELECT e.id, e.rank FROM entries e
-           WHERE e.id IN (SELECT entry_id FROM kanji WHERE text LIKE ? || '%')
-              OR e.id IN (SELECT entry_id FROM readings WHERE hiragana LIKE ? || '%')
+           WHERE e.id IN (SELECT entry_id FROM kanji WHERE text >= ? AND text < ?)
+              OR e.id IN (SELECT entry_id FROM readings WHERE hiragana >= ? AND hiragana < ?)
            ORDER BY e.rank, e.id LIMIT 200""",
-        listOf(q, hiragana),
+        listOf(q, prefixEnd(q), hiragana, prefixEnd(hiragana)),
     )
 
     private fun exactReading(hiragana: String): List<Row> = sql.rows(
@@ -144,15 +144,25 @@ class OfflineDictionary(private val sql: OfflineSql) {
         listOf(hiragana),
     )
 
-    /** Words with a gloss that is the query, starts with it, or contains it as a word. */
-    private fun glossMatches(q: String, lang: String): List<Row> = sql.rows(
-        """SELECT e.id, e.rank FROM entries e
-           WHERE e.id IN (
-             SELECT DISTINCT entry_id FROM glosses
-             WHERE lang = ? AND (text LIKE ? || '%' OR text LIKE '% ' || ? || '%' OR text LIKE '%(' || ? || '%'))
-           ORDER BY e.rank, e.id LIMIT 200""",
-        listOf(lang, q, q, q),
-    )
+    /**
+     * Words with a gloss that starts with the query, or with a word of a gloss that starts with it. Both
+     * are index ranges (glosses_text, gloss_words), not scans: a LIKE with a leading % reads every gloss.
+     */
+    private fun glossMatches(q: String, lang: String): List<Row> {
+        val word = q.lowercase()
+        return sql.rows(
+            """SELECT e.id, e.rank FROM entries e
+               WHERE e.id IN (
+                 SELECT entry_id FROM glosses WHERE lang = ? AND text >= ? COLLATE NOCASE AND text < ? COLLATE NOCASE
+                 UNION
+                 SELECT entry_id FROM gloss_words WHERE lang = ? AND word >= ? AND word < ?)
+               ORDER BY e.rank, e.id LIMIT 200""",
+            listOf(lang, q, prefixEnd(q), lang, word, prefixEnd(word)),
+        )
+    }
+
+    /** The upper bound of the range of the strings that start with the prefix (for an index range). */
+    private fun prefixEnd(prefix: String): String = prefix + "\uFFFF"
 
     private fun furiganaOf(kanji: String, reading: String): List<FuriganaSegment>? {
         val segments = sql.rows(

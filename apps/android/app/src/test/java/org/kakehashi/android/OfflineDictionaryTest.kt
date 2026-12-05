@@ -40,6 +40,19 @@ class OfflineDictionaryTest {
     }
 
     @Test
+    fun `an English query matches the words of a gloss, whatever their case`() {
+        assertTrue(dictionary.search("CAT", "en").any { it.id == 1467640 })
+        assertTrue(dictionary.search("eat", "en").any { it.readings.contains("たべる") })
+    }
+
+    @Test
+    fun `a Japanese prefix finds the words that start with it`() {
+        assertTrue(dictionary.search("ねこ", "en").any { it.id == 1467640 })
+        assertTrue(dictionary.search("たべ", "en").any { it.readings.contains("たべる") })
+        assertTrue(dictionary.search("猫", "en").any { it.id == 1467640 })
+    }
+
+    @Test
     fun `results carry the badges and the glosses of the language`() {
         val cat = dictionary.search("猫", "en").first { it.id == 1467640 }
         assertEquals(listOf("猫"), cat.kanji)

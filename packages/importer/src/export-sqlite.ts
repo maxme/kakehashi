@@ -45,6 +45,8 @@ out.exec(`
     position INTEGER NOT NULL, text TEXT NOT NULL);
   CREATE INDEX glosses_entry ON glosses(entry_id);
   CREATE INDEX glosses_text ON glosses(text COLLATE NOCASE);
+  CREATE TABLE gloss_words(lang TEXT NOT NULL, word TEXT NOT NULL, entry_id INTEGER NOT NULL,
+    PRIMARY KEY(lang, word, entry_id)) WITHOUT ROWID;
   CREATE TABLE kanji_info(literal TEXT PRIMARY KEY, meanings_en TEXT NOT NULL, meanings_fr TEXT NOT NULL,
     on_readings TEXT NOT NULL, kun_readings TEXT NOT NULL, nanori TEXT NOT NULL, jlpt INTEGER, grade INTEGER, stroke_count INTEGER);
   CREATE TABLE furigana(kanji TEXT NOT NULL, reading TEXT NOT NULL, segments TEXT NOT NULL,
@@ -117,6 +119,19 @@ await copy(
   "INSERT INTO glosses VALUES (?, ?, ?, ?, ?)",
   (r) => [r.sense_id, r.entry_id, r.lang, r.position, r.text],
 );
+// The words of each gloss, lowercased, so that a search by a word of a gloss is an index range (the
+// app cannot scan the glosses with LIKE '% word%' on a phone).
+const wordInsert = out.prepare("INSERT OR IGNORE INTO gloss_words VALUES (?, ?, ?)");
+
+for (const row of out.prepare("SELECT entry_id, lang, text FROM glosses").all()) {
+  const words = new Set(
+    String(row.text)
+      .toLowerCase()
+      .split(/[\s(),;/]+/)
+      .filter(Boolean),
+  );
+  for (const word of words) wordInsert.run(String(row.lang), word, Number(row.entry_id));
+}
 await copy(
   `SELECT literal, meanings_en, meanings_fr, on_readings, kun_readings, nanori, jlpt, grade, stroke_count FROM kanji`,
   [],
