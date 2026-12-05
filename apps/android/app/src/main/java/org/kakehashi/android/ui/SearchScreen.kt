@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -71,7 +72,7 @@ class SearchViewModel(
      */
     suspend fun search(query: String, record: Boolean = true) {
         val (text, filters) = parseFilterWords(query)
-        if (text.isEmpty()) {
+        if (text.isEmpty() && filters.isEmpty()) {
             _results.value = emptyList()
             return
         }
@@ -81,6 +82,7 @@ class SearchViewModel(
             val language = lang()
             _results.value = withContext(Dispatchers.IO) {
                 if (record) store.recordSearch(query.trim(), language)
+                if (text.isEmpty()) return@withContext dictionary.byFilters(filters, language)
                 // With filters, look at more words first: a filter keeps only some of them.
                 val found = dictionary.search(text, language, limit = if (filters.isEmpty()) 30 else 300)
                 filterResults(found, filters).take(30)
@@ -125,7 +127,10 @@ fun SearchScreen(
     val loading by viewModel.loading.collectAsState()
     val error by viewModel.error.collectAsState()
     val scope = rememberCoroutineScope()
+    val listState = rememberLazyListState()
 
+    // A new list starts at its top: the scroll of the previous results must not hide the first word.
+    LaunchedEffect(results) { listState.scrollToItem(0) }
     // A query given from the history runs at once, as if it had been typed and entered.
     LaunchedEffect(initialQuery) {
         if (initialQuery.isNotBlank()) viewModel.search(initialQuery)
@@ -209,7 +214,7 @@ fun SearchScreen(
                 }
             }
         }
-        LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        LazyColumn(Modifier.weight(1f), state = listState, verticalArrangement = Arrangement.spacedBy(8.dp)) {
             items(results, key = { it.id }) { result ->
                 ResultCard(result, onClick = { onOpenWord(result.id) })
             }

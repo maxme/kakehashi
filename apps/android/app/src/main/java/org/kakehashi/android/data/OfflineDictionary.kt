@@ -28,6 +28,28 @@ class OfflineDictionary(private val sql: OfflineSql) {
         return resultsFor(ids.toList(), lang)
     }
 
+    /**
+     * The words that have every filter, most frequent first, when the search is only "#filter" words (the
+     * web lists them the same way). Entries are read in rank order, in batches, until enough of them match.
+     */
+    fun byFilters(filters: Set<SearchFilter>, lang: String, limit: Int = 30): List<SearchResult> {
+        val found = ArrayList<SearchResult>()
+        var afterRank = Int.MIN_VALUE
+        var afterId = Int.MIN_VALUE
+        repeat(FILTER_SCAN_BATCHES) {
+            val rows = sql.rows(
+                "SELECT id, rank FROM entries WHERE (rank, id) > ($afterRank, $afterId) ORDER BY rank, id LIMIT $FILTER_BATCH",
+                emptyList(),
+            )
+            if (rows.isEmpty()) return found.take(limit)
+            afterRank = rows.last().getValue("rank")!!.toInt()
+            afterId = rows.last().getValue("id")!!.toInt()
+            found += filterResults(resultsFor(idsOf(rows, rows.size), lang), filters)
+            if (found.size >= limit) return found.take(limit)
+        }
+        return found.take(limit)
+    }
+
     /** A kanji's page: meanings, readings, stroke paths, components and the words that use it. */
     fun kanji(literal: String, lang: String, wordLimit: Int = 30): KanjiDetail? {
         val info = sql.rows(
@@ -333,5 +355,8 @@ class OfflineDictionary(private val sql: OfflineSql) {
         private const val SEP = "\u001f"
         private val json = Json { ignoreUnknownKeys = true }
         private const val EXPRESSION_LIMIT = 10
+        private const val FILTER_BATCH = 500
+        /** About 20 000 entries: the rarest filters are found well within this, the others stop early. */
+        private const val FILTER_SCAN_BATCHES = 40
     }
 }

@@ -8,6 +8,8 @@ import org.junit.Before
 import org.junit.Test
 import org.kakehashi.android.data.JdbcOfflineSql
 import org.kakehashi.android.data.OfflineDictionary
+import org.kakehashi.android.data.SearchFilter
+import org.kakehashi.android.data.parseFilterWords
 import java.io.File
 
 /** Runs the offline search on the real dictionary.db (made by `pnpm --filter @kakehashi/importer exec tsx src/export-sqlite.ts`). */
@@ -50,6 +52,15 @@ class OfflineDictionaryTest {
         assertTrue(dictionary.search("ねこ", "en").any { it.id == 1467640 })
         assertTrue(dictionary.search("たべ", "en").any { it.readings.contains("たべる") })
         assertTrue(dictionary.search("猫", "en").any { it.id == 1467640 })
+    }
+
+    @Test
+    fun `a filter alone lists its words, most frequent first`() {
+        assertEquals("", parseFilterWords("#id").first)
+        val idioms = dictionary.byFilters(setOf(SearchFilter.IDIOM), "en")
+        assertTrue(idioms.isNotEmpty())
+        assertTrue(idioms.all { SearchFilter.IDIOM.matches(it) })
+        assertTrue(idioms.zipWithNext().all { (a, b) -> a.rank <= b.rank })
     }
 
     @Test

@@ -31,6 +31,7 @@ out.exec(`
   PRAGMA synchronous = OFF;
   CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT);
   CREATE TABLE entries(id INTEGER PRIMARY KEY, rank INTEGER NOT NULL, jlpt INTEGER, frequency INTEGER);
+  CREATE INDEX entries_rank ON entries(rank, id);
   CREATE TABLE kanji(entry_id INTEGER NOT NULL, position INTEGER NOT NULL, text TEXT NOT NULL, info TEXT NOT NULL);
   CREATE INDEX kanji_text ON kanji(text);
   CREATE INDEX kanji_entry ON kanji(entry_id);
