@@ -8,12 +8,14 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.CircularProgressIndicator
@@ -68,7 +70,7 @@ fun KanjiScreen(
                 if (detail == null) {
                     Text("Ce kanji n'est pas dans le dictionnaire.", modifier = Modifier.padding(16.dp))
                 } else {
-                    KanjiContent(detail, onOpenWord, onOpenKanji)
+                    KanjiContent(detail, dictionary, onOpenWord, onOpenKanji)
                 }
             },
             onFailure = { Text("Impossible de charger ce kanji : ${it.message}", modifier = Modifier.padding(16.dp)) },
@@ -77,8 +79,17 @@ fun KanjiScreen(
 }
 
 @Composable
-private fun KanjiContent(detail: KanjiDetail, onOpenWord: (Int) -> Unit, onOpenKanji: (String) -> Unit) {
+private fun KanjiContent(
+    detail: KanjiDetail,
+    dictionary: OfflineDictionary,
+    onOpenWord: (Int) -> Unit,
+    onOpenKanji: (String) -> Unit,
+) {
     val speak = rememberSpeak()
+    // Comparing the strokes with every kanji takes a moment the first time, so it runs off the main thread.
+    val similar by produceState(emptyList<String>(), detail.literal) {
+        value = withContext(Dispatchers.IO) { dictionary.similarKanji(detail.literal) }
+    }
     LazyColumn(
         Modifier.fillMaxSize().padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -88,7 +99,7 @@ private fun KanjiContent(detail: KanjiDetail, onOpenWord: (Int) -> Unit, onOpenK
                 Text(detail.literal, fontSize = 72.sp, fontWeight = FontWeight.Bold)
                 Column {
                     val facts = listOfNotNull(
-                        detail.jlpt?.let { "JLPT N$it" },
+                        detail.jlpt?.let { "ancien JLPT $it" },
                         detail.grade?.let { "niveau scolaire $it" },
                         detail.strokeCount?.let { "$it traits" },
                     )
@@ -139,6 +150,26 @@ private fun KanjiContent(detail: KanjiDetail, onOpenWord: (Int) -> Unit, onOpenK
                 ) {
                     Text(node.element, fontSize = 20.sp)
                     node.original?.let { Text("= $it", style = MaterialTheme.typography.bodyMedium) }
+                }
+            }
+        }
+        if (similar.isNotEmpty()) {
+            item {
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text("Kanji ressemblants", style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        "par la forme des traits",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Row(
+                        Modifier.horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        similar.forEach { kanji ->
+                            FilterChip(selected = false, onClick = { onOpenKanji(kanji) }, label = { Text(kanji, fontSize = 20.sp) })
+                        }
+                    }
                 }
             }
         }

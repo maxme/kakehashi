@@ -21,6 +21,7 @@ import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -95,6 +96,8 @@ fun KakehashiApp(api: KakehashiApi, dictionary: OfflineDictionary, store: LocalS
     var paletteKey by remember { mutableStateOf(settings.palette) }
     var wordFont by remember { mutableStateOf(settings.wordFont) }
     var exampleFont by remember { mutableStateOf(settings.exampleFont) }
+    // The EN / FR switch of the header, as on every page of the web app.
+    var glossLang by remember { mutableStateOf(settings.glossLang) }
     val backStack by navController.currentBackStackEntryAsState()
     val route = backStack?.destination?.route.orEmpty()
 
@@ -109,7 +112,17 @@ fun KakehashiApp(api: KakehashiApi, dictionary: OfflineDictionary, store: LocalS
     KakehashiTheme(themeMode, paletteKey, wordFont, exampleFont) {
         Scaffold(
             modifier = Modifier.fillMaxSize(),
-            topBar = { TopAppBar(title = { Text("架け橋 Kakehashi") }) },
+            topBar = {
+                TopAppBar(
+                    title = { Text("架け橋 Kakehashi") },
+                    actions = {
+                        TextButton(onClick = {
+                            glossLang = if (glossLang == "fr") "en" else "fr"
+                            settings.glossLang = glossLang
+                        }) { Text(if (glossLang == "fr") "EN" else "FR") }
+                    },
+                )
+            },
             bottomBar = {
                 NavigationBar {
                     NavigationBarItem(

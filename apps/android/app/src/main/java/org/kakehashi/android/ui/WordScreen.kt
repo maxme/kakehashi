@@ -155,7 +155,10 @@ private fun WordContent(
     val speak = rememberSpeak()
     val headword = entry.kanji.firstOrNull()?.text ?: entry.readings.firstOrNull()?.text ?: ""
     val reading = if (entry.kanji.isNotEmpty()) entry.readings.firstOrNull()?.text else null
-    val senses = entry.senses[lang].orEmpty()
+    // As on the web: without a French sense, the English ones are shown and the reader is told so.
+    val ownSenses = entry.senses[lang].orEmpty()
+    val fellBack = lang == "fr" && ownSenses.isEmpty() && entry.senses["en"].orEmpty().isNotEmpty()
+    val senses = if (fellBack) entry.senses["en"].orEmpty() else ownSenses
     val badges = badges(entry.rank, entry.jlpt, entry.frequencies.minOfOrNull { it.rank })
     val commonsUrl by produceState<String?>(null, headword, reading) {
         value = commons.audioUrl(listOf(headword, reading.orEmpty()))
@@ -186,11 +189,11 @@ private fun WordContent(
                 )
             }
         }
-        if (entry.kanji.size > 1 || entry.readings.size > 1) {
-            Text(
-                "Autres formes : " + (entry.kanji.drop(1).map { it.text } + entry.readings.drop(1).map { it.text }).joinToString(" · "),
-                style = MaterialTheme.typography.bodyMedium,
-            )
+        entry.kanji.drop(1).takeIf { it.isNotEmpty() }?.let { others ->
+            Text("Écrit aussi : " + others.joinToString(" · ") { it.text }, style = MaterialTheme.typography.bodyMedium)
+        }
+        entry.readings.drop(1).takeIf { it.isNotEmpty() }?.let { others ->
+            Text("Se lit aussi : " + others.joinToString(" · ") { it.text }, style = MaterialTheme.typography.bodyMedium)
         }
         if (badges.isNotEmpty()) {
             Text(badges.joinToString(" · "), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
@@ -203,6 +206,13 @@ private fun WordContent(
         }
 
         Text("Sens", style = MaterialTheme.typography.titleMedium)
+        if (fellBack) {
+            Text(
+                "Pas encore de traduction française — affichage en anglais",
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
         senses.forEachIndexed { index, sense ->
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(

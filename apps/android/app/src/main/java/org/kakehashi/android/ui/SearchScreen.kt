@@ -181,7 +181,8 @@ fun SearchScreen(
             text = when {
                 loading -> "Recherche…"
                 error != null -> error ?: ""
-                results.isEmpty() && query.isNotBlank() && !loading -> ""
+                results.isEmpty() && query.isNotBlank() && !loading ->
+                    "Rien trouvé. Essayez la forme du dictionnaire (食べる et non 食べた), ou une autre orthographe."
                 results.isNotEmpty() -> "${results.size} résultats"
                 else -> "Tapez un mot pour voir les résultats."
             },

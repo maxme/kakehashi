@@ -284,6 +284,20 @@ class OfflineDictionary(private val sql: OfflineSql) {
         "SELECT d FROM kanji_strokes WHERE literal = ? ORDER BY position", listOf(literal),
     ).mapNotNull { it["d"] }
 
+    /** Every kanji's sampled strokes, read once on first use (about 6,000 kanji). */
+    private val glyphPool: List<SimilarKanji.Glyph> by lazy {
+        sql.rows("SELECT literal, d FROM kanji_strokes ORDER BY literal, position")
+            .groupBy({ it["literal"].orEmpty() }, { it["d"].orEmpty() })
+            .map { (literal, paths) -> SimilarKanji.sample(literal, paths) }
+    }
+
+    /** The kanji that look most like [literal] by stroke shape, closest first (as on the web). */
+    fun similarKanji(literal: String, limit: Int = 8): List<String> {
+        val paths = strokesOf(literal)
+        if (paths.isEmpty()) return emptyList()
+        return SimilarKanji.find(SimilarKanji.sample(literal, paths), glyphPool, limit)
+    }
+
     private fun idsOf(rows: List<Row>, limit: Int): List<Int> =
         rows.take(limit).mapNotNull { it["id"]?.toIntOrNull() }
 
