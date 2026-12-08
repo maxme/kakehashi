@@ -18,24 +18,30 @@ const MACRONS: Record<string, string> = {
 const MAX_LONG_VOWEL_DASHES = 4;
 
 /**
+ * "nn" not followed by a vowel is a single ん, and so is "n'": "shinn" and "shinnya" give しん
+ * and しんや, while "onna" and "konnichi" keep their vowel. A lone n stays ambiguous, so
+ * "shinya" is しにゃ (ny + a) and "shin'ya" is しんや.
+ */
+function nnToApostrophe(romaji: string): string {
+  return romaji.replace(/nn(?![aiueo])/g, "n'");
+}
+
+/**
  * Every hiragana reading a romaji query can stand for. A dash after a vowel is either a long
  * vowel mark ("se-ta-" is seetaa, セーター) or a separator ("ni-hon" is nihon, にほん), so both
- * are tried. Dashes after anything else only separate. An "n" before "y" is either the き-row
- * syllable ("shinya" is しにゃ) or a ん then や ("shinya" is しんや), so "n'" is tried too.
+ * are tried. Dashes after anything else only separate.
  */
 export function romajiReadings(input: string): string[] {
-  const romaji = input
-    .toLowerCase()
-    .replace(/[āīūēōâîûêô]/g, (c) => MACRONS[c] ?? c)
-    .replace(/\s+/g, "");
+  const romaji = nnToApostrophe(
+    input
+      .toLowerCase()
+      .replace(/[āīūēōâîûêô]/g, (c) => MACRONS[c] ?? c)
+      .replace(/\s+/g, ""),
+  );
   let spellings = [""];
   let longVowelDashes = 0;
   for (let i = 0; i < romaji.length; i++) {
     const c = romaji[i] ?? "";
-    if (c === "n" && i > 0 && romaji[i + 1] === "y") {
-      spellings = spellings.flatMap((s) => [`${s}n`, `${s}n'`]);
-      continue;
-    }
     if (c !== "-") {
       spellings = spellings.map((s) => s + c);
       continue;
@@ -51,7 +57,7 @@ export function romajiReadings(input: string): string[] {
 
 export function romajiToHiragana(input: string): string {
   const expanded = input.toLowerCase().replace(/[āīūēōâîûêô]/g, (c) => MACRONS[c] ?? c);
-  return toHiragana(expanded.replace(/[\s-]+/g, ""));
+  return toHiragana(nnToApostrophe(expanded.replace(/[\s-]+/g, "")));
 }
 
 /** Normalises any kana to hiragana so that ネコ and ねこ match the same reading. */

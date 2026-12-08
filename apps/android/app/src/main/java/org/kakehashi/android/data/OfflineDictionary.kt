@@ -20,9 +20,8 @@ class OfflineDictionary(private val sql: OfflineSql) {
             if (ids.size < limit) ids += deinflectedIds(q, limit - ids.size)
             if (ids.size < limit) ids += idsOf(prefixJapanese(q, japanese), limit - ids.size)
         } else {
-            for (reading in Kana.romajiReadings(q)) {
-                if (ids.size >= limit) break
-                ids += idsOf(exactReading(reading), limit - ids.size)
+            Kana.hiraganaHint(q)?.let { reading ->
+                ids += idsOf(exactReading(reading), limit)
                 if (ids.size < limit) ids += deinflectedIds(reading, limit - ids.size)
             }
         }

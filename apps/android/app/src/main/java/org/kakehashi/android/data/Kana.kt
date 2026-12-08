@@ -42,7 +42,8 @@ object Kana {
 
     /** Hiragana for romaji, or null when some part of it is not a syllable. */
     fun romajiToHiragana(input: String): String? {
-        val s = input.lowercase().replace(Regex("[\\s-]+"), "")
+        // "nn" not followed by a vowel is one ん ("shinnya" is しんや), as on the web.
+        val s = input.lowercase().replace(Regex("[\\s-]+"), "").replace(Regex("nn(?![aiueo])"), "n'")
         val out = StringBuilder()
         var i = 0
         while (i < s.length) {
@@ -73,27 +74,11 @@ object Kana {
     }
 
     /** The hiragana a romaji word reads as, shown while typing; null unless it converts fully. */
-    fun hiraganaHint(input: String): String? = romajiReadings(input).firstOrNull()
-
-    /**
-     * Every hiragana reading a romaji word can stand for, the most usual first; empty unless it is
-     * romaji that converts fully. An "n" before "y" is き-row ("shinya" is しにゃ) or ん then や
-     * ("shinya" is しんや), as on the web.
-     */
-    fun romajiReadings(input: String): List<String> {
+    fun hiraganaHint(input: String): String? {
         val typed = input.trim()
-        if (typed.isEmpty() || typed.any { it.isWhitespace() || it == '#' || !it.isLetter() && it != '-' && it != '\'' }) return emptyList()
-        if (!typed.all { it.code < 0x80 }) return emptyList()
-        val lower = typed.lowercase()
-        var spellings = listOf("")
-        lower.forEachIndexed { i, c ->
-            spellings = if (c == 'n' && i > 0 && lower.getOrNull(i + 1) == 'y') {
-                spellings.flatMap { listOf(it + "n", it + "n'") }
-            } else {
-                spellings.map { it + c }
-            }
-        }
-        return spellings.mapNotNull { romajiToHiragana(it) }.distinct()
+        if (typed.isEmpty() || typed.any { it.isWhitespace() || it == '#' || !it.isLetter() && it != '-' && it != '\'' }) return null
+        if (!typed.all { it.code < 0x80 }) return null
+        return romajiToHiragana(typed)
     }
 
     /** Katakana to hiragana, other characters unchanged. */

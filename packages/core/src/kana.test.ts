@@ -3,24 +3,20 @@ import { looseKana, romajiReadings, romajiToHiragana } from "./kana";
 
 const loose = (romaji: string) => looseKana(romajiToHiragana(romaji));
 
-describe("romajiReadings", () => {
-  it("reads an n before y both as ny and as ん then や", () => {
-    expect(romajiReadings("shinya")).toEqual(["しにゃ", "しんや"]);
-    expect(romajiReadings("konyaku")).toEqual(["こにゃく", "こんやく"]);
-  });
-
+describe("n before y and doubled n (IME rule)", () => {
   it.each([
+    ["shinya", "しにゃ"], // n + ya: ny syllable
+    ["shinnya", "しんや"], // nn: ん, then ya
     ["shin'ya", "しんや"],
-    ["kan'i", "かんい"],
-    ["shin", "しん"],
-    ["neko", "ねこ"],
-  ])("%s includes %s", (typed, kana) => {
-    expect(romajiReadings(typed)).toContain(kana);
-  });
-
-  it("does not add a second reading without an n before y", () => {
-    expect(romajiReadings("nya")).toEqual(["にゃ"]);
-    expect(romajiReadings("nihon")).toEqual(["にほん"]);
+    ["shinn", "しん"],
+    ["shin", "しん"], // a final n is ん
+    ["konyaku", "こにゃく"],
+    ["onna", "おんな"], // nn before a vowel: ん, then な
+    ["konnichi", "こんにち"],
+    ["nya", "にゃ"],
+  ])("%s → %s", (typed, kana) => {
+    expect(romajiToHiragana(typed)).toBe(kana);
+    expect(romajiReadings(typed)).toEqual([kana]);
   });
 });
 

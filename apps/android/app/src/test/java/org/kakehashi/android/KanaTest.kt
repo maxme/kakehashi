@@ -23,17 +23,18 @@ class KanaTest {
     }
 
     @Test
-    fun `an n before y reads both as ny and as ん then や`() {
-        assertEquals(listOf("しにゃ", "しんや"), Kana.romajiReadings("shinya"))
-        assertEquals(listOf("しにゃ", "しんや"), Kana.romajiReadings("Shinya"))
-        assertEquals(listOf("こにゃく", "こんやく"), Kana.romajiReadings("konyaku"))
-        assertEquals("にゃ", Kana.romajiReadings("nya").single())
+    fun `an n before y is ny, and nn before y is ん then や`() {
+        assertEquals("しにゃ", Kana.hiraganaHint("shinya"))
+        assertEquals("しんや", Kana.hiraganaHint("shinnya"))
+        assertEquals("しんや", Kana.hiraganaHint("shin'ya"))
+        assertEquals("しん", Kana.hiraganaHint("shinn"))
+        assertEquals("こにゃく", Kana.hiraganaHint("konyaku"))
     }
 
     @Test
-    fun `an apostrophe after n gives ん before や`() {
-        assertEquals(listOf("しんや"), Kana.romajiReadings("shin'ya"))
-        assertEquals("しんにゃ", Kana.romajiReadings("shinnya").first())
+    fun `nn before a vowel keeps its vowel`() {
+        assertEquals("おんな", Kana.hiraganaHint("onna"))
+        assertEquals("こんにち", Kana.hiraganaHint("konnichi"))
     }
 
     @Test
