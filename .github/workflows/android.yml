@@ -62,8 +62,22 @@ jobs:
       - name: Test
         working-directory: apps/android
         run: ./gradlew --no-daemon testDebugUnitTest
+      # The stable signing key (repository secrets), so that each APK installs over the previous one.
+      # Without the secret the APK is signed with the runner's own debug key, as before.
+      - name: Restore the signing key
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/kakehashi.jks"
+            echo "KAKEHASHI_KEYSTORE=$RUNNER_TEMP/kakehashi.jks" >> "$GITHUB_ENV"
+          fi
       - name: Build the debug APK
         working-directory: apps/android
+        env:
+          KAKEHASHI_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KAKEHASHI_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KAKEHASHI_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: ./gradlew --no-daemon assembleDebug
       - name: Publish the release
         env:

@@ -27,6 +27,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -122,7 +123,8 @@ fun SearchScreen(
     onOpenWord: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var query by remember { mutableStateOf(initialQuery) }
+    // Saved, not remembered: coming back from a word (the entry is recomposed) keeps the typed query.
+    var query by rememberSaveable { mutableStateOf(initialQuery) }
     val results by viewModel.results.collectAsState()
     val loading by viewModel.loading.collectAsState()
     val error by viewModel.error.collectAsState()

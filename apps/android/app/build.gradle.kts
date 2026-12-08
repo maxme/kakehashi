@@ -5,6 +5,17 @@ plugins {
     id("org.jetbrains.kotlin.plugin.serialization")
 }
 
+// A stable signing key, so that each APK installs over the previous one. Without it, every CI runner
+// signs with its own fresh debug key and Android refuses the update. CI provides the key through
+// KAKEHASHI_KEYSTORE (a file) and its passwords; without it the debug key is used, as before.
+val stableKeystore: String? = System.getenv("KAKEHASHI_KEYSTORE")?.takeIf { it.isNotBlank() }
+
+// The version code grows with every commit, as the version name does on the web (git rev-list --count HEAD).
+val commitCount: Int = runCatching {
+    ProcessBuilder("git", "rev-list", "--count", "HEAD").directory(rootDir).start()
+        .inputStream.bufferedReader().readText().trim().toInt()
+}.getOrDefault(1)
+
 android {
     namespace = "org.kakehashi.android"
     compileSdk = 36
@@ -13,12 +24,26 @@ android {
         applicationId = "org.kakehashi.android"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
+        versionCode = commitCount
         versionName = "0.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        create("stable") {
+            if (stableKeystore != null) {
+                storeFile = file(stableKeystore)
+                storePassword = System.getenv("KAKEHASHI_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("KAKEHASHI_KEY_ALIAS")
+                keyPassword = System.getenv("KAKEHASHI_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
+        debug {
+            if (stableKeystore != null) signingConfig = signingConfigs.getByName("stable")
+        }
         release {
             isMinifyEnabled = false
         }
