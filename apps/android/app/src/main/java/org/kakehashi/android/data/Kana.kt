@@ -54,6 +54,10 @@ object Kana {
                     out.append(syllables.getValue(match))
                     i += match.length
                 }
+                c == 'n' && s.getOrNull(i + 1) == '\'' -> {
+                    out.append('ん')
+                    i += 2
+                }
                 c == 'n' && (i + 1 == s.length || s[i + 1] !in "aiueoy") -> {
                     out.append('ん')
                     i++
@@ -69,11 +73,27 @@ object Kana {
     }
 
     /** The hiragana a romaji word reads as, shown while typing; null unless it converts fully. */
-    fun hiraganaHint(input: String): String? {
+    fun hiraganaHint(input: String): String? = romajiReadings(input).firstOrNull()
+
+    /**
+     * Every hiragana reading a romaji word can stand for, the most usual first; empty unless it is
+     * romaji that converts fully. An "n" before "y" is き-row ("shinya" is しにゃ) or ん then や
+     * ("shinya" is しんや), as on the web.
+     */
+    fun romajiReadings(input: String): List<String> {
         val typed = input.trim()
-        if (typed.isEmpty() || typed.any { it.isWhitespace() || it == '#' || !it.isLetter() && it != '-' }) return null
-        if (!typed.all { it.code < 0x80 }) return null
-        return romajiToHiragana(typed)
+        if (typed.isEmpty() || typed.any { it.isWhitespace() || it == '#' || !it.isLetter() && it != '-' && it != '\'' }) return emptyList()
+        if (!typed.all { it.code < 0x80 }) return emptyList()
+        val lower = typed.lowercase()
+        var spellings = listOf("")
+        lower.forEachIndexed { i, c ->
+            spellings = if (c == 'n' && i > 0 && lower.getOrNull(i + 1) == 'y') {
+                spellings.flatMap { listOf(it + "n", it + "n'") }
+            } else {
+                spellings.map { it + c }
+            }
+        }
+        return spellings.mapNotNull { romajiToHiragana(it) }.distinct()
     }
 
     /** Katakana to hiragana, other characters unchanged. */

@@ -20,7 +20,8 @@ const MAX_LONG_VOWEL_DASHES = 4;
 /**
  * Every hiragana reading a romaji query can stand for. A dash after a vowel is either a long
  * vowel mark ("se-ta-" is seetaa, セーター) or a separator ("ni-hon" is nihon, にほん), so both
- * are tried. Dashes after anything else only separate.
+ * are tried. Dashes after anything else only separate. An "n" before "y" is either the き-row
+ * syllable ("shinya" is しにゃ) or a ん then や ("shinya" is しんや), so "n'" is tried too.
  */
 export function romajiReadings(input: string): string[] {
   const romaji = input
@@ -31,6 +32,10 @@ export function romajiReadings(input: string): string[] {
   let longVowelDashes = 0;
   for (let i = 0; i < romaji.length; i++) {
     const c = romaji[i] ?? "";
+    if (c === "n" && i > 0 && romaji[i + 1] === "y") {
+      spellings = spellings.flatMap((s) => [`${s}n`, `${s}n'`]);
+      continue;
+    }
     if (c !== "-") {
       spellings = spellings.map((s) => s + c);
       continue;
