@@ -130,7 +130,14 @@ export async function* parseJmdict(chunks: AsyncIterable<string>): AsyncGenerato
         if (sense) sense.info = value;
         break;
       case "gloss":
-        if (sense && glossLang && value) sense.glosses.push({ lang: glossLang, text: value });
+        // JMdict repeats some French glosses within one sense: keep the first occurrence only.
+        if (
+          sense &&
+          glossLang &&
+          value &&
+          !sense.glosses.some((g) => g.lang === glossLang && g.text === value)
+        )
+          sense.glosses.push({ lang: glossLang, text: value });
         glossLang = null;
         break;
       case "sense":

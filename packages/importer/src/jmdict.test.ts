@@ -48,6 +48,17 @@ describe("parseJmdict", () => {
   it("gives the same result regardless of chunk boundaries", async () => {
     expect(await parse(7)).toEqual(await parse(1 << 16));
   });
+
+  it("keeps the first occurrence of a gloss repeated within one sense", async () => {
+    const xml = `<JMdict><entry><ent_seq>1</ent_seq><k_ele><keb>就任</keb></k_ele><r_ele><reb>しゅうにん</reb></r_ele><sense><pos>&n;</pos><gloss xml:lang="fre">intronisation</gloss><gloss xml:lang="fre">investiture</gloss><gloss xml:lang="fre">intronisation</gloss><gloss>inauguration</gloss><gloss>inauguration</gloss></sense></entry></JMdict>`;
+    const entries: JmdictEntry[] = [];
+    for await (const e of parseJmdict(chunked(xml, 16))) entries.push(e);
+    expect(entries[0]?.senses[0]?.glosses).toEqual([
+      { lang: "fr", text: "intronisation" },
+      { lang: "fr", text: "investiture" },
+      { lang: "en", text: "inauguration" },
+    ]);
+  });
 });
 
 describe("rankFromPriorities", () => {
