@@ -9,6 +9,7 @@ plugins {
 // signs with its own fresh debug key and Android refuses the update. CI provides the key through
 // KAKEHASHI_KEYSTORE (a file) and its passwords; without it the debug key is used, as before.
 val stableKeystore: String? = System.getenv("KAKEHASHI_KEYSTORE")?.takeIf { it.isNotBlank() }
+logger.lifecycle("Debug APK signing: " + (if (stableKeystore != null) "stable key" else "debug key of this machine"))
 
 // The version code grows with every commit, as the version name does on the web (git rev-list --count HEAD).
 val commitCount: Int = runCatching {

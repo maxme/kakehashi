@@ -68,9 +68,14 @@ jobs:
         env:
           KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
         run: |
+          echo "ANDROID_KEYSTORE_B64 secret present: ${{ secrets.ANDROID_KEYSTORE_B64 != '' }}"
+          echo "ANDROID_KEYSTORE_PASSWORD present: ${{ secrets.ANDROID_KEYSTORE_PASSWORD != '' }}, ANDROID_KEY_ALIAS present: ${{ secrets.ANDROID_KEY_ALIAS != '' }}, ANDROID_KEY_PASSWORD present: ${{ secrets.ANDROID_KEY_PASSWORD != '' }}"
           if [ -n "$KEYSTORE_B64" ]; then
             echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/kakehashi.jks"
+            echo "Signing key restored: $(wc -c < "$RUNNER_TEMP/kakehashi.jks") bytes"
             echo "KAKEHASHI_KEYSTORE=$RUNNER_TEMP/kakehashi.jks" >> "$GITHUB_ENV"
+          else
+            echo "::warning::No stable signing key: the APK is signed with this runner's debug key and cannot update the previous build."
           fi
       - name: Build the debug APK
         working-directory: apps/android
@@ -87,8 +92,13 @@ jobs:
           # it): kakehashi-v224.apk. The tag adds the run number, since several branches can share a version.
           version="$(git rev-list --count HEAD)"
           tag="kakehashi-v${version}-${GITHUB_RUN_NUMBER}"
-          cp apps/android/app/build/outputs/apk/debug/app-debug.apk "kakehashi-v${version}.apk"
-          gh release create "$tag" "kakehashi-v${version}.apk" \
+          apk="kakehashi-v${version}.apk"
+          cp apps/android/app/build/outputs/apk/debug/app-debug.apk "$apk"
+          # The certificate fingerprint: an update installs only over an APK with the same one.
+          signer="$(find "$ANDROID_HOME/build-tools" -name apksigner | sort | tail -1)"
+          fingerprint="$("$signer" verify --print-certs "$apk" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p')"
+          echo "APK certificate SHA-256: $fingerprint (versionCode $version)"
+          gh release create "$tag" "$apk" \
             --target "$GITHUB_SHA" --prerelease \
             --title "Kakehashi v${version} (Android, branche $GITHUB_REF_NAME, build $GITHUB_RUN_NUMBER)" \
-            --notes "Debug build of the native Android app from branch \`$GITHUB_REF_NAME\`, with the offline dictionary inside. Install it with \"Install unknown apps\" enabled. The APK is about 80 MB and needs about 200 MB of free space on first launch."
+            --notes "Debug build of the native Android app from branch \`$GITHUB_REF_NAME\`, with the offline dictionary inside. Certificate SHA-256: \`$fingerprint\`. Install it with \"Install unknown apps\" enabled. The APK is about 80 MB and needs about 200 MB of free space on first launch."
