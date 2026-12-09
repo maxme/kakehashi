@@ -188,8 +188,7 @@ class KakehashiApi(
 
     /** A request to the auth endpoints: they check the Origin of POSTs, so it is the server's own. */
     private fun authRequest(url: String): Request.Builder {
-        val origin = serverUrl().trimEnd('/')
-        val builder = Request.Builder().url(url).header("Origin", origin)
+        val builder = Request.Builder().url(url).header("Origin", originOf(serverUrl()))
         sessionCookie()?.let { builder.header("Cookie", it) }
         return builder
     }
@@ -225,8 +224,7 @@ class KakehashiApi(
     }
 
     private fun trpcRequest(url: String): Request.Builder {
-        val origin = serverUrl().trimEnd('/')
-        val builder = Request.Builder().url(url).header("Origin", origin)
+        val builder = Request.Builder().url(url).header("Origin", originOf(serverUrl()))
         sessionCookie()?.let { builder.header("Cookie", it) }
         return builder
     }

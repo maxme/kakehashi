@@ -12,6 +12,7 @@ import org.kakehashi.android.data.SearchResponse
 import org.kakehashi.android.data.checkTrpcResponse
 import org.kakehashi.android.data.decodeTrpcResponse
 import org.kakehashi.android.data.NotSignedInException
+import org.kakehashi.android.data.originOf
 import org.kakehashi.android.data.trpcMutationBody
 import org.kakehashi.android.data.trpcQueryUrl
 
@@ -30,6 +31,12 @@ class TrpcTest {
                 "%7B%220%22%3A%7B%22q%22%3A%22%E7%8C%AB%22%2C%22lang%22%3A%22en%22%7D%7D",
             url,
         )
+    }
+
+    @Test
+    fun `the origin of a server under a path is its scheme and host`() {
+        assertEquals("https://menhiru.com", originOf("https://menhiru.com/japanese/kakehashi/"))
+        assertEquals("http://10.0.2.2:3000", originOf("http://10.0.2.2:3000"))
     }
 
     @Test

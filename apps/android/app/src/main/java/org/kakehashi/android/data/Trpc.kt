@@ -17,6 +17,15 @@ class ApiException(message: String) : Exception(message)
 class NotSignedInException : Exception("sign in to use your lists")
 
 /**
+ * The origin (scheme, host and port) of a server URL, which is what the Origin header carries: a server
+ * under a path, such as https://menhiru.com/japanese/kakehashi, has the origin https://menhiru.com.
+ */
+fun originOf(baseUrl: String): String {
+    val uri = java.net.URI(baseUrl.trim())
+    return "${uri.scheme}://${uri.authority}"
+}
+
+/**
  * The tRPC wire format of a single query, batched like the web app sends it:
  * GET /api/trpc/<procedure>?batch=1&input={"0":<input>}
  */

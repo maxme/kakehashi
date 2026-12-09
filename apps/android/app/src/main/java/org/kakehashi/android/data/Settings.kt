@@ -61,8 +61,8 @@ class ServerSettings(context: Context) {
         }
 
     companion object {
-        /** 10.0.2.2 is the host computer's loopback, as seen from the Android emulator. */
-        const val DEFAULT_URL = "http://10.0.2.2:3000"
+        /** The public site, where the reader's lists and history live. Set another server in Settings (for example the emulator's 10.0.2.2:3000). */
+        const val DEFAULT_URL = "https://menhiru.com/japanese/kakehashi"
         private const val KEY_SERVER = "server_url"
         private const val KEY_SESSION = "session_cookie"
         private const val KEY_EMAIL = "account_email"
