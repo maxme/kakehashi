@@ -292,6 +292,15 @@ export const entryFrequencies = pgTable(
 
 // ---------- Users (Better Auth core tables) ----------
 
+/** The display preferences a reader keeps on the server (the apps keep them on the device too). */
+export interface UserPreferences {
+  themeMode?: "system" | "light" | "dark";
+  palette?: string;
+  wordFont?: string;
+  exampleFont?: string;
+  glossLang?: "en" | "fr";
+}
+
 export const users = pgTable("users", {
   id: text("id").primaryKey(),
   name: text("name").notNull(),
@@ -300,6 +309,7 @@ export const users = pgTable("users", {
   image: text("image"),
   preferredLang: glossLang("preferred_lang").notNull().default("en"),
   historyEnabled: boolean("history_enabled").notNull().default(true),
+  preferences: jsonb("preferences").$type<UserPreferences>().notNull().default({}),
   /** "user" or "admin" (Better Auth's admin plugin). */
   role: text("role").notNull().default("user"),
   banned: boolean("banned").notNull().default(false),

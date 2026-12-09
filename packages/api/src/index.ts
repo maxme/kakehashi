@@ -14,12 +14,14 @@ import {
   listErrorReports,
   listsContaining,
   listsOf,
+  preferencesOf,
   progressCount,
   REPORT_KINDS,
   REPORT_STATUSES,
   recordSearch,
   removeFromList,
   saveAccount,
+  savePreferences,
   searchEntries,
   searchHistoryOf,
   setErrorReportStatus,
@@ -201,6 +203,24 @@ const history = t.router({
   clear: protectedProcedure.mutation(({ ctx }) => clearSearchHistory(ctx.db, ctx.userId)),
 });
 
+/** Display preferences, kept on the account so the apps can load them (the keys are the apps' own). */
+const preferences = t.router({
+  get: protectedProcedure.query(({ ctx }) => preferencesOf(ctx.db, ctx.userId)),
+
+  /** Saves the given preferences and keeps the others. */
+  set: protectedProcedure
+    .input(
+      z.object({
+        themeMode: z.enum(["system", "light", "dark"]).optional(),
+        palette: z.string().min(1).max(40).optional(),
+        wordFont: z.string().min(1).max(40).optional(),
+        exampleFont: z.string().min(1).max(40).optional(),
+        glossLang: z.enum(["en", "fr"]).optional(),
+      }),
+    )
+    .mutation(({ ctx, input }) => savePreferences(ctx.db, ctx.userId, input)),
+});
+
 export const appRouter = t.router({
   search: t.procedure
     .input(z.object({ q: z.string().trim().min(1).max(100), lang }))
@@ -224,6 +244,7 @@ export const appRouter = t.router({
 
   lists,
   history,
+  preferences,
   reports,
   integrations,
 });

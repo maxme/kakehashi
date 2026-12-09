@@ -169,8 +169,34 @@ describe("lists and history", () => {
   });
 });
 
+describe("preferences", () => {
+  it("refuses anonymous requests", async () => {
+    await expect(as(null).preferences.get()).rejects.toMatchObject({ code: "UNAUTHORIZED" });
+  });
+
+  it("starts empty, then keeps each saved preference and the others", async () => {
+    const carol = as("bob");
+    expect(await carol.preferences.get()).toEqual({});
+
+    await carol.preferences.set({ themeMode: "dark", glossLang: "fr" });
+    await carol.preferences.set({ palette: "sakura" });
+    expect(await carol.preferences.get()).toEqual({
+      themeMode: "dark",
+      glossLang: "fr",
+      palette: "sakura",
+    });
+  });
+
+  it("refuses values the apps do not use", async () => {
+    await expect(
+      // @ts-expect-error testing a value outside the enum
+      as("alice").preferences.set({ themeMode: "sepia" }),
+    ).rejects.toThrow();
+  });
+});
+
 it("exposes the account routers on the app router", () => {
   expect(Object.keys(appRouter._def.procedures)).toEqual(
-    expect.arrayContaining(["lists.list", "history.record"]),
+    expect.arrayContaining(["lists.list", "history.record", "preferences.set"]),
   );
 });

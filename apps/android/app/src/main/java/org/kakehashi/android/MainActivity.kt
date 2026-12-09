@@ -24,6 +24,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -43,7 +44,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.kakehashi.android.data.KakehashiApi
+import org.kakehashi.android.data.loadPreferences
 import org.kakehashi.android.data.mergeLocalLists
+import org.kakehashi.android.data.pushPreferences
 import org.kakehashi.android.data.LocalDatabase
 import org.kakehashi.android.data.LocalStore
 import org.kakehashi.android.data.OfflineDatabase
@@ -98,6 +101,25 @@ fun KakehashiApp(api: KakehashiApi, dictionary: OfflineDictionary, store: LocalS
     var exampleFont by remember { mutableStateOf(settings.exampleFont) }
     // The EN / FR switch of the header, as on every page of the web app.
     var glossLang by remember { mutableStateOf(settings.glossLang) }
+    val scope = rememberCoroutineScope()
+    // Brings the account's preferences into the states above (the account's win when it has any), and
+    // saves each later change of this phone to the account. Signed out, nothing leaves the phone.
+    fun reloadPreferences() {
+        scope.launch {
+            runCatching { withContext(Dispatchers.IO) { api.loadPreferences(settings) } }
+            themeMode = settings.themeMode
+            paletteKey = settings.palette
+            wordFont = settings.wordFont
+            exampleFont = settings.exampleFont
+            glossLang = settings.glossLang
+        }
+    }
+    LaunchedEffect(Unit) {
+        settings.onPreferenceChanged = {
+            scope.launch { withContext(Dispatchers.IO) { api.pushPreferences(settings) } }
+        }
+        reloadPreferences()
+    }
     val backStack by navController.currentBackStackEntryAsState()
     val route = backStack?.destination?.route.orEmpty()
 
@@ -235,6 +257,7 @@ fun KakehashiApp(api: KakehashiApi, dictionary: OfflineDictionary, store: LocalS
                         // Like the web app, what was saved before sign-in joins the account.
                         scope.launch {
                             runCatching { withContext(Dispatchers.IO) { api.mergeLocalLists(store) } }
+                            reloadPreferences()
                             navController.popBackStack()
                         }
                     })

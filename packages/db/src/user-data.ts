@@ -1,5 +1,6 @@
 import { and, asc, desc, eq, inArray, sql } from "drizzle-orm";
 import type { Db } from "./index";
+import type { UserPreferences } from "./schema";
 import {
   entries,
   entryFrequencies,
@@ -9,6 +10,7 @@ import {
   listItems,
   lists,
   searchHistory,
+  users,
   wordFurigana,
 } from "./schema";
 import type { GlossLang } from "./search";
@@ -240,4 +242,23 @@ export async function syncSearchHistory(
   await db
     .insert(searchHistory)
     .values(items.map((i) => ({ userId, query: i.query, lang: i.lang, createdAt: i.createdAt })));
+}
+
+/** The reader's display preferences, as saved on the server. */
+export async function preferencesOf(db: Db, userId: string): Promise<UserPreferences> {
+  const [row] = await db
+    .select({ preferences: users.preferences })
+    .from(users)
+    .where(eq(users.id, userId))
+    .limit(1);
+  return row?.preferences ?? {};
+}
+
+/** Saves the given preferences, keeping the others. */
+export async function savePreferences(db: Db, userId: string, patch: UserPreferences) {
+  await db
+    .update(users)
+    .set({ preferences: sql`${users.preferences} || ${JSON.stringify(patch)}::jsonb` })
+    .where(eq(users.id, userId));
+  return preferencesOf(db, userId);
 }

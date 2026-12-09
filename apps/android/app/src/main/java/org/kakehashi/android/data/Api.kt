@@ -3,9 +3,11 @@ package org.kakehashi.android.data
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.builtins.MapSerializer
 import kotlinx.serialization.builtins.serializer
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonObject
@@ -59,6 +61,16 @@ class KakehashiApi(
 
     suspend fun clearHistory() = withContext(Dispatchers.IO) {
         mutateVoid("history.clear", JsonObject(emptyMap()))
+    }
+
+    /** The reader's saved display preferences (empty when none were saved yet). */
+    suspend fun preferences(): Map<String, String> = withContext(Dispatchers.IO) {
+        query("preferences.get", JsonObject(emptyMap()), MapSerializer(String.serializer(), String.serializer()))
+    }
+
+    /** Saves the given preferences on the account; the others are kept. */
+    suspend fun savePreferences(values: Map<String, String>) = withContext(Dispatchers.IO) {
+        mutateVoid("preferences.set", JsonObject(values.mapValues { JsonPrimitive(it.value) }))
     }
 
     suspend fun myLists(): List<ListSummary> = withContext(Dispatchers.IO) {

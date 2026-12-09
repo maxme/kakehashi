@@ -10,35 +10,35 @@ class ServerSettings(context: Context) {
     var themeMode: String
         get() = prefs.getString(KEY_THEME, "system") ?: "system"
         set(value) {
-            prefs.edit().putString(KEY_THEME, value).apply()
+            putPreference(KEY_THEME, value)
         }
 
     /** The colour palette: a key of the web app's palettes ("matcha" by default). */
     var palette: String
         get() = prefs.getString(KEY_PALETTE, "matcha") ?: "matcha"
         set(value) {
-            prefs.edit().putString(KEY_PALETTE, value).apply()
+            putPreference(KEY_PALETTE, value)
         }
 
     /** The Japanese typeface of words (headwords, readings): a key of the web app's fonts, "mincho" by default. */
     var wordFont: String
         get() = prefs.getString(KEY_WORD_FONT, "mincho") ?: "mincho"
         set(value) {
-            prefs.edit().putString(KEY_WORD_FONT, value).apply()
+            putPreference(KEY_WORD_FONT, value)
         }
 
     /** The Japanese typeface of example sentences, "gothic" by default (the web app's defaults). */
     var exampleFont: String
         get() = prefs.getString(KEY_EXAMPLE_FONT, "gothic") ?: "gothic"
         set(value) {
-            prefs.edit().putString(KEY_EXAMPLE_FONT, value).apply()
+            putPreference(KEY_EXAMPLE_FONT, value)
         }
 
     /** The gloss language of searches and word pages: "en" or "fr". */
     var glossLang: String
         get() = prefs.getString(KEY_LANG, "en") ?: "en"
         set(value) {
-            prefs.edit().putString(KEY_LANG, value).apply()
+            putPreference(KEY_LANG, value)
         }
 
     var serverUrl: String
@@ -46,6 +46,14 @@ class ServerSettings(context: Context) {
         set(value) {
             prefs.edit().putString(KEY_SERVER, value.trim().trimEnd('/')).apply()
         }
+
+    /** Called after a display preference changes on this phone (the account is then told). */
+    var onPreferenceChanged: (() -> Unit)? = null
+
+    private fun putPreference(key: String, value: String) {
+        prefs.edit().putString(key, value).apply()
+        onPreferenceChanged?.invoke()
+    }
 
     /** The Better Auth session cookie ("name=value"), or null when signed out. */
     var sessionCookie: String?
