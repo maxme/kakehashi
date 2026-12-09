@@ -49,7 +49,7 @@ out.exec(`
   CREATE TABLE gloss_words(lang TEXT NOT NULL, word TEXT NOT NULL, entry_id INTEGER NOT NULL,
     PRIMARY KEY(lang, word, entry_id)) WITHOUT ROWID;
   CREATE TABLE kanji_info(literal TEXT PRIMARY KEY, meanings_en TEXT NOT NULL, meanings_fr TEXT NOT NULL,
-    on_readings TEXT NOT NULL, kun_readings TEXT NOT NULL, nanori TEXT NOT NULL, jlpt INTEGER, grade INTEGER, stroke_count INTEGER);
+    on_readings TEXT NOT NULL, kun_readings TEXT NOT NULL, nanori TEXT NOT NULL, jlpt INTEGER, grade INTEGER, stroke_count INTEGER, frequency INTEGER);
   CREATE TABLE furigana(kanji TEXT NOT NULL, reading TEXT NOT NULL, segments TEXT NOT NULL,
     PRIMARY KEY(kanji, reading));
   CREATE TABLE sentences(id INTEGER PRIMARY KEY, ja TEXT NOT NULL, en TEXT, fr TEXT, furigana TEXT);
@@ -134,9 +134,9 @@ for (const row of out.prepare("SELECT entry_id, lang, text FROM glosses").all())
   for (const word of words) wordInsert.run(String(row.lang), word, Number(row.entry_id));
 }
 await copy(
-  `SELECT literal, meanings_en, meanings_fr, on_readings, kun_readings, nanori, jlpt, grade, stroke_count FROM kanji`,
+  `SELECT literal, meanings_en, meanings_fr, on_readings, kun_readings, nanori, jlpt, grade, stroke_count, frequency FROM kanji`,
   [],
-  "INSERT INTO kanji_info VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+  "INSERT INTO kanji_info VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
   (r) => [
     r.literal,
     arr(r.meanings_en),
@@ -147,6 +147,7 @@ await copy(
     r.jlpt,
     r.grade,
     r.stroke_count,
+    r.frequency,
   ],
 );
 await copy(

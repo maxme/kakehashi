@@ -55,7 +55,7 @@ class OfflineDictionary(private val sql: OfflineSql) {
     /** A kanji's page: meanings, readings, stroke paths, components and the words that use it. */
     fun kanji(literal: String, lang: String, wordLimit: Int = 30): KanjiDetail? {
         val info = sql.rows(
-            "SELECT meanings_en, meanings_fr, on_readings, kun_readings, nanori, jlpt, grade, stroke_count FROM kanji_info WHERE literal = ?",
+            "SELECT meanings_en, meanings_fr, on_readings, kun_readings, nanori, jlpt, grade, stroke_count, frequency FROM kanji_info WHERE literal = ?",
             listOf(literal),
         ).firstOrNull() ?: return null
         val strokes = strokesOf(literal)
@@ -80,6 +80,7 @@ class OfflineDictionary(private val sql: OfflineSql) {
             jlpt = info["jlpt"]?.toIntOrNull(),
             grade = info["grade"]?.toIntOrNull(),
             strokeCount = info["stroke_count"]?.toIntOrNull(),
+            frequency = info["frequency"]?.toIntOrNull(),
             strokes = strokes,
             components = components,
             tree = sql.rows("SELECT tree FROM kanji_trees WHERE literal = ?", listOf(literal))

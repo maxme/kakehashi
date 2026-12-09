@@ -101,6 +101,7 @@ private fun KanjiContent(
                     val facts = listOfNotNull(
                         detail.jlpt?.let { "ancien JLPT $it" },
                         detail.grade?.let { "niveau scolaire $it" },
+                        detail.frequency?.let { "n° $it en fréquence" },
                         detail.strokeCount?.let { "$it traits" },
                     )
                     if (facts.isNotEmpty()) {

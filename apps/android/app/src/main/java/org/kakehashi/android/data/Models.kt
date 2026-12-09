@@ -112,6 +112,8 @@ data class KanjiDetail(
     val jlpt: Int?,
     val grade: Int?,
     val strokeCount: Int?,
+    /** Rank among the most frequent kanji in newspapers (KANJIDIC2), null when not ranked. */
+    val frequency: Int? = null,
     /** SVG path data of each stroke, in drawing order (KanjiVG). */
     val strokes: List<String>,
     val components: List<String>,
