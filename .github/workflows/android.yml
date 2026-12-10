@@ -95,8 +95,26 @@ jobs:
           apk="kakehashi-v${version}.apk"
           cp apps/android/app/build/outputs/apk/debug/app-debug.apk "$apk"
           # The certificate fingerprint: an update installs only over an APK with the same one.
-          signer="$(find "$ANDROID_HOME/build-tools" -name apksigner | sort | tail -1)"
-          fingerprint="$("$signer" verify --print-certs "$apk" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p')"
+          fingerprint="$(python3 -I - "$apk" <<'PY'
+          import hashlib, struct, sys
+          data = open(sys.argv[1], 'rb').read()
+          i = data.find(b'APK Sig Block 42')
+          size = struct.unpack('<Q', data[i - 8:i])[0]
+          p, end = i + 16 - size, i - 8
+          while p + 12 <= end:
+              ln, pid = struct.unpack('<QI', data[p:p + 12])
+              if pid in (0x7109871A, 0xF05368C0):
+                  val = data[p + 12:p + 8 + ln]
+                  signer = val[4:4 + struct.unpack('<I', val[:4])[0]]
+                  sd = signer[4:4 + struct.unpack('<I', signer[:4])[0]]
+                  r = 4 + struct.unpack('<I', sd[:4])[0]
+                  cs = sd[r + 4:r + 4 + struct.unpack('<I', sd[r:r + 4])[0]]
+                  der = cs[4:4 + struct.unpack('<I', cs[:4])[0]]
+                  print(hashlib.sha256(der).hexdigest())
+                  break
+              p += 8 + ln
+          PY
+          )"
           echo "APK certificate SHA-256: $fingerprint (versionCode $version)"
           gh release create "$tag" "$apk" \
             --target "$GITHUB_SHA" --prerelease \
