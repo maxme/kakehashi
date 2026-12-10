@@ -10,9 +10,6 @@
         android:translateX="29.160"
         android:translateY="29.160">
         <path
-            android:fillColor="#FFC24B"
-            android:pathData="M60 6 L114 60 L60 114 L6 60 Z" />
-        <path
             android:fillColor="#DEDEDA"
             android:pathData="M27,16 H101 A9,9 0 0 1 110,25 V103 A9,9 0 0 1 101,112 H27 A9,9 0 0 1 18,103 V25 A9,9 0 0 1 27,16 Z" />
         <path
