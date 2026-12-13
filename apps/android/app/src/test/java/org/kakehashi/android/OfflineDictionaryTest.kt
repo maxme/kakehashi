@@ -55,6 +55,12 @@ class OfflineDictionaryTest {
     }
 
     @Test
+    fun `romaji that is a prefix of a word finds the word`() {
+        // "kinkyu" has no word of its own: it finds きんきゅう (緊急), as the web does.
+        assertTrue(dictionary.search("kinkyu", "en").any { it.readings.contains("きんきゅう") })
+    }
+
+    @Test
     fun `a filter alone lists its words, most frequent first`() {
         assertEquals("", parseFilterWords("#id").first)
         val idioms = dictionary.byFilters(setOf(SearchFilter.IDIOM), "en")

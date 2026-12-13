@@ -23,6 +23,7 @@ class OfflineDictionary(private val sql: OfflineSql) {
             Kana.hiraganaHint(q)?.let { reading ->
                 ids += idsOf(exactReading(reading), limit)
                 if (ids.size < limit) ids += deinflectedIds(reading, limit - ids.size)
+                if (ids.size < limit) ids += idsOf(prefixJapanese(q, reading), limit - ids.size)
             }
         }
         if (ids.size < limit) ids += idsOf(glossMatches(q, lang), limit - ids.size)
