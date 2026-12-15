@@ -47,7 +47,7 @@ function shuffled<T>(items: readonly T[], random: () => number): T[] {
 
 /**
  * Picks up to `count` examples at random, one per kind of input, so no kind appears twice.
- * In English the French-word examples are left out.
+ * In English the French-word examples are left out; in French, the English-word ones.
  */
 export function pickSearchExamples(
   lang: Lang,
@@ -56,7 +56,7 @@ export function pickSearchExamples(
 ): SearchExample[] {
   const byKind = new Map<string, SearchExample[]>();
   for (const e of SEARCH_EXAMPLES) {
-    if (lang === "en" && e.note === "french") continue;
+    if (e.note === (lang === "en" ? "french" : "english")) continue;
     byKind.set(e.note, [...(byKind.get(e.note) ?? []), e]);
   }
   const picks = [...byKind.values()].map((group) => shuffled(group, random)[0] as SearchExample);

@@ -97,7 +97,7 @@ class SearchViewModel(
 
 }
 
-/** Example searches, common words typed as a reader types them, with what each one shows. Eight are drawn per visit, one per kind. */
+/** Example searches, common words typed as a reader types them, with what each one shows. One per kind is drawn per visit, never two of a kind; no English words, as the screen is in French. */
 private val SEARCH_EXAMPLES = listOf(
     "neko" to "romaji",
     "mizu" to "romaji",
@@ -112,9 +112,6 @@ private val SEARCH_EXAMPLES = listOf(
     "行きたい" to "forme conjuguée",
     "konichiwa" to "orthographe approchée",
     "tōkyō" to "macrons",
-    "cat" to "anglais",
-    "water" to "anglais",
-    "house" to "anglais",
     "chat" to "français",
     "maison" to "français",
     "eau" to "français",

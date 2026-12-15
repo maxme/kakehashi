@@ -27,6 +27,12 @@ describe("pickSearchExamples", () => {
     }
   });
 
+  it("leaves out the English-word examples in French", () => {
+    for (let i = 0; i < 20; i++) {
+      expect(pickSearchExamples("fr", 8).some((e) => e.note === "english")).toBe(false);
+    }
+  });
+
   it("keeps the French-word examples in French", () => {
     expect(pickSearchExamples("fr", 99, noRandom).map((e) => e.note)).toContain("french");
   });
