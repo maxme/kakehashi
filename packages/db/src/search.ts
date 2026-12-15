@@ -85,10 +85,68 @@ const FUZZY_PENALTY = 40;
 const fuzzyRank = (rank: number, distance: number | undefined) =>
   distance === undefined ? rank : rank + FUZZY_PENALTY * distance;
 
+/**
+ * The order of the results: `sort` first, then `relevance` among ties. JLPT levels run 1 (N1)
+ * to 5 (N5); entries without a level go last. A NaN difference (two missing frequencies) counts
+ * as a tie.
+ */
+function sortComparator(
+  sort: SearchSort,
+  {
+    relevance,
+    frequencyOf,
+    levelOf,
+  }: {
+    relevance: (a: number, b: number) => number;
+    frequencyOf: (id: number) => number;
+    levelOf: (id: number) => number | null;
+  },
+): (a: number, b: number) => number {
+  const byLevel = (direction: 1 | -1) => (a: number, b: number) => {
+    const la = levelOf(a);
+    const lb = levelOf(b);
+    if (la === null || lb === null) return (la === null ? 1 : 0) - (lb === null ? 1 : 0);
+    return direction * (la - lb);
+  };
+  switch (sort) {
+    case "relevance":
+      return relevance;
+    case "frequency":
+      return (a, b) => frequencyOf(a) - frequencyOf(b) || relevance(a, b);
+    // N5 first is the highest level number first, so the difference is taken the other way.
+    case "jlpt-n5-first":
+      return (a, b) => byLevel(-1)(a, b) || relevance(a, b);
+    case "jlpt-n1-first":
+      return (a, b) => byLevel(1)(a, b) || relevance(a, b);
+  }
+}
+
+/**
+ * How the results are ordered. "relevance" is the default: match kind, then frequency, then
+ * commonness. The other two order by that corpus frequency, or by JLPT level (entries without
+ * a level last), and keep the relevance order among ties.
+ */
+export type SearchSort = "relevance" | "frequency" | "jlpt-n5-first" | "jlpt-n1-first";
+export const SEARCH_SORTS: readonly SearchSort[] = [
+  "relevance",
+  "frequency",
+  "jlpt-n5-first",
+  "jlpt-n1-first",
+];
+
+/** The sort named in a URL, or relevance when it names none (or an unknown one). */
+export function parseSearchSort(value: unknown): SearchSort {
+  return SEARCH_SORTS.find((s) => s === value) ?? "relevance";
+}
+
 export async function searchEntries(
   db: Db,
   input: string,
-  { lang = "en", limit = 30 }: { lang?: GlossLang; limit?: number } = {},
+  {
+    lang = "en",
+    limit = 30,
+    sort = "relevance",
+  }: { lang?: GlossLang; limit?: number; sort?: SearchSort } = {},
 ): Promise<{ query: NormalizedQuery; results: SearchResult[] }> {
   const parsed = parseFilters(input);
   const query = normalizeQuery(parsed.text);
@@ -96,7 +154,7 @@ export async function searchEntries(
   // A part-of-speech filter alone ("#exp") lists those entries, the most frequent first.
   if (!parsed.text) {
     return filters.length > 0
-      ? { query, results: await listByFilters(db, filters, lang) }
+      ? { query, results: await listByFilters(db, filters, lang, sort) }
       : { query, results: [] };
   }
   const matches = new Map<number, Match>();
@@ -131,14 +189,12 @@ export async function searchEntries(
   if (matches.size === 0) return { query, results: [] };
 
   const ids = [...matches.keys()];
-  const ranks = new Map(
-    (
-      await db
-        .select({ id: entries.id, rank: entries.rank })
-        .from(entries)
-        .where(inArray(entries.id, ids))
-    ).map((r) => [r.id, r.rank]),
-  );
+  const entryRows = await db
+    .select({ id: entries.id, rank: entries.rank, jlpt: entries.jlpt })
+    .from(entries)
+    .where(inArray(entries.id, ids));
+  const ranks = new Map(entryRows.map((r) => [r.id, r.rank]));
+  const levels = new Map(entryRows.map((r) => [r.id, r.jlpt]));
   // Best frequency rank in any corpus (entries without one are missing from the map).
   const frequencies = new Map(
     (
@@ -153,18 +209,19 @@ export async function searchEntries(
   // Gloss results were inserted in relevance order; keep it. Otherwise the match comes first,
   // then the most frequent word (commonness in the corpora), then JMdict's rank.
   const order = new Map(ids.map((id, i) => [id, i]));
+  const relevance = (a: number, b: number) => {
+    const ma = matches.get(a) as Match;
+    const mb = matches.get(b) as Match;
+    return (
+      priority(ma) - priority(mb) ||
+      (ma.kind === "gloss" ? (order.get(a) ?? 0) - (order.get(b) ?? 0) : 0) ||
+      frequencyOf(a) - frequencyOf(b) ||
+      fuzzyRank(ranks.get(a) ?? 1000, fuzzyDistance.get(a)) -
+        fuzzyRank(ranks.get(b) ?? 1000, fuzzyDistance.get(b))
+    );
+  };
   const sorted = ids
-    .sort((a, b) => {
-      const ma = matches.get(a) as Match;
-      const mb = matches.get(b) as Match;
-      return (
-        priority(ma) - priority(mb) ||
-        (ma.kind === "gloss" ? (order.get(a) ?? 0) - (order.get(b) ?? 0) : 0) ||
-        frequencyOf(a) - frequencyOf(b) ||
-        fuzzyRank(ranks.get(a) ?? 1000, fuzzyDistance.get(a)) -
-          fuzzyRank(ranks.get(b) ?? 1000, fuzzyDistance.get(b))
-      );
-    })
+    .sort(sortComparator(sort, { relevance, frequencyOf, levelOf: (id) => levels.get(id) ?? null }))
     .slice(0, limit);
 
   const details = await loadEntries(db, sorted, lang);
@@ -214,12 +271,19 @@ async function listByFilters(
   db: Db,
   filters: FilterName[],
   lang: GlossLang,
+  sort: SearchSort,
 ): Promise<SearchResult[]> {
+  // Relevance has no meaning without a search text: it lists by frequency, like "frequency".
+  const order =
+    sort === "jlpt-n5-first"
+      ? sql`e.jlpt DESC NULLS LAST`
+      : sort === "jlpt-n1-first"
+        ? sql`e.jlpt ASC NULLS LAST`
+        : sql`(SELECT min(f.rank) FROM ${entryFrequencies} f WHERE f.entry_id = e.id) ASC NULLS LAST`;
   const rows = await db.execute<{ id: number; rank: number }>(sql`
     SELECT e.id, e.rank FROM ${entries} e
     WHERE ${hasFilters(sql.raw("e.id"), filters)}
-    ORDER BY (SELECT min(f.rank) FROM ${entryFrequencies} f WHERE f.entry_id = e.id) ASC NULLS LAST,
-      e.rank, e.id
+    ORDER BY ${order}, e.rank, e.id
     LIMIT ${FILTER_LIST_LIMIT}`);
   const ids = rows.map((r) => r.id);
   const details = await loadEntries(db, ids, lang);

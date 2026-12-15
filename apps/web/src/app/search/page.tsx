@@ -1,5 +1,5 @@
 import { type FilterName, filterHashtag, type Lang, parseFilters } from "@kakehashi/core";
-import type { GlossLang, SearchResult } from "@kakehashi/db";
+import { type GlossLang, parseSearchSort, type SearchResult, type SearchSort } from "@kakehashi/db";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -8,6 +8,7 @@ import { KanjiDetails } from "@/components/kanji-details";
 import { RecordSearch } from "@/components/record-search";
 import { ResultKeys } from "@/components/result-keys";
 import { BackToList, ResultLink } from "@/components/result-nav";
+import { SortSelect } from "@/components/sort-select";
 import { SplitView } from "@/components/split-view";
 import { Badge } from "@/components/ui";
 import { Examples, Guide } from "@/components/welcome";
@@ -34,7 +35,7 @@ export default function SearchPage({ searchParams }: PageProps<"/search">) {
 }
 
 async function Results({ searchParams }: Pick<PageProps<"/search">, "searchParams">) {
-  const { q, id, k, ks, kanji } = await searchParams;
+  const { q, id, k, ks, kanji, sort: sortParam } = await searchParams;
   // A link such as ?kanji=猫 opens that kanji, like the kanji links of the site (?k=猫).
   if (typeof kanji === "string" && kanji.trim() && !k) {
     redirect(`/search?k=${encodeURIComponent(kanji.trim())}`);
@@ -45,10 +46,11 @@ async function Results({ searchParams }: Pick<PageProps<"/search">, "searchParam
   const literal = (typeof k === "string" ? k.trim() : "") || (kanjiList[0] ?? "");
   const requested = typeof id === "string" ? Number(id) : Number.NaN;
   const lang = await getLang();
-  const searched = input ? await search(input, lang) : null;
+  const sort = parseSearchSort(sortParam);
+  const searched = input ? await search(input, lang, sort) : null;
   const results = searched?.results ?? [];
   const selected = results.find((r) => r.id === requested) ?? results[0];
-  const kanjiHref = (l: string) => searchHref(input, { id: selected?.id, k: l });
+  const kanjiHref = (l: string) => searchHref(input, { id: selected?.id, k: l, sort });
   // Phones show either the list or the open word: the word is open when the URL names one.
   const wordOpen = Boolean(literal) || !Number.isNaN(requested);
   const m = messages(lang);
@@ -65,7 +67,10 @@ async function Results({ searchParams }: Pick<PageProps<"/search">, "searchParam
             <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
               {input && (
                 <li className="flex items-center gap-2 lg:hidden">
-                  <BackToList href={searchHref(input)} className="text-accent hover:underline">
+                  <BackToList
+                    href={searchHref(input, { sort })}
+                    className="text-accent hover:underline"
+                  >
                     {m.search.results}
                   </BackToList>
                   <Separator />
@@ -74,7 +79,7 @@ async function Results({ searchParams }: Pick<PageProps<"/search">, "searchParam
               {word && (
                 <li className="flex items-center gap-2">
                   <Link
-                    href={searchHref(input, { id: selected.id })}
+                    href={searchHref(input, { id: selected.id, sort })}
                     lang="ja"
                     className="text-accent hover:underline"
                   >
@@ -99,7 +104,7 @@ async function Results({ searchParams }: Pick<PageProps<"/search">, "searchParam
       <>
         {input && (
           <BackToList
-            href={searchHref(input)}
+            href={searchHref(input, { sort })}
             className="mb-4 inline-block text-sm text-accent hover:underline lg:hidden"
           >
             {m.search.backToResults}
@@ -140,22 +145,25 @@ async function Results({ searchParams }: Pick<PageProps<"/search">, "searchParam
             {input && <RecordSearch query={input} lang={lang} />}
             {input ? (
               <>
-                <p className="mb-4 text-sm text-muted">
-                  {results.length === 0
-                    ? `${messages(lang).search.noResultsFor} `
-                    : `${messages(lang).search.resultCount(results.length, "").trimEnd()} `}
-                  <span className="font-medium text-ink">{searched?.query.raw}</span>
-                  {searched?.query.script === "romaji" && searched.query.japanese[0] && (
-                    <>
-                      {" "}
-                      · {messages(lang).search.readAs}{" "}
-                      <span lang="ja" className="font-medium text-ink">
-                        {searched.query.japanese[0]}
-                      </span>
-                    </>
-                  )}
-                </p>
-                <ActiveFilters input={input} lang={lang} />
+                <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-sm text-muted">
+                  <p>
+                    {results.length === 0
+                      ? `${messages(lang).search.noResultsFor} `
+                      : `${messages(lang).search.resultCount(results.length, "").trimEnd()} `}
+                    <span className="font-medium text-ink">{searched?.query.raw}</span>
+                    {searched?.query.script === "romaji" && searched.query.japanese[0] && (
+                      <>
+                        {" "}
+                        · {messages(lang).search.readAs}{" "}
+                        <span lang="ja" className="font-medium text-ink">
+                          {searched.query.japanese[0]}
+                        </span>
+                      </>
+                    )}
+                  </p>
+                  {results.length > 1 && <SortSelect query={input} sort={sort} lang={lang} />}
+                </div>
+                <ActiveFilters input={input} lang={lang} sort={sort} />
                 {results.length === 0 ? (
                   <NoResults input={input} lang={lang} />
                 ) : (
@@ -166,7 +174,7 @@ async function Results({ searchParams }: Pick<PageProps<"/search">, "searchParam
                         <ResultLink
                           selected={r.id === selected?.id}
                           replace={wordOpen}
-                          href={searchHref(input, { id: r.id })}
+                          href={searchHref(input, { id: r.id, sort })}
                         >
                           <ResultCard result={r} query={searched?.query.raw ?? input} lang={lang} />
                         </ResultLink>
@@ -187,11 +195,15 @@ async function Results({ searchParams }: Pick<PageProps<"/search">, "searchParam
 }
 
 /** The search page's URL: the query, a selected word (`id`) and a kanji shown beside it (`k`). */
-function searchHref(query: string, { id, k }: { id?: number; k?: string } = {}) {
+function searchHref(
+  query: string,
+  { id, k, sort = "relevance" }: { id?: number; k?: string; sort?: SearchSort } = {},
+) {
   const params = new URLSearchParams();
   if (query) params.set("q", query);
   if (id !== undefined) params.set("id", String(id));
   if (k) params.set("k", k);
+  if (sort !== "relevance") params.set("sort", sort);
   const qs = params.toString();
   return qs ? `/search?${qs}` : "/search";
 }
@@ -295,7 +307,7 @@ function withoutFilter(input: string, removed?: FilterName) {
 }
 
 /** The filters of the search (#noun…), each with a button that removes it. */
-function ActiveFilters({ input, lang }: { input: string; lang: Lang }) {
+function ActiveFilters({ input, lang, sort }: { input: string; lang: Lang; sort: SearchSort }) {
   const m = messages(lang);
   const { filters } = parseFilters(input);
   if (filters.length === 0) return null;
@@ -305,7 +317,7 @@ function ActiveFilters({ input, lang }: { input: string; lang: Lang }) {
       {filters.map((f) => (
         <Link
           key={f}
-          href={searchHref(withoutFilter(input, f))}
+          href={searchHref(withoutFilter(input, f), { sort })}
           aria-label={m.search.removeFilter(filterHashtag(f))}
           className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft py-1 pr-2 pl-3 font-medium text-accent transition hover:bg-accent hover:text-paper"
         >

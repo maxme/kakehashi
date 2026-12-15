@@ -11,7 +11,7 @@ import {
   searchEntries,
   sentenceStats,
 } from "@kakehashi/db";
-import { asc, eq } from "drizzle-orm";
+import { asc, eq, inArray } from "drizzle-orm";
 import { migrate } from "drizzle-orm/postgres-js/migrator";
 import postgres from "postgres";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -277,6 +277,82 @@ describe("searchEntries", () => {
     }
     await loadJmdict(db, parseJmdict(xml()));
     expect(await top("猫")).toHaveLength(2);
+  });
+});
+
+describe("searchEntries sort", () => {
+  // Levels and frequencies are set on the test entries, then put back as they were.
+  async function withEntries<T>(
+    ids: number[],
+    change: { jlpt?: (number | null)[]; frequency?: (number | null)[] },
+    body: () => Promise<T>,
+  ): Promise<T> {
+    const before = await db
+      .select({ id: schema.entries.id, jlpt: schema.entries.jlpt })
+      .from(schema.entries);
+    const saved = before.filter((r) => ids.includes(r.id));
+    const savedFreq = await db
+      .select()
+      .from(schema.entryFrequencies)
+      .where(inArray(schema.entryFrequencies.entryId, ids));
+    try {
+      for (const [i, id] of ids.entries()) {
+        if (change.jlpt) {
+          await db
+            .update(schema.entries)
+            .set({ jlpt: change.jlpt[i] ?? null })
+            .where(eq(schema.entries.id, id));
+        }
+        if (change.frequency) {
+          await db.delete(schema.entryFrequencies).where(eq(schema.entryFrequencies.entryId, id));
+          const rank = change.frequency[i];
+          if (rank !== null && rank !== undefined) {
+            await db.insert(schema.entryFrequencies).values({ entryId: id, source: "test", rank });
+          }
+        }
+      }
+      return await body();
+    } finally {
+      for (const r of saved) {
+        await db.update(schema.entries).set({ jlpt: r.jlpt }).where(eq(schema.entries.id, r.id));
+      }
+      await db.delete(schema.entryFrequencies).where(inArray(schema.entryFrequencies.entryId, ids));
+      if (savedFreq.length > 0) await db.insert(schema.entryFrequencies).values(savedFreq);
+    }
+  }
+
+  it("lists JLPT N5 first, or N1 first, with unlevelled entries last", async () => {
+    const { results } = await searchEntries(db, "#noun");
+    const ids = results.slice(0, 3).map((r) => r.id);
+    expect(ids).toHaveLength(3);
+    const [a, b, c] = ids as [number, number, number];
+    await withEntries([a, b, c], { jlpt: [1, 5, null] }, async () => {
+      const n5 = (await searchEntries(db, "#noun", { sort: "jlpt-n5-first" })).results.map(
+        (r) => r.id,
+      );
+      expect(n5.indexOf(b)).toBeLessThan(n5.indexOf(a));
+      expect(n5.indexOf(a)).toBeLessThan(n5.indexOf(c));
+      const n1 = (await searchEntries(db, "#noun", { sort: "jlpt-n1-first" })).results.map(
+        (r) => r.id,
+      );
+      expect(n1.indexOf(a)).toBeLessThan(n1.indexOf(b));
+      expect(n1.indexOf(b)).toBeLessThan(n1.indexOf(c));
+    });
+  });
+
+  it("lists the most frequent word first, and keeps the relevance order otherwise", async () => {
+    const { results } = await searchEntries(db, "neko", { limit: 30 });
+    const ids = results.slice(0, 2).map((r) => r.id);
+    const [first, second] = ids as [number, number];
+    // The relevance leader gets the rarer corpus rank, so frequency must reverse the pair.
+    await withEntries([first, second], { frequency: [900, 2] }, async () => {
+      const byFrequency = (await searchEntries(db, "neko", { sort: "frequency" })).results.map(
+        (r) => r.id,
+      );
+      expect(byFrequency.indexOf(second)).toBeLessThan(byFrequency.indexOf(first));
+      const relevance = (await searchEntries(db, "neko")).results.map((r) => r.id);
+      expect(relevance[0]).toBe(first);
+    });
   });
 });
 
