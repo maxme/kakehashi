@@ -2,6 +2,7 @@ package org.kakehashi.android.data
 
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
+import java.text.Normalizer
 
 /**
  * Search and word pages without a network, over dictionary.db (see packages/importer, export-sqlite).
@@ -209,7 +210,7 @@ class OfflineDictionary(private val sql: OfflineSql) {
      * are index ranges (glosses_text, gloss_words), not scans: a LIKE with a leading % reads every gloss.
      */
     private fun glossMatches(q: String, lang: String): List<Row> {
-        val word = q.lowercase()
+        val word = foldWord(q)
         return sql.rows(
             """SELECT e.id, e.rank FROM entries e
                WHERE e.id IN (
@@ -223,6 +224,10 @@ class OfflineDictionary(private val sql: OfflineSql) {
 
     /** The upper bound of the range of the strings that start with the prefix (for an index range). */
     private fun prefixEnd(prefix: String): String = prefix + "\uFFFF"
+
+    /** Lowercase without accents: the form the words of gloss_words are stored in (as on the web: "mus\u00E9e" = "musee"). */
+    private fun foldWord(s: String): String =
+        Normalizer.normalize(s.lowercase(), Normalizer.Form.NFD).replace(Regex("\\p{M}+"), "")
 
     private fun furiganaOf(kanji: String, reading: String): List<FuriganaSegment>? {
         val segments = sql.rows(

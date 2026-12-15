@@ -132,7 +132,7 @@ const STOP_WORDS = new Set([
 ]);
 
 /** Lowercase, without accents: the form glosses and queries are compared in. */
-const fold = (s: string) => s.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").trim();
+export const fold = (s: string) => s.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").trim();
 
 /** Query words of this length or more also match the words that start with them. */
 const PREFIX_MIN = 3;

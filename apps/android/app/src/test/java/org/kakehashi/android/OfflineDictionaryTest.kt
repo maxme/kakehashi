@@ -48,6 +48,13 @@ class OfflineDictionaryTest {
     }
 
     @Test
+    fun `a French word without its accents finds the word with them`() {
+        val results = dictionary.search("musee", "fr")
+        assertTrue(results.any { r -> r.senses.any { s -> s.glosses.any { it.contains("musée") } } })
+        assertTrue(dictionary.search("MUSÉE", "fr").any { r -> r.senses.any { s -> s.glosses.any { it.contains("musée") } } })
+    }
+
+    @Test
     fun `a Japanese prefix finds the words that start with it`() {
         assertTrue(dictionary.search("ねこ", "en").any { it.id == 1467640 })
         assertTrue(dictionary.search("たべ", "en").any { it.readings.contains("たべる") })

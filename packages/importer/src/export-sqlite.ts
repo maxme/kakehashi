@@ -2,6 +2,7 @@ import { mkdirSync, rmSync, statSync } from "node:fs";
 import { dirname } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { fileURLToPath } from "node:url";
+import { fold } from "@kakehashi/core";
 import { createDb } from "@kakehashi/db";
 
 /**
@@ -120,14 +121,13 @@ await copy(
   "INSERT INTO glosses VALUES (?, ?, ?, ?, ?)",
   (r) => [r.sense_id, r.entry_id, r.lang, r.position, r.text],
 );
-// The words of each gloss, lowercased, so that a search by a word of a gloss is an index range (the
-// app cannot scan the glosses with LIKE '% word%' on a phone).
+// The words of each gloss, lowercased and without accents (as the web search compares them), so that a
+// search by a word of a gloss is an index range (the app cannot scan the glosses with LIKE '% word%' on a phone).
 const wordInsert = out.prepare("INSERT OR IGNORE INTO gloss_words VALUES (?, ?, ?)");
 
 for (const row of out.prepare("SELECT entry_id, lang, text FROM glosses").all()) {
   const words = new Set(
-    String(row.text)
-      .toLowerCase()
+    fold(String(row.text))
       .split(/[\s(),;/]+/)
       .filter(Boolean),
   );
