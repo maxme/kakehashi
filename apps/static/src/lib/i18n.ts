@@ -30,7 +30,7 @@ const EN = {
     approximate: "approximate spelling",
     macrons: "macrons",
     english: "English",
-    french: "French (switch to FR)",
+    french: "French",
     filter: "part-of-speech filter",
   },
   filter: {
@@ -246,7 +246,7 @@ const FR: Messages = {
     approximate: "orthographe approchée",
     macrons: "macrons",
     english: "anglais",
-    french: "français (passer en FR)",
+    french: "français",
     filter: "filtre de nature",
   },
   filter: {
