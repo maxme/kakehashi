@@ -1,44 +1,50 @@
 "use client";
 
+import { pickSearchExamples, SEARCH_EXAMPLES } from "@kakehashi/core";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { messages } from "@/lib/i18n";
 import { useLang } from "@/lib/lang";
 import { SplitView } from "./split-view";
 
-const EXAMPLES = [
-  { q: "neko", note: "romaji" },
-  { q: "たべる", note: "hiragana" },
-  { q: "食べなかった", note: "conjugated" },
-  { q: "konichiwa", note: "approximate" },
-  { q: "tōkyō", note: "macrons" },
-  { q: "cat", note: "english" },
-  { q: "chat", note: "french" },
-  { q: "cat #noun", note: "filter" },
-] as const;
+const COUNT = 8;
 
 /** What the app shows before anything is searched: example searches and a short guide. */
 export function Welcome() {
   return <SplitView sidebar={<Examples />} detail={<Guide />} />;
 }
 
-/** Example searches; the sidebar when nothing is searched. */
+/** Example searches, drawn at random after mount (so the first render matches the server's); the sidebar when nothing is searched. */
 export function Examples() {
   const m = messages(useLang());
+  const [picks, setPicks] = useState<readonly (typeof SEARCH_EXAMPLES)[number][] | null>(null);
+  useEffect(() => {
+    setPicks(pickSearchExamples(SEARCH_EXAMPLES, COUNT));
+  }, []);
   return (
     <>
       <p className="mb-4 text-sm text-muted">{m.tryASearch}</p>
       <ul className="space-y-2">
-        {EXAMPLES.map((e) => (
-          <li key={e.q}>
-            <Link
-              href={`/search?q=${encodeURIComponent(e.q)}`}
-              className="group flex items-baseline justify-between gap-3 rounded-2xl border border-line bg-surface p-4 transition hover:border-accent/40"
-            >
-              <span className="text-lg font-medium group-hover:text-accent">{e.q}</span>
-              <span className="text-xs text-muted">{m.examples[e.note]}</span>
-            </Link>
-          </li>
-        ))}
+        {picks
+          ? picks.map((e) => (
+              <li key={e.q}>
+                <Link
+                  href={`/search?q=${encodeURIComponent(e.q)}`}
+                  className="group flex items-baseline justify-between gap-3 rounded-2xl border border-line bg-surface p-4 transition hover:border-accent/40"
+                >
+                  <span className="text-lg font-medium group-hover:text-accent">{e.q}</span>
+                  <span className="text-xs text-muted">{m.examples[e.note]}</span>
+                </Link>
+              </li>
+            ))
+          : Array.from({ length: COUNT }, (_, i) => (
+              <li
+                // biome-ignore lint/suspicious/noArrayIndexKey: placeholders never reorder
+                key={i}
+                aria-hidden
+                className="h-14 rounded-2xl border border-line bg-surface"
+              />
+            ))}
       </ul>
     </>
   );

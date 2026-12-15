@@ -11,6 +11,7 @@ export * from "./kanji";
 export * from "./kanji-query";
 export * from "./query";
 export * from "./script";
+export * from "./search-examples";
 export * from "./search-index";
 export * from "./similar-kanji";
 export * from "./static-data";

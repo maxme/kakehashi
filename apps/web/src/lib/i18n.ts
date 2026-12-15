@@ -25,6 +25,7 @@ const EN = {
   examples: {
     romaji: "romaji",
     hiragana: "hiragana",
+    kanji: "kanji",
     conjugated: "conjugated form",
     approximate: "approximate spelling",
     macrons: "macrons",
@@ -400,6 +401,7 @@ const FR: Messages = {
   examples: {
     romaji: "rōmaji",
     hiragana: "hiragana",
+    kanji: "kanji",
     conjugated: "forme conjuguée",
     approximate: "orthographe approchée",
     macrons: "macrons",

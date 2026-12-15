@@ -1,19 +1,9 @@
 import type { Lang } from "@kakehashi/core";
 import Link from "next/link";
 import { messages } from "@/lib/i18n";
+import { RandomExamples } from "./random-examples";
 import { SplitView } from "./split-view";
 import { PaneOrnament } from "./ui";
-
-const EXAMPLES = [
-  { q: "neko", note: "romaji" },
-  { q: "たべる", note: "hiragana" },
-  { q: "食べなかった", note: "conjugated" },
-  { q: "konichiwa", note: "approximate" },
-  { q: "tōkyō", note: "macrons" },
-  { q: "cat", note: "english" },
-  { q: "chat", note: "french" },
-  { q: "cat #noun", note: "filter" },
-] as const;
 
 /** What the app shows before anything is searched: example searches and a short guide. */
 export function Welcome({ lang }: { lang: Lang }) {
@@ -26,19 +16,7 @@ export function Examples({ lang }: { lang: Lang }) {
   return (
     <>
       <p className="mb-4 text-sm text-muted">{m.tryASearch}</p>
-      <ul className="space-y-2">
-        {EXAMPLES.map((e) => (
-          <li key={e.q}>
-            <Link
-              href={`/search?q=${encodeURIComponent(e.q)}`}
-              className="group flex items-baseline justify-between gap-3 rounded-2xl bg-surface p-4 shadow-(--shadow-card) transition hover:-translate-y-px hover:shadow-(--shadow-lift)"
-            >
-              <span className="text-lg font-medium group-hover:text-accent">{e.q}</span>
-              <span className="text-xs text-muted">{m.examples[e.note]}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <RandomExamples lang={lang} />
     </>
   );
 }
