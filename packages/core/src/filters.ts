@@ -29,6 +29,8 @@ const FILTERS = {
   adj: { words: ["adj"], conditions: [{ field: "partsOfSpeech", tag: "^adj-" }] },
   adv: { words: ["adv"], conditions: [{ field: "partsOfSpeech", tag: "^adv(-to)?$" }] },
   yoji: { words: ["yoji"], conditions: [{ field: "misc", tag: "^yoji$" }] },
+  /** A proverb (ことわざ): a sense marked as a proverb (misc "proverb"), as JMdict tags them. */
+  proverb: { words: ["proverb"], conditions: [{ field: "misc", tag: "^proverb$" }] },
   /** An idiomatic expression: a sense marked idiomatic (misc "id") and a phrase (part of speech "exp"). */
   idiom: {
     words: ["id"],

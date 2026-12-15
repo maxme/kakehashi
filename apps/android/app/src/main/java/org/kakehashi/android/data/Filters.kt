@@ -17,7 +17,8 @@ enum class SearchFilter(val label: String, val tag: String, private val test: (S
     ADJECTIVE("adjectif", "adj", partOfSpeech("^adj-")),
     ADVERB("adverbe", "adv", partOfSpeech("^adv(-to)?$")),
     YOJI("yoji", "yoji", misc("^yoji$")),
-    IDIOM("idiome", "id", { misc("^id$")(it) && partOfSpeech("^exp$")(it) });
+    IDIOM("idiome", "id", { misc("^id$")(it) && partOfSpeech("^exp$")(it) }),
+    PROVERB("proverbe", "proverb", misc("^proverb$"));
 
     fun matches(result: SearchResult): Boolean = test(result)
 }

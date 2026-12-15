@@ -67,6 +67,18 @@ describe("the yoji filter reads misc tags", () => {
   });
 });
 
+describe("the proverb filter reads misc tags", () => {
+  it("parses #proverb and accepts the misc tag proverb, not the idiom filter", () => {
+    expect(parseFilters("蛙の子は蛙 #proverb")).toEqual({
+      text: "蛙の子は蛙",
+      filters: ["proverb"],
+    });
+    expect(matchesFilters(["proverb"], ["exp"], ["proverb"])).toBe(true);
+    expect(matchesFilters(["proverb"], ["exp"], ["id"])).toBe(false);
+    expect(matchesFilters(["idiom"], ["exp"], ["proverb"])).toBe(false);
+  });
+});
+
 describe("the common filter reads the entry rank", () => {
   it("parses #commun and keeps entries whose JMdict priority rank is below 1000", () => {
     expect(parseFilters("neko #commun")).toEqual({ text: "neko", filters: ["common"] });
