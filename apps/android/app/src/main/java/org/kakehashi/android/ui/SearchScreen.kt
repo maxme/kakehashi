@@ -97,15 +97,27 @@ class SearchViewModel(
 
 }
 
-/** The example searches of the web home page, with what each one shows. */
+/** Example searches, common words typed as a reader types them, with what each one shows. Eight are drawn at random per visit. */
 private val SEARCH_EXAMPLES = listOf(
     "neko" to "romaji",
+    "mizu" to "romaji",
+    "arigatou" to "romaji",
     "たべる" to "hiragana",
+    "みず" to "hiragana",
+    "がっこう" to "hiragana",
+    "学校" to "kanji",
+    "電車" to "kanji",
+    "日本語" to "kanji",
     "食べなかった" to "forme conjuguée",
+    "行きたい" to "forme conjuguée",
     "konichiwa" to "orthographe approchée",
     "tōkyō" to "macrons",
     "cat" to "anglais",
+    "water" to "anglais",
+    "house" to "anglais",
     "chat" to "français",
+    "maison" to "français",
+    "eau" to "français",
 )
 
 /** The web's guide to the search (apps/web i18n, guide*), shown under the examples. */
@@ -130,6 +142,7 @@ fun SearchScreen(
     val error by viewModel.error.collectAsState()
     val scope = rememberCoroutineScope()
     val listState = rememberLazyListState()
+    val examples = remember { SEARCH_EXAMPLES.shuffled().take(8) }
 
     // A new list starts at its top: the scroll of the previous results must not hide the first word.
     LaunchedEffect(results) { listState.scrollToItem(0) }
@@ -195,7 +208,7 @@ fun SearchScreen(
         if (loading) CircularProgressIndicator(Modifier.padding(8.dp))
         if (query.isBlank() && !loading) {
             Text("Essayez une recherche", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            SEARCH_EXAMPLES.forEach { (example, note) ->
+            examples.forEach { (example, note) ->
                 Row(
                     Modifier.fillMaxWidth().padding(vertical = 6.dp).clickable {
                         query = example
