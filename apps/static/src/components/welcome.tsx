@@ -1,6 +1,6 @@
 "use client";
 
-import { pickSearchExamples, SEARCH_EXAMPLES } from "@kakehashi/core";
+import { pickSearchExamples, type SearchExample } from "@kakehashi/core";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { messages } from "@/lib/i18n";
@@ -16,11 +16,12 @@ export function Welcome() {
 
 /** Example searches, drawn at random after mount (so the first render matches the server's); the sidebar when nothing is searched. */
 export function Examples() {
-  const m = messages(useLang());
-  const [picks, setPicks] = useState<readonly (typeof SEARCH_EXAMPLES)[number][] | null>(null);
+  const lang = useLang();
+  const m = messages(lang);
+  const [picks, setPicks] = useState<SearchExample[] | null>(null);
   useEffect(() => {
-    setPicks(pickSearchExamples(SEARCH_EXAMPLES, COUNT));
-  }, []);
+    setPicks(pickSearchExamples(lang, COUNT));
+  }, [lang]);
   return (
     <>
       <p className="mb-4 text-sm text-muted">{m.tryASearch}</p>

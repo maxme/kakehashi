@@ -1,6 +1,6 @@
 "use client";
 
-import { type Lang, pickSearchExamples, SEARCH_EXAMPLES } from "@kakehashi/core";
+import { type Lang, pickSearchExamples, type SearchExample } from "@kakehashi/core";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { messages } from "@/lib/i18n";
@@ -13,10 +13,10 @@ const COUNT = 8;
  */
 export function RandomExamples({ lang }: { lang: Lang }) {
   const m = messages(lang);
-  const [picks, setPicks] = useState<readonly (typeof SEARCH_EXAMPLES)[number][] | null>(null);
+  const [picks, setPicks] = useState<SearchExample[] | null>(null);
   useEffect(() => {
-    setPicks(pickSearchExamples(SEARCH_EXAMPLES, COUNT));
-  }, []);
+    setPicks(pickSearchExamples(lang, COUNT));
+  }, [lang]);
   return (
     <ul className="space-y-2">
       {picks

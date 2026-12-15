@@ -97,7 +97,7 @@ class SearchViewModel(
 
 }
 
-/** Example searches, common words typed as a reader types them, with what each one shows. Eight are drawn at random per visit. */
+/** Example searches, common words typed as a reader types them, with what each one shows. Eight are drawn per visit, one per kind. */
 private val SEARCH_EXAMPLES = listOf(
     "neko" to "romaji",
     "mizu" to "romaji",
@@ -142,7 +142,7 @@ fun SearchScreen(
     val error by viewModel.error.collectAsState()
     val scope = rememberCoroutineScope()
     val listState = rememberLazyListState()
-    val examples = remember { SEARCH_EXAMPLES.shuffled().take(8) }
+    val examples = remember { SEARCH_EXAMPLES.groupBy { it.second }.values.map { it.random() }.shuffled().take(8) }
 
     // A new list starts at its top: the scroll of the previous results must not hide the first word.
     LaunchedEffect(results) { listState.scrollToItem(0) }

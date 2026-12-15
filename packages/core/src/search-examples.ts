@@ -1,6 +1,9 @@
+import type { Lang } from "./static-data";
+
 /**
  * Example searches shown before anything is searched: common words, typed the way a reader
- * types them. `note` names the kind of input (keys of `messages().examples`).
+ * types them. `note` names the kind of input (keys of `messages().examples`); a picked set never
+ * holds two entries of the same kind.
  */
 export const SEARCH_EXAMPLES = [
   { q: "neko", note: "romaji" },
@@ -15,7 +18,9 @@ export const SEARCH_EXAMPLES = [
   { q: "食べなかった", note: "conjugated" },
   { q: "行きたい", note: "conjugated" },
   { q: "konichiwa", note: "approximate" },
+  { q: "ohayou", note: "approximate" },
   { q: "tōkyō", note: "macrons" },
+  { q: "ryokō", note: "macrons" },
   { q: "cat", note: "english" },
   { q: "water", note: "english" },
   { q: "house", note: "english" },
@@ -23,22 +28,37 @@ export const SEARCH_EXAMPLES = [
   { q: "maison", note: "french" },
   { q: "eau", note: "french" },
   { q: "cat #noun", note: "filter" },
+  { q: "eat #verb", note: "filter" },
 ] as const;
 
 export type SearchExample = (typeof SEARCH_EXAMPLES)[number];
 
-/** Picks `count` distinct entries of `pool` at random (Fisher–Yates on a copy; `pool` is not changed). */
-export function pickSearchExamples<T>(
-  pool: readonly T[],
+/** Returns a shuffled copy of `items` (Fisher–Yates); `items` is not changed. */
+function shuffled<T>(items: readonly T[], random: () => number): T[] {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    const tmp = copy[i] as T;
+    copy[i] = copy[j] as T;
+    copy[j] = tmp;
+  }
+  return copy;
+}
+
+/**
+ * Picks up to `count` examples at random, one per kind of input, so no kind appears twice.
+ * In English the French-word examples are left out.
+ */
+export function pickSearchExamples(
+  lang: Lang,
   count: number,
   random: () => number = Math.random,
-): T[] {
-  const picked = [...pool];
-  for (let i = picked.length - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1));
-    const tmp = picked[i] as T;
-    picked[i] = picked[j] as T;
-    picked[j] = tmp;
+): SearchExample[] {
+  const byKind = new Map<string, SearchExample[]>();
+  for (const e of SEARCH_EXAMPLES) {
+    if (lang === "en" && e.note === "french") continue;
+    byKind.set(e.note, [...(byKind.get(e.note) ?? []), e]);
   }
-  return picked.slice(0, count);
+  const picks = [...byKind.values()].map((group) => shuffled(group, random)[0] as SearchExample);
+  return shuffled(picks, random).slice(0, count);
 }
