@@ -2,6 +2,7 @@ package org.kakehashi.android.ui
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -15,6 +16,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Card
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -45,6 +49,8 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import org.kakehashi.android.data.Kana
 import org.kakehashi.android.data.SearchFilter
+import org.kakehashi.android.data.SearchSort
+import org.kakehashi.android.data.sortResults
 import org.kakehashi.android.data.parseFilterWords
 import org.kakehashi.android.data.LocalStore
 import org.kakehashi.android.data.OfflineDictionary
@@ -62,6 +68,9 @@ class SearchViewModel(
 ) : ViewModel() {
     private val _results = MutableStateFlow<List<SearchResult>>(emptyList())
     val results: StateFlow<List<SearchResult>> = _results.asStateFlow()
+    private val _sort = MutableStateFlow(SearchSort.RELEVANCE)
+    val sort: StateFlow<SearchSort> = _sort.asStateFlow()
+    private var lastQuery = ""
     private val _loading = MutableStateFlow(false)
     val loading: StateFlow<Boolean> = _loading.asStateFlow()
     private val _error = MutableStateFlow<String?>(null)
@@ -73,6 +82,7 @@ class SearchViewModel(
      */
     suspend fun search(query: String, record: Boolean = true) {
         val (text, filters) = parseFilterWords(query)
+        lastQuery = query
         if (text.isEmpty() && filters.isEmpty()) {
             _results.value = emptyList()
             return
@@ -81,18 +91,27 @@ class SearchViewModel(
         _error.value = null
         try {
             val language = lang()
+            val sort = _sort.value
             _results.value = withContext(Dispatchers.IO) {
                 if (record) store.recordSearch(query.trim(), language)
-                if (text.isEmpty()) return@withContext dictionary.byFilters(filters, language)
-                // With filters, look at more words first: a filter keeps only some of them.
-                val found = dictionary.search(text, language, limit = if (filters.isEmpty()) 30 else 300)
-                filterResults(found, filters).take(30)
+                if (text.isEmpty()) return@withContext sortResults(dictionary.byFilters(filters, language), sort)
+                // With filters, or another order than relevance, look at more words first: a filter keeps
+                // only some of them, and the order is applied to the words found, not to the first 30 only.
+                val pool = if (filters.isEmpty() && sort == SearchSort.RELEVANCE) 30 else 300
+                val found = dictionary.search(text, language, limit = pool)
+                sortResults(filterResults(found, filters), sort).take(30)
             }
         } catch (e: Exception) {
             _error.value = e.message ?: "search failed"
         } finally {
             _loading.value = false
         }
+    }
+
+    /** Orders the current results by [sort] (Enter or typing is not needed: the same search runs again). */
+    suspend fun changeSort(sort: SearchSort) {
+        _sort.value = sort
+        search(lastQuery, record = false)
     }
 
 }
@@ -135,6 +154,7 @@ fun SearchScreen(
     // Saved, not remembered: coming back from a word (the entry is recomposed) keeps the typed query.
     var query by rememberSaveable { mutableStateOf(initialQuery) }
     val results by viewModel.results.collectAsState()
+    val sort by viewModel.sort.collectAsState()
     val loading by viewModel.loading.collectAsState()
     val error by viewModel.error.collectAsState()
     val scope = rememberCoroutineScope()
@@ -189,6 +209,10 @@ fun SearchScreen(
                 )
             }
         }
+        Row(
+            Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
         Text(
             text = when {
                 loading -> "Recherche…"
@@ -200,8 +224,10 @@ fun SearchScreen(
             },
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(top = 12.dp, bottom = 8.dp),
+            modifier = Modifier.weight(1f),
         )
+        if (results.size > 1) SortMenu(sort) { scope.launch { viewModel.changeSort(it) } }
+        }
         if (loading) CircularProgressIndicator(Modifier.padding(8.dp))
         if (query.isBlank() && !loading) {
             Text("Essayez une recherche", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -230,6 +256,26 @@ fun SearchScreen(
         LazyColumn(Modifier.weight(1f), state = listState, verticalArrangement = Arrangement.spacedBy(8.dp)) {
             items(results, key = { it.id }) { result ->
                 ResultCard(result, onClick = { onOpenWord(result.id) })
+            }
+        }
+    }
+}
+
+/** "Trier par" at the end of the results line: the order of the words, as on the web. */
+@Composable
+private fun SortMenu(sort: SearchSort, onSelect: (SearchSort) -> Unit) {
+    var open by remember { mutableStateOf(false) }
+    Box {
+        TextButton(onClick = { open = true }) { Text("Trier par : ${sort.label} ▾") }
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            SearchSort.entries.forEach { option ->
+                DropdownMenuItem(
+                    text = { Text(option.label) },
+                    onClick = {
+                        open = false
+                        onSelect(option)
+                    },
+                )
             }
         }
     }
