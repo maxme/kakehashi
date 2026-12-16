@@ -1,7 +1,12 @@
 package org.kakehashi.android.ui
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -197,6 +202,23 @@ private fun WordContent(
         }
         if (badges.isNotEmpty()) {
             Text(badges.joinToString(" · "), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+        }
+        if (entry.frequencies.isNotEmpty()) {
+            // As on the web: five bars for the best rank in the frequency lists.
+            val level = frequencyLevel(entry.frequencies.minOf { it.rank })
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                    (1..5).forEach { n ->
+                        Box(
+                            Modifier.width(4.dp).height((4 + n * 2).dp).background(
+                                if (n <= level) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
+                                RoundedCornerShape(2.dp),
+                            ),
+                        )
+                    }
+                }
+                Text(FREQUENCY_LEVEL_LABELS[level - 1], style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
         }
 
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

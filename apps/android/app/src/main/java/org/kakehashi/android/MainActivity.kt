@@ -190,6 +190,7 @@ fun KakehashiApp(api: KakehashiApi, dictionary: OfflineDictionary, store: LocalS
                                     viewModel = model,
                                     initialQuery = initialQuery,
                                     onOpenWord = { id -> chosen = id },
+                                    onOpenKanji = openKanji,
                                     modifier = Modifier.weight(0.4f),
                                 )
                                 Box(Modifier.weight(0.6f).fillMaxSize()) {
@@ -203,6 +204,7 @@ fun KakehashiApp(api: KakehashiApi, dictionary: OfflineDictionary, store: LocalS
                                 viewModel = model,
                                 initialQuery = initialQuery,
                                 onOpenWord = { id -> navController.navigate("word/$id") },
+                                onOpenKanji = { literal -> navController.navigate("kanji/${literal.codePointAt(0)}") },
                             )
                         }
                     }

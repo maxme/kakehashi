@@ -23,6 +23,8 @@ data class SearchResult(
     val rank: Int = 1000,
     val jlpt: Int? = null,
     val frequency: Int? = null,
+    /** The dictionary form an inflected query comes from (食べなかった → 食べる); null for a direct match. */
+    val formOf: String? = null,
 )
 
 @Serializable

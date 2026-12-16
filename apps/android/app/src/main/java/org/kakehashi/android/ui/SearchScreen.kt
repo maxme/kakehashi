@@ -19,6 +19,8 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.TextButton
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -149,6 +151,7 @@ fun SearchScreen(
     viewModel: SearchViewModel,
     initialQuery: String,
     onOpenWord: (Int) -> Unit,
+    onOpenKanji: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     // Saved, not remembered: coming back from a word (the entry is recomposed) keeps the typed query.
@@ -253,9 +256,31 @@ fun SearchScreen(
                 }
             }
         }
+        // Nothing found: the searches that may find something, as on the web.
+        if (results.isEmpty() && query.isNotBlank() && !loading && error == null) {
+            val (textOnly, activeFilters) = parseFilterWords(query)
+            val kanjis = query.filter { it.code in 0x4E00..0x9FFF }.toSet().toList()
+            Column(Modifier.padding(vertical = 8.dp)) {
+                Text("Vous pouvez aussi :", style = MaterialTheme.typography.bodyMedium)
+                if (activeFilters.isNotEmpty()) {
+                    TextButton(onClick = {
+                        query = textOnly
+                        scope.launch { viewModel.search(textOnly) }
+                    }) { Text("Rechercher sans les filtres") }
+                }
+                if (kanjis.isNotEmpty()) {
+                    Text("Voir chaque kanji de la recherche", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        kanjis.forEach { kanji ->
+                            FilterChip(selected = false, onClick = { onOpenKanji(kanji.toString()) }, label = { Text(kanji.toString(), fontSize = 20.sp) })
+                        }
+                    }
+                }
+            }
+        }
         LazyColumn(Modifier.weight(1f), state = listState, verticalArrangement = Arrangement.spacedBy(8.dp)) {
             items(results, key = { it.id }) { result ->
-                ResultCard(result, onClick = { onOpenWord(result.id) })
+                ResultCard(result, query = query, onClick = { onOpenWord(result.id) })
             }
         }
     }
@@ -282,7 +307,7 @@ private fun SortMenu(sort: SearchSort, onSelect: (SearchSort) -> Unit) {
 }
 
 @Composable
-internal fun ResultCard(result: SearchResult, onClick: () -> Unit) {
+internal fun ResultCard(result: SearchResult, query: String = "", onClick: () -> Unit) {
     val headword = result.kanji.firstOrNull() ?: result.readings.firstOrNull() ?: ""
     val reading = if (result.kanji.isNotEmpty()) result.readings.firstOrNull() else null
     Card(Modifier.fillMaxWidth().clickable(onClick = onClick)) {
@@ -298,7 +323,8 @@ internal fun ResultCard(result: SearchResult, onClick: () -> Unit) {
                     )
                 }
             }
-            val badges = badges(result.rank, result.jlpt, result.frequency)
+            // "食べなかった → 食べる": the typed form and the word it comes from, as the web shows it.
+            val badges = listOfNotNull(result.formOf?.let { "${query.trim()} → $it" }) + badges(result.rank, result.jlpt, result.frequency)
             if (badges.isNotEmpty()) {
                 Text(badges.joinToString(" · "), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
             }

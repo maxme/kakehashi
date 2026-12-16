@@ -15,21 +15,29 @@ class OfflineDictionary(private val sql: OfflineSql) {
         val q = query.trim()
         if (q.isEmpty()) return emptyList()
         val ids = LinkedHashSet<Int>()
+        // The dictionary form each inflected match comes from (食べなかった → 食べる), for the result badge.
+        val forms = HashMap<Int, String>()
+        // Adds the words an inflected form may come from, but not those already found directly.
+        fun addDeinflected(form: String) {
+            val direct = ids.toHashSet()
+            ids += deinflectedIds(form, limit - ids.size, forms)
+            forms.keys.removeAll(direct)
+        }
         val japanese = Kana.katakanaToHiragana(q)
         if (isJapanese(q)) {
             ids += idsOf(exactJapanese(q, japanese), limit)
-            if (ids.size < limit) ids += deinflectedIds(q, limit - ids.size)
+            if (ids.size < limit) addDeinflected(q)
             if (ids.size < limit) ids += idsOf(prefixJapanese(q, japanese), limit - ids.size)
         } else {
             Kana.hiraganaHint(q)?.let { reading ->
                 ids += idsOf(exactReading(reading), limit)
-                if (ids.size < limit) ids += deinflectedIds(reading, limit - ids.size)
+                if (ids.size < limit) addDeinflected(reading)
                 if (ids.size < limit) ids += idsOf(prefixJapanese(q, reading), limit - ids.size)
             }
         }
         if (ids.size < limit) ids += idsOf(glossMatches(q, lang), limit - ids.size)
         if (ids.isEmpty()) return emptyList()
-        return resultsFor(ids.toList(), lang)
+        return resultsFor(ids.toList(), lang).map { result -> forms[result.id]?.let { result.copy(formOf = it) } ?: result }
     }
 
     /**
@@ -168,7 +176,7 @@ class OfflineDictionary(private val sql: OfflineSql) {
      * The words that an inflected form may come from (おちた → 落ちる, 食べなかった → 食べる), as the web finds
      * them: a candidate must have the word's part of speech. Fewest inflections first, then most common.
      */
-    private fun deinflectedIds(form: String, limit: Int): List<Int> {
+    private fun deinflectedIds(form: String, limit: Int, formOf: MutableMap<Int, String>? = null): List<Int> {
         val candidates = Deinflect.deinflect(form).filter { it.reasons.isNotEmpty() }
         if (candidates.isEmpty()) return emptyList()
         val terms = candidates.map { it.term }.distinct()
@@ -186,7 +194,11 @@ class OfflineDictionary(private val sql: OfflineSql) {
             for (c in candidates) {
                 if (c.term != text && Kana.katakanaToHiragana(c.term) != text) continue
                 if (!Deinflect.matchesPartOfSpeech(c.types, pos)) continue
-                fewest.merge(id, c.reasons.size) { a, b -> minOf(a, b) }
+                val best = fewest[id]
+                if (best == null || c.reasons.size < best) {
+                    fewest[id] = c.reasons.size
+                    formOf?.put(id, c.term)
+                }
             }
         }
         val ranks = sql.rows("SELECT id, rank FROM entries WHERE id IN (${ids.joinToString(",")})")

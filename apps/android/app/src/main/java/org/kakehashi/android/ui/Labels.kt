@@ -2,6 +2,18 @@ package org.kakehashi.android.ui
 
 import org.kakehashi.android.data.SearchSense
 
+/** The word page's frequency bar, rarest first (see frequencyLevel). */
+val FREQUENCY_LEVEL_LABELS = listOf("Rare", "Top 30 000", "Top 10 000", "Top 3 000", "Top 1 000")
+
+/** How common a word is, from its rank in a frequency list: 5 for the 1 000 most frequent, 1 for the rarest (as packages/core). */
+fun frequencyLevel(rank: Int): Int = when {
+    rank <= 1000 -> 5
+    rank <= 3000 -> 4
+    rank <= 10000 -> 3
+    rank <= 30000 -> 2
+    else -> 1
+}
+
 /** A part of speech as JMdict tags it, in short readable French ("v1" → "verbe ichidan"). */
 fun partOfSpeechLabel(tag: String): String = when {
     tag == "n" -> "nom"
