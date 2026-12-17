@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 import { useMemo } from "react";
 import { SpeakButton } from "@/components/speak-button";
 import { StrokeOrder } from "@/components/stroke-order";
+import { StrokeSteps } from "@/components/stroke-steps";
 import { Badge, SectionTitle } from "@/components/ui";
 import { useKanji } from "@/lib/dictionary";
 import { type Messages, messages } from "@/lib/i18n";
@@ -117,6 +118,13 @@ function KanjiView({
           </div>
         </div>
       </header>
+
+      {k.strokes.length > 1 && (
+        <section>
+          <SectionTitle>{m.stroke.byStep}</SectionTitle>
+          <StrokeSteps strokes={k.strokes} label={k.literal} lang={lang} />
+        </section>
+      )}
 
       {k.componentTree && k.componentTree.children.length > 0 && (
         <section>

@@ -201,6 +201,8 @@ const EN = {
   stroke: {
     replay: "Replay stroke order",
     of: (literal: string) => `Stroke order of ${literal}`,
+    step: (literal: string, n: number) => `${literal}, stroke ${n}`,
+    byStep: "Stroke by stroke",
   },
   conjugation: {
     "Dictionary form": "Dictionary form",
@@ -418,6 +420,8 @@ const FR: Messages = {
   stroke: {
     replay: "Revoir l'ordre des traits",
     of: (literal: string) => `Ordre des traits de ${literal}`,
+    step: (literal: string, n: number) => `${literal}, trait ${n}`,
+    byStep: "Trait par trait",
   },
   conjugation: {
     "Dictionary form": "Forme du dictionnaire",

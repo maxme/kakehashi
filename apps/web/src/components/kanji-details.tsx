@@ -3,6 +3,7 @@ import { strokePaths } from "@kakehashi/db";
 import Link from "next/link";
 import { SpeakButton } from "@/components/speak-button";
 import { StrokeOrder } from "@/components/stroke-order";
+import { StrokeSteps } from "@/components/stroke-steps";
 import { Tip } from "@/components/tip";
 import { Badge, PaneOrnament, SectionTitle } from "@/components/ui";
 import { kanji } from "@/lib/data";
@@ -94,6 +95,13 @@ export async function KanjiDetails({
           </div>
         </div>
       </header>
+
+      {strokes.length > 1 && (
+        <section>
+          <SectionTitle ja="順">{m.stroke.byStep}</SectionTitle>
+          <StrokeSteps strokes={strokes} label={literal} lang={lang} />
+        </section>
+      )}
 
       {k.componentTree && k.componentTree.children.length > 0 && (
         <section>

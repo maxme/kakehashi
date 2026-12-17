@@ -117,6 +117,14 @@ private fun KanjiContent(
                 Text("Touchez le tracé pour le revoir", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
+        if (detail.strokes.size > 1) {
+            item {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("Trait par trait", style = MaterialTheme.typography.titleMedium)
+                    StrokeSteps(detail.strokes, detail.literal)
+                }
+            }
+        }
         if (detail.onReadings.isNotEmpty() || detail.kunReadings.isNotEmpty() || detail.nanori.isNotEmpty()) {
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -238,6 +246,41 @@ internal fun StrokeOrder(strokes: List<String>, literal: String, modifier: Modif
                         color = ink,
                         style = Stroke(width = 4f, cap = StrokeCap.Round, join = StrokeJoin.Round),
                     )
+                }
+            }
+        }
+    }
+}
+
+/**
+ * One small picture per stroke: picture n shows the first n strokes, the last one in ink and the earlier
+ * ones in grey. Rows of four.
+ */
+@Composable
+internal fun StrokeSteps(strokes: List<String>, literal: String) {
+    val paths = remember(literal) { strokes.map { PathParser.createPathFromPathData(it) } }
+    val ink = MaterialTheme.colorScheme.onSurface
+    val grey = MaterialTheme.colorScheme.outlineVariant
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        paths.indices.chunked(4).forEach { row ->
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                row.forEach { step ->
+                    Canvas(Modifier.size(72.dp)) {
+                        scale(size.width / 109f, pivot = Offset.Zero) {
+                            for (earlier in 0 until step) {
+                                drawPath(
+                                    paths[earlier].asComposePath(),
+                                    color = grey,
+                                    style = Stroke(width = 5f, cap = StrokeCap.Round, join = StrokeJoin.Round),
+                                )
+                            }
+                            drawPath(
+                                paths[step].asComposePath(),
+                                color = ink,
+                                style = Stroke(width = 5f, cap = StrokeCap.Round, join = StrokeJoin.Round),
+                            )
+                        }
+                    }
                 }
             }
         }
