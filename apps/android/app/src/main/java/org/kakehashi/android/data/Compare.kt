@@ -54,7 +54,10 @@ private fun strokesOf(side: CompareSide): Int? = (side as? CompareSide.Kanji)?.d
 
 private fun componentsOf(side: CompareSide): List<String> = (side as? CompareSide.Kanji)?.detail?.components?.distinct().orEmpty()
 
-/** The reading a word gives a kanji, from its furigana (花 in 花火 reads か). */
+/**
+ * The reading a word gives a kanji, from its furigana (花 in 花火 reads はな). Null when the word
+ * does not split that kanji out. Same rule as kanjiReadingInWord in packages/core.
+ */
 fun readingInWord(literal: String, entry: EntryDetails): String? =
     entry.furigana?.firstOrNull { it.text == literal && it.reading != null }?.reading
 

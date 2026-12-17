@@ -6,6 +6,7 @@ export * from "./examples";
 export * from "./filters";
 export * from "./frequency";
 export * from "./furigana";
+export * from "./furigana-reading";
 export * from "./hiragana-hint";
 export * from "./kana";
 export * from "./kanji";
