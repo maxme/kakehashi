@@ -1,4 +1,5 @@
 export * from "./binary";
+export * from "./compare-query";
 export * from "./conjugate";
 export * from "./deinflect";
 export * from "./examples";

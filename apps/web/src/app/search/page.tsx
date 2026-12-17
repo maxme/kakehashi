@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { type ReactNode, Suspense } from "react";
+import { CompareDetails } from "@/components/compare-details";
 import { KanjiDetails } from "@/components/kanji-details";
 import { RecordSearch } from "@/components/record-search";
 import { ResultKeys } from "@/components/result-keys";
@@ -35,7 +36,7 @@ export default function SearchPage({ searchParams }: PageProps<"/search">) {
 }
 
 async function Results({ searchParams }: Pick<PageProps<"/search">, "searchParams">) {
-  const { q, id, k, ks, kanji, sort: sortParam } = await searchParams;
+  const { q, id, k, ks, kanji, cmp, cmp2, sort: sortParam } = await searchParams;
   // A link such as ?kanji=猫 opens that kanji, like the kanji links of the site (?k=猫).
   if (typeof kanji === "string" && kanji.trim() && !k) {
     redirect(`/search?k=${encodeURIComponent(kanji.trim())}`);
@@ -52,11 +53,22 @@ async function Results({ searchParams }: Pick<PageProps<"/search">, "searchParam
   const selected = results.find((r) => r.id === requested) ?? results[0];
   const kanjiHref = (l: string) => searchHref(input, { id: selected?.id, k: l, sort });
   // Phones show either the list or the open word: the word is open when the URL names one.
-  const wordOpen = Boolean(literal) || !Number.isNaN(requested);
+  // "花 #compare 花火" (cmp and cmp2) compares two entries in the detail pane.
+  const compared =
+    typeof cmp === "string" && typeof cmp2 === "string" && cmp.trim() && cmp2.trim()
+      ? ([cmp.trim(), cmp2.trim()] as const)
+      : null;
+  const wordOpen = Boolean(compared) || Boolean(literal) || !Number.isNaN(requested);
   const m = messages(lang);
 
   let detail: ReactNode;
-  if (literal) {
+  if (compared) {
+    detail = (
+      <Suspense fallback={<div className="h-80 animate-pulse rounded-2xl bg-surface" />}>
+        <CompareDetails a={compared[0]} b={compared[1]} lang={lang} />
+      </Suspense>
+    );
+  } else if (literal) {
     const word = selected && (selected.kanji[0] ?? selected.readings[0]);
     detail = (
       <>

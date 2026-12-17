@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  compareQuerySides,
   filterHashtag,
   hiraganaHint,
   kanjiQueryLiterals,
@@ -44,13 +45,16 @@ export function SearchBox({ lang }: { lang: Lang }) {
     const query = q.trim();
     if (!query || query === lastSent.current) return;
     const kanjis = kanjiQueryLiterals(query);
+    const sides = compareQuerySides(query);
     // "猫 #kanji" opens the kanji's details, the same page as a kanji link; "梅香 #kanji" lists
-    // each kanji and opens the first. Nothing is searched, so the URL has no query to follow and
-    // the box keeps what was typed.
-    lastSent.current = kanjis ? "" : query;
-    const url = kanjis
-      ? `/search?k=${encodeURIComponent(kanjis[0] ?? "")}${kanjis.length > 1 ? `&ks=${encodeURIComponent(kanjis.join(""))}` : ""}`
-      : `/search?q=${encodeURIComponent(query)}`;
+    // each kanji and opens the first. "花 #compare 花火" shows the two entries side by side.
+    // Nothing is searched, so the URL has no query to follow and the box keeps what was typed.
+    lastSent.current = kanjis || sides ? "" : query;
+    const url = sides
+      ? `/search?cmp=${encodeURIComponent(sides[0])}&cmp2=${encodeURIComponent(sides[1])}`
+      : kanjis
+        ? `/search?k=${encodeURIComponent(kanjis[0] ?? "")}${kanjis.length > 1 ? `&ks=${encodeURIComponent(kanjis.join(""))}` : ""}`
+        : `/search?q=${encodeURIComponent(query)}`;
     router.push(url, { scroll: pathname !== "/search" });
   };
 
