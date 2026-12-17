@@ -12,6 +12,7 @@ const LABELS = {
     components: "Components",
     notFound: "Not in the dictionary",
     shared: "Shared by both",
+    readingInWord: "Reading in the word",
   },
   fr: {
     readings: "Lectures",
@@ -22,6 +23,7 @@ const LABELS = {
     components: "Composants",
     notFound: "Absent du dictionnaire",
     shared: "Commun aux deux",
+    readingInWord: "Lecture dans le mot",
   },
 } as const;
 
@@ -40,6 +42,11 @@ async function resolveSide(text: string, lang: Lang): Promise<Side> {
 }
 
 const norm = (s: string) => s.trim().toLowerCase();
+
+/** How the word reads the kanji, from its furigana (花 in 花火 reads か). */
+function readingInWord(literal: string, e: EntryDetails): string | null {
+  return e.furigana?.find((seg) => seg.text === literal && seg.reading)?.reading ?? null;
+}
 
 function listFor(side: Side, lang: Lang, field: "readings" | "meanings" | "components"): string[] {
   if (side.kind === "kanji") {
@@ -112,6 +119,24 @@ export async function CompareDetails({ a, b, lang }: { a: string; b: string; lan
     };
   };
 
+  // A kanji next to a word: the reading the word gives that kanji.
+  const kanjiSide = [left, right].find((s): s is KanjiSide => s.kind === "kanji");
+  const wordSide = [left, right].find((s): s is WordSide => s.kind === "word");
+  const reading =
+    kanjiSide && wordSide?.entry ? readingInWord(kanjiSide.literal, wordSide.entry) : null;
+  const readingRow =
+    reading === null
+      ? []
+      : [
+          {
+            label: m.readingInWord,
+            cells:
+              left.kind === "word"
+                ? [[{ v: reading, shared: false }], []]
+                : [[], [{ v: reading, shared: false }]],
+          },
+        ];
+
   const rows = [
     listRow(m.readings, "readings"),
     listRow(m.meanings, "meanings"),
@@ -119,6 +144,7 @@ export async function CompareDetails({ a, b, lang }: { a: string; b: string; lan
     scalarRow(m.rank, "rank"),
     scalarRow(m.strokes, "strokes"),
     listRow(m.components, "components"),
+    ...readingRow,
   ];
 
   const missing = (side: Side) => (side.kind === "kanji" ? !side.data : !side.entry);

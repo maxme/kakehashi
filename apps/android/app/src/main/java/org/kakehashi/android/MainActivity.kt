@@ -51,6 +51,7 @@ import org.kakehashi.android.data.OfflineDatabase
 import org.kakehashi.android.data.OfflineDictionary
 import org.kakehashi.android.data.ServerSettings
 import org.kakehashi.android.ui.AccountScreen
+import org.kakehashi.android.ui.CompareScreen
 import org.kakehashi.android.ui.HistoryScreen
 import org.kakehashi.android.ui.KakehashiTheme
 import org.kakehashi.android.ui.KanjiScreen
@@ -87,6 +88,9 @@ private const val LOGIN = "login"
 private const val SETTINGS = "settings"
 private const val LICENCES = "licences"
 private const val KANJI = "kanji/{code}"
+private const val COMPARE = "compare?a={a}&b={b}"
+
+private fun compareRoute(a: String, b: String) = "compare?a=${Uri.encode(a)}&b=${Uri.encode(b)}"
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -178,6 +182,7 @@ fun KakehashiApp(api: KakehashiApi, dictionary: OfflineDictionary, store: LocalS
                                     initialQuery = initialQuery,
                                     onOpenWord = { id -> chosen = id },
                                     onOpenKanji = openKanji,
+                                    onCompare = { a, b -> navController.navigate(compareRoute(a, b)) },
                                     modifier = Modifier.weight(0.4f),
                                 )
                                 Box(Modifier.weight(0.6f).fillMaxSize()) {
@@ -192,9 +197,18 @@ fun KakehashiApp(api: KakehashiApi, dictionary: OfflineDictionary, store: LocalS
                                 initialQuery = initialQuery,
                                 onOpenWord = { id -> navController.navigate("word/$id") },
                                 onOpenKanji = { literal -> navController.navigate("kanji/${literal.codePointAt(0)}") },
+                                onCompare = { a, b -> navController.navigate(compareRoute(a, b)) },
                             )
                         }
                     }
+                }
+                composable(COMPARE, arguments = listOf(navArgument("a") { type = NavType.StringType; defaultValue = "" }, navArgument("b") { type = NavType.StringType; defaultValue = "" })) { entry ->
+                    CompareScreen(
+                        dictionary,
+                        entry.arguments?.getString("a").orEmpty(),
+                        entry.arguments?.getString("b").orEmpty(),
+                        settings,
+                    )
                 }
                 composable(WORD) { entry ->
                     val id = entry.arguments?.getString("id")?.toIntOrNull() ?: 0

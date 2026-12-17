@@ -49,6 +49,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import org.kakehashi.android.data.compareQuerySides
 import org.kakehashi.android.data.Kana
 import org.kakehashi.android.data.SearchFilter
 import org.kakehashi.android.data.SearchSort
@@ -152,6 +153,7 @@ fun SearchScreen(
     initialQuery: String,
     onOpenWord: (Int) -> Unit,
     onOpenKanji: (String) -> Unit,
+    onCompare: (String, String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     // Saved, not remembered: coming back from a word (the entry is recomposed) keeps the typed query.
@@ -192,7 +194,10 @@ fun SearchScreen(
             },
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
             // The search runs on Enter, as on the web: nothing is searched while typing.
-            keyboardActions = KeyboardActions(onSearch = { scope.launch { viewModel.search(query) } }),
+            keyboardActions = KeyboardActions(onSearch = {
+                val sides = compareQuerySides(query)
+                if (sides != null) onCompare(sides.first, sides.second) else scope.launch { viewModel.search(query) }
+            }),
         )
         val filters = parseFilterWords(query).second
         Row(
