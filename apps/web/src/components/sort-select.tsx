@@ -2,6 +2,7 @@
 
 import type { Lang } from "@kakehashi/core";
 import type { SearchSort } from "@kakehashi/db";
+import { BASE_PATH } from "@/lib/base-path";
 import { messages } from "@/lib/i18n";
 
 /**
@@ -12,7 +13,8 @@ import { messages } from "@/lib/i18n";
 export function SortSelect({ query, sort, lang }: { query: string; sort: SearchSort; lang: Lang }) {
   const m = messages(lang).search;
   return (
-    <form action="/search" method="get" className="flex items-center gap-2">
+    // A raw form action does not get the basePath that Next.js adds to links.
+    <form action={`${BASE_PATH}/search`} method="get" className="flex items-center gap-2">
       <input type="hidden" name="q" value={query} />
       <label htmlFor="search-sort" className="text-muted">
         {m.sortLabel}
