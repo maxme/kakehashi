@@ -1,3 +1,5 @@
+"use client";
+
 import type { Lang } from "@kakehashi/core";
 import type { SearchSort } from "@kakehashi/db";
 import { messages } from "@/lib/i18n";
@@ -5,6 +7,7 @@ import { messages } from "@/lib/i18n";
 /**
  * "Sort by" control at the end of the results line. A plain GET form: choosing an option
  * submits the search again with `sort` in the URL, so it works before scripts load too.
+ * The onChange handler needs a client component: the search page is a server component.
  */
 export function SortSelect({ query, sort, lang }: { query: string; sort: SearchSort; lang: Lang }) {
   const m = messages(lang).search;
