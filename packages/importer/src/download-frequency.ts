@@ -1,30 +1,23 @@
-import { execFile } from "node:child_process";
 import { existsSync } from "node:fs";
-import { copyFile, mkdir, writeFile } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import { promisify } from "node:util";
 import { FREQUENCY_SOURCES, MIRROR_DIR, RAW_DIR } from "./paths";
 
-const run = promisify(execFile);
 const ATTEMPTS = 4;
 const RETRY_MS = 30_000;
 
-/** Downloads the frequency lists and extracts them under data/raw (needs `unzip`). */
-for (const [name, { url, zip, dir }] of Object.entries(FREQUENCY_SOURCES)) {
+/**
+ * Downloads the frequency zips that are not committed in data/mirror (the importer reads them
+ * from there, with `unzip -p`, so nothing is extracted).
+ */
+for (const [name, { url, zip }] of Object.entries(FREQUENCY_SOURCES)) {
+  if (existsSync(join(MIRROR_DIR, zip))) {
+    console.log(`${name}: already in ${MIRROR_DIR}, nothing to download`);
+    continue;
+  }
   const archive = join(RAW_DIR, zip);
   await mkdir(dirname(archive), { recursive: true });
-  const mirror = join(MIRROR_DIR, zip);
-  if (existsSync(mirror)) {
-    // Committed copy: the NINJAL and Jiten servers are not reachable from GitHub Actions runners.
-    await copyFile(mirror, archive);
-    console.log(`${name}: copied from ${mirror}`);
-  } else {
-    await fetchWithRetry(url, archive);
-  }
-  const target = join(RAW_DIR, dir);
-  await mkdir(target, { recursive: true });
-  await run("unzip", ["-q", "-o", archive, "-d", target]);
-  console.log(`${name}: extracted to ${target}`);
+  await fetchWithRetry(url, archive);
 }
 
 // ftp and web servers often time out from CI runners: retry before giving up.

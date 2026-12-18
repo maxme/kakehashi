@@ -35,8 +35,9 @@ jobs:
         with: { node-version-file: .nvmrc, cache: pnpm }
       - run: pnpm install --frozen-lockfile
       - run: pnpm db:migrate
-      # ftp.edrdg.org often times out from the runners: retry before giving up.
-      - name: Download the dictionary (retried)
+      # Sources committed in data/mirror are read from there: only the ones missing from it are downloaded.
+      # The retries cover those (ftp.edrdg.org often times out from the runners).
+      - name: Download the sources missing from data/mirror (retried)
         run: |
           for attempt in 1 2 3 4; do
             pnpm import:download && exit 0
@@ -45,7 +46,6 @@ jobs:
           done
           exit 1
       - run: pnpm import:all
-      - run: pnpm download:frequency
       - run: pnpm import:frequency
       # The offline dictionary, bundled in the APK (apps/android/app/src/main/assets/dictionary.db).
       - name: Export the offline dictionary

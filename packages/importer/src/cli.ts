@@ -1,7 +1,8 @@
+import { execFile } from "node:child_process";
 import { createReadStream } from "node:fs";
-import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { PassThrough, type Readable } from "node:stream";
+import { promisify } from "node:util";
 import { createGunzip } from "node:zlib";
 import { createDb, type Db } from "@kakehashi/db";
 import tar from "tar-stream";
@@ -23,16 +24,36 @@ import { loadKanji } from "./load-kanji";
 import { loadSentences } from "./load-sentences";
 import { loadWiktionary } from "./load-wiktionary";
 import { applyMachineTranslations } from "./machine-translations";
-import { BCCWJ_FILE, JITEN_FILES, MIRROR_DIR, RAW_DIR, SOURCES, TRANSLATIONS_DIR } from "./paths";
+import {
+  BCCWJ_ENTRY,
+  FREQUENCY_SOURCES,
+  JITEN_ENTRY,
+  JITEN_FILES,
+  MIRROR_DIR,
+  SOURCES,
+  sourcePath,
+  TRANSLATIONS_DIR,
+} from "./paths";
 import { loadTranslations } from "./saved-translations";
 import { applySentenceTranslations } from "./sentence-translations";
 import { parseWiktionaryDump } from "./wiktionary";
 
 type Source = keyof typeof SOURCES;
 
-/** Decompressed bytes of a downloaded source (.gz or .bz2). */
+const execFileAsync = promisify(execFile);
+
+/** One entry of a zip archive in data/mirror (or data/raw), read without extracting it (needs `unzip`). */
+async function readZipEntry(zip: string, entry: string): Promise<Buffer> {
+  const { stdout } = await execFileAsync("unzip", ["-p", sourcePath(zip), entry], {
+    encoding: "buffer",
+    maxBuffer: 256 * 1024 * 1024,
+  });
+  return stdout;
+}
+
+/** Decompressed bytes of a source (.gz or .bz2). */
 function open(source: Source): Readable {
-  const file = join(RAW_DIR, SOURCES[source].file);
+  const file = sourcePath(SOURCES[source].file);
   const stream = createReadStream(file);
   if (file.endsWith(".gz")) return stream.pipe(createGunzip());
   // unbzip2-stream is an old-style stream (no setEncoding); wrap it in a modern one.
@@ -96,10 +117,12 @@ const COMMANDS: Record<string, (db: Db) => Promise<number>> = {
   // Word frequency per corpus, after jmdict (it ranks the entries that exist): newspapers
   // (BCCWJ) and Jiten's anime and novel lists.
   frequency: async (db) => {
-    const bccwj = new TextDecoder("utf-16le").decode(await readFile(join(RAW_DIR, BCCWJ_FILE)));
+    const bccwj = new TextDecoder("utf-16le").decode(
+      await readZipEntry(FREQUENCY_SOURCES.bccwj.zip, BCCWJ_ENTRY),
+    );
     let count = await loadFrequencies(db, "newspapers", parseBccwjNewspapers(bccwj));
-    for (const [source, file] of Object.entries(JITEN_FILES)) {
-      const json = await readFile(join(RAW_DIR, file), "utf8");
+    for (const [source, zip] of Object.entries(JITEN_FILES)) {
+      const json = (await readZipEntry(zip, JITEN_ENTRY)).toString("utf8");
       const terms: FrequencyTerm[] = parseYomitanFrequency(json);
       const stored = await loadFrequencies(db, source, terms);
       console.log(`frequency: ${source} ${stored} entries`);
