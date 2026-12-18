@@ -39,6 +39,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.ViewModel
@@ -74,6 +75,13 @@ class SearchViewModel(
     private val _sort = MutableStateFlow(SearchSort.RELEVANCE)
     val sort: StateFlow<SearchSort> = _sort.asStateFlow()
     private var lastQuery = ""
+    // The results shown: the first page, then one more page each time "Afficher plus" is pressed.
+    private var shown = PAGE_SIZE
+    private val _hasMore = MutableStateFlow(false)
+    val hasMore: StateFlow<Boolean> = _hasMore.asStateFlow()
+    // Changes when a new list starts (a new query or another order), so that the screen goes back to its top.
+    private val _listStart = MutableStateFlow(0)
+    val listStart: StateFlow<Int> = _listStart.asStateFlow()
     private val _loading = MutableStateFlow(false)
     val loading: StateFlow<Boolean> = _loading.asStateFlow()
     private val _error = MutableStateFlow<String?>(null)
@@ -85,9 +93,14 @@ class SearchViewModel(
      */
     suspend fun search(query: String, record: Boolean = true) {
         val (text, filters) = parseFilterWords(query)
+        if (query != lastQuery) {
+            shown = PAGE_SIZE
+            _listStart.value++
+        }
         lastQuery = query
         if (text.isEmpty() && filters.isEmpty()) {
             _results.value = emptyList()
+            _hasMore.value = false
             return
         }
         _loading.value = true
@@ -95,15 +108,19 @@ class SearchViewModel(
         try {
             val language = lang()
             val sort = _sort.value
-            _results.value = withContext(Dispatchers.IO) {
+            // One word more than the page shows tells whether there are more to show.
+            val wanted = shown + 1
+            val found = withContext(Dispatchers.IO) {
                 if (record) store.recordSearch(query.trim(), language)
-                if (text.isEmpty()) return@withContext sortResults(dictionary.byFilters(filters, language), sort)
+                if (text.isEmpty()) return@withContext sortResults(dictionary.byFilters(filters, language, limit = wanted), sort)
                 // With filters, or another order than relevance, look at more words first: a filter keeps
                 // only some of them, and the order is applied to the words found, not to the first 30 only.
-                val pool = if (filters.isEmpty() && sort == SearchSort.RELEVANCE) 30 else 300
-                val found = dictionary.search(text, language, limit = pool)
-                sortResults(filterResults(found, filters), sort).take(30)
+                val pool = if (filters.isEmpty() && sort == SearchSort.RELEVANCE) wanted else maxOf(300, wanted)
+                val matches = dictionary.search(text, language, limit = pool)
+                sortResults(filterResults(matches, filters), sort)
             }
+            _hasMore.value = found.size > shown
+            _results.value = found.take(shown)
         } catch (e: Exception) {
             _error.value = e.message ?: "search failed"
         } finally {
@@ -114,10 +131,20 @@ class SearchViewModel(
     /** Orders the current results by [sort] (Enter or typing is not needed: the same search runs again). */
     suspend fun changeSort(sort: SearchSort) {
         _sort.value = sort
+        _listStart.value++
+        search(lastQuery, record = false)
+    }
+
+    /** "Afficher plus": the next page of the same search. */
+    suspend fun loadMore() {
+        shown += PAGE_SIZE
         search(lastQuery, record = false)
     }
 
 }
+
+/** Results per page. */
+private const val PAGE_SIZE = 30
 
 /** Example searches, common words typed as a reader types them, with what each one shows. One per kind is drawn per visit, never two of a kind; no English words, as the screen is in French. */
 private val SEARCH_EXAMPLES = listOf(
@@ -159,6 +186,8 @@ fun SearchScreen(
     // Saved, not remembered: coming back from a word (the entry is recomposed) keeps the typed query.
     var query by rememberSaveable { mutableStateOf(initialQuery) }
     val results by viewModel.results.collectAsState()
+    val hasMore by viewModel.hasMore.collectAsState()
+    val listStart by viewModel.listStart.collectAsState()
     val sort by viewModel.sort.collectAsState()
     val loading by viewModel.loading.collectAsState()
     val error by viewModel.error.collectAsState()
@@ -167,7 +196,7 @@ fun SearchScreen(
     val examples = remember { SEARCH_EXAMPLES.groupBy { it.second }.values.map { it.random() }.shuffled().take(8) }
 
     // A new list starts at its top: the scroll of the previous results must not hide the first word.
-    LaunchedEffect(results) { listState.scrollToItem(0) }
+    LaunchedEffect(listStart) { listState.scrollToItem(0) }
     // A query given from the history runs at once, as if it had been typed and entered.
     LaunchedEffect(initialQuery) {
         if (initialQuery.isNotBlank()) viewModel.search(initialQuery)
@@ -227,6 +256,7 @@ fun SearchScreen(
                 error != null -> error ?: ""
                 results.isEmpty() && query.isNotBlank() && !loading ->
                     "Rien trouvé. Essayez la forme du dictionnaire (食べる et non 食べた), ou une autre orthographe."
+                results.isNotEmpty() && hasMore -> "${results.size} premiers résultats"
                 results.isNotEmpty() -> "${results.size} résultats"
                 else -> "Tapez un mot pour voir les résultats."
             },
@@ -287,6 +317,13 @@ fun SearchScreen(
             items(results, key = { it.id }) { result ->
                 ResultCard(result, query = query, onClick = { onOpenWord(result.id) })
             }
+            if (hasMore && !loading) {
+                item {
+                    TextButton(onClick = { scope.launch { viewModel.loadMore() } }, modifier = Modifier.fillMaxWidth()) {
+                        Text("Afficher $PAGE_SIZE résultats de plus")
+                    }
+                }
+            }
         }
     }
 }
@@ -333,10 +370,31 @@ internal fun ResultCard(result: SearchResult, query: String = "", onClick: () ->
             if (badges.isNotEmpty()) {
                 Text(badges.joinToString(" · "), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
             }
-            val first = result.senses.firstOrNull()
-            if (first != null) {
-                Text(senseLabel(first), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Text(first.glosses.take(3).joinToString("; "), style = MaterialTheme.typography.bodyLarge)
+            // The first two senses, numbered as on the web, then how many more there are.
+            result.senses.take(2).forEachIndexed { i, sense ->
+                Row(Modifier.padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("${i + 1}.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Column {
+                        val label = senseLabel(sense)
+                        if (label.isNotEmpty()) {
+                            Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        Text(
+                            sense.glosses.ifEmpty { listOfNotNull(sense.info) }.joinToString("; "),
+                            style = MaterialTheme.typography.bodyLarge,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                }
+            }
+            if (result.senses.size > 2) {
+                Text(
+                    "+${result.senses.size - 2} autres sens",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(top = 4.dp, start = 24.dp),
+                )
             }
         }
     }
