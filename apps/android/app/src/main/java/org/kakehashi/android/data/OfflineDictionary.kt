@@ -48,10 +48,12 @@ class OfflineDictionary(private val sql: OfflineSql) {
         val found = ArrayList<SearchResult>()
         var afterRank = Int.MIN_VALUE
         var afterId = Int.MIN_VALUE
+        // SQL keeps only the words that may have the filters; the Kotlin test below still decides each one.
+        val candidates = candidateSql(filters)
         repeat(FILTER_SCAN_BATCHES) {
             val rows = sql.rows(
-                "SELECT id, rank FROM entries WHERE (rank, id) > ($afterRank, $afterId) ORDER BY rank, id LIMIT $FILTER_BATCH",
-                emptyList(),
+                "SELECT e.id, e.rank FROM entries e WHERE (e.rank, e.id) > ($afterRank, $afterId)${candidates.where} ORDER BY e.rank, e.id LIMIT $FILTER_BATCH",
+                candidates.args,
             )
             if (rows.isEmpty()) return found.take(limit)
             afterRank = rows.last().getValue("rank")!!.toInt()
@@ -61,6 +63,38 @@ class OfflineDictionary(private val sql: OfflineSql) {
         }
         return found.take(limit)
     }
+
+    /**
+     * The SQL conditions that every word with the filters meets: a superset of what [SearchFilter.matches]
+     * keeps (its tag, as a substring of the stored part of speech or misc tags), so the test stays exact.
+     */
+    private fun candidateSql(filters: Set<SearchFilter>): Candidates {
+        if (filters.isEmpty()) return Candidates("", emptyList())
+        val clauses = filters.map { filter ->
+            when (filter) {
+                SearchFilter.COMMON -> "e.rank < 1000"
+                SearchFilter.JLPT1 -> "e.jlpt = 1"
+                SearchFilter.JLPT2 -> "e.jlpt = 2"
+                SearchFilter.JLPT3 -> "e.jlpt = 3"
+                SearchFilter.JLPT4 -> "e.jlpt = 4"
+                SearchFilter.JLPT5 -> "e.jlpt = 5"
+                SearchFilter.EXPRESSION -> senseHas("pos", "exp")
+                SearchFilter.NOUN -> senseHas("pos", "n")
+                SearchFilter.VERB -> senseHas("pos", "v")
+                SearchFilter.ADJECTIVE -> senseHas("pos", "adj-")
+                SearchFilter.ADVERB -> senseHas("pos", "adv")
+                SearchFilter.YOJI -> senseHas("misc", "yoji")
+                SearchFilter.IDIOM -> senseHas("misc", "id") + " AND " + senseHas("pos", "exp")
+                SearchFilter.PROVERB -> senseHas("misc", "proverb")
+            }
+        }
+        return Candidates(" AND " + clauses.joinToString(" AND ") { "($it)" }, emptyList())
+    }
+
+    private fun senseHas(column: String, tag: String): String =
+        "e.id IN (SELECT entry_id FROM senses WHERE instr($column, '$tag') > 0)"
+
+    private class Candidates(val where: String, val args: List<String>)
 
     /** A kanji's page: meanings, readings, stroke paths, components and the words that use it. */
     fun kanji(literal: String, lang: String, wordLimit: Int = 30): KanjiDetail? {
@@ -75,7 +109,7 @@ class OfflineDictionary(private val sql: OfflineSql) {
         val ids = idsOf(
             sql.rows(
                 """SELECT e.id, e.rank FROM entries e
-                   WHERE e.id IN (SELECT entry_id FROM kanji WHERE text LIKE '%' || ? || '%')
+                   WHERE e.id IN (SELECT entry_id FROM kanji_chars WHERE literal = ?)
                    ORDER BY e.rank, e.id LIMIT 200""",
                 listOf(literal),
             ),
@@ -268,12 +302,15 @@ class OfflineDictionary(private val sql: OfflineSql) {
      * common first, as the web lists them.
      */
     private fun expressionsOf(id: Int, mainKanji: String, lang: String): List<Expression> {
+        // A word whose kanji contain mainKanji also has its first character, so the lookup starts from that one.
+        val first = String(Character.toChars(mainKanji.codePointAt(0)))
         val ids = idsOf(
             sql.rows(
                 """SELECT e.id, e.rank FROM entries e
-                   WHERE e.id <> ? AND e.id IN (SELECT entry_id FROM kanji WHERE instr(text, ?) > 0)
+                   WHERE e.id <> ? AND e.id IN (SELECT entry_id FROM kanji_chars WHERE literal = ?)
+                     AND e.id IN (SELECT entry_id FROM kanji WHERE instr(text, ?) > 0)
                    ORDER BY e.rank, e.id LIMIT 200""",
-                listOf(id.toString(), mainKanji),
+                listOf(id.toString(), first, mainKanji),
             ),
             200,
         )

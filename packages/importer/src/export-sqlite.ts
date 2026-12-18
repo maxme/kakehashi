@@ -55,6 +55,7 @@ out.exec(`
     PRIMARY KEY(kanji, reading));
   CREATE TABLE sentences(id INTEGER PRIMARY KEY, ja TEXT NOT NULL, en TEXT, fr TEXT, furigana TEXT);
   CREATE TABLE kanji_trees(literal TEXT PRIMARY KEY, tree TEXT NOT NULL);
+  CREATE TABLE kanji_chars(literal TEXT NOT NULL, entry_id INTEGER NOT NULL, PRIMARY KEY(literal, entry_id)) WITHOUT ROWID;
   CREATE TABLE entry_sentences(entry_id INTEGER NOT NULL, sentence_id INTEGER NOT NULL, verified INTEGER NOT NULL);
   CREATE INDEX entry_sentences_entry ON entry_sentences(entry_id);
   CREATE TABLE kanji_strokes(literal TEXT NOT NULL, position INTEGER NOT NULL, d TEXT NOT NULL);
@@ -132,6 +133,12 @@ for (const row of out.prepare("SELECT entry_id, lang, text FROM glosses").all())
       .filter(Boolean),
   );
   for (const word of words) wordInsert.run(String(row.lang), word, Number(row.entry_id));
+}
+// Each character of a word's kanji forms, so that a kanji's words are an index lookup (a LIKE '%x%' reads the whole kanji table).
+const charInsert = out.prepare("INSERT OR IGNORE INTO kanji_chars VALUES (?, ?)");
+for (const row of out.prepare("SELECT entry_id, text FROM kanji").all()) {
+  for (const literal of new Set(Array.from(String(row.text))))
+    charInsert.run(literal, Number(row.entry_id));
 }
 await copy(
   `SELECT literal, meanings_en, meanings_fr, on_readings, kun_readings, nanori, jlpt, grade, stroke_count, frequency FROM kanji`,

@@ -77,6 +77,31 @@ class OfflineDictionaryTest {
     }
 
     @Test
+    fun `a rare filter finds its words anywhere in the dictionary, not only among the first ranks`() {
+        val proverbs = dictionary.byFilters(setOf(SearchFilter.PROVERB), "en")
+        assertTrue(proverbs.isNotEmpty())
+        assertTrue(proverbs.all { SearchFilter.PROVERB.matches(it) })
+        val yoji = dictionary.byFilters(setOf(SearchFilter.YOJI), "en")
+        assertTrue(yoji.isNotEmpty())
+        assertTrue(yoji.all { SearchFilter.YOJI.matches(it) })
+    }
+
+    @Test
+    fun `a kanji page lists the words that use it`() {
+        val cat = dictionary.kanji("猫", "en")!!
+        assertTrue(cat.words.isNotEmpty())
+        assertTrue(cat.words.all { w -> w.kanji.any { it.contains("猫") } })
+        assertTrue(cat.words.any { it.id == 1467640 })
+    }
+
+    @Test
+    fun `the expressions of a word use its first kanji`() {
+        val eat = dictionary.search("食べる", "en").first()
+        val entry = dictionary.entry(eat.id, "en")!!
+        assertTrue(entry.expressions.all { it.kanji?.contains("食") == true })
+    }
+
+    @Test
     fun `an inflected form finds its dictionary word`() {
         assertTrue(dictionary.search("ochita", "en").any { it.readings.contains("おちる") })
         assertTrue(dictionary.search("おちた", "en").any { it.readings.contains("おちる") })

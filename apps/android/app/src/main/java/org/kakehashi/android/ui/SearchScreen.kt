@@ -193,7 +193,7 @@ fun SearchScreen(
                 null
             },
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-            // The search runs on Enter, as on the web: nothing is searched while typing.
+            // Enter searches at once and keeps the query in the history; typing searches after a short pause (below).
             keyboardActions = KeyboardActions(onSearch = {
                 val sides = compareQuerySides(query)
                 if (sides != null) onCompare(sides.first, sides.second) else scope.launch { viewModel.search(query) }
