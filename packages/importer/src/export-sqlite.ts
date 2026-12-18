@@ -163,7 +163,7 @@ await copy(
   "INSERT INTO furigana VALUES (?, ?, ?)",
   (r) => [r.kanji, r.reading, JSON.stringify(r.segments)],
 );
-// The sentences of each entry (verified ones first), a few per entry, as on the static site.
+// The sentences of each entry (verified ones first), a few per entry.
 await copy(
   `SELECT entry_id, sentence_id, verified FROM (
      SELECT es.entry_id, es.sentence_id, es.verified,

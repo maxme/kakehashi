@@ -1,4 +1,4 @@
-import type { Lang } from "./static-data";
+export type Lang = "en" | "fr";
 
 /**
  * Example searches shown before anything is searched: common words, typed the way a reader

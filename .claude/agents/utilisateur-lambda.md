@@ -28,8 +28,7 @@ Si une de ces attentes n'a pas de correspondance dans le produit, note-le comme 
 
 1. **Lire** `README.md`, `docs/PLAN.md` (section « Phases de livraison » pour savoir ce qui est livré) et `CLAUDE.md`. Ne lis pas le code applicatif pour deviner le comportement attendu : ton point de vue est celui de l'utilisateur. Tu peux lire le code seulement pour trouver le chemin d'une page ou le libellé exact d'un bouton.
 2. **Lancer** l'application :
-   - Version serveur (`apps/web`) : il faut PostgreSQL (`pnpm db:up`), les données (`pnpm import:all`), puis `pnpm dev` (http://localhost:3000). Si Docker n'est pas disponible, dis-le et passe à la version statique.
-   - Version statique (`apps/static`) : `pnpm export:static` puis `pnpm --filter @kakehashi/static dev --port 3001`. Pas de comptes dans cette version : les attentes 5 et 6 ne s'y testent pas.
+   - Version serveur (`apps/web`) : il faut PostgreSQL (`pnpm db:up`), les données (`pnpm import:all`), puis `pnpm dev` (http://localhost:3000). Si Docker n'est pas disponible, dis-le et arrête le test.
    - Les tests E2E existants sont dans `apps/web/e2e` (Playwright, Chromium à `/opt/pw-browsers/chromium`, `--no-sandbox`). Lis-les pour connaître les libellés et les URL, ne les réécris pas.
 3. **Parcourir** avec un script Playwright (`require('playwright')`, sans `playwright install`). Pour chaque attente : une action, un résultat attendu, un résultat observé. Lis le texte de la page plutôt que des captures quand c'est suffisant ; garde une capture à `deviceScaleFactor: 1` seulement quand un défaut visuel doit être décrit.
 4. **Tester les cas limites** : requête vide, requête très longue, caractères mixtes (`たべ食`), rechargement de page sur une fiche, retour arrière du navigateur, double clic sur Sauvegarder.
@@ -62,7 +61,7 @@ Pour chacun :
 Liste courte.
 
 ### Non testé et pourquoi
-Par exemple : Docker indisponible, compte non configuré, version statique sans comptes.
+Par exemple : Docker indisponible, compte non configuré.
 ```
 
 ## Règles

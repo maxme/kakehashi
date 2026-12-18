@@ -85,14 +85,11 @@ One command downloads and imports every source (migrations, JMdict, kanji, examp
 pnpm data:update
 ```
 
-Run it again to refresh the data; the imports are re-runnable. The static site is built from the same data with `pnpm export:static`.
+Run it again to refresh the data; the imports are re-runnable.
 
 ## Deploy
 
-There are two versions of the site, built from the same data:
-
-- **Static (GitHub Pages)**: `apps/static`. Search runs in the browser on a JSON copy of the dictionary, so it needs no server. The `GitHub Pages` workflow builds the data in CI (download, import into a temporary PostgreSQL, export) and publishes it. Settings → Pages → Source must be "GitHub Actions".
-- **Server**: `apps/web`, with the tRPC API and PostgreSQL. It runs on any Node 24 host:
+The site is `apps/web`, with the tRPC API and PostgreSQL. It runs on any Node 24 host:
 
 ```bash
 pnpm install --frozen-lockfile
@@ -102,14 +99,6 @@ pnpm --filter @kakehashi/web start     # listens on $PORT; set DATABASE_URL to t
 
 Accounts (saved lists and search history) need two more variables. `BETTER_AUTH_SECRET` signs the sessions: use a long random value in production (`openssl rand -base64 32`). `BETTER_AUTH_URL` is the public address of the site, e.g. `https://kakehashi.example.org`. Without the secret, sign-in works locally with a development secret and a warning.
 
-To build the static version locally, after `pnpm import:all`:
-
-```bash
-pnpm export:static                          # writes apps/static/public/data (about 60 MB, git-ignored)
-pnpm --filter @kakehashi/static build       # static site in apps/static/out
-```
-
-The exported files hold 3 example sentences per word (`SENTENCES_PER_ENTRY`, set to 0 for a smaller download).
 
 ## Testing
 
@@ -140,7 +129,7 @@ pnpm --filter @kakehashi/core test
 
 ## Data sources
 
-Every source is loaded by `packages/importer` (or, for machine translations, by `pnpm translate`) into PostgreSQL. The web app reads that database directly; the static site reads a JSON export of it.
+Every source is loaded by `packages/importer` (or, for machine translations, by `pnpm translate`) into PostgreSQL. The web app reads that database directly.
 
 ```mermaid
 flowchart LR
@@ -169,9 +158,6 @@ flowchart LR
   TR -- "applyMachineTranslations" --> DB
 
   DB --> WEB["apps/web<br/>Next.js server and tRPC API"]
-  DB -- "pnpm export:static" --> JSON["dictionary.json, kanji.json"]
-  JSON --> STATIC["apps/static<br/>GitHub Pages"]
-  CORE -. "search in the browser" .-> STATIC
   CORE -. "search on the server" .-> WEB
 
   WK --> INT["packages/integrations<br/>ProgressProvider (not in the UI yet)"]
