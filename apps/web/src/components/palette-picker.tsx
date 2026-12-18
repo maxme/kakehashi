@@ -3,28 +3,34 @@
 import type { Lang } from "@kakehashi/core";
 import { useEffect, useState } from "react";
 import { messages } from "@/lib/i18n";
-import { PALETTE_KEY, PALETTE_SWATCH, PALETTES, type Palette } from "@/lib/theme-constants";
+import {
+  DEFAULT_PALETTE,
+  PALETTE_KEY,
+  PALETTE_SWATCH,
+  PALETTES,
+  type Palette,
+} from "@/lib/theme-constants";
 
-/** The colour theme in effect: the saved one, otherwise matcha (the default). */
+/** The colour theme in effect: the saved one, otherwise kikyo (the default). */
 function savedPalette(): Palette {
   try {
     const saved = localStorage.getItem(PALETTE_KEY);
     if (PALETTES.includes(saved as Palette)) return saved as Palette;
   } catch {
-    // Blocked storage: matcha until the choice is made again.
+    // Blocked storage: the default until the choice is made again.
   }
-  return "matcha";
+  return DEFAULT_PALETTE;
 }
 
 /** Lets the reader pick a colour theme; it applies at once and is remembered in this browser. */
 export function PalettePicker({ lang }: { lang: Lang }) {
   const m = messages(lang).profile;
-  const [current, setCurrent] = useState<Palette>("matcha");
+  const [current, setCurrent] = useState<Palette>(DEFAULT_PALETTE);
   useEffect(() => setCurrent(savedPalette()), []);
 
   const choose = (palette: Palette) => {
     const root = document.documentElement;
-    if (palette === "matcha") delete root.dataset.palette;
+    if (palette === DEFAULT_PALETTE) delete root.dataset.palette;
     else root.dataset.palette = palette;
     try {
       localStorage.setItem(PALETTE_KEY, palette);

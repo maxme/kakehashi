@@ -13,9 +13,9 @@ class ServerSettings(context: Context) {
             putPreference(KEY_THEME, value)
         }
 
-    /** The colour palette: a key of the web app's palettes ("matcha" by default). */
+    /** The colour palette: a key of the web app's palettes ("kikyo" by default). */
     var palette: String
-        get() = prefs.getString(KEY_PALETTE, "matcha") ?: "matcha"
+        get() = prefs.getString(KEY_PALETTE, "kikyo") ?: "kikyo"
         set(value) {
             putPreference(KEY_PALETTE, value)
         }

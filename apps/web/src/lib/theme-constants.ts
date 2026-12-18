@@ -4,7 +4,7 @@ export const THEME_KEY = "theme";
 /** localStorage key for the colour theme (an accent palette, see globals.css). */
 export const PALETTE_KEY = "palette";
 
-/** Colour themes, in the order the profile page lists them. "matcha" is the default. */
+/** Colour themes, in the order the profile page lists them. */
 export const PALETTES = [
   "matcha",
   "sakura",
@@ -18,12 +18,14 @@ export const PALETTES = [
   "kaki",
 ] as const;
 export type Palette = (typeof PALETTES)[number];
+/** The colour theme when the reader has not chosen one. */
+export const DEFAULT_PALETTE: Palette = "kikyo";
 
 /**
  * Light-mode colours of each colour theme, as the three-colour swatch on the profile page and the
  * rule under the header: accent, secondary and tertiary. Each theme is one traditional combination
  * from Wada's Dictionary of Colour Combinations (as in the Traditional Japanese Colors palette),
- * combinations 170, 125, 212, 139, 228, 196, 131, 146 and 198 (Matcha is the house default).
+ * combinations 170, 125, 212, 139, 228, 196, 131, 146 and 198 (Kikyō is the house default).
  * The Sakura, Yuzu and Kaki accents are slightly darkened from the originals so that small accent
  * text stays readable (WCAG AA, 4.5:1) on the paper and on the pale accent tint.
  */

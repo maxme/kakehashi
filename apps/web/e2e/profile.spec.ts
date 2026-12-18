@@ -21,11 +21,14 @@ test("choose a colour theme on the settings page and keep it after a reload", as
   );
 
   await page.getByRole("button", { name: "Matcha" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-palette", "matcha");
+  await page.getByRole("button", { name: /Kikyō/ }).click();
   await expect(page.locator("html")).not.toHaveAttribute("data-palette", /.*/);
 });
 
 test("each colour theme sets its accent colour", async ({ page }) => {
   const accents: Record<string, string> = {
+    matcha: "#3a6330",
     sakura: "#b2336a",
     ai: "#373f68",
     yuzu: "#86621b",
