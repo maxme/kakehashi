@@ -1,5 +1,7 @@
 import { flattenComponents, kanjiReadingInWord, type Lang } from "@kakehashi/core";
-import type { EntryDetails } from "@kakehashi/db";
+import { type EntryDetails, strokePaths } from "@kakehashi/db";
+import { StrokeOrder } from "@/components/stroke-order";
+import { StrokeSteps } from "@/components/stroke-steps";
 import { entry, kanji, search } from "@/lib/data";
 
 const LABELS = {
@@ -153,6 +155,23 @@ export async function CompareDetails({ a, b, lang }: { a: string; b: string; lan
         <span className="mx-3 text-muted">/</span>
         <span lang="ja">{headerOf(right)}</span>
       </h1>
+      {[left, right].some((s) => s.kind === "kanji" && s.data) && (
+        <div className="grid gap-8 md:grid-cols-2">
+          {[left, right].map((side) => {
+            if (side.kind !== "kanji" || !side.data) return null;
+            const strokes = strokePaths(side.data.strokeSvg);
+            if (strokes.length === 0) return null;
+            return (
+              <div key={side.literal} className="space-y-4">
+                <StrokeOrder strokes={strokes} label={side.literal} lang={lang} />
+                {strokes.length > 1 && (
+                  <StrokeSteps strokes={strokes} label={side.literal} lang={lang} />
+                )}
+              </div>
+            );
+          })}
+        </div>
+      )}
       {(missing(left) || missing(right)) && (
         <p className="text-sm text-muted">
           {missing(left) && (
