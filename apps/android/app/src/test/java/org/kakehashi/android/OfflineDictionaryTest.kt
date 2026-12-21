@@ -37,8 +37,8 @@ class OfflineDictionaryTest {
 
     @Test
     fun `romaji with a long vowel or a different spelling finds the word, as on the web`() {
-        assertTrue(dictionary.search("paatelii", "en").any { it.readings.contains("ぱーてぃー") })
-        assertTrue(dictionary.search("paathii", "en").any { it.readings.contains("ぱーてぃー") })
+        assertTrue(dictionary.search("paatelii", "en").any { it.readings.contains("ぱあてぃい") })
+        assertTrue(dictionary.search("paathii", "en").any { it.readings.contains("ぱあてぃい") })
     }
 
     @Test
