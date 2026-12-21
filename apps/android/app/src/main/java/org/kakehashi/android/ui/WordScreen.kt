@@ -175,13 +175,20 @@ private fun WordContent(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(headword, fontSize = 40.sp, fontWeight = FontWeight.Bold, fontFamily = LocalWordFont.current)
+            Text(
+                headword,
+                fontSize = 40.sp,
+                fontWeight = FontWeight.Bold,
+                fontFamily = LocalWordFont.current,
+                modifier = Modifier.copyOnLongPress(headword),
+            )
             if (reading != null) {
                 Text(
                     reading,
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontFamily = LocalWordFont.current,
+                    modifier = Modifier.copyOnLongPress(reading),
                 )
             }
             Text("🔊", fontSize = 22.sp, modifier = Modifier.clickable { speak(headword) })

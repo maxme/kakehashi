@@ -217,7 +217,7 @@ fun SearchScreen(
             singleLine = true,
             placeholder = { Text("neko, ねこ, 猫, cat…") },
             suffix = if (hint != null) {
-                { Text(hint, fontSize = 16.sp, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                { Text(hint, fontSize = 16.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.copyOnLongPress(hint)) }
             } else {
                 null
             },
@@ -355,13 +355,20 @@ internal fun ResultCard(result: SearchResult, query: String = "", onClick: () ->
     Card(Modifier.fillMaxWidth().clickable(onClick = onClick)) {
         Column(Modifier.padding(12.dp)) {
             Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(headword, fontSize = 22.sp, fontWeight = FontWeight.Bold, fontFamily = LocalWordFont.current)
+                Text(
+                    headword,
+                    fontSize = 22.sp,
+                    fontWeight = FontWeight.Bold,
+                    fontFamily = LocalWordFont.current,
+                    modifier = Modifier.copyOnLongPress(headword, onClick),
+                )
                 if (reading != null) {
                     Text(
                         reading,
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         fontFamily = LocalWordFont.current,
+                        modifier = Modifier.copyOnLongPress(reading, onClick),
                     )
                 }
             }
