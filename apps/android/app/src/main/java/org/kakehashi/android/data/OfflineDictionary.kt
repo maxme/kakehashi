@@ -33,6 +33,7 @@ class OfflineDictionary(private val sql: OfflineSql) {
                 ids += idsOf(exactReading(reading), limit)
                 if (ids.size < limit) addDeinflected(reading)
                 if (ids.size < limit) ids += idsOf(prefixJapanese(q, reading), limit - ids.size)
+                if (ids.size < limit) ids += idsOf(looseReading(Kana.looseKana(reading)), limit - ids.size)
             }
         }
         if (ids.size < limit) ids += idsOf(glossMatches(q, lang), limit - ids.size)
@@ -243,6 +244,14 @@ class OfflineDictionary(private val sql: OfflineSql) {
     }
 
     private fun marks(count: Int): String = List(count) { "?" }.joinToString(",")
+
+    /** Words whose reading has the same forgiving spelling key (see Kana.looseKana), as the web does. */
+    private fun looseReading(key: String): List<Row> = sql.rows(
+        """SELECT e.id, e.rank FROM entries e
+           WHERE e.id IN (SELECT entry_id FROM readings WHERE loose = ?)
+           ORDER BY e.rank, e.id LIMIT 200""",
+        listOf(key),
+    )
 
     private fun exactReading(hiragana: String): List<Row> = sql.rows(
         """SELECT e.id, e.rank FROM entries e

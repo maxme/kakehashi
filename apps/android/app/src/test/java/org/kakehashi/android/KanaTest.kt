@@ -47,9 +47,40 @@ class KanaTest {
     }
 
     @Test
+    fun `rare romaji forms are read as on the web`() {
+        assertEquals("てぃ", Kana.hiraganaHint("thi"))
+        assertEquals("うぃ", Kana.hiraganaHint("wi"))
+        assertEquals("うぇ", Kana.hiraganaHint("we"))
+        assertEquals("う", Kana.hiraganaHint("wu"))
+        assertEquals("いぇ", Kana.hiraganaHint("ye"))
+        assertEquals("じぇ", Kana.hiraganaHint("je"))
+        assertEquals("ゔぁ", Kana.hiraganaHint("va"))
+        assertEquals("くぁ", Kana.hiraganaHint("qa"))
+        assertEquals("つぁ", Kana.hiraganaHint("tsa"))
+        assertEquals("くぁ", Kana.hiraganaHint("kwa"))
+        assertEquals("ふぅ", Kana.hiraganaHint("fwu"))
+        assertEquals("ぁ", Kana.hiraganaHint("xa"))
+        assertEquals("ぃ", Kana.hiraganaHint("li"))
+        assertEquals("っ", Kana.hiraganaHint("xtu"))
+        assertEquals("っ", Kana.hiraganaHint("ltu"))
+        assertEquals("ん", Kana.hiraganaHint("xn"))
+        assertEquals("ぱあてぃい", Kana.hiraganaHint("paatelii"))
+        assertEquals("ぱあてぃい", Kana.hiraganaHint("paathii"))
+    }
+
+    @Test
     fun `nn before a vowel keeps its vowel`() {
         assertEquals("おんな", Kana.hiraganaHint("onna"))
         assertEquals("こんにち", Kana.hiraganaHint("konnichi"))
+    }
+
+    @Test
+    fun `the forgiving key of a reading ignores long vowels, small tsu and a ん before な-row`() {
+        assertEquals("ぱてぃ", Kana.looseKana("ぱーてぃー"))
+        assertEquals(Kana.looseKana("ぱーてぃー"), Kana.looseKana("ぱあてぃい"))
+        assertEquals(Kana.looseKana("こにちは"), Kana.looseKana("こんにちは"))
+        assertEquals(Kana.looseKana("がっこう"), Kana.looseKana("がこう"))
+        assertEquals("かんじ", Kana.looseKana("かんじ"))
     }
 
     @Test

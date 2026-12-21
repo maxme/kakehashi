@@ -36,6 +36,12 @@ class OfflineDictionaryTest {
     }
 
     @Test
+    fun `romaji with a long vowel or a different spelling finds the word, as on the web`() {
+        assertTrue(dictionary.search("paatelii", "en").any { it.readings.contains("ぱーてぃー") })
+        assertTrue(dictionary.search("paathii", "en").any { it.readings.contains("ぱーてぃー") })
+    }
+
+    @Test
     fun `an English word finds the words whose gloss has it`() {
         val results = dictionary.search("cat", "en")
         assertTrue(results.any { it.id == 1467640 })

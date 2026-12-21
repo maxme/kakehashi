@@ -20,6 +20,31 @@ describe("n before y and doubled n (IME rule)", () => {
   });
 });
 
+describe("rare romaji forms (the same table as Kana.kt)", () => {
+  it.each([
+    ["thi", "てぃ"],
+    ["wi", "うぃ"],
+    ["we", "うぇ"],
+    ["wu", "う"],
+    ["ye", "いぇ"],
+    ["je", "じぇ"],
+    ["va", "ゔぁ"],
+    ["qa", "くぁ"],
+    ["tsa", "つぁ"],
+    ["kwa", "くぁ"],
+    ["fwu", "ふぅ"],
+    ["xa", "ぁ"],
+    ["li", "ぃ"],
+    ["xtu", "っ"],
+    ["ltu", "っ"],
+    ["xn", "ん"],
+    ["kka", "っか"],
+    ["nna", "んな"],
+  ])("%s → %s", (typed, kana) => {
+    expect(romajiToHiragana(typed)).toBe(kana);
+  });
+});
+
 describe("looseKana", () => {
   it.each([
     ["konichiwa", "こんにちは"],
@@ -35,6 +60,9 @@ describe("looseKana", () => {
     ["kohi", "こーひー"],
     ["arigato", "ありがとう"],
     ["sayonara", "さようなら"],
+    ["paatelii", "ぱーてぃー"],
+    ["paathii", "ぱーてぃー"],
+    ["mikaduki", "みかづき"],
   ])("%s matches %s", (typed, word) => {
     expect(loose(typed)).toBe(looseKana(word));
   });

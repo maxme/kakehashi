@@ -2,7 +2,7 @@ import { mkdirSync, rmSync, statSync } from "node:fs";
 import { dirname } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { fileURLToPath } from "node:url";
-import { fold } from "@kakehashi/core";
+import { fold, looseKana } from "@kakehashi/core";
 import { createDb } from "@kakehashi/db";
 
 /**
@@ -37,8 +37,9 @@ out.exec(`
   CREATE INDEX kanji_text ON kanji(text);
   CREATE INDEX kanji_entry ON kanji(entry_id);
   CREATE TABLE readings(entry_id INTEGER NOT NULL, position INTEGER NOT NULL, text TEXT NOT NULL,
-    hiragana TEXT NOT NULL, romaji TEXT NOT NULL, no_kanji INTEGER NOT NULL, restrict_to TEXT NOT NULL);
+    hiragana TEXT NOT NULL, romaji TEXT NOT NULL, no_kanji INTEGER NOT NULL, restrict_to TEXT NOT NULL, loose TEXT NOT NULL);
   CREATE INDEX readings_hiragana ON readings(hiragana);
+  CREATE INDEX readings_loose ON readings(loose);
   CREATE INDEX readings_entry ON readings(entry_id);
   CREATE TABLE senses(id INTEGER PRIMARY KEY, entry_id INTEGER NOT NULL, position INTEGER NOT NULL,
     pos TEXT NOT NULL, misc TEXT NOT NULL, info TEXT);
@@ -99,7 +100,7 @@ await copy(
 await copy(
   `SELECT entry_id, position, text, hiragana, romaji, no_kanji, restrict_to FROM entry_readings ORDER BY entry_id, position`,
   [],
-  "INSERT INTO readings VALUES (?, ?, ?, ?, ?, ?, ?)",
+  "INSERT INTO readings VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
   (r) => [
     r.entry_id,
     r.position,
@@ -108,6 +109,7 @@ await copy(
     r.romaji,
     r.no_kanji ? 1 : 0,
     arr(r.restrict_to),
+    looseKana(String(r.hiragana)),
   ],
 );
 await copy(
