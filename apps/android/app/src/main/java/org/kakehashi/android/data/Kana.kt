@@ -10,13 +10,16 @@ object Kana {
         put("a", "あ"); put("i", "い"); put("u", "う"); put("e", "え"); put("o", "お")
         val table = listOf(
             listOf("ka", "か"), listOf("ki", "き"), listOf("ku", "く"), listOf("ke", "け"), listOf("ko", "こ"),
+            listOf("ca", "か"), listOf("ci", "き"), listOf("cu", "く"), listOf("ce", "け"), listOf("co", "こ"),
             listOf("ga", "が"), listOf("gi", "ぎ"), listOf("gu", "ぐ"), listOf("ge", "げ"), listOf("go", "ご"),
             listOf("sa", "さ"), listOf("shi", "し"), listOf("si", "し"), listOf("su", "す"), listOf("se", "せ"), listOf("so", "そ"),
             listOf("za", "ざ"), listOf("ji", "じ"), listOf("zi", "じ"), listOf("zu", "ず"), listOf("ze", "ぜ"), listOf("zo", "ぞ"),
             listOf("ta", "た"), listOf("chi", "ち"), listOf("ti", "ち"), listOf("tsu", "つ"), listOf("tu", "つ"), listOf("te", "て"), listOf("to", "と"),
             listOf("da", "だ"), listOf("de", "で"), listOf("do", "ど"),
+            listOf("di", "ぢ"), listOf("du", "づ"),
             listOf("na", "な"), listOf("ni", "に"), listOf("nu", "ぬ"), listOf("ne", "ね"), listOf("no", "の"),
             listOf("ha", "は"), listOf("hi", "ひ"), listOf("fu", "ふ"), listOf("hu", "ふ"), listOf("he", "へ"), listOf("ho", "ほ"),
+            listOf("fa", "ふぁ"), listOf("fi", "ふぃ"), listOf("fe", "ふぇ"), listOf("fo", "ふぉ"),
             listOf("ba", "ば"), listOf("bi", "び"), listOf("bu", "ぶ"), listOf("be", "べ"), listOf("bo", "ぼ"),
             listOf("pa", "ぱ"), listOf("pi", "ぴ"), listOf("pu", "ぷ"), listOf("pe", "ぺ"), listOf("po", "ぽ"),
             listOf("ma", "ま"), listOf("mi", "み"), listOf("mu", "む"), listOf("me", "め"), listOf("mo", "も"),
@@ -34,6 +37,7 @@ object Kana {
             listOf("pya", "ぴゃ"), listOf("pyu", "ぴゅ"), listOf("pyo", "ぴょ"),
             listOf("mya", "みゃ"), listOf("myu", "みゅ"), listOf("myo", "みょ"),
             listOf("rya", "りゃ"), listOf("ryu", "りゅ"), listOf("ryo", "りょ"),
+            listOf("dya", "ぢゃ"), listOf("dyu", "ぢゅ"), listOf("dyo", "ぢょ"),
         )
         for ((romaji, kana) in table) put(romaji, kana)
     }

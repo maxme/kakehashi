@@ -32,6 +32,21 @@ class KanaTest {
     }
 
     @Test
+    fun `du and di are づ and ぢ, as on the web`() {
+        assertEquals("みかづき", Kana.hiraganaHint("mikaduki"))
+        assertEquals("ぢどう", Kana.hiraganaHint("didou"))
+        assertEquals("つづく", Kana.hiraganaHint("tsuduku"))
+        assertEquals("ぢゃ", Kana.hiraganaHint("dya"))
+        assertEquals("がっこう", Kana.hiraganaHint("gakkou"))
+    }
+
+    @Test
+    fun `ca, ci, cu, ce, co and fa, fi, fe, fo are read as on the web`() {
+        assertEquals("かこ", Kana.hiraganaHint("caco"))
+        assertEquals("ふぁいる", Kana.hiraganaHint("fairu"))
+    }
+
+    @Test
     fun `nn before a vowel keeps its vowel`() {
         assertEquals("おんな", Kana.hiraganaHint("onna"))
         assertEquals("こんにち", Kana.hiraganaHint("konnichi"))
