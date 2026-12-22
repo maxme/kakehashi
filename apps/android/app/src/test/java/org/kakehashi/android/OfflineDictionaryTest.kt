@@ -93,6 +93,13 @@ class OfflineDictionaryTest {
     }
 
     @Test
+    fun `a tag filter reads every sense, even one without a gloss in the language shown`() {
+        // 犬猿の仲: its idiom sense has no French gloss, so the French results do not show that sense.
+        val found = dictionary.withFilters(dictionary.search("犬猿の仲", "fr"), setOf(SearchFilter.IDIOM))
+        assertTrue(found.any { it.id == 1258340 })
+    }
+
+    @Test
     fun `a kanji page lists the words that use it`() {
         val cat = dictionary.kanji("猫", "en")!!
         assertTrue(cat.words.isNotEmpty())

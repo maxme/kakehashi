@@ -65,7 +65,6 @@ import org.kakehashi.android.data.parseFilterWords
 import org.kakehashi.android.data.LocalStore
 import org.kakehashi.android.data.OfflineDictionary
 import org.kakehashi.android.data.SearchResult
-import org.kakehashi.android.data.filterResults
 
 /**
  * Search state, entirely on the phone. The results follow the typing; Enter also records the search
@@ -123,7 +122,7 @@ class SearchViewModel(
                 // only some of them, and the order is applied to the words found, not to the first 30 only.
                 val pool = if (filters.isEmpty() && sort == SearchSort.RELEVANCE) wanted else maxOf(300, wanted)
                 val matches = dictionary.search(text, language, limit = pool)
-                sortResults(filterResults(matches, filters), sort)
+                sortResults(dictionary.withFilters(matches, filters), sort)
             }
             _hasMore.value = found.size > shown
             _results.value = found.take(shown)

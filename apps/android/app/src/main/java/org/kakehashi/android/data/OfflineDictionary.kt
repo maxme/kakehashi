@@ -59,10 +59,31 @@ class OfflineDictionary(private val sql: OfflineSql) {
             if (rows.isEmpty()) return found.take(limit)
             afterRank = rows.last().getValue("rank")!!.toInt()
             afterId = rows.last().getValue("id")!!.toInt()
-            found += filterResults(resultsFor(idsOf(rows, rows.size), lang), filters)
+            found += withFilters(resultsFor(idsOf(rows, rows.size), lang), filters)
             if (found.size >= limit) return found.take(limit)
         }
         return found.take(limit)
+    }
+
+    /**
+     * The results that have every filter. The filters test the tags of all the senses, as the SQL candidates
+     * do: a sense without a gloss in the language shown still counts, so #id finds 犬猿の仲 in French too.
+     */
+    fun withFilters(results: List<SearchResult>, filters: Set<SearchFilter>): List<SearchResult> {
+        if (filters.isEmpty()) return results
+        val tags = tagsOf(results.map { it.id })
+        return results.filter { result -> filters.all { it.matches(result.copy(senses = tags[result.id].orEmpty())) } }
+    }
+
+    /** The part-of-speech and misc tags of every sense of some entries, whatever the gloss language shown. */
+    private fun tagsOf(ids: List<Int>): Map<Int, List<SearchSense>> {
+        if (ids.isEmpty()) return emptyMap()
+        return sql.rows(
+            "SELECT entry_id, pos, misc FROM senses WHERE entry_id IN (${ids.joinToString(",")}) ORDER BY entry_id, position",
+        ).groupBy(
+            { it.getValue("entry_id")!!.toInt() },
+            { SearchSense(partsOfSpeech = splitList(it["pos"]), misc = splitList(it["misc"])) },
+        )
     }
 
     /**

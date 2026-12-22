@@ -49,7 +49,3 @@ private fun misc(pattern: String): (SearchResult) -> Boolean {
     val regex = Regex(pattern)
     return { result -> result.senses.any { sense -> sense.misc.any(regex::containsMatchIn) } }
 }
-
-/** The results that match every chosen filter (all results when none is chosen). */
-fun filterResults(results: List<SearchResult>, filters: Set<SearchFilter>): List<SearchResult> =
-    if (filters.isEmpty()) results else results.filter { result -> filters.all { it.matches(result) } }
