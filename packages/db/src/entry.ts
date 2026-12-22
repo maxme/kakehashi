@@ -316,7 +316,13 @@ export interface KanjiDetails {
   /** Components that have their own kanji page. */
   linkedComponents: string[];
   /** Common words written with this kanji. */
-  words: { id: number; text: string; reading: string }[];
+  words: {
+    id: number;
+    text: string;
+    reading: string;
+    /** First gloss in each language. */
+    gloss: Partial<Record<GlossLang, string>>;
+  }[];
 }
 
 const WORD_LIMIT = 12;
@@ -340,6 +346,25 @@ export async function getKanji(db: Db, literal: string): Promise<KanjiDetails | 
       LIMIT ${WORD_LIMIT}`),
   ]);
 
+  const glossRows =
+    words.length === 0
+      ? []
+      : await db
+          .selectDistinctOn([senses.entryId, glosses.lang], {
+            entryId: senses.entryId,
+            lang: glosses.lang,
+            text: glosses.text,
+          })
+          .from(senses)
+          .innerJoin(glosses, eq(glosses.senseId, senses.id))
+          .where(
+            inArray(
+              senses.entryId,
+              words.map((w) => w.id),
+            ),
+          )
+          .orderBy(senses.entryId, glosses.lang, asc(senses.position), asc(glosses.position));
+
   return {
     literal: k.literal,
     strokeCount: k.strokeCount,
@@ -354,7 +379,14 @@ export async function getKanji(db: Db, literal: string): Promise<KanjiDetails | 
     strokeSvg: k.strokeSvg,
     componentTree: k.componentTree,
     linkedComponents: linked.map((r) => r.literal),
-    words: words.map((w) => ({ id: w.id, text: w.text, reading: w.reading })),
+    words: words.map((w) => ({
+      id: w.id,
+      text: w.text,
+      reading: w.reading,
+      gloss: Object.fromEntries(
+        glossRows.filter((g) => g.entryId === w.id).map((g) => [g.lang, g.text]),
+      ),
+    })),
   };
 }
 

@@ -44,7 +44,7 @@ export function HistoryView({ lang }: { lang: Lang }) {
       <div className="flex items-baseline justify-between gap-4">
         <h1 className="text-3xl font-bold">{m.account.historyTitle}</h1>
         {rows.length > 0 && (
-          <button type="button" onClick={clear} className="text-sm text-muted hover:text-red-600">
+          <button type="button" onClick={clear} className="text-sm text-muted hover:text-danger">
             {m.lists.clearHistory}
           </button>
         )}

@@ -7,7 +7,7 @@ export function HomeLink({ lang }: { lang: Lang }) {
   return (
     <Link
       href="/"
-      className="group flex shrink-0 items-center gap-2.5"
+      className="group mr-auto flex shrink-0 items-center gap-2.5 sm:mr-0"
       aria-label={messages(lang).homeLabel}
     >
       {/* A seal (hanko) with 橋, slightly turned as if stamped by hand. */}
@@ -25,7 +25,7 @@ export function HomeLink({ lang }: { lang: Lang }) {
         {messages(lang).siteName}
       </span>
       {/* Build version (number of commits), set in next.config.ts. */}
-      {VERSION && <span className="text-xs text-muted/70">v{VERSION}</span>}
+      {VERSION && <span className="hidden text-xs text-muted sm:inline">v{VERSION}</span>}
     </Link>
   );
 }

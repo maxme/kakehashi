@@ -62,7 +62,7 @@ export function ListsView({ lang }: { lang: Lang }) {
           maxLength={60}
           placeholder={m.lists.newListName}
           aria-label={m.lists.newListName}
-          className="min-w-0 flex-1 rounded-xl border border-line bg-surface px-3 py-2 outline-none focus:border-accent"
+          className="min-w-0 flex-1 rounded-xl border border-field bg-surface px-3 py-2 outline-none focus:border-accent"
         />
         <button
           type="submit"
@@ -74,7 +74,7 @@ export function ListsView({ lang }: { lang: Lang }) {
       </form>
 
       {error && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-danger">
           {error}
         </p>
       )}
@@ -93,7 +93,7 @@ export function ListsView({ lang }: { lang: Lang }) {
                 <button
                   type="button"
                   onClick={() => remove(list)}
-                  className="text-sm text-muted hover:text-red-600"
+                  className="text-sm text-muted hover:text-danger"
                 >
                   {m.lists.delete}
                 </button>

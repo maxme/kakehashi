@@ -59,7 +59,7 @@ const EN = {
     title: "Licences and sources",
     intro: "The dictionary is built from these open data sources. Each one keeps its own licence.",
     machine:
-      "Machine translations (French, and some kanji meanings) come from a local language model.",
+      "Machine translations (French, and some kanji meanings) are made by language models, mostly Claude Haiku 5.5.",
     sources: [
       {
         name: "JMdict and KANJIDIC2 (EDRDG)",
@@ -153,8 +153,6 @@ const EN = {
     sortApply: "Apply",
     results: "Results",
     breadcrumb: "Breadcrumb",
-    frequencyTop: (n: number) => `top ${n}`,
-    frequencyTopTitle: "Best rank in the frequency lists",
     activeFilters: "Filters:",
     removeFilter: (tag: string) => `Remove the ${tag} filter`,
     withoutFilters: "Search without the filters",
@@ -183,6 +181,7 @@ const EN = {
     meanings: "Meanings",
     kanji: "Kanji",
     examples: "Examples",
+    moreExamples: (n: number) => (n === 1 ? "Show 1 more example" : `Show ${n} more examples`),
     expressions: "Common expressions",
     frequency: (source: string, rank: number) => `${frequencySource(source, "en")} #${rank}`,
     frequencyHint: "How common this word is in that kind of text. #1 is the most common.",
@@ -225,6 +224,7 @@ const EN = {
   >,
   stroke: {
     replay: "Replay stroke order",
+    again: "Replay",
     of: (literal: string) => `Stroke order of ${literal}`,
     step: (literal: string, n: number) => `${literal}, stroke ${n}`,
     byStep: "Stroke by stroke",
@@ -265,7 +265,13 @@ const EN = {
     clearHistory: "Clear history",
     confirmClearHistory: "Clear your search history?",
   },
-  nav: { account: "Account", lists: "Lists", history: "History", profile: "Profile" },
+  nav: {
+    account: "Account",
+    lists: "Lists",
+    history: "History",
+    licences: "Licences",
+    menu: "Menu",
+  },
   settings: {
     title: "Settings",
     intro: "How the dictionary looks on this browser. Choices are remembered here.",
@@ -447,7 +453,7 @@ const FR: Messages = {
     intro:
       "Le dictionnaire est construit à partir de ces sources de données ouvertes. Chacune garde sa propre licence.",
     machine:
-      "Les traductions automatiques (français, et certains sens de kanji) viennent d'un modèle de langue local.",
+      "Les traductions automatiques (français, et certains sens de kanji) sont faites par des modèles de langue, surtout Claude Haiku 5.5.",
     sources: [
       {
         name: "JMdict and KANJIDIC2 (EDRDG)",
@@ -541,8 +547,6 @@ const FR: Messages = {
     sortApply: "Appliquer",
     results: "Résultats",
     breadcrumb: "Fil d'Ariane",
-    frequencyTop: (n: number) => `top ${n}`,
-    frequencyTopTitle: "Meilleur rang dans les listes de fréquence",
     activeFilters: "Filtres :",
     removeFilter: (tag: string) => `Retirer le filtre ${tag}`,
     withoutFilters: "Chercher sans les filtres",
@@ -571,6 +575,8 @@ const FR: Messages = {
     meanings: "Sens",
     kanji: "Kanji",
     examples: "Exemples",
+    moreExamples: (n: number) =>
+      n === 1 ? "Afficher l'autre phrase" : `Afficher les ${n} autres phrases`,
     expressions: "Expressions courantes",
     frequency: (source: string, rank: number) => `${frequencySource(source, "fr")} n° ${rank}`,
     frequencyHint: "Rang de ce mot dans ce type de texte. n° 1 est le plus courant.",
@@ -613,6 +619,7 @@ const FR: Messages = {
   >,
   stroke: {
     replay: "Revoir l'ordre des traits",
+    again: "Rejouer",
     of: (literal: string) => `Ordre des traits de ${literal}`,
     step: (literal: string, n: number) => `${literal}, trait ${n}`,
     byStep: "Trait par trait",
@@ -654,7 +661,13 @@ const FR: Messages = {
     clearHistory: "Effacer l'historique",
     confirmClearHistory: "Effacer l'historique de recherche ?",
   },
-  nav: { account: "Compte", lists: "Listes", history: "Historique", profile: "Profil" },
+  nav: {
+    account: "Compte",
+    lists: "Listes",
+    history: "Historique",
+    licences: "Licences",
+    menu: "Menu",
+  },
   settings: {
     title: "Paramètres",
     intro: "L'apparence du dictionnaire sur ce navigateur. Les choix sont mémorisés ici.",

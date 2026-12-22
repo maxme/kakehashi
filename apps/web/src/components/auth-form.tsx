@@ -8,7 +8,7 @@ import { messages } from "@/lib/i18n";
 import { syncLocalHistory } from "@/lib/local-history";
 
 const field =
-  "mt-1 w-full rounded-xl border border-line bg-surface px-3 py-2 text-base outline-none focus:border-accent";
+  "mt-1 w-full rounded-xl border border-field bg-surface px-3 py-2 text-base outline-none focus:border-accent";
 
 /** Sign in or create an account with email and password. */
 export function AuthForm({ lang }: { lang: Lang }) {
@@ -83,7 +83,7 @@ export function AuthForm({ lang }: { lang: Lang }) {
           )}
         </label>
         {error && (
-          <p role="alert" className="text-sm text-red-600">
+          <p role="alert" className="text-sm text-danger">
             {error}
           </p>
         )}

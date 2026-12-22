@@ -30,8 +30,13 @@ test("a reader reports an error on a word and an administrator resolves it", asy
   const message = `wrong reading ${Date.now()}`;
   const reporter = await signedIn(browser, reporterEmail);
   await reporter.page.goto("/search?q=neko&id=1467640");
-  await reporter.page.getByRole("button", { name: "Report an error" }).click();
-  await reporter.page.getByRole("combobox").selectOption("reading");
+  const kind = reporter.page.getByRole("combobox", { name: "What is wrong" });
+  // The button is there before the page is interactive: click until the form opens.
+  await expect(async () => {
+    await reporter.page.getByRole("button", { name: "Report an error" }).click({ timeout: 1000 });
+    await expect(kind).toBeVisible({ timeout: 1000 });
+  }).toPass();
+  await kind.selectOption("reading");
   await reporter.page.getByRole("textbox", { name: "Details" }).fill(message);
   await reporter.page.getByRole("button", { name: "Send the report" }).click();
   await expect(reporter.page.getByText("Thank you.")).toBeVisible();

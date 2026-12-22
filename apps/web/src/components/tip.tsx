@@ -52,7 +52,7 @@ export function Tip({ tip, children }: { tip: ReactNode; children: ReactNode }) 
         aria-describedby={id}
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
-        className="inline-flex cursor-help items-center rounded-full outline-offset-2 focus-visible:outline-2 focus-visible:outline-accent"
+        className="relative inline-flex cursor-help items-center after:absolute after:-inset-x-1 after:-inset-y-3 rounded-full outline-offset-2 focus-visible:outline-2 focus-visible:outline-accent"
       >
         {children}
       </button>

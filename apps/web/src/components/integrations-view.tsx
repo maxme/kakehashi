@@ -78,7 +78,7 @@ export function IntegrationsView({ lang }: { lang: Lang }) {
             autoComplete="off"
             value={token}
             onChange={(e) => setToken(e.target.value)}
-            className="w-full rounded-xl border border-line bg-surface px-3 py-2"
+            className="w-full rounded-xl border border-field bg-surface px-3 py-2"
           />
         </label>
         <button
@@ -103,7 +103,7 @@ export function IntegrationsView({ lang }: { lang: Lang }) {
         {status.lastSyncedAt &&
           ` · ${m.lastSync} ${new Date(status.lastSyncedAt).toLocaleString(lang)}`}
       </p>
-      {status.lastError && <p className="text-sm text-red-600">{m.lastError(status.lastError)}</p>}
+      {status.lastError && <p className="text-sm text-danger">{m.lastError(status.lastError)}</p>}
       <div className="flex gap-3">
         <button
           type="button"
@@ -117,7 +117,7 @@ export function IntegrationsView({ lang }: { lang: Lang }) {
           type="button"
           disabled={busy}
           onClick={() => run(() => trpc.integrations.disconnect.mutate(), m.disconnected)}
-          className="rounded-full border border-line px-4 py-2 text-sm hover:border-red-500 disabled:opacity-50"
+          className="rounded-full border border-line px-4 py-2 text-sm hover:border-danger disabled:opacity-50"
         >
           {m.disconnect}
         </button>

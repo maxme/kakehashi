@@ -1,4 +1,7 @@
+import { frequencyLevel, type Lang } from "@kakehashi/core";
 import type { ReactNode } from "react";
+import { messages } from "@/lib/i18n";
+import { isCommon } from "@/lib/labels";
 
 export function Badge({
   children,
@@ -18,6 +21,54 @@ export function Badge({
     >
       {children}
     </span>
+  );
+}
+
+/** Five bars, filled up to a word's frequency level (see frequencyLevel). */
+export function FrequencyBars({ level }: { level: number }) {
+  return (
+    <span aria-hidden className="flex items-end gap-0.5">
+      {[1, 2, 3, 4, 5].map((n) => (
+        <span
+          key={n}
+          className={`w-1 rounded-sm ${n <= level ? "bg-accent" : "bg-line"}`}
+          style={{ height: `${4 + n * 2}px` }}
+        />
+      ))}
+    </span>
+  );
+}
+
+/**
+ * A word's badges in a list: its JLPT level and one sign of how common it is. The bars show its
+ * best rank in the frequency lists (nothing past the 30,000 first words); "common" is only for
+ * the words that no list has.
+ */
+export function WordBadges({
+  rank,
+  frequency,
+  jlpt,
+  lang,
+}: {
+  rank: number;
+  frequency: number | null;
+  jlpt: number | null;
+  lang: Lang;
+}) {
+  const m = messages(lang);
+  const level = frequency ? frequencyLevel(frequency) : null;
+  const label = level && m.word.frequencyLevels[level - 1];
+  return (
+    <>
+      {jlpt && <Badge title="OpenJLPT">JLPT N{jlpt}</Badge>}
+      {level === null && isCommon(rank) && <Badge tone="accent">{m.search.common}</Badge>}
+      {level !== null && level > 1 && (
+        <span title={label ?? undefined} className="inline-flex">
+          <FrequencyBars level={level} />
+          <span className="sr-only">{label}</span>
+        </span>
+      )}
+    </>
   );
 }
 

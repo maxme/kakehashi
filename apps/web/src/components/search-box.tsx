@@ -119,7 +119,7 @@ export function SearchBox({ lang }: { lang: Lang }) {
             setComposing(false);
             setValue(e.currentTarget.value);
           }}
-          className="h-10 w-full rounded-full border border-line bg-surface pr-10 pl-10 text-base text-ink shadow-sm outline-none transition placeholder:text-muted/70 focus:border-accent focus:ring-4 focus:ring-accent/15 [&::-webkit-search-cancel-button]:appearance-none"
+          className="h-10 w-full rounded-full border border-field bg-surface pr-10 pl-10 text-base text-ink shadow-sm outline-none transition placeholder:text-muted focus:border-accent focus:ring-4 focus:ring-accent/15 [&::-webkit-search-cancel-button]:appearance-none"
         />
         <kbd
           className={`pointer-events-none absolute top-1/2 right-4 hidden -translate-y-1/2 rounded border border-line px-1.5 font-sans text-xs text-muted sm:block ${value ? "opacity-0" : ""}`}
@@ -136,7 +136,7 @@ export function SearchBox({ lang }: { lang: Lang }) {
         {hint && (
           <span
             lang="ja"
-            className="pointer-events-none absolute top-1/2 -translate-y-1/2 whitespace-nowrap font-word-jp text-sm text-muted/80"
+            className="pointer-events-none absolute top-1/2 -translate-y-1/2 whitespace-nowrap font-word-jp text-sm text-muted"
             style={{ left: hintLeft }}
           >
             {hint}

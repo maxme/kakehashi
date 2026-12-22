@@ -123,13 +123,18 @@ export async function KanjiDetails({
               <li key={w.id}>
                 <Link
                   href={`/search?q=${encodeURIComponent(w.text)}&id=${w.id}`}
-                  className="flex items-baseline gap-2 rounded-xl bg-surface px-3 py-2 shadow-(--shadow-card) transition hover:-translate-y-px hover:shadow-(--shadow-lift)"
+                  className="block h-full rounded-xl bg-surface px-3 py-2 shadow-(--shadow-card) transition hover:-translate-y-px hover:shadow-(--shadow-lift)"
                 >
-                  <span lang="ja" className="shrink-0 whitespace-nowrap text-lg font-medium">
-                    {w.text}
+                  <span className="flex items-baseline gap-2">
+                    <span lang="ja" className="shrink-0 whitespace-nowrap text-lg font-medium">
+                      {w.text}
+                    </span>
+                    <span lang="ja" className="truncate text-sm text-muted">
+                      {w.reading}
+                    </span>
                   </span>
-                  <span lang="ja" className="truncate text-sm text-muted">
-                    {w.reading}
+                  <span className="block truncate text-sm text-muted">
+                    {w.gloss[lang] ?? w.gloss.en}
                   </span>
                 </Link>
               </li>
@@ -157,7 +162,7 @@ function Readings({
     <div className="flex gap-4">
       <dt className="w-24 shrink-0 pt-1 text-sm text-muted">
         {label}
-        <span className="block text-xs text-muted/80">{hint}</span>
+        <span className="block text-xs text-muted">{hint}</span>
       </dt>
       <dd lang="ja" className="flex flex-wrap gap-x-4 gap-y-1 text-xl">
         {readings.map((r) => (

@@ -80,11 +80,11 @@ export function AdminUsers({ lang, selfId }: { lang: Lang; selfId: string }) {
           onChange={(e) => setSearch(e.target.value)}
           placeholder={m.search}
           aria-label={m.search}
-          className="min-w-0 flex-1 rounded-xl border border-line bg-surface px-3 py-2 text-base outline-none focus:border-accent"
+          className="min-w-0 flex-1 rounded-xl border border-field bg-surface px-3 py-2 text-base outline-none focus:border-accent"
         />
       </form>
       {error && (
-        <p role="alert" className="text-sm text-red-700 dark:text-red-400">
+        <p role="alert" className="text-sm text-danger">
           {error}
         </p>
       )}
@@ -145,7 +145,7 @@ export function AdminUsers({ lang, selfId }: { lang: Lang; selfId: string }) {
                     if (window.confirm(m.confirmRemove(u.email)))
                       act(() => authClient.admin.removeUser({ userId: u.id }));
                   }}
-                  className="rounded-full border border-line px-3 py-1 text-red-700 hover:border-red-700 disabled:opacity-40 dark:text-red-400"
+                  className="rounded-full border border-line px-3 py-1 text-danger hover:border-danger disabled:opacity-40 dark:text-red-400"
                 >
                   {m.remove}
                 </button>

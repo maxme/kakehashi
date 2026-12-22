@@ -156,7 +156,7 @@ export async function CompareDetails({ a, b, lang }: { a: string; b: string; lan
         <span lang="ja">{headerOf(right)}</span>
       </h1>
       {[left, right].some((s) => s.kind === "kanji" && s.data) && (
-        <div className="grid gap-8 md:grid-cols-2">
+        <div className="grid grid-cols-2 gap-4 md:gap-8">
           {[left, right].map((side) => {
             if (side.kind !== "kanji" || !side.data) return null;
             const strokes = strokePaths(side.data.strokeSvg);

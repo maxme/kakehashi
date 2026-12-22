@@ -24,7 +24,7 @@ export function SortSelect({ query, sort, lang }: { query: string; sort: SearchS
         name="sort"
         defaultValue={sort}
         onChange={(e) => e.currentTarget.form?.requestSubmit()}
-        className="rounded-md border border-line bg-surface px-2 py-1 text-ink"
+        className="rounded-md border border-field bg-surface px-2 py-1 text-ink"
       >
         {(["relevance", "frequency", "jlpt-n5-first", "jlpt-n1-first"] as const).map((value) => (
           <option key={value} value={value}>

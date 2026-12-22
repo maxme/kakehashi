@@ -72,7 +72,7 @@ interface ProgressProvider { id: string; validateToken(t): Promise<UserInfo>; fe
 - Affichage : badges discrets sur les fiches (« WK niv. 12 · Guru », « Bunpro N4 · appris ») et filtres « connu / pas encore vu » dans les listes.
 
 ## UI / UX
-- Une seule mise en page dès l'accueil : barre de recherche dans l'en-tête (focus à l'arrivée), liste à gauche, mot sélectionné à droite (premier résultat par défaut) ; exemples et guide avant toute recherche. Recherche instantanée, raccourcis `/` et `⌘K`. Pas de grande barre centrée.
+- Une seule mise en page dès l'accueil : barre de recherche dans l'en-tête (focus à l'arrivée), liste à gauche, mot sélectionné à droite (premier résultat par défaut) ; exemples et guide avant toute recherche. La recherche part à la touche Entrée, pas à la frappe (choix voulu ; l'app Android, hors ligne, suit la frappe). Raccourcis `/` et `⌘K`. Pas de grande barre centrée.
 - **Fiche mot** (dans le panneau à côté des résultats, pas de page séparée ; kanji avec animation des traits) : forme principale avec furigana, toutes les lectures, sens groupés par catégorie grammaticale, onglets EN / FR (préférence mémorisée), phrases d'exemple avec furigana activables, kanji cliquables, badges JLPT/fréquence/WK/Bunpro, bouton « Sauvegarder » (choix de liste).
 - **Fiche kanji** : animation d'ordre des traits (KanjiVG), arbre de décomposition cliquable, lectures on/kun, mots courants contenant le kanji.
 - Historique : panneau latéral (web) / onglet (mobile), effaçable, désactivable.
@@ -88,7 +88,7 @@ français). API tRPC et site web (recherche, fiche mot, fiche kanji, EN/FR, clai
 Recherche tolérante aux fautes (voyelles longues, っ, ん avant な-row, は/わ…) et liste de résultats
 à côté du mot sélectionné (premier résultat par défaut) sur grand écran.
 Traductions françaises : 100 % des mots courants ont du français (43 % JMdict, 57 % traduction
-automatique par Claude Haiku 5.5, marquée sur le site) ; sens des kanji 79 % ; phrases d'exemple 50 %. Détails, sources
+automatique par Claude Haiku 5.5, sans étiquette dans l'interface) ; sens des kanji 79 % ; phrases d'exemple 50 %. Détails, sources
 évaluées, outils et reste à faire : [TRADUCTIONS-FR.md](TRADUCTIONS-FR.md).
 Limites connues :
 - classement par fréquence limité aux tags de priorité JMdict (« to eat » → 喫する avant 食べる ;
@@ -102,7 +102,7 @@ Limites connues :
 3. **Web** : accueil, résultats, fiche mot, fiche kanji, design system. Recherche anonyme utilisable sans compte.
 4. **Comptes** : Better Auth, listes, historique (sync des recherches anonymes à la connexion).
 5. **Intégrations** : WaniKani puis Bunpro, worker pg-boss, badges et filtres.
-6. **Mobile** : app Android en Kotlin natif (`apps/android`, Jetpack Compose). Fait : fonctionne hors ligne (dictionnaire SQLite dans l'APK), recherche avec filtres, fiche mot en EN/FR, fiche kanji (ordre des traits, arbre de décomposition, composants, mots courants), furigana sur les phrases, listes et historique sur le téléphone, thème clair/sombre et palettes du web, licences, deux volets sur grand écran. Les listes sont synchronisées avec le compte quand on est connecté (ajout, retrait, création, et retour des listes du compte à l'ouverture de l'écran). En ligne seulement : prononciation Wikimedia Commons sur la fiche mot, signalement d'erreur (connecté), accueil avec exemples de recherche (hors ligne), WaniKani relié dans les réglages (lecture seule, comme le web ; Bunpro pas encore). Tests : tests unitaires sur la couche de données (JVM), tests d'interface sur émulateur (`src/androidTest`), lancés à la main et retirés de la CI car trop instables. Reste : police japonaise au choix (les polices du web ne sont pas embarquées), iOS éventuel. APK publié par GitHub Actions sur les branches `android` / `android/*` (prérelease), après les tests d'interface.
+6. **Mobile** : app Android en Kotlin natif (`apps/android`, Jetpack Compose). Fait : fonctionne hors ligne (dictionnaire SQLite dans l'APK), recherche avec filtres, fiche mot en EN/FR, fiche kanji (ordre des traits, arbre de décomposition, composants, mots courants), furigana sur les phrases, listes et historique sur le téléphone, identité du site (papier, sceau, vagues, mincho) avec thème clair/sombre et palettes du web, une seule barre, en haut (pas de barre du bas), licences, deux volets sur grand écran. Les listes sont synchronisées avec le compte quand on est connecté (ajout, retrait, création, et retour des listes du compte à l'ouverture de l'écran). En ligne seulement : prononciation Wikimedia Commons sur la fiche mot, signalement d'erreur (connecté), accueil avec exemples de recherche (hors ligne), WaniKani relié dans les réglages (lecture seule, comme le web ; Bunpro pas encore). Tests : tests unitaires sur la couche de données (JVM), tests d'interface sur émulateur (`src/androidTest`), lancés à la main et retirés de la CI car trop instables. Reste : police japonaise au choix (les polices du web ne sont pas embarquées), iOS éventuel. APK publié par GitHub Actions sur les branches `android` / `android/*` (prérelease), après les tests d'interface.
 7. **Finitions** : PWA, export CSV/Anki des listes, page licences, perf.
 
 ## Vérification

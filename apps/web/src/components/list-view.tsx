@@ -4,7 +4,7 @@ import type { Lang } from "@kakehashi/core";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { SignInPrompt } from "@/components/sign-in-prompt";
-import { Badge } from "@/components/ui";
+import { WordBadges } from "@/components/ui";
 import { authClient } from "@/lib/auth-client";
 import { messages } from "@/lib/i18n";
 import { trpc } from "@/lib/trpc";
@@ -68,16 +68,14 @@ export function ListView({ listId, lang }: { listId: number; lang: Lang }) {
               >
                 <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                   <ListHeadword word={w} />
-                  {w.rank < 1000 && <Badge tone="accent">{m.search.common}</Badge>}
-                  {w.frequency !== null && <Badge>{`top ${w.frequency}`}</Badge>}
-                  {w.jlpt !== null && <Badge title="OpenJLPT">{`JLPT N${w.jlpt}`}</Badge>}
+                  <WordBadges rank={w.rank} frequency={w.frequency} jlpt={w.jlpt} lang={lang} />
                 </span>
                 {w.gloss && <span className="truncate text-sm text-muted">{w.gloss}</span>}
               </Link>
               <button
                 type="button"
                 onClick={() => remove(w.entryId)}
-                className="text-sm text-muted hover:text-red-600"
+                className="relative text-sm text-muted after:absolute after:-inset-x-2 after:-inset-y-3 hover:text-danger"
               >
                 {m.account.remove}
               </button>
@@ -94,7 +92,7 @@ export function ListView({ listId, lang }: { listId: number; lang: Lang }) {
  * furigana, so it is shown as it is.
  */
 function ListHeadword({ word }: { word: Word }) {
-  const className = "font-word-jp text-xl font-bold";
+  const className = "font-word-jp text-2xl font-bold";
   if (word.kanji === null || word.furigana === null) {
     return (
       <span lang="ja" className={className}>

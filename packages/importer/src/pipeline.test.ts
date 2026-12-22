@@ -470,6 +470,7 @@ describe("getKanji", () => {
     });
     // Most common first: 猫 (nf10) before 猫舌 (unranked).
     expect(neko?.words.map((w) => w.text)).toEqual(["猫", "猫舌"]);
+    expect(neko?.words[0]?.gloss.en).toMatch(/^cat/);
   });
 });
 

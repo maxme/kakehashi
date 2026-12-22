@@ -2,7 +2,7 @@
 
 import type { Lang } from "@kakehashi/core";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { authClient } from "@/lib/auth-client";
 import { messages } from "@/lib/i18n";
 import { trpc } from "@/lib/trpc";
@@ -17,6 +17,27 @@ export function SaveToLists({ entryId, lang }: { entryId: number; lang: Lang }) 
   const [open, setOpen] = useState(false);
   const [lists, setLists] = useState<ListItem[]>([]);
   const [saved, setSaved] = useState<number[]>([]);
+  const root = useRef<HTMLDivElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
+
+  // Close the menu on Escape or a click outside it.
+  useEffect(() => {
+    if (!open) return;
+    const onPointer = (e: MouseEvent) => {
+      if (!root.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      button.current?.focus();
+    };
+    document.addEventListener("mousedown", onPointer);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onPointer);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
 
   useEffect(() => {
     if (!signedIn) return;
@@ -57,20 +78,21 @@ export function SaveToLists({ entryId, lang }: { entryId: number; lang: Lang }) 
   }
 
   return (
-    <div className="relative inline-block">
+    <div ref={root} className="relative inline-block">
       <button
+        ref={button}
         type="button"
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
-        className="rounded-full border border-line px-3 py-1 text-sm hover:border-accent/40"
+        className="relative rounded-full border border-line px-3 py-1 text-sm after:absolute after:-inset-2 hover:border-accent/40"
       >
         {saved.length > 0 ? m.account.savedIn(saved.length) : m.lists.saveToList}
       </button>
       {open && (
-        <ul className="absolute left-0 z-10 mt-2 w-56 space-y-1 rounded-2xl border border-line bg-surface p-2 shadow-lg">
+        <ul className="absolute right-0 z-10 mt-2 w-56 max-w-[calc(100vw-2rem)] space-y-1 rounded-2xl border border-line bg-surface p-2 shadow-lg">
           {lists.map((list) => (
             <li key={list.id}>
-              <label className="flex cursor-pointer items-center gap-2 rounded-xl px-2 py-1.5 text-sm hover:bg-paper">
+              <label className="flex cursor-pointer items-center gap-2 rounded-xl px-2 py-3 text-sm hover:bg-paper sm:py-1.5">
                 <input
                   type="checkbox"
                   checked={saved.includes(list.id)}
@@ -82,7 +104,10 @@ export function SaveToLists({ entryId, lang }: { entryId: number; lang: Lang }) 
             </li>
           ))}
           <li>
-            <Link href="/lists" className="block px-2 py-1.5 text-sm text-accent hover:underline">
+            <Link
+              href="/lists"
+              className="block px-2 py-3 text-sm sm:py-1.5 text-accent hover:underline"
+            >
               {m.lists.manage}
             </Link>
           </li>

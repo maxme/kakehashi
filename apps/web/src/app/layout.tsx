@@ -72,7 +72,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 "linear-gradient(to right, var(--accent), var(--accent-2), var(--accent-3))",
             }}
           />
-          <div className="mx-auto flex max-w-none flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3 sm:h-16 sm:flex-nowrap sm:px-6 sm:py-0 lg:px-10">
+          <div className="mx-auto flex max-w-none flex-wrap items-center gap-x-3 gap-y-3 px-4 sm:gap-x-4 py-3 sm:h-16 sm:flex-nowrap sm:px-6 sm:py-0 lg:px-10">
             <Suspense fallback={<HomeLink lang="en" />}>
               <CurrentHomeLink />
             </Suspense>

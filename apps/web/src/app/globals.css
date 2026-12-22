@@ -3,7 +3,8 @@
 /* A neutral base shared by every colour theme. A colour theme sets three colours from one
    traditional combination (accent, secondary, tertiary) and the accent's pale tint. The accent
    is used for links, primary buttons, the active state and focus; the three together make the
-   rule under the header. Light by default, dark when the system prefers it or when the reader
+   rule under the header. --line is for hairlines; --field, 3:1 on the paper, for the edge of
+   inputs. Light by default, dark when the system prefers it or when the reader
    picks it with the toggle. */
 :root {
   color-scheme: light;
@@ -12,6 +13,8 @@
   --ink: #1e1c18;
   --muted: #6b675d;
   --line: #dfdbd0;
+  --field: #8c877a;
+  --danger: #b42318;
   --accent: #614498;
   --accent-2: #b4dae9;
   --accent-3: #b7bc21;
@@ -27,6 +30,8 @@
     --ink: #ebe8df;
     --muted: #a39f92;
     --line: #33312a;
+    --field: #8c877a;
+    --danger: #f29b91;
     --accent: #c0b8db;
     --accent-2: #7fb6c9;
     --accent-3: #c8ce3a;
@@ -42,6 +47,8 @@
   --ink: #ebe8df;
   --muted: #a39f92;
   --line: #33312a;
+  --field: #8c877a;
+  --danger: #f29b91;
   --accent: #c0b8db;
   --accent-2: #7fb6c9;
   --accent-3: #c8ce3a;
@@ -249,6 +256,8 @@
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
+  --color-field: var(--field);
+  --color-danger: var(--danger);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
   --color-accent-2: var(--accent-2);
@@ -342,14 +351,17 @@ body {
   }
 }
 
-/* Centre each reading over its kanji (the browser default spreads it around them). */
-ruby {
-  ruby-align: center;
-}
+/* In the base layer, so that a component can set its own size. */
+@layer base {
+  /* Centre each reading over its kanji (the browser default spreads it around them). */
+  ruby {
+    ruby-align: center;
+  }
 
-ruby rt {
-  font-size: 0.42em;
-  color: var(--muted);
+  ruby rt {
+    font-size: 0.42em;
+    color: var(--muted);
+  }
 }
 
 /* Stroke-order animation: each path draws in turn (see StrokeOrder). Strokes stay hidden

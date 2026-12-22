@@ -11,12 +11,12 @@ import { ResultKeys } from "@/components/result-keys";
 import { BackToList, ResultLink } from "@/components/result-nav";
 import { SortSelect } from "@/components/sort-select";
 import { SplitView } from "@/components/split-view";
-import { Badge } from "@/components/ui";
+import { Badge, WordBadges } from "@/components/ui";
 import { Examples, Guide } from "@/components/welcome";
 import { WordDetails } from "@/components/word-details";
 import { entry, search } from "@/lib/data";
 import { messages } from "@/lib/i18n";
-import { isCommon, reasonsLabel, tagLabel } from "@/lib/labels";
+import { reasonsLabel, tagLabel } from "@/lib/labels";
 import { getLang } from "@/lib/lang";
 
 // Search pages link to endless other searches (each word, each kanji): keep crawlers out of
@@ -117,7 +117,7 @@ async function Results({ searchParams }: Pick<PageProps<"/search">, "searchParam
         {input && (
           <BackToList
             href={searchHref(input, { sort })}
-            className="mb-4 inline-block text-sm text-accent hover:underline lg:hidden"
+            className="relative mb-4 inline-block text-sm text-accent after:absolute after:-inset-x-2 after:-inset-y-3 hover:underline lg:hidden"
           >
             {m.search.backToResults}
           </BackToList>
@@ -276,13 +276,7 @@ function ResultCard({
               ≈ {r.match.reading}
             </Badge>
           )}
-          {isCommon(r.rank) && <Badge tone="accent">{messages(lang).search.common}</Badge>}
-          {r.frequency && (
-            <Badge title={messages(lang).search.frequencyTopTitle}>
-              {messages(lang).search.frequencyTop(r.frequency)}
-            </Badge>
-          )}
-          {r.jlpt && <Badge title="OpenJLPT">JLPT N{r.jlpt}</Badge>}
+          <WordBadges rank={r.rank} frequency={r.frequency} jlpt={r.jlpt} lang={lang} />
           {r.glossLang !== lang && <Badge title={messages(lang).search.noFrench}>EN</Badge>}
         </span>
       </div>
@@ -292,9 +286,9 @@ function ResultCard({
           <li key={i} className="flex gap-2">
             <span className="w-4 shrink-0 text-right text-sm text-muted">{i + 1}.</span>
             <span className="line-clamp-2">
-              {s.partsOfSpeech[0] && (
+              {s.partsOfSpeech.length > 0 && (
                 <span className="mr-2 text-xs text-muted">
-                  {tagLabel(s.partsOfSpeech[0], lang)}
+                  {s.partsOfSpeech.map((t) => tagLabel(t, lang)).join(" · ")}
                 </span>
               )}
               {s.glosses.length > 0 ? s.glosses.join("; ") : s.info}

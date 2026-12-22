@@ -16,30 +16,32 @@ export function StrokeSteps({
 }) {
   const m = messages(lang);
   return (
-    <ol className="grid grid-cols-4 gap-2 sm:grid-cols-6 md:grid-cols-8">
-      {strokes.map((d, n) => (
-        <li
-          key={d}
-          className="relative aspect-square rounded-xl bg-surface p-1.5 shadow-(--shadow-card)"
-        >
-          <svg
-            viewBox="0 0 109 109"
-            role="img"
-            aria-label={m.stroke.step(label, n + 1)}
-            className="size-full fill-none stroke-[4] [stroke-linecap:round] [stroke-linejoin:round]"
+    <div className="@container">
+      <ol className="grid grid-cols-3 gap-2 max-sm:@xs:grid-cols-4 sm:grid-cols-6 md:grid-cols-8">
+        {strokes.map((d, n) => (
+          <li
+            key={d}
+            className="relative aspect-square rounded-xl bg-surface p-1.5 shadow-(--shadow-card)"
           >
-            <g className="stroke-line">
-              {strokes.slice(0, n).map((d) => (
-                <path key={d} d={d} />
-              ))}
-            </g>
-            <g className="stroke-ink">
-              <path d={strokes[n]} />
-            </g>
-          </svg>
-          <span className="absolute bottom-0.5 right-1.5 text-[0.65rem] text-muted">{n + 1}</span>
-        </li>
-      ))}
-    </ol>
+            <svg
+              viewBox="0 0 109 109"
+              role="img"
+              aria-label={m.stroke.step(label, n + 1)}
+              className="size-full fill-none stroke-[4] [stroke-linecap:round] [stroke-linejoin:round]"
+            >
+              <g className="stroke-line">
+                {strokes.slice(0, n).map((d) => (
+                  <path key={d} d={d} />
+                ))}
+              </g>
+              <g className="stroke-ink">
+                <path d={strokes[n]} />
+              </g>
+            </svg>
+            <span className="absolute bottom-0.5 right-1.5 text-[0.65rem] text-muted">{n + 1}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }

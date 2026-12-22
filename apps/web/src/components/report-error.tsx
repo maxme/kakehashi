@@ -41,7 +41,7 @@ export function ReportError({ entryId, lang }: { entryId: number; lang: Lang }) 
             setOpen(true);
             setStatus("idle");
           }}
-          className="text-muted underline-offset-2 hover:text-accent hover:underline"
+          className="relative text-muted underline-offset-2 after:absolute after:-inset-x-2 after:-inset-y-3 hover:text-accent hover:underline"
         >
           {m.button}
         </button>
@@ -64,7 +64,7 @@ export function ReportError({ entryId, lang }: { entryId: number; lang: Lang }) 
             <select
               value={kind}
               onChange={(e) => setKind(e.target.value as Kind)}
-              className="mt-1 w-full rounded-lg border border-line bg-paper px-2 py-1.5"
+              className="mt-1 w-full rounded-lg border border-field bg-paper px-2 py-1.5"
             >
               {KINDS.map((k) => (
                 <option key={k} value={k}>
@@ -83,7 +83,7 @@ export function ReportError({ entryId, lang }: { entryId: number; lang: Lang }) 
               maxLength={1000}
               rows={3}
               placeholder={m.messagePlaceholder}
-              className="mt-1 w-full rounded-lg border border-line bg-paper px-2 py-1.5"
+              className="mt-1 w-full rounded-lg border border-field bg-paper px-2 py-1.5"
             />
           </label>
           <div className="flex items-center gap-3">
@@ -103,7 +103,7 @@ export function ReportError({ entryId, lang }: { entryId: number; lang: Lang }) 
             </button>
           </div>
           {status === "sent" && <p className="text-accent">{m.sent}</p>}
-          {status === "failed" && <p className="text-red-700">{m.failed}</p>}
+          {status === "failed" && <p className="text-danger">{m.failed}</p>}
         </form>
       )}
     </div>

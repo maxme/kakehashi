@@ -60,8 +60,8 @@ export function StrokeOrder({
         </g>
       </svg>
       {!compact && (
-        <span className="absolute right-3 bottom-2 text-xs text-muted opacity-0 transition group-hover:opacity-100">
-          ↻ replay
+        <span className="absolute right-3 bottom-2 text-xs text-muted transition group-hover:text-accent">
+          ↻ {messages(lang).stroke.again}
         </span>
       )}
     </button>

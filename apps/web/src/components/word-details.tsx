@@ -13,9 +13,12 @@ import { SaveToLists } from "@/components/save-to-lists";
 import { SpeakButton } from "@/components/speak-button";
 import { StrokeOrder } from "@/components/stroke-order";
 import { Tip } from "@/components/tip";
-import { Badge, Highlight, PaneOrnament, SectionTitle } from "@/components/ui";
+import { Badge, FrequencyBars, Highlight, PaneOrnament, SectionTitle } from "@/components/ui";
 import { messages } from "@/lib/i18n";
 import { isCommon, tagLabel } from "@/lib/labels";
+
+/** The example sentences shown before "Show the others". */
+const FIRST_SENTENCES = 4;
 
 /** Everything about a word: headword, meanings, kanji (with stroke order) and examples. */
 export function WordDetails({
@@ -99,36 +102,33 @@ export function WordDetails({
         )}
       </div>
 
+      {table && (
+        <section>
+          <SectionTitle ja="活用">{m.word.conjugation}</SectionTitle>
+          <ConjugationTable forms={table} lang={lang} />
+        </section>
+      )}
+
       {e.sentences.length > 0 && (
         <section>
           <SectionTitle ja="例文" aside="Tatoeba">
             {m.word.examples}
           </SectionTitle>
-          <ul className="space-y-5">
-            {e.sentences.map((s) => {
-              const translation = (lang === "fr" ? s.fr : s.en) ?? s.en;
-              return (
-                <li
-                  key={s.id}
-                  className="border-l-2 border-accent/25 pl-4 transition-colors hover:border-accent"
-                >
-                  <p lang="ja" className="font-example-jp text-lg leading-relaxed">
-                    <SpeakButton text={s.ja} lang={lang}>
-                      <span className="text-left">
-                        <Highlight text={s.ja} forms={forms} />
-                      </span>
-                    </SpeakButton>
-                  </p>
-                  {translation && (
-                    <p className="mt-1 text-muted">
-                      {translation}
-                      {lang === "fr" && !s.fr && <span className="ml-2 text-xs">(EN)</span>}
-                    </p>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
+          <Sentences sentences={e.sentences.slice(0, FIRST_SENTENCES)} forms={forms} lang={lang} />
+          {e.sentences.length > FIRST_SENTENCES && (
+            <details className="mt-5">
+              <summary className="cursor-pointer py-2 text-sm text-accent hover:underline">
+                {m.word.moreExamples(e.sentences.length - FIRST_SENTENCES)}
+              </summary>
+              <div className="mt-3">
+                <Sentences
+                  sentences={e.sentences.slice(FIRST_SENTENCES)}
+                  forms={forms}
+                  lang={lang}
+                />
+              </div>
+            </details>
+          )}
         </section>
       )}
 
@@ -157,13 +157,48 @@ export function WordDetails({
           </ul>
         </section>
       )}
-      {table && (
-        <section>
-          <SectionTitle ja="活用">{m.word.conjugation}</SectionTitle>
-          <ConjugationTable forms={table} lang={lang} />
-        </section>
-      )}
+      <ReportError entryId={e.id} lang={lang} />
     </article>
+  );
+}
+
+/** Example sentences with their translation, in two columns on wide screens. */
+function Sentences({
+  sentences,
+  forms,
+  lang,
+}: {
+  sentences: EntryDetails["sentences"];
+  /** The written forms of the word, marked in the sentences. */
+  forms: string[];
+  lang: GlossLang;
+}) {
+  return (
+    <ul className="grid gap-x-12 gap-y-5 xl:grid-cols-2">
+      {sentences.map((s) => {
+        const translation = (lang === "fr" ? s.fr : s.en) ?? s.en;
+        return (
+          <li
+            key={s.id}
+            className="border-l-2 border-accent/25 pl-4 transition-colors hover:border-accent"
+          >
+            <p lang="ja" className="font-example-jp text-lg leading-relaxed">
+              <SpeakButton text={s.ja} lang={lang}>
+                <span className="text-left">
+                  <Highlight text={s.ja} forms={forms} />
+                </span>
+              </SpeakButton>
+            </p>
+            {translation && (
+              <p className="mt-1 text-muted">
+                {translation}
+                {lang === "fr" && !s.fr && <span className="ml-2 text-xs">(EN)</span>}
+              </p>
+            )}
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
@@ -207,7 +242,9 @@ function Headword({ entry: e, lang }: { entry: EntryDetails; lang: GlossLang }) 
         {reading && <span className="text-muted italic">{reading.romaji}</span>}
         {reading && <SpeakButton text={reading.text} lang={lang} />}
         {main && <CommonsAudio words={[main, reading?.text ?? ""]} lang={lang} />}
-        {isCommon(e.rank) && <Badge tone="accent">{m.search.common}</Badge>}
+        {e.frequencies.length === 0 && isCommon(e.rank) && (
+          <Badge tone="accent">{m.search.common}</Badge>
+        )}
         {e.jlpt && (
           <Tip tip={m.word.jlptSource}>
             <Badge>JLPT N{e.jlpt}</Badge>
@@ -218,7 +255,6 @@ function Headword({ entry: e, lang }: { entry: EntryDetails; lang: GlossLang }) 
           <SaveToLists entryId={e.id} lang={lang} />
         </div>
       </div>
-      <ReportError entryId={e.id} lang={lang} />
       {(otherForms.length > 0 || otherReadings.length > 0) && (
         <dl className="mt-4 space-y-1 text-sm">
           {otherForms.length > 0 && (
@@ -301,15 +337,7 @@ function FrequencyMeter({
   return (
     <Tip tip={`${ranks}\n${m.word.frequencyHint}`}>
       <span className="inline-flex items-center gap-1.5 text-xs text-muted">
-        <span aria-hidden className="flex items-end gap-0.5">
-          {[1, 2, 3, 4, 5].map((n) => (
-            <span
-              key={n}
-              className={`w-1 rounded-sm ${n <= level ? "bg-accent" : "bg-line"}`}
-              style={{ height: `${4 + n * 2}px` }}
-            />
-          ))}
-        </span>
+        <FrequencyBars level={level} />
         {m.word.frequencyLevels[level - 1]}
       </span>
     </Tip>
