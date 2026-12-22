@@ -5,6 +5,7 @@ import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -27,11 +28,11 @@ class SmokeTest {
     val rule = createAndroidComposeRule<MainActivity>()
 
     @Test
-    fun launchShowsTheSearchScreenAndTheBottomBar() {
-        rule.onNodeWithText("Recherche").assertIsDisplayed()
-        rule.onNodeWithText("Historique").assertIsDisplayed()
-        rule.onNodeWithText("Listes").assertIsDisplayed()
-        rule.onNodeWithText("Réglages").assertIsDisplayed()
+    fun launchShowsTheSearchScreenAndTheBar() {
+        rule.onNodeWithText("架け橋").assertIsDisplayed()
+        rule.onNodeWithContentDescription("Historique").assertIsDisplayed()
+        rule.onNodeWithContentDescription("Listes").assertIsDisplayed()
+        rule.onNodeWithContentDescription("Réglages").assertIsDisplayed()
         rule.onNode(hasSetTextAction()).assertIsDisplayed()
     }
 

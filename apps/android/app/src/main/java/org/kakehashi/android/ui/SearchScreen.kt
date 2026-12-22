@@ -1,31 +1,37 @@
 package org.kakehashi.android.ui
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.Card
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.TextButton
-import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.FilterChip
-import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -193,7 +199,7 @@ fun SearchScreen(
     val error by viewModel.error.collectAsState()
     val scope = rememberCoroutineScope()
     val listState = rememberLazyListState()
-    val examples = remember { SEARCH_EXAMPLES.groupBy { it.second }.values.map { it.random() }.shuffled().take(8) }
+    val examples = remember { SEARCH_EXAMPLES.groupBy { it.second }.values.map { it.random() }.shuffled().take(4) }
 
     // A new list starts at its top: the scroll of the previous results must not hide the first word.
     LaunchedEffect(listStart) { listState.scrollToItem(0) }
@@ -216,6 +222,12 @@ fun SearchScreen(
             modifier = Modifier.fillMaxWidth(),
             singleLine = true,
             placeholder = { Text("neko, ねこ, 猫, cat…") },
+            leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
+            shape = RoundedCornerShape(50),
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedContainerColor = MaterialTheme.colorScheme.surface,
+                unfocusedContainerColor = MaterialTheme.colorScheme.surface,
+            ),
             suffix = if (hint != null) {
                 { Text(hint, fontSize = 16.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.copyOnLongPress(hint)) }
             } else {
@@ -268,25 +280,29 @@ fun SearchScreen(
         }
         if (loading) CircularProgressIndicator(Modifier.padding(8.dp))
         if (query.isBlank() && !loading) {
-            Text("Essayez une recherche", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            examples.forEach { (example, note) ->
-                Row(
-                    Modifier.fillMaxWidth().padding(vertical = 6.dp).clickable {
-                        query = example
-                        scope.launch { viewModel.search(example) }
-                    },
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                ) {
-                    Text(example, fontSize = 18.sp, fontWeight = FontWeight.Medium)
-                    Text(note, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
+                SectionTitle("例", "Essayez une recherche")
+                examples.forEach { (example, note) ->
+                    Row(
+                        Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable {
+                            query = example
+                            scope.launch { viewModel.search(example) }
+                        },
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(example, fontSize = 18.sp, fontWeight = FontWeight.Medium, fontFamily = LocalWordFont.current)
+                        Text(note, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
                 }
-            }
-            // The web's guide, under the examples.
-            Column(Modifier.padding(top = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                GUIDE.forEach { (lead, text) ->
-                    Column {
-                        Text(lead, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
-                        Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                // The web's guide, under the examples.
+                SectionTitle("案内", "Guide")
+                Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    GUIDE.forEach { (lead, text) ->
+                        Column {
+                            Text(lead, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
+                            Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
                     }
                 }
             }
@@ -313,7 +329,7 @@ fun SearchScreen(
                 }
             }
         }
-        LazyColumn(Modifier.weight(1f), state = listState, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (query.isNotBlank() || loading) LazyColumn(Modifier.weight(1f), state = listState, verticalArrangement = Arrangement.spacedBy(8.dp)) {
             items(results, key = { it.id }) { result ->
                 ResultCard(result, query = query, onClick = { onOpenWord(result.id) })
             }
@@ -348,19 +364,20 @@ private fun SortMenu(sort: SearchSort, onSelect: (SearchSort) -> Unit) {
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun ResultCard(result: SearchResult, query: String = "", onClick: () -> Unit) {
     val headword = result.kanji.firstOrNull() ?: result.readings.firstOrNull() ?: ""
     val reading = if (result.kanji.isNotEmpty()) result.readings.firstOrNull() else null
-    Card(Modifier.fillMaxWidth().clickable(onClick = onClick)) {
+    PaperCard(onClick = onClick) {
         Column(Modifier.padding(12.dp)) {
-            Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
                     headword,
-                    fontSize = 22.sp,
+                    fontSize = 24.sp,
                     fontWeight = FontWeight.Bold,
                     fontFamily = LocalWordFont.current,
-                    modifier = Modifier.copyOnLongPress(headword, onClick),
+                    modifier = Modifier.align(Alignment.CenterVertically).copyOnLongPress(headword, onClick),
                 )
                 if (reading != null) {
                     Text(
@@ -368,15 +385,13 @@ internal fun ResultCard(result: SearchResult, query: String = "", onClick: () ->
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         fontFamily = LocalWordFont.current,
-                        modifier = Modifier.copyOnLongPress(reading, onClick),
+                        modifier = Modifier.align(Alignment.CenterVertically).copyOnLongPress(reading, onClick),
                     )
                 }
+                WordBadges(result.rank, result.jlpt, result.frequency, Modifier.align(Alignment.CenterVertically))
             }
             // "食べなかった → 食べる": the typed form and the word it comes from, as the web shows it.
-            val badges = listOfNotNull(result.formOf?.let { "${query.trim()} → $it" }) + badges(result.rank, result.jlpt, result.frequency)
-            if (badges.isNotEmpty()) {
-                Text(badges.joinToString(" · "), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
-            }
+            result.formOf?.let { Badge("${query.trim()} → $it", accent = true) }
             // The first two senses, numbered as on the web, then how many more there are.
             result.senses.take(2).forEachIndexed { i, sense ->
                 Row(Modifier.padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {

@@ -34,6 +34,8 @@ private fun schemeFor(tone: Tone, dark: Boolean): ColorScheme {
     val surface = if (dark) Color(0xFF1D1C17) else Color(0xFFFFFEFB)
     val ink = if (dark) Color(0xFFEBE8DF) else Color(0xFF1E1C18)
     val muted = if (dark) Color(0xFFA39F92) else Color(0xFF6B675D)
+    val line = if (dark) Color(0xFF33312A) else Color(0xFFDFDBD0)
+    val soft = Color(tone.soft)
     val base = if (dark) {
         darkColorScheme(background = paper, surface = surface)
     } else {
@@ -45,13 +47,36 @@ private fun schemeFor(tone: Tone, dark: Boolean): ColorScheme {
         secondary = Color(tone.accent2),
         onSecondary = ink,
         tertiary = Color(tone.accent3),
-        primaryContainer = Color(tone.soft),
+        primaryContainer = soft,
         onPrimaryContainer = Color(tone.accent),
+        secondaryContainer = soft,
+        onSecondaryContainer = Color(tone.accent),
         onBackground = ink,
         onSurface = ink,
-        surfaceVariant = Color(tone.soft),
+        surfaceVariant = soft,
         onSurfaceVariant = muted,
+        // Every Material container is set, or it keeps the mauve of the default scheme.
+        surfaceTint = Color(tone.accent),
+        surfaceBright = surface,
+        surfaceDim = paper,
+        surfaceContainerLowest = surface,
+        surfaceContainerLow = surface,
+        surfaceContainer = surface,
+        surfaceContainerHigh = surface,
+        surfaceContainerHighest = surface,
+        // Field edges: 3:1 on the paper, as WCAG asks of controls. Cards keep the hairline.
+        outline = Color(0xFF8C877A),
+        outlineVariant = line,
+        error = if (dark) Color(0xFFF29B91) else Color(0xFFB42318),
     )
+}
+
+/** Whether a theme mode ("light", "dark", or anything else for the system's choice) is dark now. */
+@Composable
+internal fun isDark(mode: String): Boolean = when (mode) {
+    "dark" -> true
+    "light" -> false
+    else -> isSystemInDarkTheme()
 }
 
 /**
@@ -66,11 +91,7 @@ fun KakehashiTheme(
     exampleFont: String = "gothic",
     content: @Composable () -> Unit,
 ) {
-    val dark = when (mode) {
-        "dark" -> true
-        "light" -> false
-        else -> isSystemInDarkTheme()
-    }
+    val dark = isDark(mode)
     val palette = palettes.firstOrNull { it.key == paletteKey } ?: palettes.first { it.key == "kikyo" }
     MaterialTheme(colorScheme = schemeFor(if (dark) palette.dark else palette.light, dark)) {
         CompositionLocalProvider(

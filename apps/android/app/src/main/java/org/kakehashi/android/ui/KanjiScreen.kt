@@ -7,17 +7,23 @@ import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
@@ -37,10 +43,12 @@ import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.asComposePath
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.graphics.PathParser
@@ -91,43 +99,59 @@ private fun KanjiContent(
         value = withContext(Dispatchers.IO) { dictionary.similarKanji(detail.literal) }
     }
     LazyColumn(
-        Modifier.fillMaxSize().padding(16.dp),
+        Modifier.fillMaxSize().padding(horizontal = 16.dp),
+        contentPadding = PaddingValues(bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                Text(detail.literal, fontSize = 72.sp, fontWeight = FontWeight.Bold)
-                Column {
-                    val facts = listOfNotNull(
-                        detail.jlpt?.let { "ancien JLPT $it" },
-                        detail.grade?.let { "niveau scolaire $it" },
-                        detail.frequency?.let { "n° $it en fréquence" },
-                        detail.strokeCount?.let { "$it traits" },
-                    )
-                    if (facts.isNotEmpty()) {
-                        Text(facts.joinToString(" · "), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+            Box {
+                // To the edges of the screen, over the page's side margins.
+                val bleed = Modifier.matchParentSize().layout { measurable, constraints ->
+                    val margin = 16.dp.roundToPx()
+                    val wide = measurable.measure(Constraints.fixed(constraints.maxWidth + 2 * margin, constraints.maxHeight))
+                    layout(constraints.maxWidth, constraints.maxHeight) { wide.place(-margin, 0) }
+                }
+                PaneOrnament(detail.literal, bleed)
+                Column(Modifier.fillMaxWidth().padding(vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                        Text(detail.literal, fontSize = 72.sp, fontWeight = FontWeight.Bold, fontFamily = LocalWordFont.current)
+                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text(detail.meanings.joinToString(", "), style = MaterialTheme.typography.titleMedium)
+                            val facts = listOfNotNull(
+                                detail.jlpt?.let { "ancien JLPT $it" },
+                                detail.grade?.let { "niveau scolaire $it" },
+                                detail.frequency?.let { "n° $it en fréquence" },
+                                detail.strokeCount?.let { "$it traits" },
+                            )
+                            if (facts.isNotEmpty()) {
+                                Text(facts.joinToString(" · "), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
+                        }
                     }
-                    Text(detail.meanings.joinToString(", "), style = MaterialTheme.typography.titleMedium)
+                    TricolourRule(Modifier.size(64.dp, 4.dp))
                 }
             }
         }
         item {
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                StrokeOrder(detail.strokes, detail.literal, Modifier.size(180.dp))
+                PaperCard(Modifier.width(196.dp)) {
+                    StrokeOrder(detail.strokes, detail.literal, Modifier.padding(8.dp).size(180.dp))
+                }
                 Text("Touchez le tracé pour le revoir", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
         if (detail.strokes.size > 1) {
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("Trait par trait", style = MaterialTheme.typography.titleMedium)
+                    SectionTitle("筆順", "Trait par trait")
                     StrokeSteps(detail.strokes, detail.literal)
                 }
             }
         }
         if (detail.onReadings.isNotEmpty() || detail.kunReadings.isNotEmpty() || detail.nanori.isNotEmpty()) {
             item {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column {
+                    SectionTitle("読み", "Lectures")
                     ReadingRow("On", detail.onReadings, speak)
                     ReadingRow("Kun", detail.kunReadings, speak)
                     ReadingRow("Nanori", detail.nanori, speak)
@@ -137,7 +161,7 @@ private fun KanjiContent(
         if (detail.components.isNotEmpty()) {
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text("Composants", style = MaterialTheme.typography.titleMedium)
+                    SectionTitle("部品", "Composants")
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         detail.components.forEach { component ->
                             FilterChip(selected = false, onClick = { onOpenKanji(component) }, label = { Text(component) })
@@ -147,7 +171,7 @@ private fun KanjiContent(
             }
         }
         detail.tree?.let { tree ->
-            item { Text("Décomposition", style = MaterialTheme.typography.titleMedium) }
+            item { SectionTitle("構成", "Décomposition") }
             items(flattenTree(tree)) { (depth, node) ->
                 // Only a character opens its page; the IDS operators (⿰, ⿱…) do not.
                 val openable = node.element.length == 1 && node.element[0].code !in 0x2FF0..0x2FFF
@@ -165,7 +189,7 @@ private fun KanjiContent(
         if (similar.isNotEmpty()) {
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text("Kanji ressemblants", style = MaterialTheme.typography.titleMedium)
+                    SectionTitle("類似", "Kanji ressemblants")
                     Text(
                         "par la forme des traits",
                         style = MaterialTheme.typography.labelMedium,
@@ -183,7 +207,7 @@ private fun KanjiContent(
             }
         }
         if (detail.words.isNotEmpty()) {
-            item { Text("Mots", style = MaterialTheme.typography.titleMedium) }
+            item { SectionTitle("単語", "Mots") }
             items(detail.words, key = { it.id }) { result ->
                 ResultCard(result, onClick = { onOpenWord(result.id) })
             }
@@ -194,22 +218,31 @@ private fun KanjiContent(
 /**
  * One kind of reading: each is tapped to hear it. Okurigana (た.べる) are written in muted colour after the dot.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ReadingRow(label: String, readings: List<String>, speak: (String) -> Unit) {
     if (readings.isEmpty()) return
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
         Text(label, style = MaterialTheme.typography.bodyMedium, color = muted, modifier = Modifier.width(64.dp))
-        readings.forEach { reading ->
-            val (stem, okurigana) = reading.split(".", limit = 2).let { it[0] to it.getOrNull(1) }
-            Text(
-                buildAnnotatedString {
-                    append(stem)
-                    if (okurigana != null) withStyle(SpanStyle(color = muted)) { append(okurigana) }
-                },
-                fontSize = 18.sp,
-                modifier = Modifier.clickable { speak(reading.replace(Regex("[.-]"), "")) },
-            )
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            readings.forEach { reading ->
+                val (stem, okurigana) = reading.split(".", limit = 2).let { it[0] to it.getOrNull(1) }
+                Box(
+                    Modifier.defaultMinSize(48.dp, 48.dp)
+                        .clickable(onClickLabel = "Écouter") { speak(reading.replace(Regex("[.-]"), "")) }
+                        .padding(horizontal = 6.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        buildAnnotatedString {
+                            append(stem)
+                            if (okurigana != null) withStyle(SpanStyle(color = muted)) { append(okurigana) }
+                        },
+                        fontSize = 18.sp,
+                    )
+                }
+            }
         }
     }
 }

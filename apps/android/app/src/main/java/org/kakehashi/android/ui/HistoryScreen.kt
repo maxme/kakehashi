@@ -1,18 +1,15 @@
 package org.kakehashi.android.ui
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -45,17 +42,27 @@ fun HistoryScreen(store: LocalStore, onOpenSearch: (String) -> Unit) {
             current == null -> Text("Chargement…")
             current.isEmpty() -> Text("Aucune recherche pour l'instant.")
             else -> {
-                Button(onClick = {
-                    scope.launch {
-                        withContext(Dispatchers.IO) { store.clearHistory() }
-                        reload++
-                    }
-                }) {
+                var confirming by remember { mutableStateOf(false) }
+                TextButton(onClick = { confirming = true }, modifier = Modifier.align(Alignment.End)) {
                     Text("Effacer l'historique")
+                }
+                if (confirming) {
+                    ConfirmDialog(
+                        title = "Effacer l'historique ?",
+                        text = "Toutes vos recherches seront effacées de ce téléphone.",
+                        confirm = "Effacer",
+                        onConfirm = {
+                            scope.launch {
+                                withContext(Dispatchers.IO) { store.clearHistory() }
+                                reload++
+                            }
+                        },
+                        onDismiss = { confirming = false },
+                    )
                 }
                 LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     items(current, key = { it.query }) { entry ->
-                        Card(Modifier.fillMaxWidth().clickable { onOpenSearch(entry.query) }) {
+                        PaperCard(onClick = { onOpenSearch(entry.query) }) {
                             Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
                                 Text(entry.query, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
                                 Text(entry.lang.uppercase(), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)

@@ -35,10 +35,3 @@ fun partOfSpeechLabel(tag: String): String = when {
 /** The parts of speech of a sense, joined: "verbe ichidan · transitif". */
 fun senseLabel(sense: SearchSense): String =
     sense.partsOfSpeech.map(::partOfSpeechLabel).distinct().joinToString(" · ")
-
-/** Frequency and JLPT badges shown next to a word, in the same order as the web app. */
-fun badges(rank: Int, jlpt: Int?, frequency: Int?): List<String> = buildList {
-    if (rank < 1000) add("courant")
-    if (frequency != null) add("top $frequency")
-    if (jlpt != null) add("JLPT N$jlpt")
-}

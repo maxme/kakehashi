@@ -1,19 +1,28 @@
 package org.kakehashi.android.ui
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -24,6 +33,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -56,6 +66,17 @@ fun ListsScreen(store: LocalStore, api: KakehashiApi, settings: ServerSettings, 
             api.mirrorDelete(settings, list.name)
             reload++
         }
+    }
+    var confirming by remember { mutableStateOf<ListSummary?>(null) }
+    confirming?.let { list ->
+        ConfirmDialog(
+            title = "Supprimer « ${list.name} » ?",
+            text = "La liste et ${wordCount(list.count)} seront perdus" +
+                (if (settings.sessionCookie != null) ", ici et sur votre compte." else "."),
+            confirm = "Supprimer",
+            onConfirm = { deleteList(list) },
+            onDismiss = { confirming = null },
+        )
     }
     // When signed in, the account's lists are brought here each time this page opens.
     LaunchedEffect(Unit) {
@@ -93,19 +114,16 @@ fun ListsScreen(store: LocalStore, api: KakehashiApi, settings: ServerSettings, 
         } else {
             LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(current, key = { it.id }) { list ->
-                    Card(Modifier.fillMaxWidth().clickable { onOpenList(list.id) }) {
+                    PaperCard(onClick = { onOpenList(list.id) }) {
                         Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
                             Column(Modifier.weight(1f)) {
                                 Text(list.name, style = MaterialTheme.typography.titleMedium)
-                                Text("${list.count} mot${if (list.count == 1) "" else "s"}", style = MaterialTheme.typography.bodySmall)
+                                Text(wordCount(list.count), style = MaterialTheme.typography.bodySmall)
                             }
                             if (!list.isDefault) {
-                                Text(
-                                    "Supprimer",
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.error,
-                                    modifier = Modifier.clickable { deleteList(list) }.padding(8.dp),
-                                )
+                                TextButton(onClick = { confirming = list }) {
+                                    Text("Supprimer", color = MaterialTheme.colorScheme.error)
+                                }
                             }
                         }
                     }
@@ -115,7 +133,10 @@ fun ListsScreen(store: LocalStore, api: KakehashiApi, settings: ServerSettings, 
     }
 }
 
+private fun wordCount(count: Int) = "$count mot${if (count == 1) "" else "s"}"
+
 /** The words of one list; each opens its word page. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ListDetailScreen(
     store: LocalStore,
@@ -129,8 +150,12 @@ fun ListDetailScreen(
     val words by produceState<List<Headword>?>(null, listId, reload) {
         value = withContext(Dispatchers.IO) { dictionary.headwords(store.entryIds(listId), settings.glossLang) }
     }
+    val name by produceState("", listId) {
+        value = withContext(Dispatchers.IO) { store.lists().firstOrNull { it.id == listId }?.name.orEmpty() }
+    }
     val scope = rememberCoroutineScope()
-    Column(Modifier.fillMaxSize().padding(16.dp)) {
+    Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(name, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
         val current = words
         if (current == null) {
             Text("Chargement…")
@@ -138,28 +163,22 @@ fun ListDetailScreen(
             if (current.isEmpty()) Text("Cette liste est vide.")
             LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(current, key = { it.entryId }) { word ->
-                    Card(Modifier.fillMaxWidth().clickable { onOpenWord(word.entryId) }) {
+                    PaperCard(onClick = { onOpenWord(word.entryId) }) {
                         Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
                             Column(Modifier.weight(1f)) {
-                                Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                    Text(word.kanji ?: word.reading, fontSize = 20.sp, fontWeight = FontWeight.Bold, fontFamily = LocalWordFont.current)
+                                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    Text(word.kanji ?: word.reading, fontSize = 20.sp, fontWeight = FontWeight.Bold, fontFamily = LocalWordFont.current, modifier = Modifier.align(Alignment.CenterVertically))
                                     if (word.kanji != null) {
-                                        Text(word.reading, style = MaterialTheme.typography.bodyMedium, fontFamily = LocalWordFont.current)
+                                        Text(word.reading, style = MaterialTheme.typography.bodyMedium, fontFamily = LocalWordFont.current, modifier = Modifier.align(Alignment.CenterVertically))
                                     }
-                                }
-                                val badges = badges(word.rank, word.jlpt, word.frequency)
-                                if (badges.isNotEmpty()) {
-                                    Text(badges.joinToString(" · "), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
+                                    WordBadges(word.rank, word.jlpt, word.frequency, Modifier.align(Alignment.CenterVertically))
                                 }
                                 word.gloss?.let {
                                     Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                 }
                             }
-                            Text(
-                                "Retirer",
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.clickable {
+                            TextButton(
+                                onClick = {
                                     scope.launch {
                                         val name = withContext(Dispatchers.IO) {
                                             store.remove(listId, word.entryId)
@@ -170,8 +189,8 @@ fun ListDetailScreen(
                                         }
                                         reload++
                                     }
-                                }.padding(8.dp),
-                            )
+                                },
+                            ) { Text("Retirer") }
                         }
                     }
                 }
@@ -180,25 +199,42 @@ fun ListDetailScreen(
     }
 }
 
-/** The lists of one word, as checkboxes: ticking one adds the word to it, unticking removes it. */
+/**
+ * "Enregistrer", or how many lists hold the word: opens a sheet with the lists as checkboxes. Ticking one
+ * adds the word to it, unticking removes it.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SaveToListsSection(store: LocalStore, api: KakehashiApi, settings: ServerSettings, entryId: Int) {
+fun SaveToListsButton(store: LocalStore, api: KakehashiApi, settings: ServerSettings, entryId: Int) {
     var reload by remember { mutableStateOf(0) }
+    var open by remember { mutableStateOf(false) }
     val data by produceState<Pair<List<ListSummary>, Set<Int>>?>(null, entryId, reload) {
         value = withContext(Dispatchers.IO) { store.lists() to store.listsContaining(entryId) }
     }
     val scope = rememberCoroutineScope()
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text("Listes", style = MaterialTheme.typography.titleMedium)
-        val current = data
-        if (current == null) {
-            Text("Chargement…")
-        } else {
-            val (lists, containing) = current
+    val (lists, containing) = data ?: return
+    OutlinedButton(onClick = { open = true }) {
+        Icon(
+            if (containing.isEmpty()) AppIcons.BookmarkBorder else AppIcons.Bookmark,
+            contentDescription = null,
+            modifier = Modifier.padding(end = 8.dp).size(18.dp),
+        )
+        Text(
+            when (containing.size) {
+                0 -> "Enregistrer"
+                1 -> "Dans 1 liste"
+                else -> "Dans ${containing.size} listes"
+            },
+        )
+    }
+    if (!open) return
+    ModalBottomSheet(onDismissRequest = { open = false }) {
+        Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 24.dp)) {
+            Text("Ajouter à une liste", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(bottom = 8.dp))
             lists.forEach { list ->
                 val saved = list.id in containing
                 Row(
-                    Modifier.fillMaxWidth().clickable {
+                    Modifier.fillMaxWidth().heightIn(min = 48.dp).toggleable(saved, role = Role.Checkbox) {
                         scope.launch {
                             withContext(Dispatchers.IO) {
                                 if (saved) store.remove(list.id, entryId) else store.add(list.id, entryId)
@@ -210,9 +246,11 @@ fun SaveToListsSection(store: LocalStore, api: KakehashiApi, settings: ServerSet
                         }
                     },
                     verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    Text(if (saved) "☑" else "☐", fontSize = 20.sp, modifier = Modifier.padding(end = 8.dp))
-                    Text(list.name)
+                    Checkbox(checked = saved, onCheckedChange = null)
+                    Text(list.name, Modifier.weight(1f))
+                    Text(wordCount(list.count), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         }

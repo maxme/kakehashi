@@ -22,6 +22,9 @@ internal val japaneseFonts: List<JapaneseFont> = listOf(
     JapaneseFont("system", "Système", FontFamily.Default),
 )
 
+/** The serif face of the interface's own Japanese (the seal, section names), whatever the reader's settings. */
+internal val MINCHO: FontFamily = japaneseFonts.first { it.key == "mincho" }.family
+
 /** The font of a key of [japaneseFonts]; the phone's own face for an unknown key. */
 internal fun japaneseFontFamily(key: String): FontFamily =
     japaneseFonts.firstOrNull { it.key == key }?.family ?: FontFamily.Default

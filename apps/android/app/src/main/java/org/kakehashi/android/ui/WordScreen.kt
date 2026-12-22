@@ -1,25 +1,26 @@
 package org.kakehashi.android.ui
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -28,13 +29,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.BaselineShift
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.Dispatchers
@@ -51,6 +48,9 @@ import org.kakehashi.android.data.OfflineDictionary
 import org.kakehashi.android.data.ServerSettings
 
 private val commons = CommonsAudio()
+
+/** The example sentences shown before "Afficher les autres". */
+private const val FIRST_SENTENCES = 4
 
 /**
  * The word page: headword and readings, its senses by part of speech (in English or French, with a
@@ -97,16 +97,6 @@ fun WordScreen(
     }
 }
 
-/** A sentence with the reading of its kanji in small type raised above the line (a plain ruby stand-in). */
-private fun furiganaText(segments: List<FuriganaSegment>): AnnotatedString = buildAnnotatedString {
-    segments.forEach { segment ->
-        append(segment.text)
-        segment.reading?.let { reading ->
-            withStyle(SpanStyle(fontSize = 10.sp, baselineShift = BaselineShift.Superscript)) { append(reading) }
-        }
-    }
-}
-
 private val conjugationLabels = mapOf(
     "Dictionary form" to "Forme du dictionnaire",
     "Polite" to "Polie",
@@ -125,7 +115,7 @@ private val conjugationLabels = mapOf(
 /** The common inflections of a verb, two per row; each as written (with its kanji) above its kana. */
 @Composable
 private fun ConjugationSection(forms: List<ConjugatedForm>) {
-    Text("Conjugaison", style = MaterialTheme.typography.titleMedium)
+    SectionTitle("活用", "Conjugaison")
     forms.chunked(2).forEach { pair ->
         Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             pair.forEach { f ->
@@ -146,6 +136,7 @@ private fun ConjugationSection(forms: List<ConjugatedForm>) {
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun WordContent(
     entry: EntryDetails,
@@ -160,81 +151,99 @@ private fun WordContent(
     val speak = rememberSpeak()
     val headword = entry.kanji.firstOrNull()?.text ?: entry.readings.firstOrNull()?.text ?: ""
     val reading = if (entry.kanji.isNotEmpty()) entry.readings.firstOrNull()?.text else null
-    // As on the web: without a French sense, the English ones are shown and the reader is told so.
-    val ownSenses = entry.senses[lang].orEmpty()
-    val fellBack = lang == "fr" && ownSenses.isEmpty() && entry.senses["en"].orEmpty().isNotEmpty()
-    val senses = if (fellBack) entry.senses["en"].orEmpty() else ownSenses
-    val badges = badges(entry.rank, entry.jlpt, entry.frequencies.minOfOrNull { it.rank })
     val commonsUrl by produceState<String?>(null, headword, reading) {
         value = commons.audioUrl(listOf(headword, reading.orEmpty()))
     }
     val playCommons = rememberRemoteAudio(commonsUrl)
 
-    Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(
-                headword,
-                fontSize = 40.sp,
-                fontWeight = FontWeight.Bold,
-                fontFamily = LocalWordFont.current,
-                modifier = Modifier.copyOnLongPress(headword),
-            )
-            if (reading != null) {
-                Text(
-                    reading,
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+        Box {
+            PaneOrnament((headword.firstOrNull { it.code in 0x4E00..0x9FFF } ?: headword.firstOrNull() ?: ' ').toString(), Modifier.matchParentSize())
+            Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                RubyText(
+                    entry.furigana ?: listOf(FuriganaSegment(headword, reading)),
+                    fontSize = 44.sp,
+                    readingSize = 18.sp,
                     fontFamily = LocalWordFont.current,
-                    modifier = Modifier.copyOnLongPress(reading),
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.copyOnLongPress(headword),
                 )
-            }
-            Text("🔊", fontSize = 22.sp, modifier = Modifier.clickable { speak(headword) })
-            if (commonsUrl != null) {
-                Text(
-                    "🎧 Commons",
-                    style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.clickable { playCommons() },
-                )
+                TricolourRule(Modifier.size(64.dp, 4.dp))
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    val centred = Modifier.align(Alignment.CenterVertically)
+                    // The furigana cannot be copied: the reading is written out here for that.
+                    if (reading != null) {
+                        Text(
+                            reading,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            fontFamily = LocalWordFont.current,
+                            modifier = centred.copyOnLongPress(reading),
+                        )
+                    }
+                    entry.readings.firstOrNull()?.romaji?.takeIf { it.isNotEmpty() }?.let {
+                        Text(it, fontStyle = FontStyle.Italic, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = centred)
+                    }
+                    val frequency = entry.frequencies.minOfOrNull { it.rank }
+                    WordBadges(entry.rank, entry.jlpt, frequency, centred)
+                    if (frequency != null) {
+                        Text(
+                            FREQUENCY_LEVEL_LABELS[frequencyLevel(frequency) - 1],
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = centred,
+                        )
+                    }
+                }
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    SaveToListsButton(store, api, settings, entry.id)
+                    ListenButton(headword, speak)
+                    if (commonsUrl != null) TextButton(onClick = { playCommons() }) { Text("Audio Commons") }
+                }
             }
         }
+        WordSections(entry, lang, onLang, api, settings, speak, onOpenKanji, onOpenWord)
+    }
+}
+
+/** Reads a Japanese text aloud. */
+@Composable
+private fun ListenButton(text: String, speak: (String) -> Unit) {
+    IconButton(onClick = { speak(text) }) {
+        Icon(AppIcons.Listen, contentDescription = "Écouter $text", tint = MaterialTheme.colorScheme.primary)
+    }
+}
+
+/** Under the headword: other forms, senses, conjugation, examples, expressions and kanji. */
+@Composable
+private fun WordSections(
+    entry: EntryDetails,
+    lang: String,
+    onLang: (String) -> Unit,
+    api: KakehashiApi,
+    settings: ServerSettings,
+    speak: (String) -> Unit,
+    onOpenKanji: (String) -> Unit,
+    onOpenWord: (Int) -> Unit,
+) {
+    // As on the web: without a French sense, the English ones are shown and the reader is told so.
+    val ownSenses = entry.senses[lang].orEmpty()
+    val fellBack = lang == "fr" && ownSenses.isEmpty() && entry.senses["en"].orEmpty().isNotEmpty()
+    val senses = if (fellBack) entry.senses["en"].orEmpty() else ownSenses
+
+    Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         entry.kanji.drop(1).takeIf { it.isNotEmpty() }?.let { others ->
             Text("Écrit aussi : " + others.joinToString(" · ") { it.text }, style = MaterialTheme.typography.bodyMedium)
         }
         entry.readings.drop(1).takeIf { it.isNotEmpty() }?.let { others ->
             Text("Se lit aussi : " + others.joinToString(" · ") { it.text }, style = MaterialTheme.typography.bodyMedium)
         }
-        if (badges.isNotEmpty()) {
-            Text(badges.joinToString(" · "), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
-        }
-        if (entry.frequencies.isNotEmpty()) {
-            // As on the web: five bars for the best rank in the frequency lists.
-            val level = frequencyLevel(entry.frequencies.minOf { it.rank })
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
-                    (1..5).forEach { n ->
-                        Box(
-                            Modifier.width(4.dp).height((4 + n * 2).dp).background(
-                                if (n <= level) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
-                                RoundedCornerShape(2.dp),
-                            ),
-                        )
-                    }
-                }
-                Text(FREQUENCY_LEVEL_LABELS[level - 1], style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-        }
-
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf("en" to "English", "fr" to "Français").forEach { (code, label) ->
                 FilterChip(selected = lang == code, onClick = { onLang(code) }, label = { Text(label) })
             }
         }
 
-        Text("Sens", style = MaterialTheme.typography.titleMedium)
+        SectionTitle("意味", "Sens")
         if (fellBack) {
             Text(
                 "Pas encore de traduction française — affichage en anglais",
@@ -259,28 +268,46 @@ private fun WordContent(
             )
         }
 
+        // As on the web: the main reading, and the senses in this language (English when there are none).
+        val main = entry.kanji.firstOrNull()?.text
+        val mainReading = entry.readings.firstOrNull { it.restrictTo.isEmpty() || (main != null && main in it.restrictTo) }
+        val conjugation = Conjugation.table(
+            mainReading?.text.orEmpty(),
+            entry.senses[lang].orEmpty().ifEmpty { entry.senses["en"].orEmpty() }.flatMap { it.partsOfSpeech },
+            main,
+        )
+        if (conjugation != null) ConjugationSection(conjugation)
+
         if (entry.sentences.isNotEmpty()) {
-            Text("Exemples", style = MaterialTheme.typography.titleMedium)
-            entry.sentences.forEach { sentence ->
-                Column(Modifier.fillMaxWidth()) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text(
-                            sentence.furigana?.let(::furiganaText) ?: AnnotatedString(sentence.ja),
-                            style = MaterialTheme.typography.bodyLarge,
+            SectionTitle("例文", "Exemples")
+            var all by remember(entry.id) { mutableStateOf(false) }
+            (if (all) entry.sentences else entry.sentences.take(FIRST_SENTENCES)).forEach { sentence ->
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        RubyText(
+                            sentence.furigana ?: listOf(FuriganaSegment(sentence.ja)),
+                            fontSize = 18.sp,
+                            readingSize = 10.sp,
                             fontFamily = LocalExampleFont.current,
                         )
-                        Text("🔊", modifier = Modifier.clickable { speak(sentence.ja) })
+                        val translation = if (lang == "fr") sentence.fr ?: sentence.en else sentence.en ?: sentence.fr
+                        if (translation != null) {
+                            Text(translation, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
                     }
-                    val translation = if (lang == "fr") sentence.fr ?: sentence.en else sentence.en ?: sentence.fr
-                    if (translation != null) {
-                        Text(translation, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
+                    ListenButton(sentence.ja, speak)
+                }
+            }
+            val hidden = entry.sentences.size - FIRST_SENTENCES
+            if (!all && hidden > 0) {
+                TextButton(onClick = { all = true }) {
+                    Text(if (hidden == 1) "Afficher l'autre phrase" else "Afficher les $hidden autres phrases")
                 }
             }
         }
 
         if (entry.expressions.isNotEmpty()) {
-            Text("Expressions", style = MaterialTheme.typography.titleMedium)
+            SectionTitle("表現", "Expressions")
             entry.expressions.forEach { expression ->
                 Column(Modifier.fillMaxWidth().clickable { onOpenWord(expression.id) }) {
                     Text(expression.kanji ?: expression.reading, style = MaterialTheme.typography.bodyLarge, fontFamily = LocalWordFont.current)
@@ -297,36 +324,26 @@ private fun WordContent(
             }
         }
 
-        // As on the web: the main reading, and the senses in this language (English when there are none).
-        val main = entry.kanji.firstOrNull()?.text
-        val mainReading = entry.readings.firstOrNull { it.restrictTo.isEmpty() || (main != null && main in it.restrictTo) }
-        val conjugation = Conjugation.table(
-            mainReading?.text.orEmpty(),
-            entry.senses[lang].orEmpty().ifEmpty { entry.senses["en"].orEmpty() }.flatMap { it.partsOfSpeech },
-            main,
-        )
-        if (conjugation != null) ConjugationSection(conjugation)
-
-        SaveToListsSection(store, api, settings, entry.id)
-
         if (entry.kanjiInfo.isNotEmpty()) {
-            Text("Kanji", style = MaterialTheme.typography.titleMedium)
+            SectionTitle("漢字", "Kanji")
             entry.kanjiInfo.forEach { kanji ->
-                Row(
-                    Modifier.fillMaxWidth().testTag("kanji-${kanji.literal}").clickable { onOpenKanji(kanji.literal) },
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    StrokeOrder(kanji.strokes, kanji.literal, Modifier.size(72.dp))
-                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text(kanji.literal, fontSize = 28.sp, fontWeight = FontWeight.Bold)
-                        Text(kanji.meanings.joinToString(", "), style = MaterialTheme.typography.bodyMedium)
-                        val readings = listOfNotNull(
-                            kanji.onReadings.takeIf { it.isNotEmpty() }?.let { "on : ${it.joinToString("、")}" },
-                            kanji.kunReadings.takeIf { it.isNotEmpty() }?.let { "kun : ${it.joinToString("、")}" },
-                        )
-                        if (readings.isNotEmpty()) {
-                            Text(readings.joinToString("  "), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                PaperCard(Modifier.testTag("kanji-${kanji.literal}"), onClick = { onOpenKanji(kanji.literal) }) {
+                    Row(
+                        Modifier.padding(12.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        StrokeOrder(kanji.strokes, kanji.literal, Modifier.size(72.dp))
+                        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            Text(kanji.literal, fontSize = 28.sp, fontWeight = FontWeight.Bold, fontFamily = LocalWordFont.current)
+                            Text(kanji.meanings.joinToString(", "), style = MaterialTheme.typography.bodyMedium)
+                            val readings = listOfNotNull(
+                                kanji.onReadings.takeIf { it.isNotEmpty() }?.let { "on : ${it.joinToString("、")}" },
+                                kanji.kunReadings.takeIf { it.isNotEmpty() }?.let { "kun : ${it.joinToString("、")}" },
+                            )
+                            if (readings.isNotEmpty()) {
+                                Text(readings.joinToString("  "), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
                         }
                     }
                 }

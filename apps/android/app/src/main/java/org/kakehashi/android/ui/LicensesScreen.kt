@@ -3,11 +3,9 @@ package org.kakehashi.android.ui
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -50,14 +48,14 @@ fun LicensesScreen() {
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 Text(
-                    "Les traductions automatiques (français, et certains sens de kanji) viennent d'un modèle de langue local.",
+                    "Les traductions automatiques (français, et certains sens de kanji) sont faites par des modèles de langue, surtout Claude Haiku 5.5.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
         }
         items(sources, key = { it.name }) { source ->
-            Card(Modifier.fillMaxWidth()) {
+            PaperCard {
                 Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(source.name, style = MaterialTheme.typography.titleSmall)
                     Text(source.use, style = MaterialTheme.typography.bodySmall)

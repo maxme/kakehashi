@@ -3,24 +3,18 @@ package org.kakehashi.android
 import android.net.Uri
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.DateRange
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Star
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -29,6 +23,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
@@ -62,6 +59,10 @@ import org.kakehashi.android.ui.SearchScreen
 import org.kakehashi.android.ui.SearchViewModel
 import org.kakehashi.android.ui.SettingsScreen
 import org.kakehashi.android.ui.WordScreen
+import org.kakehashi.android.ui.BarPage
+import org.kakehashi.android.ui.KakehashiBar
+import org.kakehashi.android.ui.isDark
+import org.kakehashi.android.ui.paper
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -74,7 +75,17 @@ class MainActivity : ComponentActivity() {
         val dictionary = OfflineDictionary(OfflineDatabase(applicationContext))
         val store = LocalStore(LocalDatabase(applicationContext))
         setContent {
-            KakehashiApp(api = api, dictionary = dictionary, store = store, settings = settings)
+            KakehashiApp(
+                api = api,
+                dictionary = dictionary,
+                store = store,
+                settings = settings,
+                // The app draws behind the system bars; their icons follow the app's theme, not the phone's.
+                onDarkTheme = { dark ->
+                    val style = SystemBarStyle.auto(Color.Transparent.toArgb(), Color.Transparent.toArgb()) { dark }
+                    enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
+                },
+            )
         }
     }
 }
@@ -92,9 +103,22 @@ private const val COMPARE = "compare?a={a}&b={b}"
 
 private fun compareRoute(a: String, b: String) = "compare?a=${Uri.encode(a)}&b=${Uri.encode(b)}"
 
-@OptIn(ExperimentalMaterial3Api::class)
+/** The title of a page in the bar; null on the search page, which shows the app's name. */
+private fun pageTitle(route: String): String? = when (route) {
+    WORD -> "Mot"
+    KANJI -> "Kanji"
+    COMPARE -> "Comparaison"
+    HISTORY -> "Historique"
+    LISTS -> "Listes"
+    LIST -> "Liste"
+    SETTINGS -> "Réglages"
+    LOGIN -> "Compte"
+    LICENCES -> "Licences"
+    else -> null
+}
+
 @Composable
-fun KakehashiApp(api: KakehashiApi, dictionary: OfflineDictionary, store: LocalStore, settings: ServerSettings) {
+fun KakehashiApp(api: KakehashiApi, dictionary: OfflineDictionary, store: LocalStore, settings: ServerSettings, onDarkTheme: (Boolean) -> Unit = {}) {
     val navController = rememberNavController()
     // Read by the theme; changed from the settings screen so the whole app repaints at once.
     var themeMode by remember { mutableStateOf(settings.themeMode) }
@@ -125,7 +149,7 @@ fun KakehashiApp(api: KakehashiApi, dictionary: OfflineDictionary, store: LocalS
     val backStack by navController.currentBackStackEntryAsState()
     val route = backStack?.destination?.route.orEmpty()
 
-    // The bottom bar keeps search one tap away from every screen, as the web header does.
+    // The bar keeps search one tap away from every screen, as the web header does.
     fun open(target: String) {
         navController.navigate(target) {
             popUpTo(SEARCH) { inclusive = false }
@@ -133,39 +157,38 @@ fun KakehashiApp(api: KakehashiApi, dictionary: OfflineDictionary, store: LocalS
         }
     }
 
+    val dark = isDark(themeMode)
+    LaunchedEffect(dark) { onDarkTheme(dark) }
     KakehashiTheme(themeMode, paletteKey, wordFont, exampleFont) {
         Scaffold(
-            modifier = Modifier.fillMaxSize(),
-            bottomBar = {
-                NavigationBar {
-                    NavigationBarItem(
-                        selected = route == SEARCH || route == WORD,
-                        onClick = { open("search?q=") },
-                        icon = { Icon(Icons.Default.Search, contentDescription = null) },
-                        label = { Text("Recherche") },
-                    )
-                    NavigationBarItem(
-                        selected = route == HISTORY,
-                        onClick = { open(HISTORY) },
-                        icon = { Icon(Icons.Default.DateRange, contentDescription = null) },
-                        label = { Text("Historique") },
-                    )
-                    NavigationBarItem(
-                        selected = route == LISTS || route == LIST,
-                        onClick = { open(LISTS) },
-                        icon = { Icon(Icons.Default.Star, contentDescription = null) },
-                        label = { Text("Listes") },
-                    )
-                    NavigationBarItem(
-                        selected = route == SETTINGS || route == LOGIN,
-                        onClick = { open(SETTINGS) },
-                        icon = { Icon(Icons.Default.Settings, contentDescription = null) },
-                        label = { Text("Réglages") },
-                    )
-                }
+            modifier = Modifier.fillMaxSize().paper(),
+            containerColor = Color.Transparent,
+            contentColor = MaterialTheme.colorScheme.onBackground,
+            topBar = {
+                KakehashiBar(
+                    title = pageTitle(route),
+                    current = when (route) {
+                        SEARCH -> BarPage.SEARCH
+                        HISTORY -> BarPage.HISTORY
+                        LISTS, LIST -> BarPage.LISTS
+                        SETTINGS, LOGIN, LICENCES -> BarPage.SETTINGS
+                        else -> null
+                    },
+                    onBack = { navController.popBackStack() },
+                    onOpen = { page ->
+                        open(
+                            when (page) {
+                                BarPage.SEARCH -> "search?q="
+                                BarPage.HISTORY -> HISTORY
+                                BarPage.LISTS -> LISTS
+                                BarPage.SETTINGS -> SETTINGS
+                            },
+                        )
+                    },
+                )
             },
         ) { padding ->
-            NavHost(navController, startDestination = SEARCH, modifier = Modifier.padding(padding)) {
+            NavHost(navController, startDestination = SEARCH, modifier = Modifier.padding(padding).consumeWindowInsets(padding).imePadding()) {
                 composable(SEARCH, arguments = listOf(navArgument("q") { type = NavType.StringType; defaultValue = "" })) { entry ->
                     val model: SearchViewModel = viewModel(
                         factory = viewModelFactory { initializer { SearchViewModel(dictionary, store) { settings.glossLang } } },
