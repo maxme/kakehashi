@@ -298,6 +298,7 @@ class OfflineDictionary(private val sql: OfflineSql) {
     /**
      * Words with a gloss that starts with the query, or with a word of a gloss that starts with it. Both
      * are index ranges (glosses_text, gloss_words), not scans: a LIKE with a leading % reads every gloss.
+     * The order is the web's: a word of the first sense first (later = 0), then the most frequent.
      */
     private fun glossMatches(q: String, lang: String): List<Row> {
         val word = foldWord(q)
@@ -307,8 +308,9 @@ class OfflineDictionary(private val sql: OfflineSql) {
                  SELECT entry_id FROM glosses WHERE lang = ? AND text >= ? COLLATE NOCASE AND text < ? COLLATE NOCASE
                  UNION
                  SELECT entry_id FROM gloss_words WHERE lang = ? AND word >= ? AND word < ?)
-               ORDER BY e.frequency IS NULL, e.frequency, e.rank, e.id LIMIT 200""",
-            listOf(lang, q, prefixEnd(q), lang, word, prefixEnd(word)),
+               ORDER BY e.id IN (SELECT entry_id FROM gloss_words WHERE lang = ? AND word >= ? AND word < ? AND later = 0) DESC,
+                 e.frequency IS NULL, e.frequency, e.rank, e.id LIMIT 200""",
+            listOf(lang, q, prefixEnd(q), lang, word, prefixEnd(word), lang, word, prefixEnd(word)),
         )
     }
 

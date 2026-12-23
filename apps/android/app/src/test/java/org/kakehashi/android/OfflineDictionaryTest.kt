@@ -54,6 +54,12 @@ class OfflineDictionaryTest {
     }
 
     @Test
+    fun `a word of the first sense of a gloss comes before one of a later sense, as on the web`() {
+        // "eat" is in the first sense of 食べる, and only in a later sense of 遣る (to do).
+        assertEquals("たべる", dictionary.search("eat", "en").first().readings.first())
+    }
+
+    @Test
     fun `an English query matches the words of a gloss, whatever their case`() {
         assertTrue(dictionary.search("CAT", "en").any { it.id == 1467640 })
         assertTrue(dictionary.search("eat", "en").any { it.readings.contains("たべる") })
