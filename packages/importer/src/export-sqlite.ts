@@ -129,11 +129,19 @@ await copy(
 // later = 1 when the word is only in a sense after the first one with a gloss in that language: the web
 // ranks the first sense's matches before the others (search.ts findByGloss), so the app does too.
 const firstSense = new Map<string, number>();
-for (const row of out.prepare("SELECT s.entry_id, g.lang, min(s.position) AS first FROM senses s JOIN glosses g ON g.sense_id = s.id GROUP BY s.entry_id, g.lang").all()) {
+for (const row of out
+  .prepare(
+    "SELECT s.entry_id, g.lang, min(s.position) AS first FROM senses s JOIN glosses g ON g.sense_id = s.id GROUP BY s.entry_id, g.lang",
+  )
+  .all()) {
   firstSense.set(`${row.entry_id}|${row.lang}`, Number(row.first));
 }
 const wordLater = new Map<string, { lang: string; word: string; entry: number; later: number }>();
-for (const row of out.prepare("SELECT g.entry_id, g.lang, g.text, s.position AS sense_position FROM glosses g JOIN senses s ON s.id = g.sense_id").all()) {
+for (const row of out
+  .prepare(
+    "SELECT g.entry_id, g.lang, g.text, s.position AS sense_position FROM glosses g JOIN senses s ON s.id = g.sense_id",
+  )
+  .all()) {
   const entry = Number(row.entry_id);
   const lang = String(row.lang);
   const later = Number(row.sense_position) > (firstSense.get(`${entry}|${lang}`) ?? 0) ? 1 : 0;
