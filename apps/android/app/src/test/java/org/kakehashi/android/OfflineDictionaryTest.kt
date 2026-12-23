@@ -48,6 +48,12 @@ class OfflineDictionaryTest {
     }
 
     @Test
+    fun `a word equal to a gloss comes before the romaji reading of the same letters`() {
+        // "chien" is also romaji for ちえん (遅延): the French gloss 犬 must come first, as on the web.
+        assertEquals("犬", dictionary.search("chien", "fr").first().kanji.first())
+    }
+
+    @Test
     fun `an English query matches the words of a gloss, whatever their case`() {
         assertTrue(dictionary.search("CAT", "en").any { it.id == 1467640 })
         assertTrue(dictionary.search("eat", "en").any { it.readings.contains("たべる") })

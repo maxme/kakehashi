@@ -29,6 +29,8 @@ class OfflineDictionary(private val sql: OfflineSql) {
             if (ids.size < limit) addDeinflected(q)
             if (ids.size < limit) ids += idsOf(prefixJapanese(q, japanese), limit - ids.size)
         } else {
+            // A gloss equal to the query comes before a romaji reading (chien: 犬 before ちえん → 遅延), as on the web.
+            ids += idsOf(exactGloss(q, lang), limit)
             Kana.hiraganaHint(q)?.let { reading ->
                 ids += idsOf(exactReading(reading), limit)
                 if (ids.size < limit) addDeinflected(reading)
@@ -279,6 +281,14 @@ class OfflineDictionary(private val sql: OfflineSql) {
            WHERE e.id IN (SELECT entry_id FROM readings WHERE hiragana = ?)
            ORDER BY e.rank, e.id LIMIT 200""",
         listOf(hiragana),
+    )
+
+    /** Words with a gloss equal to the query (no case), the most frequent first, as the web orders them. */
+    private fun exactGloss(q: String, lang: String): List<Row> = sql.rows(
+        """SELECT e.id, e.rank FROM entries e
+           WHERE e.id IN (SELECT entry_id FROM glosses WHERE lang = ? AND text = ? COLLATE NOCASE)
+           ORDER BY e.frequency IS NULL, e.frequency, e.rank, e.id LIMIT 200""",
+        listOf(lang, q),
     )
 
     /**
