@@ -93,10 +93,6 @@ class SearchViewModel(
     private val _error = MutableStateFlow<String?>(null)
     val error: StateFlow<String?> = _error.asStateFlow()
 
-    /**
-     * Runs the search on the text of the query; its "#tag" words are the filters, which keep the
-     * results with all of them. `record` adds the query to the history (Enter does, typing does not).
-     */
     /** The searches kept on this phone, newest first, shown before a query. */
     suspend fun recentSearches(limit: Int): List<String> = withContext(Dispatchers.IO) {
         store.history(limit).map { it.query }.distinct()
@@ -109,6 +105,10 @@ class SearchViewModel(
         dictionary.headwords(store.entryIds(list.id).take(limit), lang())
     }
 
+    /**
+     * Runs the search on the text of the query; its "#tag" words are the filters, which keep the
+     * results with all of them. `record` adds the query to the history (Enter does, typing does not).
+     */
     suspend fun search(query: String, record: Boolean = true) {
         val (text, filters) = parseFilterWords(query)
         if (query != lastQuery) {
