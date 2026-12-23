@@ -283,12 +283,16 @@ class OfflineDictionary(private val sql: OfflineSql) {
         listOf(hiragana),
     )
 
-    /** Words with a gloss equal to the query (no case), the most frequent first, as the web orders them. */
+    /**
+     * Words with a gloss equal to the query (no case), a trailing "(…)" aside, the most frequent first: the
+     * web's order (search.ts findByGloss strips the same parentheses).
+     */
     private fun exactGloss(q: String, lang: String): List<Row> = sql.rows(
         """SELECT e.id, e.rank FROM entries e
-           WHERE e.id IN (SELECT entry_id FROM glosses WHERE lang = ? AND text = ? COLLATE NOCASE)
+           WHERE e.id IN (SELECT entry_id FROM glosses WHERE lang = ?
+                          AND (text = ? COLLATE NOCASE OR (text LIKE ? AND text LIKE '%)')))
            ORDER BY e.frequency IS NULL, e.frequency, e.rank, e.id LIMIT 200""",
-        listOf(lang, q),
+        listOf(lang, q, "$q (%"),
     )
 
     /**
@@ -303,7 +307,7 @@ class OfflineDictionary(private val sql: OfflineSql) {
                  SELECT entry_id FROM glosses WHERE lang = ? AND text >= ? COLLATE NOCASE AND text < ? COLLATE NOCASE
                  UNION
                  SELECT entry_id FROM gloss_words WHERE lang = ? AND word >= ? AND word < ?)
-               ORDER BY e.rank, e.id LIMIT 200""",
+               ORDER BY e.frequency IS NULL, e.frequency, e.rank, e.id LIMIT 200""",
             listOf(lang, q, prefixEnd(q), lang, word, prefixEnd(word)),
         )
     }
