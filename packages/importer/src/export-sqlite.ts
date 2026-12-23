@@ -49,7 +49,7 @@ out.exec(`
   CREATE INDEX glosses_entry ON glosses(entry_id);
   CREATE INDEX glosses_text ON glosses(text COLLATE NOCASE);
   CREATE TABLE gloss_words(lang TEXT NOT NULL, word TEXT NOT NULL, entry_id INTEGER NOT NULL,
-    PRIMARY KEY(lang, word, entry_id)) WITHOUT ROWID;
+    later INTEGER NOT NULL, PRIMARY KEY(lang, word, entry_id)) WITHOUT ROWID;
   CREATE TABLE kanji_info(literal TEXT PRIMARY KEY, meanings_en TEXT NOT NULL, meanings_fr TEXT NOT NULL,
     on_readings TEXT NOT NULL, kun_readings TEXT NOT NULL, nanori TEXT NOT NULL, jlpt INTEGER, grade INTEGER, stroke_count INTEGER, frequency INTEGER);
   CREATE TABLE furigana(kanji TEXT NOT NULL, reading TEXT NOT NULL, segments TEXT NOT NULL,
@@ -126,16 +126,30 @@ await copy(
 );
 // The words of each gloss, lowercased and without accents (as the web search compares them), so that a
 // search by a word of a gloss is an index range (the app cannot scan the glosses with LIKE '% word%' on a phone).
-const wordInsert = out.prepare("INSERT OR IGNORE INTO gloss_words VALUES (?, ?, ?)");
-
-for (const row of out.prepare("SELECT entry_id, lang, text FROM glosses").all()) {
+// later = 1 when the word is only in a sense after the first one with a gloss in that language: the web
+// ranks the first sense's matches before the others (search.ts findByGloss), so the app does too.
+const firstSense = new Map<string, number>();
+for (const row of out.prepare("SELECT s.entry_id, g.lang, min(s.position) AS first FROM senses s JOIN glosses g ON g.sense_id = s.id GROUP BY s.entry_id, g.lang").all()) {
+  firstSense.set(`${row.entry_id}|${row.lang}`, Number(row.first));
+}
+const wordLater = new Map<string, { lang: string; word: string; entry: number; later: number }>();
+for (const row of out.prepare("SELECT g.entry_id, g.lang, g.text, s.position AS sense_position FROM glosses g JOIN senses s ON s.id = g.sense_id").all()) {
+  const entry = Number(row.entry_id);
+  const lang = String(row.lang);
+  const later = Number(row.sense_position) > (firstSense.get(`${entry}|${lang}`) ?? 0) ? 1 : 0;
   const words = new Set(
     fold(String(row.text))
       .split(/[\s(),;/]+/)
       .filter(Boolean),
   );
-  for (const word of words) wordInsert.run(String(row.lang), word, Number(row.entry_id));
+  for (const word of words) {
+    const key = `${lang}|${word}|${entry}`;
+    const seen = wordLater.get(key);
+    if (!seen || later < seen.later) wordLater.set(key, { lang, word, entry, later });
+  }
 }
+const wordInsert = out.prepare("INSERT INTO gloss_words VALUES (?, ?, ?, ?)");
+for (const w of wordLater.values()) wordInsert.run(w.lang, w.word, w.entry, w.later);
 // Each character of a word's kanji forms, so that a kanji's words are an index lookup (a LIKE '%x%' reads the whole kanji table).
 const charInsert = out.prepare("INSERT OR IGNORE INTO kanji_chars VALUES (?, ?)");
 for (const row of out.prepare("SELECT entry_id, text FROM kanji").all()) {
