@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { messages } from "@/lib/i18n";
 
-const COUNT = 8;
+const COUNT = 4;
 
 /**
  * Example searches, drawn at random after mount so that the first render matches the server's

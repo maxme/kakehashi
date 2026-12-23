@@ -1,13 +1,24 @@
 import type { Lang } from "@kakehashi/core";
 import Link from "next/link";
 import { messages } from "@/lib/i18n";
+import { PersonalHome } from "./personal-home";
 import { RandomExamples } from "./random-examples";
 import { SplitView } from "./split-view";
 import { PaneOrnament } from "./ui";
 
 /** What the app shows before anything is searched: example searches and a short guide. */
 export function Welcome({ lang }: { lang: Lang }) {
-  return <SplitView sidebar={<Examples lang={lang} />} detail={<Guide lang={lang} />} />;
+  return (
+    <SplitView
+      sidebar={
+        <>
+          <PersonalHome lang={lang} />
+          <Examples lang={lang} />
+        </>
+      }
+      detail={<Guide lang={lang} />}
+    />
+  );
 }
 
 /** Example searches; the sidebar when nothing is searched. */

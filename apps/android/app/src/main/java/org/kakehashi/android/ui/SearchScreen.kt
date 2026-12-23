@@ -62,6 +62,7 @@ import org.kakehashi.android.data.SearchFilter
 import org.kakehashi.android.data.SearchSort
 import org.kakehashi.android.data.sortResults
 import org.kakehashi.android.data.parseFilterWords
+import org.kakehashi.android.data.Headword
 import org.kakehashi.android.data.LocalStore
 import org.kakehashi.android.data.OfflineDictionary
 import org.kakehashi.android.data.SearchResult
@@ -96,6 +97,18 @@ class SearchViewModel(
      * Runs the search on the text of the query; its "#tag" words are the filters, which keep the
      * results with all of them. `record` adds the query to the history (Enter does, typing does not).
      */
+    /** The searches kept on this phone, newest first, shown before a query. */
+    suspend fun recentSearches(limit: Int): List<String> = withContext(Dispatchers.IO) {
+        store.history(limit).map { it.query }.distinct()
+    }
+
+    /** The first words of the default list, most recently added first, shown before a query. */
+    suspend fun savedWords(limit: Int): List<Headword> = withContext(Dispatchers.IO) {
+        val lists = store.lists()
+        val list = lists.firstOrNull { it.isDefault } ?: lists.firstOrNull() ?: return@withContext emptyList()
+        dictionary.headwords(store.entryIds(list.id).take(limit), lang())
+    }
+
     suspend fun search(query: String, record: Boolean = true) {
         val (text, filters) = parseFilterWords(query)
         if (query != lastQuery) {
@@ -151,6 +164,9 @@ class SearchViewModel(
 /** Results per page. */
 private const val PAGE_SIZE = 30
 
+/** Recent searches and saved words shown before a query: as many as the examples. */
+private const val PERSONAL_COUNT = 4
+
 /** Example searches, common words typed as a reader types them, with what each one shows. One per kind is drawn per visit, never two of a kind; no English words, as the screen is in French. */
 private val SEARCH_EXAMPLES = listOf(
     "neko" to "romaji",
@@ -199,6 +215,15 @@ fun SearchScreen(
     val scope = rememberCoroutineScope()
     val listState = rememberLazyListState()
     val examples = remember { SEARCH_EXAMPLES.groupBy { it.second }.values.map { it.random() }.shuffled().take(4) }
+    var recent by remember { mutableStateOf<List<String>>(emptyList()) }
+    var saved by remember { mutableStateOf<List<Headword>>(emptyList()) }
+    // The visitor's own searches and words are read again each time the query is cleared.
+    LaunchedEffect(query.isBlank()) {
+        if (query.isBlank()) {
+            recent = viewModel.recentSearches(PERSONAL_COUNT)
+            saved = viewModel.savedWords(PERSONAL_COUNT)
+        }
+    }
 
     // A new list starts at its top: the scroll of the previous results must not hide the first word.
     LaunchedEffect(listStart) { listState.scrollToItem(0) }
@@ -280,6 +305,42 @@ fun SearchScreen(
         if (loading) CircularProgressIndicator(Modifier.padding(8.dp))
         if (query.isBlank() && !loading) {
             Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
+                if (recent.isNotEmpty()) {
+                    SectionTitle("最近", "Recherches récentes")
+                    recent.forEach { past ->
+                        Row(
+                            Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable {
+                                query = past
+                                scope.launch { viewModel.search(past) }
+                            },
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text(past, fontSize = 18.sp, fontWeight = FontWeight.Medium, fontFamily = LocalWordFont.current)
+                        }
+                    }
+                }
+                if (saved.isNotEmpty()) {
+                    SectionTitle("保存", "Mots enregistrés")
+                    saved.forEach { word ->
+                        Row(
+                            Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable { onOpenWord(word.entryId) },
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text(word.kanji ?: word.reading, fontSize = 18.sp, fontWeight = FontWeight.Medium, fontFamily = LocalWordFont.current)
+                            word.gloss?.let {
+                                Text(
+                                    it,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.padding(start = 12.dp).weight(1f),
+                                )
+                            }
+                        }
+                    }
+                }
                 SectionTitle("例", "Essayez une recherche")
                 examples.forEach { (example, note) ->
                     Row(
