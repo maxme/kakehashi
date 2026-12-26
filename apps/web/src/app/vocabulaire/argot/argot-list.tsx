@@ -36,7 +36,7 @@ export function ArgotList({ entryIds, lang }: { entryIds: (number | null)[]; lan
                   {w.word}
                 </h2>
                 <p className={`text-sm text-muted ${showReadings ? "" : "hidden"}`}>
-                  <span lang="ja">{w.reading}</span> · {w.romaji}
+                  <span lang="ja">{w.reading}</span>
                 </p>
               </div>
               <div className="space-y-3">
