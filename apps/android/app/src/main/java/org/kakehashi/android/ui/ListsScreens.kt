@@ -17,6 +17,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
@@ -205,7 +206,7 @@ fun ListDetailScreen(
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SaveToListsButton(store: LocalStore, api: KakehashiApi, settings: ServerSettings, entryId: Int) {
+fun SaveToListsButton(store: LocalStore, api: KakehashiApi, settings: ServerSettings, entryId: Int, compact: Boolean = false) {
     var reload by remember { mutableStateOf(0) }
     var open by remember { mutableStateOf(false) }
     val data by produceState<Pair<List<ListSummary>, Set<Int>>?>(null, entryId, reload) {
@@ -213,19 +214,30 @@ fun SaveToListsButton(store: LocalStore, api: KakehashiApi, settings: ServerSett
     }
     val scope = rememberCoroutineScope()
     val (lists, containing) = data ?: return
-    OutlinedButton(onClick = { open = true }) {
-        Icon(
-            if (containing.isEmpty()) AppIcons.BookmarkBorder else AppIcons.Bookmark,
-            contentDescription = null,
-            modifier = Modifier.padding(end = 8.dp).size(18.dp),
-        )
-        Text(
-            when (containing.size) {
-                0 -> "Enregistrer"
-                1 -> "Dans 1 liste"
-                else -> "Dans ${containing.size} listes"
-            },
-        )
+    if (compact) {
+        // An icon only, for the rows of the argot list: the label is the sheet's title.
+        IconButton(onClick = { open = true }) {
+            Icon(
+                if (containing.isEmpty()) AppIcons.BookmarkBorder else AppIcons.Bookmark,
+                contentDescription = "Ajouter à une liste",
+                tint = if (containing.isEmpty()) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.primary,
+            )
+        }
+    } else {
+        OutlinedButton(onClick = { open = true }) {
+            Icon(
+                if (containing.isEmpty()) AppIcons.BookmarkBorder else AppIcons.Bookmark,
+                contentDescription = null,
+                modifier = Modifier.padding(end = 8.dp).size(18.dp),
+            )
+            Text(
+                when (containing.size) {
+                    0 -> "Enregistrer"
+                    1 -> "Dans 1 liste"
+                    else -> "Dans ${containing.size} listes"
+                },
+            )
+        }
     }
     if (!open) return
     ModalBottomSheet(onDismissRequest = { open = false }) {

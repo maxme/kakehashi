@@ -52,7 +52,7 @@ import androidx.compose.ui.unit.sp
 // The web app's look (apps/web/src/components/ui.tsx and site-chrome.tsx), shared by every screen.
 
 /** The pages the bar at the top opens. */
-enum class BarPage { SEARCH, HISTORY, LISTS, SETTINGS }
+enum class BarPage { SEARCH, VOCABULARY, HISTORY, LISTS, SETTINGS }
 
 /**
  * The only bar of the app, at the top. On the search page it has the seal and the name; on the others,
@@ -86,6 +86,7 @@ internal fun KakehashiBar(
                 )
                 BarIcon(Icons.Default.Search, "Recherche", false) { onOpen(BarPage.SEARCH) }
             }
+            BarIcon(AppIcons.Book, "Vocabulaire", current == BarPage.VOCABULARY) { onOpen(BarPage.VOCABULARY) }
             BarIcon(AppIcons.History, "Historique", current == BarPage.HISTORY) { onOpen(BarPage.HISTORY) }
             BarIcon(Icons.Default.Star, "Listes", current == BarPage.LISTS) { onOpen(BarPage.LISTS) }
             BarIcon(Icons.Default.Settings, "Réglages", current == BarPage.SETTINGS) { onOpen(BarPage.SETTINGS) }

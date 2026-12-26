@@ -48,8 +48,10 @@ import org.kakehashi.android.data.OfflineDatabase
 import org.kakehashi.android.data.OfflineDictionary
 import org.kakehashi.android.data.ServerSettings
 import org.kakehashi.android.ui.AccountScreen
+import org.kakehashi.android.ui.ArgotScreen
 import org.kakehashi.android.ui.CompareScreen
 import org.kakehashi.android.ui.HistoryScreen
+import org.kakehashi.android.ui.VocabularyScreen
 import org.kakehashi.android.ui.KakehashiTheme
 import org.kakehashi.android.ui.KanjiScreen
 import org.kakehashi.android.ui.LicensesScreen
@@ -92,6 +94,8 @@ class MainActivity : ComponentActivity() {
 
 private const val SEARCH = "search?q={q}"
 private const val WORD = "word/{id}"
+private const val VOCABULARY = "vocabulary"
+private const val ARGOT = "vocabulary/argot"
 private const val HISTORY = "history"
 private const val LISTS = "lists"
 private const val LIST = "list/{id}"
@@ -108,6 +112,8 @@ private fun pageTitle(route: String): String? = when (route) {
     WORD -> "Mot"
     KANJI -> "Kanji"
     COMPARE -> "Comparaison"
+    VOCABULARY -> "Vocabulaire"
+    ARGOT -> "Argot"
     HISTORY -> "Historique"
     LISTS -> "Listes"
     LIST -> "Liste"
@@ -169,6 +175,7 @@ fun KakehashiApp(api: KakehashiApi, dictionary: OfflineDictionary, store: LocalS
                     title = pageTitle(route),
                     current = when (route) {
                         SEARCH -> BarPage.SEARCH
+                        VOCABULARY, ARGOT -> BarPage.VOCABULARY
                         HISTORY -> BarPage.HISTORY
                         LISTS, LIST -> BarPage.LISTS
                         SETTINGS, LOGIN, LICENCES -> BarPage.SETTINGS
@@ -179,6 +186,7 @@ fun KakehashiApp(api: KakehashiApi, dictionary: OfflineDictionary, store: LocalS
                         open(
                             when (page) {
                                 BarPage.SEARCH -> "search?q="
+                                BarPage.VOCABULARY -> VOCABULARY
                                 BarPage.HISTORY -> HISTORY
                                 BarPage.LISTS -> LISTS
                                 BarPage.SETTINGS -> SETTINGS
@@ -239,6 +247,20 @@ fun KakehashiApp(api: KakehashiApi, dictionary: OfflineDictionary, store: LocalS
                         dictionary, store, api, id, settings,
                         onOpenKanji = { literal -> navController.navigate("kanji/${literal.codePointAt(0)}") },
                         onOpenWord = { wordId -> navController.navigate("word/$wordId") },
+                    )
+                }
+                composable(VOCABULARY) {
+                    VocabularyScreen(lang = glossLang, onOpenArgot = { navController.navigate(ARGOT) })
+                }
+                composable(ARGOT) {
+                    ArgotScreen(
+                        dictionary = dictionary,
+                        store = store,
+                        api = api,
+                        settings = settings,
+                        lang = glossLang,
+                        onOpenWord = { id -> navController.navigate("word/$id") },
+                        onOpenSearch = { query -> navController.navigate("search?q=${Uri.encode(query)}") },
                     )
                 }
                 composable(HISTORY) {
