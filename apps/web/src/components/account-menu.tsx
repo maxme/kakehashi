@@ -80,6 +80,9 @@ export function AccountMenu({ lang }: { lang: Lang }) {
                 {m.nav.lists}
               </Link>
             )}
+            <Link role="menuitem" href="/vocabulaire" className={item} onClick={close}>
+              {m.nav.vocabulary}
+            </Link>
             <Link role="menuitem" href="/history" className={item} onClick={close}>
               {m.nav.history}
             </Link>
