@@ -90,37 +90,51 @@ const words = [
 
 export default function ArgotPage() {
   return (
-    <article className="mx-auto max-w-2xl space-y-8">
-      <header className="space-y-3 border-b border-line pb-6">
-        <p className="text-sm text-muted">Argot japonais · 10 mots</p>
-        <h1 className="text-3xl font-semibold">Argot</h1>
-        <p className="text-muted">
+    <article className="relative isolate mx-auto max-w-3xl">
+      <header className="mb-8 space-y-3 text-center">
+        <p className="text-xs font-bold tracking-[0.15em] text-muted uppercase">
+          Argot japonais · 10 mots
+        </p>
+        <h1 lang="ja" className="font-serif-jp text-5xl font-bold text-accent">
+          俗語
+        </h1>
+        <p className="mx-auto max-w-xl text-muted">
           Des mots familiers, qu'on entend dans la rue, à la télévision et dans les mangas. À
           employer entre amis, pas au travail ni avec des inconnus.
         </p>
+        <span
+          aria-hidden
+          className="mx-auto block h-px w-24 bg-gradient-to-r from-transparent via-line to-transparent"
+        />
       </header>
 
-      {words.map((w, i) => (
-        <section key={w.romaji} className="space-y-3 border-b border-line pb-8 last:border-b-0">
-          <p className="text-sm text-muted">{String(i + 1).padStart(2, "0")}</p>
-          <h2 className="text-2xl font-semibold">
-            <span lang="ja">{w.word}</span>{" "}
-            <span className="text-base font-normal text-muted">
-              <span lang="ja">{w.reading}</span> · {w.romaji}
-            </span>
-          </h2>
-          <p>
-            <span className="font-medium">{w.meaning}</span>
-          </p>
-          <p className="text-sm text-muted">{w.note}</p>
-          <p className="rounded-2xl border border-line bg-surface p-4">
-            <span lang="ja" className="block">
-              {w.example.ja}
-            </span>
-            <span className="mt-1 block text-sm text-muted">{w.example.fr}</span>
-          </p>
-        </section>
-      ))}
+      <ol className="divide-y divide-line">
+        {words.map((w, i) => (
+          <li key={w.romaji} className="grid gap-4 py-8 sm:grid-cols-[13rem_1fr] sm:gap-8">
+            <div className="space-y-1">
+              <p className="text-xs font-bold tracking-[0.15em] text-muted">
+                {String(i + 1).padStart(2, "0")}
+              </p>
+              <h2 lang="ja" className="font-serif-jp text-4xl font-bold">
+                {w.word}
+              </h2>
+              <p className="text-sm text-muted">
+                <span lang="ja">{w.reading}</span> · {w.romaji}
+              </p>
+            </div>
+            <div className="space-y-3">
+              <p className="text-lg font-semibold text-accent">{w.meaning}</p>
+              <p className="leading-relaxed text-ink/80">{w.note}</p>
+              <blockquote className="border-l-2 border-accent-2 pl-4">
+                <p lang="ja" className="font-serif-jp text-lg">
+                  {w.example.ja}
+                </p>
+                <p className="mt-1 text-sm text-muted">{w.example.fr}</p>
+              </blockquote>
+            </div>
+          </li>
+        ))}
+      </ol>
     </article>
   );
 }
