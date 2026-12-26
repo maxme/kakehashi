@@ -158,7 +158,7 @@ export function BookmarkIcon({ filled = false }: { filled?: boolean }) {
       className={`size-4 stroke-current stroke-2 ${filled ? "fill-current" : "fill-none"}`}
       strokeLinejoin="round"
     >
-      <path d="M6 3h12v18l-6-4-6 4z" />
+      <path d="M5 3h14v18l-7-4.5L5 21z" />
     </svg>
   );
 }

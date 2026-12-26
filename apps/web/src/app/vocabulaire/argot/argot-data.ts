@@ -37,12 +37,12 @@ export const words = [
     registers: ["familier", "jeunes"] as Register[],
     fr: {
       meaning: "très, trop",
-      note: "Forme relâchée de とても. Se place devant un adjectif ou un verbe. Réservé à la conversation entre amis.",
+      note: "Sans doute une forme relâchée de めちゃくちゃ (滅茶苦茶). Se place devant un adjectif ou un verbe. Réservé à la conversation entre amis.",
       example: ["めっちゃ疲れた。", "Je suis crevé."],
     },
     en: {
       meaning: "very, so, super",
-      note: "Casual form of とても. Goes before an adjective or a verb. Only for relaxed conversation between friends.",
+      note: "Probably a casual form of めちゃくちゃ (滅茶苦茶). Goes before an adjective or a verb. Only for relaxed conversation between friends.",
       example: ["めっちゃ疲れた。", "I'm totally wiped out."],
     },
   },
@@ -53,12 +53,12 @@ export const words = [
     registers: ["familier", "jeunes"] as Register[],
     fr: {
       meaning: "pour de vrai, à fond",
-      note: "De 本気 (sérieux). Décrit une attitude sans compromis : « ガチで勉強する » = bosser à fond.",
+      note: "Sans doute de ガチンコ (combat réel). Décrit une attitude sans compromis : « ガチで勉強する » = bosser à fond.",
       example: ["今回はガチで行くよ。", "Cette fois, on y va à fond."],
     },
     en: {
       meaning: "for real, all out",
-      note: "From 本気 (serious). Describes an uncompromising attitude: 「ガチで勉強する」 = study like crazy.",
+      note: "Probably from ガチンコ (a real bout). Describes an uncompromising attitude: 「ガチで勉強する」 = study like crazy.",
       example: ["今回はガチで行くよ。", "This time, we're going all out."],
     },
   },
@@ -66,15 +66,15 @@ export const words = [
     word: "チョー",
     chapter: 1,
     reading: "ちょー",
-    registers: ["familier", "jeunes"] as Register[],
+    registers: ["familier"] as Register[],
     fr: {
       meaning: "très, super",
-      note: "Forme relâchée de 超. Se place devant un adjectif. Un peu daté, on l'entend surtout chez les quarantenaires.",
+      note: "Forme relâchée de 超. Se place devant un adjectif. Un peu daté, on l'entend surtout chez les plus âgés.",
       example: ["チョー楽しい！", "C'est trop marrant !"],
     },
     en: {
       meaning: "very, super",
-      note: "Casual form of 超. Goes before an adjective. A little dated now; you hear it most from people in their forties.",
+      note: "Casual form of 超. Goes before an adjective. A little dated now; you hear it mostly from older speakers.",
       example: ["チョー楽しい！", "That's so much fun!"],
     },
   },
@@ -181,7 +181,7 @@ export const words = [
     registers: ["familier"] as Register[],
     fr: {
       meaning: "consterner, choquer",
-      note: "De 引く (reculer). Être choqué au point de prendre ses distances devant le comportement de quelqu'un.",
+      note: "ドン (renforcement) + 引く (reculer). Être choqué au point de prendre ses distances devant le comportement de quelqu'un.",
       example: [
         "彼の告白にみんなドン引きした。",
         "Tout le monde a été consterné par sa déclaration.",
@@ -189,7 +189,7 @@ export const words = [
     },
     en: {
       meaning: "to be horrified",
-      note: "From 引く (to pull back). Being so shocked by someone's behavior that you back off.",
+      note: "ドン (emphasis) + 引く (to pull back). Being so shocked by someone's behavior that you back off.",
       example: ["彼の告白にみんなドン引きした。", "Everyone was horrified by his confession."],
     },
   },
@@ -200,12 +200,12 @@ export const words = [
     registers: ["familier", "jeunes"] as Register[],
     fr: {
       meaning: "mdr, trop drôle",
-      note: "Sur internet, 草 remplace « w » (de warai, rire). Ça veut dire « lol ». Un peu vieilli chez les plus jeunes.",
+      note: "Sur internet, 草 remplace « w » (de warai, rire). Ça veut dire « lol ».",
       example: ["それ、草。", "Mdr, trop drôle."],
     },
     en: {
       meaning: "lol",
-      note: "Online, 草 (grass) stands for “w” (from warai, laughing): “lol”. A little old-fashioned for the youngest users.",
+      note: "Online, 草 (grass) stands for “w” (from warai, laughing): “lol”.",
       example: ["それ、草。", "LOL, that's hilarious."],
     },
   },
@@ -299,12 +299,12 @@ export const words = [
     registers: ["familier"] as Register[],
     fr: {
       meaning: "épuisant, pénible",
-      note: "Très fatigant, physiquement ou moralement. Très courant, y compris au travail en parlant de soi.",
+      note: "Très fatigant, physiquement ou moralement. Très courant.",
       example: ["この仕事、しんどい。", "Ce boulot est épuisant."],
     },
     en: {
       meaning: "exhausting, tough",
-      note: "Very tiring, physically or emotionally. Very common, including at work when talking about yourself.",
+      note: "Very tiring, physically or emotionally. Very common.",
       example: ["この仕事、しんどい。", "This job is exhausting."],
     },
   },
@@ -315,12 +315,12 @@ export const words = [
     registers: ["familier", "jeunes"] as Register[],
     fr: {
       meaning: "nostalgique, touchant",
-      note: "De 〜 emotional. Se dit d'une chose qui touche, qui rappelle des souvenirs, qui donne un sentiment doux-amer.",
+      note: "De « emotional » (エモ + い). Se dit d'une chose qui touche, qui rappelle des souvenirs, qui donne un sentiment doux-amer.",
       example: ["この曲、エモい。", "Cette chanson me remue."],
     },
     en: {
       meaning: "nostalgic, moving",
-      note: "From “emotional”. Said of something touching, that brings back memories, with a bittersweet feeling.",
+      note: "From “emotional” (エモ + い). Said of something touching, that brings back memories, with a bittersweet feeling.",
       example: ["この曲、エモい。", "This song is so emotional."],
     },
   },
@@ -331,12 +331,12 @@ export const words = [
     registers: ["familier", "jeunes"] as Register[],
     fr: {
       meaning: "se dégonfler, reculer",
-      note: "De ひよこ (poussin). Renoncer ou reculer au dernier moment par peur. Proche de ビビる.",
+      note: "Sans doute de ひよこ (poussin). Renoncer ou reculer au dernier moment par peur. Proche de ビビる.",
       example: ["直前でひよった。", "J'ai flanché au dernier moment."],
     },
     en: {
       meaning: "to chicken out",
-      note: "From ひよこ (chick). Backing out at the last minute out of fear. Close to ビビる.",
+      note: "Probably from ひよこ (chick). Backing out at the last minute out of fear. Close to ビビる.",
       example: ["直前でひよった。", "I chickened out at the last minute."],
     },
   },
@@ -555,12 +555,12 @@ export const words = [
     registers: ["familier"] as Register[],
     fr: {
       meaning: "annulation à la dernière minute",
-      note: "Contraction de ドタバタ (la précipitation) et キャンセル. Se dit surtout d'un rendez-vous annulé au dernier moment.",
+      note: "Sans doute ドタ (la précipitation, comme dans ドタバタ) et キャンセル. Se dit surtout d'un rendez-vous annulé au dernier moment.",
       example: ["彼にドタキャンされた。", "Il m'a posé un lapin à la dernière minute."],
     },
     en: {
       meaning: "last-minute cancellation",
-      note: "Contraction of ドタバタ (rush) and キャンセル (cancel). Usually a meeting cancelled at the last minute.",
+      note: "Probably ドタ (rush, as in ドタバタ) plus キャンセル (cancel). Usually a meeting cancelled at the last minute.",
       example: ["彼にドタキャンされた。", "He cancelled on me at the last minute."],
     },
   },
@@ -715,12 +715,12 @@ export const words = [
     registers: ["familier"] as Register[],
     fr: {
       meaning: "piquer, copier",
-      note: "De パクリ (copie). Prendre une idée, une chose ou un passage sans demander. Peut être une accusation sérieuse.",
+      note: "Prendre une idée, une chose ou un passage sans demander. Peut être une accusation sérieuse.",
       example: ["アイデアをパクられた。", "Quelqu'un m'a piqué mon idée."],
     },
     en: {
       meaning: "to steal, to copy",
-      note: "From パクリ (copy). Taking an idea or a thing without asking. Can be a serious accusation.",
+      note: "Taking an idea or a thing without asking. Can be a serious accusation.",
       example: ["アイデアをパクられた。", "Someone stole my idea."],
     },
   },
@@ -731,12 +731,12 @@ export const words = [
     registers: ["familier"] as Register[],
     fr: {
       meaning: "sécher, flemmarder",
-      note: "De サボタージュ (sabotage). Ne pas aller à un cours ou au travail, ou ne rien faire alors qu'on devrait.",
+      note: "Sans doute de サボタージュ (sabotage). Ne pas aller à un cours ou au travail, ou ne rien faire alors qu'on devrait.",
       example: ["授業をサボった。", "J'ai séché le cours."],
     },
     en: {
       meaning: "to skip, to slack off",
-      note: "From サボタージュ (sabotage). Skipping a class or work, or doing nothing when you should.",
+      note: "Probably from サボタージュ (sabotage). Skipping a class or work, or doing nothing when you should.",
       example: ["授業をサボった。", "I skipped class."],
     },
   },
@@ -811,12 +811,12 @@ export const words = [
     registers: ["familier", "jeunes"] as Register[],
     fr: {
       meaning: "ouais, c'est noté",
-      note: "Forme relâchée de です, dite surtout par les jeunes hommes. Ton décontracté, poli sans être formel.",
+      note: "Forme relâchée de です, surtout entendue chez les jeunes. Ton décontracté, poli sans être formel.",
       example: ["了解っす。", "Ok, c'est noté."],
     },
     en: {
       meaning: "yep, got it",
-      note: "Casual form of です, mostly used by young men. Relaxed, polite without being formal.",
+      note: "Casual form of です, mostly heard from young people. Relaxed, polite without being formal.",
       example: ["了解っす。", "Got it, will do."],
     },
   },
