@@ -4,7 +4,28 @@ import type { Lang } from "@kakehashi/core";
 import Link from "next/link";
 import { useState } from "react";
 import { SaveToLists } from "@/components/save-to-lists";
-import { copy, registerLabels, words } from "./argot-data";
+import { copy } from "./argot-data";
+
+/** A word as shown on the page, with its text in the reader's language. */
+export type ArgotItem = {
+  n: number;
+  word: string;
+  reading: string;
+  registers: string[];
+  meaning: string;
+  note: string;
+  example: string[];
+  entryId: number | null;
+  /** The dictionary search that opens this word's entry. */
+  dictionaryHref: string;
+};
+
+export type ArgotGroup = {
+  id: number;
+  title: string;
+  intro: string;
+  items: ArgotItem[];
+};
 
 /** An open book: the dictionary. */
 function BookIcon() {
@@ -20,92 +41,82 @@ function BookIcon() {
   );
 }
 
-/** The word list: readings can be hidden, and each word links to its dictionary entry. */
-export function ArgotList({
-  entryIds,
-  lang,
-  start,
-}: {
-  /** The dictionary entry of each word on this page, in order. */
-  entryIds: (number | null)[];
-  lang: Lang;
-  /** Position of the page's first word in the whole list. */
-  start: number;
-}) {
+/** The word list by chapter. Readings can be hidden; each word links to its dictionary entry. */
+export function ArgotList({ groups, lang }: { groups: ArgotGroup[]; lang: Lang }) {
   const [showReadings, setShowReadings] = useState(true);
   const t = copy[lang];
 
   return (
     <>
-      <div className="mb-2 flex justify-end">
+      <div className="mb-1 flex justify-end">
         <button
           type="button"
           aria-pressed={!showReadings}
           onClick={() => setShowReadings((v) => !v)}
-          className="rounded-full border border-line bg-surface px-4 py-1.5 text-sm text-muted transition hover:text-ink"
+          className="rounded-full border border-line bg-surface px-3 py-1 text-xs text-muted transition hover:text-ink"
         >
           {showReadings ? t.hideReadings : t.showReadings}
         </button>
       </div>
 
-      <ol className="divide-y divide-line">
-        {words.slice(start, start + entryIds.length).map((w, i) => {
-          const entryId = entryIds[i] ?? null;
-          const text = w[lang];
-          return (
-            <li key={w.word} className="grid gap-4 py-8 sm:grid-cols-[13rem_1fr] sm:gap-8">
-              <div className="space-y-1">
-                <p className="text-xs font-bold tracking-[0.15em] text-muted">
-                  {String(start + i + 1).padStart(2, "0")}
-                </p>
-                <h2 lang="ja" className="font-serif-jp text-4xl font-bold">
-                  {w.word}
-                </h2>
-                <p lang="ja" className={`text-sm text-muted ${showReadings ? "" : "hidden"}`}>
-                  {w.reading}
-                </p>
-              </div>
-              <div className="space-y-3">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <ul className="flex flex-wrap gap-2">
-                    {w.registers.map((r) => (
-                      <li
-                        key={r}
-                        className="rounded-full border border-line px-2.5 py-0.5 text-xs text-muted"
-                      >
-                        {registerLabels[r][lang]}
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="flex shrink-0 items-center gap-2">
-                    <Link
-                      href={
-                        entryId
-                          ? `/search?q=${encodeURIComponent(w.reading)}&id=${entryId}`
-                          : `/search?q=${encodeURIComponent(w.reading)}`
-                      }
-                      aria-label={t.seeDictionary}
-                      title={t.seeDictionary}
-                      className="flex size-8 items-center justify-center rounded-full border border-line text-muted hover:text-accent"
-                    >
-                      <BookIcon />
-                    </Link>
-                    {entryId && <SaveToLists entryId={entryId} lang={lang} compact />}
-                  </div>
-                </div>
-                <p className="text-lg font-semibold text-accent">{text.meaning}</p>
-                <p className="leading-relaxed text-ink/80">{text.note}</p>
-                <blockquote className="border-l-2 border-accent-2 pl-4">
-                  <p lang="ja" className="font-serif-jp text-lg">
-                    {text.example[0]}
+      {groups.map((g) => (
+        <section key={g.id} className="mt-4 first:mt-0">
+          <header className="border-b border-line pb-1.5">
+            <p className="text-xs font-bold tracking-[0.15em] text-muted uppercase">
+              {t.chapter} {g.id}
+            </p>
+            <h2 className="text-xl font-semibold">{g.title}</h2>
+            <p className="text-sm text-muted">{g.intro}</p>
+          </header>
+          <ol className="divide-y divide-line">
+            {g.items.map((it) => (
+              <li key={it.n} className="py-2 sm:grid sm:grid-cols-[8.5rem_1fr] sm:gap-x-4">
+                <div className="flex flex-wrap items-baseline gap-x-2 sm:block">
+                  <h3 lang="ja" className="font-serif-jp text-xl font-bold">
+                    {it.word}
+                  </h3>
+                  <p lang="ja" className={`text-xs text-muted ${showReadings ? "" : "hidden"}`}>
+                    {it.reading}
                   </p>
-                  <p className="mt-1 text-sm text-muted">{text.example[1]}</p>
-                </blockquote>
-              </div>
-            </li>
-          );
-        })}
-      </ol>
+                </div>
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <p className="font-semibold text-accent">{it.meaning}</p>
+                    <ul className="flex flex-wrap gap-1">
+                      {it.registers.map((r) => (
+                        <li
+                          key={r}
+                          className="rounded-full border border-line px-1.5 text-[0.68rem] leading-5 text-muted"
+                        >
+                          {r}
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="ml-auto flex shrink-0 items-center gap-1.5">
+                      <Link
+                        href={it.dictionaryHref}
+                        aria-label={t.seeDictionary}
+                        title={t.seeDictionary}
+                        className="flex size-6 items-center justify-center rounded-full border border-line text-muted hover:text-accent"
+                      >
+                        <BookIcon />
+                      </Link>
+                      {it.entryId && <SaveToLists entryId={it.entryId} lang={lang} compact />}
+                    </div>
+                  </div>
+                  <p className="text-sm leading-snug text-ink/80">{it.note}</p>
+                  <p className="flex flex-wrap items-baseline gap-x-3 border-l-2 border-accent-2 pl-2.5 text-sm">
+                    <span lang="ja" className="font-serif-jp">
+                      {it.example[0]}
+                    </span>
+                    <span className="text-muted">{it.example[1]}</span>
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
     </>
   );
 }

@@ -3,17 +3,14 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { entryIdFor } from "@/lib/data";
 import { getLang } from "@/lib/lang";
-import { copy, words } from "./argot-data";
-import { ArgotList } from "./argot-list";
+import { chapters, copy, pages, registerLabels, words } from "./argot-data";
+import { type ArgotGroup, ArgotList } from "./argot-list";
 
 export const metadata: Metadata = { title: "Argot" };
 
-const PER_PAGE = 30;
-const PAGES = Math.ceil(words.length / PER_PAGE);
-
 export default function ArgotPage({ searchParams }: PageProps<"/vocabulaire/argot">) {
   return (
-    <article className="relative isolate mx-auto max-w-3xl">
+    <article className="relative isolate mx-auto max-w-4xl">
       <Suspense fallback={null}>
         <Content searchParams={searchParams} />
       </Suspense>
@@ -27,46 +24,64 @@ async function Content({ searchParams }: Pick<PageProps<"/vocabulaire/argot">, "
   const t = copy[lang];
   const page = Math.min(
     Math.max(Number.parseInt(typeof p === "string" ? p : "", 10) || 1, 1),
-    PAGES,
+    pages.length,
   );
-  const start = (page - 1) * PER_PAGE;
+  const groups = await buildGroups(pages[page - 1] ?? [], lang);
   return (
     <>
-      <header className="mb-8 space-y-3 text-center">
-        <p className="text-xs font-bold tracking-[0.15em] text-muted uppercase">
-          {t.kicker(words.length)}
-        </p>
-        <h1 lang="ja" className="font-serif-jp text-5xl font-bold text-accent">
-          俗語
+      <header className="mb-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <h1 lang="ja" className="font-serif-jp text-2xl font-bold text-accent">
+          俗語{" "}
+          <span className="font-sans text-sm font-normal text-muted">{t.kicker(words.length)}</span>
         </h1>
-        <p className="mx-auto max-w-xl text-muted">{t.intro}</p>
-        <span
-          aria-hidden
-          className="mx-auto block h-px w-24 bg-gradient-to-r from-transparent via-line to-transparent"
-        />
+        <p className="max-w-2xl text-xs text-muted">{t.intro}</p>
       </header>
-      <Words lang={lang} start={start} />
+      <ArgotList groups={groups} lang={lang} />
       <nav aria-label={t.page} className="mt-6 flex justify-center gap-2 text-sm">
-        {Array.from({ length: PAGES }, (_, i) => i + 1).map((n) => (
-          <Link
-            key={n}
-            href={n === 1 ? "/vocabulaire/argot" : `/vocabulaire/argot?p=${n}`}
-            aria-current={n === page ? "page" : undefined}
-            className={`flex size-9 items-center justify-center rounded-full border border-line ${n === page ? "border-accent bg-accent-soft text-accent" : "text-muted hover:text-ink"}`}
-          >
-            {n}
-          </Link>
-        ))}
+        {pages.map((_, i) => {
+          const n = i + 1;
+          return (
+            <Link
+              key={n}
+              href={n === 1 ? "/vocabulaire/argot" : `/vocabulaire/argot?p=${n}`}
+              aria-current={n === page ? "page" : undefined}
+              className={`flex size-9 items-center justify-center rounded-full border border-line ${n === page ? "border-accent bg-accent-soft text-accent" : "text-muted hover:text-ink"}`}
+            >
+              {n}
+            </Link>
+          );
+        })}
       </nav>
     </>
   );
 }
 
-async function Words({ lang, start }: { lang: "en" | "fr"; start: number }) {
-  // One lookup after another: parallel cached queries trip Cache Components' promise check.
-  const entryIds: (number | null)[] = [];
-  for (const w of words.slice(start, start + PER_PAGE)) {
-    entryIds.push(await entryIdFor(w.word, w.reading, lang));
+/** The chapters of one page, each with its words; lookups run one after another (see entryIdFor). */
+async function buildGroups(
+  chapterIds: readonly number[],
+  lang: "en" | "fr",
+): Promise<ArgotGroup[]> {
+  const groups: ArgotGroup[] = [];
+  for (const c of chapters.filter((ch) => chapterIds.includes(ch.id))) {
+    const items = [];
+    for (const [i, w] of words.entries()) {
+      if (w.chapter !== c.id) continue;
+      const entryId = await entryIdFor(w.word, w.reading, lang);
+      items.push({
+        n: i + 1,
+        word: w.word,
+        reading: w.reading,
+        registers: w.registers.map((r) => registerLabels[r][lang]),
+        meaning: w[lang].meaning,
+        note: w[lang].note,
+        example: w[lang].example,
+        entryId,
+        dictionaryHref: entryId
+          ? `/search?q=${encodeURIComponent(w.reading)}&id=${entryId}`
+          : `/search?q=${encodeURIComponent(w.reading)}`,
+      });
+    }
+    groups.push({ id: c.id, title: c.title[lang], intro: c.intro[lang], items });
   }
-  return <ArgotList entryIds={entryIds} lang={lang} start={start} />;
+  return groups;
 }
