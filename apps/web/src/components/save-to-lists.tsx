@@ -10,7 +10,16 @@ import { trpc } from "@/lib/trpc";
 type ListItem = { id: number; name: string; isDefault: boolean; count: number };
 
 /** Adds or removes a word from the signed-in user's lists. */
-export function SaveToLists({ entryId, lang }: { entryId: number; lang: Lang }) {
+export function SaveToLists({
+  entryId,
+  lang,
+  compact = false,
+}: {
+  entryId: number;
+  lang: Lang;
+  /** Icon only, for tight rows: the label stays in aria-label and title. */
+  compact?: boolean;
+}) {
   const m = messages(lang);
   const { data: session, isPending } = authClient.useSession();
   const signedIn = Boolean(session);
@@ -56,6 +65,17 @@ export function SaveToLists({ entryId, lang }: { entryId: number; lang: Lang }) 
 
   if (isPending) return null;
   if (!signedIn) {
+    if (compact)
+      return (
+        <Link
+          href="/login"
+          aria-label={m.auth.signInToSave}
+          title={m.auth.signInToSave}
+          className="flex size-8 items-center justify-center rounded-full border border-line text-muted hover:text-accent"
+        >
+          <BookmarkIcon />
+        </Link>
+      );
     return (
       <Link href="/login" className="text-sm text-accent hover:underline">
         {m.auth.signInToSave}
@@ -83,10 +103,22 @@ export function SaveToLists({ entryId, lang }: { entryId: number; lang: Lang }) 
         ref={button}
         type="button"
         aria-expanded={open}
+        aria-label={compact ? m.lists.saveToList : undefined}
+        title={compact ? m.lists.saveToList : undefined}
         onClick={() => setOpen((o) => !o)}
-        className="relative rounded-full border border-line px-3 py-1 text-sm after:absolute after:-inset-2 hover:border-accent/40"
+        className={
+          compact
+            ? `relative flex size-8 items-center justify-center rounded-full border border-line hover:border-accent/40 ${saved.length > 0 ? "text-accent" : "text-muted hover:text-ink"}`
+            : "relative rounded-full border border-line px-3 py-1 text-sm after:absolute after:-inset-2 hover:border-accent/40"
+        }
       >
-        {saved.length > 0 ? m.account.savedIn(saved.length) : m.lists.saveToList}
+        {compact ? (
+          <BookmarkIcon filled={saved.length > 0} />
+        ) : saved.length > 0 ? (
+          m.account.savedIn(saved.length)
+        ) : (
+          m.lists.saveToList
+        )}
       </button>
       {open && (
         <ul className="absolute right-0 z-10 mt-2 w-56 max-w-[calc(100vw-2rem)] space-y-1 rounded-2xl border border-line bg-surface p-2 shadow-lg">
@@ -114,5 +146,19 @@ export function SaveToLists({ entryId, lang }: { entryId: number; lang: Lang }) 
         </ul>
       )}
     </div>
+  );
+}
+
+/** A bookmark outline, filled when the word is saved somewhere. */
+export function BookmarkIcon({ filled = false }: { filled?: boolean }) {
+  return (
+    <svg
+      aria-hidden
+      viewBox="0 0 24 24"
+      className={`size-4 stroke-current stroke-2 ${filled ? "fill-current" : "fill-none"}`}
+      strokeLinejoin="round"
+    >
+      <path d="M6 3h12v18l-6-4-6 4z" />
+    </svg>
   );
 }
