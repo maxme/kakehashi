@@ -1,3 +1,4 @@
+import { furiganaSegments } from "@kakehashi/core";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -75,6 +76,10 @@ async function buildGroups(
         meaning: w[lang].meaning,
         note: w[lang].note,
         example: w[lang].example,
+        wordSegments: furiganaSegments(w.word, w.reading) ?? [{ text: w.word }],
+        exampleSegments: furiganaSegments(w[lang].example[0], w.exampleReading) ?? [
+          { text: w[lang].example[0] },
+        ],
         entryId,
         dictionaryHref: entryId
           ? `/search?q=${encodeURIComponent(w.reading)}&id=${entryId}`

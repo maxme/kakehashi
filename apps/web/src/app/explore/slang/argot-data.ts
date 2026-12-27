@@ -17,6 +17,7 @@ export const words = [
     word: "ヤバい",
     chapter: 1,
     reading: "やばい",
+    exampleReading: "このラーメン、ヤバい！",
     registers: ["familier"] as Register[],
     fr: {
       meaning: "dangereux ; dingue, génial, très fort selon le ton",
@@ -33,6 +34,7 @@ export const words = [
     word: "めっちゃ",
     chapter: 1,
     reading: "めっちゃ",
+    exampleReading: "めっちゃつかれた。",
     registers: ["familier"] as Register[],
     fr: {
       meaning: "très, trop",
@@ -49,6 +51,7 @@ export const words = [
     word: "ガチ",
     chapter: 1,
     reading: "がち",
+    exampleReading: "こんかいはガチでいくよ。",
     registers: ["familier"] as Register[],
     fr: {
       meaning: "pour de vrai, à fond",
@@ -65,6 +68,7 @@ export const words = [
     word: "チョー",
     chapter: 1,
     reading: "ちょー",
+    exampleReading: "チョーたのしい！",
     registers: ["familier"] as Register[],
     fr: {
       meaning: "très, super",
@@ -81,6 +85,7 @@ export const words = [
     word: "ハンパない",
     chapter: 1,
     reading: "はんぱない",
+    exampleReading: "このりょう、ハンパない。",
     registers: ["familier"] as Register[],
     fr: {
       meaning: "incroyable, énorme",
@@ -97,6 +102,7 @@ export const words = [
     word: "えぐい",
     chapter: 1,
     reading: "えぐい",
+    exampleReading: "あのえいが、えぐい。",
     registers: ["familier"] as Register[],
     fr: {
       meaning: "très dur, très fort",
@@ -113,6 +119,7 @@ export const words = [
     word: "神",
     chapter: 1,
     reading: "かみ",
+    exampleReading: "このかい、かみだった。",
     registers: ["familier"] as Register[],
     fr: {
       meaning: "génial, au-dessus de tout",
@@ -129,6 +136,7 @@ export const words = [
     word: "ガッツリ",
     chapter: 1,
     reading: "がっつり",
+    exampleReading: "ガッツリたべたい。",
     registers: ["familier"] as Register[],
     fr: {
       meaning: "à fond, copieux",
@@ -145,6 +153,7 @@ export const words = [
     word: "マジ",
     chapter: 2,
     reading: "まじ",
+    exampleReading: "マジで？",
     registers: ["familier"] as Register[],
     fr: {
       meaning: "sérieux ? vraiment ? sans blague ?",
@@ -161,6 +170,7 @@ export const words = [
     word: "うける",
     chapter: 2,
     reading: "うける",
+    exampleReading: "そのネタ、うける。",
     registers: ["familier"] as Register[],
     fr: {
       meaning: "trop drôle, ça fait rire",
@@ -177,6 +187,7 @@ export const words = [
     word: "ドン引き",
     chapter: 2,
     reading: "どんびき",
+    exampleReading: "かれのこくはくにみんなドンびきした。",
     registers: ["familier"] as Register[],
     fr: {
       meaning: "consterner, choquer",
@@ -196,6 +207,7 @@ export const words = [
     word: "草",
     chapter: 2,
     reading: "くさ",
+    exampleReading: "それ、くさ。",
     registers: ["familier"] as Register[],
     fr: {
       meaning: "mdr, trop drôle",
@@ -212,6 +224,7 @@ export const words = [
     word: "乙",
     chapter: 2,
     reading: "おつ",
+    exampleReading: "おつかれ、おつ！",
     registers: ["familier"] as Register[],
     fr: {
       meaning: "bien joué, merci pour le boulot",
@@ -228,6 +241,7 @@ export const words = [
     word: "ビミョー",
     chapter: 2,
     reading: "びみょー",
+    exampleReading: "あのえいが、ビミョーだった。",
     registers: ["familier"] as Register[],
     fr: {
       meaning: "bof, mitigé",
@@ -244,6 +258,7 @@ export const words = [
     word: "ムカつく",
     chapter: 3,
     reading: "むかつく",
+    exampleReading: "あのいいかた、ムカつく。",
     registers: ["familier", "éviter au travail"] as Register[],
     fr: {
       meaning: "énerver, agacer",
@@ -260,6 +275,7 @@ export const words = [
     word: "ビビる",
     chapter: 3,
     reading: "びびる",
+    exampleReading: "おばけやしきでめっちゃビビった。",
     registers: ["familier"] as Register[],
     fr: {
       meaning: "avoir la trouille, se dégonfler",
@@ -279,6 +295,7 @@ export const words = [
     word: "だるい",
     chapter: 3,
     reading: "だるい",
+    exampleReading: "げつようびはだるい。",
     registers: ["familier"] as Register[],
     fr: {
       meaning: "mou, épuisé, relou",
@@ -295,6 +312,7 @@ export const words = [
     word: "しんどい",
     chapter: 3,
     reading: "しんどい",
+    exampleReading: "このしごと、しんどい。",
     registers: ["familier"] as Register[],
     fr: {
       meaning: "épuisant, pénible",
@@ -311,6 +329,7 @@ export const words = [
     word: "エモい",
     chapter: 3,
     reading: "えもい",
+    exampleReading: "このきょく、エモい。",
     registers: ["familier"] as Register[],
     fr: {
       meaning: "nostalgique, touchant",
@@ -327,6 +346,7 @@ export const words = [
     word: "ひよる",
     chapter: 3,
     reading: "ひよる",
+    exampleReading: "ちょくぜんでひよった。",
     registers: ["familier"] as Register[],
     fr: {
       meaning: "se dégonfler, reculer",
@@ -343,6 +363,7 @@ export const words = [
     word: "イラッとする",
     chapter: 3,
     reading: "いらっとする",
+    exampleReading: "そのたいど、イラッとする。",
     registers: ["familier"] as Register[],
     fr: {
       meaning: "agacer un peu",
@@ -359,6 +380,7 @@ export const words = [
     word: "萎える",
     chapter: 3,
     reading: "なえる",
+    exampleReading: "あめでなえた。",
     registers: ["familier"] as Register[],
     fr: {
       meaning: "ça coupe l'envie",
@@ -375,6 +397,7 @@ export const words = [
     word: "ウザい",
     chapter: 4,
     reading: "うざい",
+    exampleReading: "そのはなし、もうウザい。",
     registers: ["familier", "insultant"] as Register[],
     fr: {
       meaning: "pénible, relou",
@@ -391,6 +414,7 @@ export const words = [
     word: "キモい",
     chapter: 4,
     reading: "きもい",
+    exampleReading: "そのむし、キモい！",
     registers: ["familier", "insultant"] as Register[],
     fr: {
       meaning: "dégoûtant, glauque",
@@ -407,6 +431,7 @@ export const words = [
     word: "ダサい",
     chapter: 4,
     reading: "ださい",
+    exampleReading: "そのふく、ダサくない？",
     registers: ["familier"] as Register[],
     fr: {
       meaning: "moche, ringard, pas cool",
@@ -423,6 +448,7 @@ export const words = [
     word: "イケてる",
     chapter: 4,
     reading: "いけてる",
+    exampleReading: "あのみせ、イケてるね。",
     registers: ["familier"] as Register[],
     fr: {
       meaning: "stylé, cool",
@@ -439,6 +465,7 @@ export const words = [
     word: "うっせえ",
     chapter: 4,
     reading: "うっせえ",
+    exampleReading: "うっせえ、だまれ。",
     registers: ["familier", "insultant"] as Register[],
     fr: {
       meaning: "la ferme !",
@@ -455,6 +482,7 @@ export const words = [
     word: "あほ",
     chapter: 4,
     reading: "あほ",
+    exampleReading: "あほか、おまえは。",
     registers: ["familier", "insultant"] as Register[],
     fr: {
       meaning: "idiot, abruti",
@@ -471,6 +499,7 @@ export const words = [
     word: "ガラ悪い",
     chapter: 4,
     reading: "がらわるい",
+    exampleReading: "あのひとたち、ガラわるい。",
     registers: ["familier"] as Register[],
     fr: {
       meaning: "mauvais genre, peu fréquentable",
@@ -487,6 +516,7 @@ export const words = [
     word: "ウェイ系",
     chapter: 4,
     reading: "うぇいけい",
+    exampleReading: "あいつら、ウェイけいだね。",
     registers: ["familier"] as Register[],
     fr: {
       meaning: "fêtards bruyants",
@@ -503,6 +533,7 @@ export const words = [
     word: "大口を叩く",
     chapter: 4,
     reading: "おおぐちをたたく",
+    exampleReading: "またおおぐちたたいてる。",
     registers: ["familier"] as Register[],
     fr: {
       meaning: "se vanter, fanfaronner",
@@ -519,6 +550,7 @@ export const words = [
     word: "ドヤる",
     chapter: 4,
     reading: "どやる",
+    exampleReading: "テストでまんてん、ドヤった。",
     registers: ["familier"] as Register[],
     fr: {
       meaning: "se pavaner, étaler sa fierté",
@@ -535,6 +567,7 @@ export const words = [
     word: "ヘタレ",
     chapter: 4,
     reading: "へたれ",
+    exampleReading: "あいつはヘタレだ。",
     registers: ["familier", "insultant"] as Register[],
     fr: {
       meaning: "mauviette, froussard",
@@ -551,6 +584,7 @@ export const words = [
     word: "ドタキャン",
     chapter: 5,
     reading: "どたきゃん",
+    exampleReading: "かれにドタキャンされた。",
     registers: ["familier"] as Register[],
     fr: {
       meaning: "annulation à la dernière minute",
@@ -567,6 +601,7 @@ export const words = [
     word: "ぼっち",
     chapter: 5,
     reading: "ぼっち",
+    exampleReading: "ひるごはんはぼっちでたべた。",
     registers: ["familier"] as Register[],
     fr: {
       meaning: "tout seul, sans amis",
@@ -583,6 +618,7 @@ export const words = [
     word: "バックレる",
     chapter: 5,
     reading: "ばっくれる",
+    exampleReading: "バイトをバックレた。",
     registers: ["familier", "éviter au travail"] as Register[],
     fr: {
       meaning: "faire faux bond, disparaître",
@@ -599,6 +635,7 @@ export const words = [
     word: "ガン無視",
     chapter: 5,
     reading: "がんむし",
+    exampleReading: "ガンむしされた。",
     registers: ["familier"] as Register[],
     fr: {
       meaning: "ignorer complètement",
@@ -615,6 +652,7 @@ export const words = [
     word: "既読スルー",
     chapter: 5,
     reading: "きどくスルー",
+    exampleReading: "きどくスルーされた。",
     registers: ["familier"] as Register[],
     fr: {
       meaning: "lire sans répondre",
@@ -631,6 +669,7 @@ export const words = [
     word: "なう",
     chapter: 5,
     reading: "なう",
+    exampleReading: "いま、えきなう。",
     registers: ["familier"] as Register[],
     fr: {
       meaning: "maintenant, là",
@@ -647,6 +686,7 @@ export const words = [
     word: "ワンチャン",
     chapter: 5,
     reading: "わんちゃん",
+    exampleReading: "わんちゃん、まにあうかも。",
     registers: ["familier"] as Register[],
     fr: {
       meaning: "une chance, peut-être",
@@ -663,6 +703,7 @@ export const words = [
     word: "ゴリ押し",
     chapter: 5,
     reading: "ごりおし",
+    exampleReading: "ゴリおしできめた。",
     registers: ["familier"] as Register[],
     fr: {
       meaning: "passer en force",
@@ -679,6 +720,7 @@ export const words = [
     word: "寝落ち",
     chapter: 5,
     reading: "ねおち",
+    exampleReading: "つうわちゅうにねおちした。",
     registers: ["familier"] as Register[],
     fr: {
       meaning: "s'endormir en plein échange",
@@ -695,6 +737,7 @@ export const words = [
     word: "ダル絡み",
     chapter: 5,
     reading: "だるからみ",
+    exampleReading: "よっぱらいにダルからみされた。",
     registers: ["familier", "éviter au travail"] as Register[],
     fr: {
       meaning: "importuner, s'accrocher à quelqu'un",
@@ -711,6 +754,7 @@ export const words = [
     word: "パクる",
     chapter: 6,
     reading: "ぱくる",
+    exampleReading: "アイデアをパクられた。",
     registers: ["familier"] as Register[],
     fr: {
       meaning: "piquer, copier",
@@ -727,6 +771,7 @@ export const words = [
     word: "サボる",
     chapter: 6,
     reading: "さぼる",
+    exampleReading: "じゅぎょうをサボった。",
     registers: ["familier"] as Register[],
     fr: {
       meaning: "sécher, flemmarder",
@@ -743,6 +788,7 @@ export const words = [
     word: "推し",
     chapter: 6,
     reading: "おし",
+    exampleReading: "わたしのおしはこのこです。",
     registers: ["familier"] as Register[],
     fr: {
       meaning: "chouchou, coup de cœur",
@@ -759,6 +805,7 @@ export const words = [
     word: "爆食",
     chapter: 6,
     reading: "ばくしょく",
+    exampleReading: "きのうはばくしょくした。",
     registers: ["familier"] as Register[],
     fr: {
       meaning: "manger énormément",
@@ -775,6 +822,7 @@ export const words = [
     word: "ぼったくり",
     chapter: 6,
     reading: "ぼったくり",
+    exampleReading: "このみせはぼったくりだ。",
     registers: ["familier"] as Register[],
     fr: {
       meaning: "arnaque, prix abusif",
@@ -791,6 +839,7 @@ export const words = [
     word: "ぶっちゃけ",
     chapter: 6,
     reading: "ぶっちゃけ",
+    exampleReading: "ぶっちゃけ、もうむり。",
     registers: ["familier"] as Register[],
     fr: {
       meaning: "franchement, à vrai dire",
@@ -807,6 +856,7 @@ export const words = [
     word: "っす",
     chapter: 6,
     reading: "っす",
+    exampleReading: "りょうかいっす。",
     registers: ["familier"] as Register[],
     fr: {
       meaning: "ouais, c'est noté",
@@ -887,6 +937,7 @@ export const copy = {
     intro:
       "Des mots familiers, qu'on entend dans la rue, à la télévision et dans les mangas. À employer entre amis, pas au travail ni avec des inconnus.",
     showReadings: "Afficher les lectures",
+    kanjiReading: "Lecture du kanji",
     hideReadings: "Masquer les lectures",
     seeDictionary: "Voir dans le dictionnaire",
     indexKicker: "Explorer",
@@ -903,6 +954,7 @@ export const copy = {
     intro:
       "Casual words you hear on the street, on TV and in manga. Use them with friends, not at work or with strangers.",
     showReadings: "Show readings",
+    kanjiReading: "Kanji reading",
     hideReadings: "Hide readings",
     seeDictionary: "See in the dictionary",
     indexKicker: "Explore",

@@ -1,6 +1,6 @@
 "use client";
 
-import type { Lang } from "@kakehashi/core";
+import type { FuriganaSegment, Lang } from "@kakehashi/core";
 import Link from "next/link";
 import { useState } from "react";
 import { SaveToLists } from "@/components/save-to-lists";
@@ -15,6 +15,9 @@ export type ArgotItem = {
   meaning: string;
   note: string;
   example: string[];
+  /** The title and the example, each split so that every kanji group has its reading. */
+  wordSegments: FuriganaSegment[];
+  exampleSegments: FuriganaSegment[];
   entryId: number | null;
   /** The dictionary search that opens this word's entry. */
   dictionaryHref: string;
@@ -26,6 +29,38 @@ export type ArgotGroup = {
   intro: string;
   items: ArgotItem[];
 };
+
+/** One kanji group, whose reading is shown when it is clicked. */
+function KanjiButton({ text, reading, label }: { text: string; reading: string; label: string }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <button
+      type="button"
+      aria-pressed={open}
+      title={label}
+      onClick={() => setOpen((v) => !v)}
+      className="cursor-pointer rounded-sm hover:text-accent aria-pressed:text-accent"
+    >
+      <ruby>
+        {text}
+        {open && <rt className="text-[0.5em] font-normal">{reading}</rt>}
+      </ruby>
+    </button>
+  );
+}
+
+/** Japanese text where each kanji group can show its reading (furigana) on click. */
+function Furigana({ segments, label }: { segments: FuriganaSegment[]; label: string }) {
+  // The segments of a sentence are fixed and never reorder, so their index is a stable key.
+  // biome-ignore lint/suspicious/noArrayIndexKey: static list
+  return segments.map((s, i) =>
+    s.reading ? (
+      <KanjiButton key={i} text={s.text} reading={s.reading} label={label} />
+    ) : (
+      <span key={i}>{s.text}</span>
+    ),
+  );
+}
 
 /** An open book: the dictionary. */
 function BookIcon() {
@@ -73,7 +108,7 @@ export function ArgotList({ groups, lang }: { groups: ArgotGroup[]; lang: Lang }
               <li key={it.n} className="py-2 sm:grid sm:grid-cols-[8.5rem_1fr] sm:gap-x-4">
                 <div className="flex flex-wrap items-baseline gap-x-2 sm:block">
                   <h3 lang="ja" className="font-serif-jp text-xl font-bold">
-                    {it.word}
+                    <Furigana segments={it.wordSegments} label={t.kanjiReading} />
                   </h3>
                   <p lang="ja" className={`text-xs text-muted ${showReadings ? "" : "hidden"}`}>
                     {it.reading}
@@ -107,7 +142,7 @@ export function ArgotList({ groups, lang }: { groups: ArgotGroup[]; lang: Lang }
                   <p className="text-sm leading-snug text-ink/80">{it.note}</p>
                   <p className="flex flex-wrap items-baseline gap-x-3 border-l-2 border-accent-2 pl-2.5 text-sm">
                     <span lang="ja" className="font-serif-jp">
-                      {it.example[0]}
+                      <Furigana segments={it.exampleSegments} label={t.kanjiReading} />
                     </span>
                     <span className="text-muted">{it.example[1]}</span>
                   </p>
