@@ -26,7 +26,12 @@ const nextConfig: NextConfig = {
   transpilePackages: ["@kakehashi/api", "@kakehashi/core", "@kakehashi/db"],
   // Kanji details now live beside the search results; keep old kanji links working.
   async redirects() {
-    return [{ source: "/kanji/:literal", destination: "/search?k=:literal", permanent: true }];
+    return [
+      { source: "/kanji/:literal", destination: "/search?k=:literal", permanent: true },
+      { source: "/vocabulaire", destination: "/explore", permanent: true },
+      { source: "/vocabulaire/argot", destination: "/explore/slang", permanent: true },
+      { source: "/vocabulaire/:path*", destination: "/explore/:path*", permanent: true },
+    ];
   },
   turbopack: {
     rules: {

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { getLang } from "@/lib/lang";
-import { copy, words } from "./argot/argot-data";
+import { copy, words } from "./slang/argot-data";
 
 export const metadata: Metadata = { title: "Explorer" };
 
@@ -18,7 +18,7 @@ async function Index() {
   const t = copy[await getLang()];
   const themes = [
     {
-      href: "/vocabulaire/argot",
+      href: "/explore/slang",
       ja: "俗語",
       title: t.themeTitle,
       description: t.themeDescription,

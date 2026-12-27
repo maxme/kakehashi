@@ -8,7 +8,7 @@ import { type ArgotGroup, ArgotList } from "./argot-list";
 
 export const metadata: Metadata = { title: "Argot" };
 
-export default function ArgotPage({ searchParams }: PageProps<"/vocabulaire/argot">) {
+export default function ArgotPage({ searchParams }: PageProps<"/explore/slang">) {
   return (
     <article className="relative isolate mx-auto max-w-4xl">
       <Suspense fallback={null}>
@@ -18,7 +18,7 @@ export default function ArgotPage({ searchParams }: PageProps<"/vocabulaire/argo
   );
 }
 
-async function Content({ searchParams }: Pick<PageProps<"/vocabulaire/argot">, "searchParams">) {
+async function Content({ searchParams }: Pick<PageProps<"/explore/slang">, "searchParams">) {
   const { p } = await searchParams;
   const lang = await getLang();
   const t = copy[lang];
@@ -43,7 +43,7 @@ async function Content({ searchParams }: Pick<PageProps<"/vocabulaire/argot">, "
           return (
             <Link
               key={n}
-              href={n === 1 ? "/vocabulaire/argot" : `/vocabulaire/argot?p=${n}`}
+              href={n === 1 ? "/explore/slang" : `/explore/slang?p=${n}`}
               aria-current={n === page ? "page" : undefined}
               className={`flex size-9 items-center justify-center rounded-full border border-line ${n === page ? "border-accent bg-accent-soft text-accent" : "text-muted hover:text-ink"}`}
             >

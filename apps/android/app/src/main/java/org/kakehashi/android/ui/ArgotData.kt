@@ -1,6 +1,6 @@
 package org.kakehashi.android.ui
 
-// Generated from apps/web/src/app/vocabulaire/argot/argot-data.ts: keep the two in step.
+// Generated from apps/web/src/app/explore/slang/argot-data.ts: keep the two in step.
 
 /** A word of the argot list, with its text in one language. */
 internal data class ArgotText(val meaning: String, val note: String, val example: List<String>)
