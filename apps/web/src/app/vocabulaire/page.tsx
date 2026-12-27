@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { getLang } from "@/lib/lang";
 import { copy, words } from "./argot/argot-data";
 
-export const metadata: Metadata = { title: "Vocabulaire" };
+export const metadata: Metadata = { title: "Explorer" };
 
 export default function VocabularyPage() {
   return (

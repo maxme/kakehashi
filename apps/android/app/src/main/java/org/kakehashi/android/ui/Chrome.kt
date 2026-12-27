@@ -86,7 +86,7 @@ internal fun KakehashiBar(
                 )
                 BarIcon(Icons.Default.Search, "Recherche", false) { onOpen(BarPage.SEARCH) }
             }
-            BarIcon(AppIcons.Book, "Vocabulaire", current == BarPage.VOCABULARY) { onOpen(BarPage.VOCABULARY) }
+            BarIcon(AppIcons.Book, "Explorer", current == BarPage.VOCABULARY) { onOpen(BarPage.VOCABULARY) }
             BarIcon(AppIcons.History, "Historique", current == BarPage.HISTORY) { onOpen(BarPage.HISTORY) }
             BarIcon(Icons.Default.Star, "Listes", current == BarPage.LISTS) { onOpen(BarPage.LISTS) }
             BarIcon(Icons.Default.Settings, "Réglages", current == BarPage.SETTINGS) { onOpen(BarPage.SETTINGS) }

@@ -112,7 +112,7 @@ private fun pageTitle(route: String): String? = when (route) {
     WORD -> "Mot"
     KANJI -> "Kanji"
     COMPARE -> "Comparaison"
-    VOCABULARY -> "Vocabulaire"
+    VOCABULARY -> "Explorer"
     ARGOT -> "Argot"
     HISTORY -> "Historique"
     LISTS -> "Listes"
