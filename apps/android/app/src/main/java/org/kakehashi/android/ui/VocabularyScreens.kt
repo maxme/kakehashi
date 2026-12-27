@@ -196,7 +196,14 @@ private fun ArgotWordRow(
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Column(Modifier.width(96.dp)) {
-            Text(word.word, fontFamily = MINCHO, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+            TapRubyText(
+                word.wordSegments,
+                fontSize = 20.sp,
+                readingSize = 9.sp,
+                fontFamily = MINCHO,
+                tapLabel = t.kanjiReading,
+                fontWeight = FontWeight.Bold,
+            )
             if (showReadings) {
                 Text(word.reading, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
             }
@@ -233,7 +240,13 @@ private fun ArgotWordRow(
                 Modifier.fillMaxWidth().padding(start = 2.dp),
                 verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
-                Text(text.example[0], fontFamily = MINCHO, style = MaterialTheme.typography.bodyMedium)
+                TapRubyText(
+                    word.exampleSegments,
+                    fontSize = 16.sp,
+                    readingSize = 9.sp,
+                    fontFamily = MINCHO,
+                    tapLabel = t.kanjiReading,
+                )
                 Text(text.example[1], style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
             }
         }

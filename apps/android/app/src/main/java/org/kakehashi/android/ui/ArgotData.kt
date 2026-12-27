@@ -1,5 +1,7 @@
 package org.kakehashi.android.ui
 
+import org.kakehashi.android.data.FuriganaSegment
+
 // Generated from apps/web/src/app/explore/slang/argot-data.ts: keep the two in step.
 
 /** A word of the argot list, with its text in one language. */
@@ -8,6 +10,8 @@ internal data class ArgotText(val meaning: String, val note: String, val example
 internal data class ArgotWord(
     val word: String,
     val reading: String,
+    val wordSegments: List<FuriganaSegment>,
+    val exampleSegments: List<FuriganaSegment>,
     val registers: List<String>,
     val chapter: Int,
     val fr: ArgotText,
@@ -23,6 +27,7 @@ internal data class ArgotCopy(
     val chapter: String,
     val intro: String,
     val showReadings: String,
+    val kanjiReading: String,
     val hideReadings: String,
     val seeDictionary: String,
     val indexKicker: String,
@@ -37,6 +42,8 @@ internal val argotWords: List<ArgotWord> = listOf(
     ArgotWord(
         word = "ヤバい",
         reading = "やばい",
+        wordSegments = listOf(FuriganaSegment("ヤバい")),
+        exampleSegments = listOf(FuriganaSegment("このラーメン、ヤバい！")),
         registers = listOf("familier"),
         chapter = 1,
         fr = ArgotText("dangereux ; dingue, génial, très fort selon le ton", "Sens premier : « dangereux ». Aujourd'hui souvent positif (« trop bien ») ou négatif (« c'est grave ») selon l'intonation.", listOf("このラーメン、ヤバい！", "Ce ramen est dingue !")),
@@ -45,6 +52,8 @@ internal val argotWords: List<ArgotWord> = listOf(
     ArgotWord(
         word = "めっちゃ",
         reading = "めっちゃ",
+        wordSegments = listOf(FuriganaSegment("めっちゃ")),
+        exampleSegments = listOf(FuriganaSegment("めっちゃ"), FuriganaSegment("疲", "つか"), FuriganaSegment("れた。")),
         registers = listOf("familier"),
         chapter = 1,
         fr = ArgotText("très, trop", "Argot : très, vraiment. Se place devant un adjectif ou un verbe.", listOf("めっちゃ疲れた。", "Je suis crevé.")),
@@ -53,6 +62,8 @@ internal val argotWords: List<ArgotWord> = listOf(
     ArgotWord(
         word = "ガチ",
         reading = "がち",
+        wordSegments = listOf(FuriganaSegment("ガチ")),
+        exampleSegments = listOf(FuriganaSegment("今回", "こんかい"), FuriganaSegment("はガチで"), FuriganaSegment("行", "い"), FuriganaSegment("くよ。")),
         registers = listOf("familier"),
         chapter = 1,
         fr = ArgotText("pour de vrai, à fond", "Abréviation de ガチンコ (combat réel). Décrit une attitude sans compromis : « ガチで勉強する » = bosser à fond.", listOf("今回はガチで行くよ。", "Cette fois, on y va à fond.")),
@@ -61,6 +72,8 @@ internal val argotWords: List<ArgotWord> = listOf(
     ArgotWord(
         word = "チョー",
         reading = "ちょー",
+        wordSegments = listOf(FuriganaSegment("チョー")),
+        exampleSegments = listOf(FuriganaSegment("チョー"), FuriganaSegment("楽", "たの"), FuriganaSegment("しい！")),
         registers = listOf("familier"),
         chapter = 1,
         fr = ArgotText("très, super", "Forme alternative de 超 (chō), en argot. Se place devant un adjectif.", listOf("チョー楽しい！", "C'est trop marrant !")),
@@ -69,6 +82,8 @@ internal val argotWords: List<ArgotWord> = listOf(
     ArgotWord(
         word = "ハンパない",
         reading = "はんぱない",
+        wordSegments = listOf(FuriganaSegment("ハンパない")),
+        exampleSegments = listOf(FuriganaSegment("この"), FuriganaSegment("量", "りょう"), FuriganaSegment("、ハンパない。")),
         registers = listOf("familier"),
         chapter = 1,
         fr = ArgotText("incroyable, énorme", "Se dit de quelque chose d'impressionnant, en bien ou en mal.", listOf("この量、ハンパない。", "Cette quantité est énorme.")),
@@ -77,6 +92,8 @@ internal val argotWords: List<ArgotWord> = listOf(
     ArgotWord(
         word = "えぐい",
         reading = "えぐい",
+        wordSegments = listOf(FuriganaSegment("えぐい")),
+        exampleSegments = listOf(FuriganaSegment("あの"), FuriganaSegment("映画", "えいが"), FuriganaSegment("、えぐい。")),
         registers = listOf("familier"),
         chapter = 1,
         fr = ArgotText("très dur, très fort", "Se dit de quelque chose d'impressionnant, souvent choquant : une scène violente, un prix ou un exploit incroyable.", listOf("あの映画、えぐい。", "Ce film est trop dur.")),
@@ -85,6 +102,8 @@ internal val argotWords: List<ArgotWord> = listOf(
     ArgotWord(
         word = "神",
         reading = "かみ",
+        wordSegments = listOf(FuriganaSegment("神", "かみ")),
+        exampleSegments = listOf(FuriganaSegment("この"), FuriganaSegment("回", "かい"), FuriganaSegment("、"), FuriganaSegment("神", "かみ"), FuriganaSegment("だった。")),
         registers = listOf("familier"),
         chapter = 1,
         fr = ArgotText("génial, au-dessus de tout", "Littéralement « dieu » (かみ). Argot : dit d'une chose exceptionnelle.", listOf("この回、神だった。", "Cet épisode était génial.")),
@@ -93,6 +112,8 @@ internal val argotWords: List<ArgotWord> = listOf(
     ArgotWord(
         word = "ガッツリ",
         reading = "がっつり",
+        wordSegments = listOf(FuriganaSegment("ガッツリ")),
+        exampleSegments = listOf(FuriganaSegment("ガッツリ"), FuriganaSegment("食", "た"), FuriganaSegment("べたい。")),
         registers = listOf("familier"),
         chapter = 1,
         fr = ArgotText("à fond, copieux", "Dit d'un repas copieux, ou d'un travail qu'on fait à fond. Très courant au quotidien.", listOf("ガッツリ食べたい。", "J'ai envie d'un bon gros repas.")),
@@ -101,6 +122,8 @@ internal val argotWords: List<ArgotWord> = listOf(
     ArgotWord(
         word = "マジ",
         reading = "まじ",
+        wordSegments = listOf(FuriganaSegment("マジ")),
+        exampleSegments = listOf(FuriganaSegment("マジで？")),
         registers = listOf("familier"),
         chapter = 2,
         fr = ArgotText("sérieux ? vraiment ? sans blague ?", "Sert à réagir : « マジ？ » (sans blague ?). « マジで » veut dire « vraiment ».", listOf("マジで？", "Sans blague ?")),
@@ -109,6 +132,8 @@ internal val argotWords: List<ArgotWord> = listOf(
     ArgotWord(
         word = "うける",
         reading = "うける",
+        wordSegments = listOf(FuriganaSegment("うける")),
+        exampleSegments = listOf(FuriganaSegment("そのネタ、うける。")),
         registers = listOf("familier"),
         chapter = 2,
         fr = ArgotText("trop drôle, ça fait rire", "Verbe familier : « ça me fait rire ». Se dit d'une blague, d'un gag, d'une situation.", listOf("そのネタ、うける。", "Ce gag me fait trop rire.")),
@@ -117,6 +142,8 @@ internal val argotWords: List<ArgotWord> = listOf(
     ArgotWord(
         word = "ドン引き",
         reading = "どんびき",
+        wordSegments = listOf(FuriganaSegment("ドン"), FuriganaSegment("引", "び"), FuriganaSegment("き")),
+        exampleSegments = listOf(FuriganaSegment("彼", "かれ"), FuriganaSegment("の"), FuriganaSegment("告白", "こくはく"), FuriganaSegment("にみんなドン"), FuriganaSegment("引", "び"), FuriganaSegment("きした。")),
         registers = listOf("familier"),
         chapter = 2,
         fr = ArgotText("consterner, choquer", "Être choqué au point de prendre ses distances devant le comportement de quelqu'un.", listOf("彼の告白にみんなドン引きした。", "Tout le monde a été consterné par sa déclaration.")),
@@ -125,6 +152,8 @@ internal val argotWords: List<ArgotWord> = listOf(
     ArgotWord(
         word = "草",
         reading = "くさ",
+        wordSegments = listOf(FuriganaSegment("草", "くさ")),
+        exampleSegments = listOf(FuriganaSegment("それ、"), FuriganaSegment("草", "くさ"), FuriganaSegment("。")),
         registers = listOf("familier"),
         chapter = 2,
         fr = ArgotText("mdr, trop drôle", "Sur internet, 草 désigne le « w » (pour 笑, rire) : l'équivalent de « lol ».", listOf("それ、草。", "Mdr, trop drôle.")),
@@ -133,6 +162,8 @@ internal val argotWords: List<ArgotWord> = listOf(
     ArgotWord(
         word = "乙",
         reading = "おつ",
+        wordSegments = listOf(FuriganaSegment("乙", "おつ")),
+        exampleSegments = listOf(FuriganaSegment("お"), FuriganaSegment("疲", "つか"), FuriganaSegment("れ、"), FuriganaSegment("乙", "おつ"), FuriganaSegment("！")),
         registers = listOf("familier"),
         chapter = 2,
         fr = ArgotText("bien joué, merci pour le boulot", "Sur internet et entre amis : formule de remerciement pour un effort. À dire à la fin d'une partie ou d'une tâche.", listOf("お疲れ、乙！", "Bien joué, merci pour ton taf !")),
@@ -141,6 +172,8 @@ internal val argotWords: List<ArgotWord> = listOf(
     ArgotWord(
         word = "ビミョー",
         reading = "びみょー",
+        wordSegments = listOf(FuriganaSegment("ビミョー")),
+        exampleSegments = listOf(FuriganaSegment("あの"), FuriganaSegment("映画", "えいが"), FuriganaSegment("、ビミョーだった。")),
         registers = listOf("familier"),
         chapter = 2,
         fr = ArgotText("bof, mitigé", "Ni bien ni mal, plutôt décevant.", listOf("あの映画、ビミョーだった。", "Ce film était bof.")),
@@ -149,6 +182,8 @@ internal val argotWords: List<ArgotWord> = listOf(
     ArgotWord(
         word = "ムカつく",
         reading = "むかつく",
+        wordSegments = listOf(FuriganaSegment("ムカつく")),
+        exampleSegments = listOf(FuriganaSegment("あの言い方、ムカつく。")),
         registers = listOf("familier", "éviter au travail"),
         chapter = 3,
         fr = ArgotText("énerver, agacer", "Verbe familier. Se dit d'une personne ou d'une chose qui vous irrite. À ne pas employer envers un supérieur.", listOf("あの言い方、ムカつく。", "Sa façon de parler m'énerve.")),
@@ -157,6 +192,8 @@ internal val argotWords: List<ArgotWord> = listOf(
     ArgotWord(
         word = "ビビる",
         reading = "びびる",
+        wordSegments = listOf(FuriganaSegment("ビビる")),
+        exampleSegments = listOf(FuriganaSegment("お"), FuriganaSegment("化", "ば"), FuriganaSegment("け"), FuriganaSegment("屋敷", "やしき"), FuriganaSegment("でめっちゃビビった。")),
         registers = listOf("familier"),
         chapter = 3,
         fr = ArgotText("avoir la trouille, se dégonfler", "Verbe familier en -る. Au passé : ビビった.", listOf("お化け屋敷でめっちゃビビった。", "J'ai eu une trouille bleue dans la maison hantée.")),
@@ -165,6 +202,8 @@ internal val argotWords: List<ArgotWord> = listOf(
     ArgotWord(
         word = "だるい",
         reading = "だるい",
+        wordSegments = listOf(FuriganaSegment("だるい")),
+        exampleSegments = listOf(FuriganaSegment("月曜日", "げつようび"), FuriganaSegment("はだるい。")),
         registers = listOf("familier"),
         chapter = 3,
         fr = ArgotText("mou, épuisé, relou", "Sensation de fatigue et de lassitude, physique ou morale. Se dit aussi d'une tâche pénible.", listOf("月曜日はだるい。", "Le lundi, je suis vraiment mou.")),
@@ -173,6 +212,8 @@ internal val argotWords: List<ArgotWord> = listOf(
     ArgotWord(
         word = "しんどい",
         reading = "しんどい",
+        wordSegments = listOf(FuriganaSegment("しんどい")),
+        exampleSegments = listOf(FuriganaSegment("この"), FuriganaSegment("仕事", "しごと"), FuriganaSegment("、しんどい。")),
         registers = listOf("familier"),
         chapter = 3,
         fr = ArgotText("épuisant, pénible", "Très fatigant, physiquement ou moralement. Mot au départ dialectal (Kansai, Chūgoku, Shikoku…).", listOf("この仕事、しんどい。", "Ce boulot est épuisant.")),
@@ -181,6 +222,8 @@ internal val argotWords: List<ArgotWord> = listOf(
     ArgotWord(
         word = "エモい",
         reading = "えもい",
+        wordSegments = listOf(FuriganaSegment("エモい")),
+        exampleSegments = listOf(FuriganaSegment("この"), FuriganaSegment("曲", "きょく"), FuriganaSegment("、エモい。")),
         registers = listOf("familier"),
         chapter = 3,
         fr = ArgotText("nostalgique, touchant", "De « emotional » (エモーショナル). Se dit d'une chose qui touche, qui rappelle des souvenirs, qui donne un sentiment doux-amer.", listOf("この曲、エモい。", "Cette chanson me remue.")),
@@ -189,6 +232,8 @@ internal val argotWords: List<ArgotWord> = listOf(
     ArgotWord(
         word = "ひよる",
         reading = "ひよる",
+        wordSegments = listOf(FuriganaSegment("ひよる")),
+        exampleSegments = listOf(FuriganaSegment("直前", "ちょくぜん"), FuriganaSegment("でひよった。")),
         registers = listOf("familier"),
         chapter = 3,
         fr = ArgotText("se dégonfler, reculer", "De 日和見 (ひよりみ, l'attentisme), devenu verbe. Renoncer ou reculer au dernier moment par peur.", listOf("直前でひよった。", "J'ai flanché au dernier moment.")),
@@ -197,6 +242,8 @@ internal val argotWords: List<ArgotWord> = listOf(
     ArgotWord(
         word = "イラッとする",
         reading = "いらっとする",
+        wordSegments = listOf(FuriganaSegment("イラッとする")),
+        exampleSegments = listOf(FuriganaSegment("その"), FuriganaSegment("態度", "たいど"), FuriganaSegment("、イラッとする。")),
         registers = listOf("familier"),
         chapter = 3,
         fr = ArgotText("agacer un peu", "Irritation soudaine, moins forte que ムカつく.", listOf("その態度、イラッとする。", "Cette attitude m'agace.")),
@@ -205,6 +252,8 @@ internal val argotWords: List<ArgotWord> = listOf(
     ArgotWord(
         word = "萎える",
         reading = "なえる",
+        wordSegments = listOf(FuriganaSegment("萎", "な"), FuriganaSegment("える")),
+        exampleSegments = listOf(FuriganaSegment("雨", "あめ"), FuriganaSegment("で"), FuriganaSegment("萎", "な"), FuriganaSegment("えた。")),
         registers = listOf("familier"),
         chapter = 3,
         fr = ArgotText("ça coupe l'envie", "Perdre sa motivation ou son envie d'un coup, à cause d'une chose qui gâche le moment.", listOf("雨で萎えた。", "La pluie m'a coupé l'envie.")),
@@ -213,6 +262,8 @@ internal val argotWords: List<ArgotWord> = listOf(
     ArgotWord(
         word = "ウザい",
         reading = "うざい",
+        wordSegments = listOf(FuriganaSegment("ウザい")),
+        exampleSegments = listOf(FuriganaSegment("その"), FuriganaSegment("話", "はなし"), FuriganaSegment("、もうウザい。")),
         registers = listOf("familier", "insultant"),
         chapter = 4,
         fr = ArgotText("pénible, relou", "Abréviation de « うざったい ». Se dit de quelqu'un ou de quelque chose de trop insistant. Assez dur : évitez-le avec quelqu'un que vous ne connaissez pas.", listOf("その話、もうウザい。", "Ce sujet me saoule, arrête.")),
@@ -221,6 +272,8 @@ internal val argotWords: List<ArgotWord> = listOf(
     ArgotWord(
         word = "キモい",
         reading = "きもい",
+        wordSegments = listOf(FuriganaSegment("キモい")),
+        exampleSegments = listOf(FuriganaSegment("その"), FuriganaSegment("虫", "むし"), FuriganaSegment("、キモい！")),
         registers = listOf("familier", "insultant"),
         chapter = 4,
         fr = ArgotText("dégoûtant, glauque", "Abréviation de 気持ち悪い. Jugement brutal sur un aspect physique ou un comportement. Souvent lancé à la légère, mais ça blesse.", listOf("その虫、キモい！", "Cet insecte est dégoûtant !")),
@@ -229,6 +282,8 @@ internal val argotWords: List<ArgotWord> = listOf(
     ArgotWord(
         word = "ダサい",
         reading = "ださい",
+        wordSegments = listOf(FuriganaSegment("ダサい")),
+        exampleSegments = listOf(FuriganaSegment("その"), FuriganaSegment("服", "ふく"), FuriganaSegment("、ダサくない？")),
         registers = listOf("familier"),
         chapter = 4,
         fr = ArgotText("moche, ringard, pas cool", "Se dit d'un vêtement, d'un goût ou d'une attitude jugés peu à la mode. Assez direct, à dire entre amis.", listOf("その服、ダサくない？", "Tu trouves pas ça moche, ce look ?")),
@@ -237,6 +292,8 @@ internal val argotWords: List<ArgotWord> = listOf(
     ArgotWord(
         word = "イケてる",
         reading = "いけてる",
+        wordSegments = listOf(FuriganaSegment("イケてる")),
+        exampleSegments = listOf(FuriganaSegment("あの"), FuriganaSegment("店", "みせ"), FuriganaSegment("、イケてるね。")),
         registers = listOf("familier"),
         chapter = 4,
         fr = ArgotText("stylé, cool", "Le contraire : イケてない (pas cool).", listOf("あの店、イケてるね。", "Ce magasin est stylé, hein.")),
@@ -245,6 +302,8 @@ internal val argotWords: List<ArgotWord> = listOf(
     ArgotWord(
         word = "うっせえ",
         reading = "うっせえ",
+        wordSegments = listOf(FuriganaSegment("うっせえ")),
+        exampleSegments = listOf(FuriganaSegment("うっせえ、"), FuriganaSegment("黙", "だま"), FuriganaSegment("れ。")),
         registers = listOf("familier", "insultant"),
         chapter = 4,
         fr = ArgotText("la ferme !", "Forme brutale de うるさい (bruyant). Vulgaire : à ne jamais dire à un aîné ni à un inconnu.", listOf("うっせえ、黙れ。", "Ta gueule, tais-toi.")),
@@ -253,6 +312,8 @@ internal val argotWords: List<ArgotWord> = listOf(
     ArgotWord(
         word = "あほ",
         reading = "あほ",
+        wordSegments = listOf(FuriganaSegment("あほ")),
+        exampleSegments = listOf(FuriganaSegment("あほか、お"), FuriganaSegment("前", "まえ"), FuriganaSegment("は。")),
         registers = listOf("familier", "insultant"),
         chapter = 4,
         fr = ArgotText("idiot, abruti", "Variante de あほう (idiot). Injure légère entre amis, mais blessante. À éviter avec quelqu'un qu'on ne connaît pas.", listOf("あほか、お前は。", "T'es bête ou quoi ?")),
@@ -261,6 +322,8 @@ internal val argotWords: List<ArgotWord> = listOf(
     ArgotWord(
         word = "ガラ悪い",
         reading = "がらわるい",
+        wordSegments = listOf(FuriganaSegment("ガラ"), FuriganaSegment("悪", "わる"), FuriganaSegment("い")),
+        exampleSegments = listOf(FuriganaSegment("あの"), FuriganaSegment("人", "ひと"), FuriganaSegment("たち、ガラ"), FuriganaSegment("悪", "わる"), FuriganaSegment("い。")),
         registers = listOf("familier"),
         chapter = 4,
         fr = ArgotText("mauvais genre, peu fréquentable", "Se dit de personnes qui ont l'air agressives ou louches, ou d'un endroit mal fréquenté.", listOf("あの人たち、ガラ悪い。", "Ces gens ont une sale allure.")),
@@ -269,6 +332,8 @@ internal val argotWords: List<ArgotWord> = listOf(
     ArgotWord(
         word = "ウェイ系",
         reading = "うぇいけい",
+        wordSegments = listOf(FuriganaSegment("ウェイ"), FuriganaSegment("系", "けい")),
+        exampleSegments = listOf(FuriganaSegment("あいつら、ウェイ"), FuriganaSegment("系", "けい"), FuriganaSegment("だね。")),
         registers = listOf("familier"),
         chapter = 4,
         fr = ArgotText("fêtards bruyants", "Jeunes qui sortent en bande, fort et souvent entre eux.", listOf("あいつら、ウェイ系だね。", "Eux, ce sont des fêtards bruyants.")),
@@ -277,6 +342,8 @@ internal val argotWords: List<ArgotWord> = listOf(
     ArgotWord(
         word = "大口を叩く",
         reading = "おおぐちをたたく",
+        wordSegments = listOf(FuriganaSegment("大口", "おおぐち"), FuriganaSegment("を"), FuriganaSegment("叩", "たた"), FuriganaSegment("く")),
+        exampleSegments = listOf(FuriganaSegment("また"), FuriganaSegment("大口叩", "おおぐちたた"), FuriganaSegment("いてる。")),
         registers = listOf("familier"),
         chapter = 4,
         fr = ArgotText("se vanter, fanfaronner", "Parler de façon exagérée, promettre plus qu'on ne peut faire.", listOf("また大口叩いてる。", "Il se vante encore.")),
@@ -285,6 +352,8 @@ internal val argotWords: List<ArgotWord> = listOf(
     ArgotWord(
         word = "ドヤる",
         reading = "どやる",
+        wordSegments = listOf(FuriganaSegment("ドヤる")),
+        exampleSegments = listOf(FuriganaSegment("テストで"), FuriganaSegment("満点", "まんてん"), FuriganaSegment("、ドヤった。")),
         registers = listOf("familier"),
         chapter = 4,
         fr = ArgotText("se pavaner, étaler sa fierté", "Montrer sa fierté d'une réussite, parfois avec arrogance.", listOf("テストで満点、ドヤった。", "Il a eu 20 à l'examen et s'est pavané.")),
@@ -293,6 +362,8 @@ internal val argotWords: List<ArgotWord> = listOf(
     ArgotWord(
         word = "ヘタレ",
         reading = "へたれ",
+        wordSegments = listOf(FuriganaSegment("ヘタレ")),
+        exampleSegments = listOf(FuriganaSegment("あいつはヘタレだ。")),
         registers = listOf("familier", "insultant"),
         chapter = 4,
         fr = ArgotText("mauviette, froussard", "Personne peureuse ou qui manque de courage. Insultant : à dire seulement entre amis, pour rire.", listOf("あいつはヘタレだ。", "Il est trouillard.")),
@@ -301,6 +372,8 @@ internal val argotWords: List<ArgotWord> = listOf(
     ArgotWord(
         word = "ドタキャン",
         reading = "どたきゃん",
+        wordSegments = listOf(FuriganaSegment("ドタキャン")),
+        exampleSegments = listOf(FuriganaSegment("彼", "かれ"), FuriganaSegment("にドタキャンされた。")),
         registers = listOf("familier"),
         chapter = 5,
         fr = ArgotText("annulation à la dernière minute", "Abréviation de 土壇場でキャンセル (土壇場 : le moment critique). Se dit d'un rendez-vous annulé au dernier moment.", listOf("彼にドタキャンされた。", "Il m'a posé un lapin à la dernière minute.")),
@@ -309,6 +382,8 @@ internal val argotWords: List<ArgotWord> = listOf(
     ArgotWord(
         word = "ぼっち",
         reading = "ぼっち",
+        wordSegments = listOf(FuriganaSegment("ぼっち")),
+        exampleSegments = listOf(FuriganaSegment("昼", "ひる"), FuriganaSegment("ごはんはぼっちで"), FuriganaSegment("食", "た"), FuriganaSegment("べた。")),
         registers = listOf("familier"),
         chapter = 5,
         fr = ArgotText("tout seul, sans amis", "Seul, isolé, souvent au sens de « sans personne avec qui manger ». On peut aussi s'en moquer soi-même : 「ぼっち飯」 = manger seul.", listOf("昼ごはんはぼっちで食べた。", "J'ai déjeuné tout seul.")),
@@ -317,6 +392,8 @@ internal val argotWords: List<ArgotWord> = listOf(
     ArgotWord(
         word = "バックレる",
         reading = "ばっくれる",
+        wordSegments = listOf(FuriganaSegment("バックレる")),
+        exampleSegments = listOf(FuriganaSegment("バイトをバックレた。")),
         registers = listOf("familier", "éviter au travail"),
         chapter = 5,
         fr = ArgotText("faire faux bond, disparaître", "Ne pas venir à un rendez-vous ou à son travail, et ne pas prévenir.", listOf("バイトをバックレた。", "J'ai planté mon job sans prévenir.")),
@@ -325,6 +402,8 @@ internal val argotWords: List<ArgotWord> = listOf(
     ArgotWord(
         word = "ガン無視",
         reading = "がんむし",
+        wordSegments = listOf(FuriganaSegment("ガン"), FuriganaSegment("無視", "むし")),
+        exampleSegments = listOf(FuriganaSegment("ガン"), FuriganaSegment("無視", "むし"), FuriganaSegment("された。")),
         registers = listOf("familier"),
         chapter = 5,
         fr = ArgotText("ignorer complètement", "Faire comme si quelqu'un n'existait pas. Blessant.", listOf("ガン無視された。", "Il m'a complètement ignoré.")),
@@ -333,6 +412,8 @@ internal val argotWords: List<ArgotWord> = listOf(
     ArgotWord(
         word = "既読スルー",
         reading = "きどくスルー",
+        wordSegments = listOf(FuriganaSegment("既読", "きどく"), FuriganaSegment("スルー")),
+        exampleSegments = listOf(FuriganaSegment("既読", "きどく"), FuriganaSegment("スルーされた。")),
         registers = listOf("familier"),
         chapter = 5,
         fr = ArgotText("lire sans répondre", "既読 (message lu) + スルー (passer). Voir qu'un message a été lu, sans réponse. Source de malentendus.", listOf("既読スルーされた。", "Il a lu mon message sans répondre.")),
@@ -341,6 +422,8 @@ internal val argotWords: List<ArgotWord> = listOf(
     ArgotWord(
         word = "なう",
         reading = "なう",
+        wordSegments = listOf(FuriganaSegment("なう")),
+        exampleSegments = listOf(FuriganaSegment("今", "いま"), FuriganaSegment("、"), FuriganaSegment("駅", "えき"), FuriganaSegment("なう。")),
         registers = listOf("familier"),
         chapter = 5,
         fr = ArgotText("maintenant, là", "De « now ». Ajouté après un lieu ou une action pour dire qu'on la fait en ce moment, surtout sur internet.", listOf("今、駅なう。", "Je suis à la gare, là, maintenant.")),
@@ -349,6 +432,8 @@ internal val argotWords: List<ArgotWord> = listOf(
     ArgotWord(
         word = "ワンチャン",
         reading = "わんちゃん",
+        wordSegments = listOf(FuriganaSegment("ワンチャン")),
+        exampleSegments = listOf(FuriganaSegment("ワンチャン、"), FuriganaSegment("間", "ま"), FuriganaSegment("に"), FuriganaSegment("合", "あ"), FuriganaSegment("うかも。")),
         registers = listOf("familier"),
         chapter = 5,
         fr = ArgotText("une chance, peut-être", "De ワンチャンス (une chance). Une petite possibilité, souvent espérée.", listOf("ワンチャン、間に合うかも。", "Il y a peut-être moyen d'arriver à temps.")),
@@ -357,6 +442,8 @@ internal val argotWords: List<ArgotWord> = listOf(
     ArgotWord(
         word = "ゴリ押し",
         reading = "ごりおし",
+        wordSegments = listOf(FuriganaSegment("ゴリ"), FuriganaSegment("押", "お"), FuriganaSegment("し")),
+        exampleSegments = listOf(FuriganaSegment("ゴリ"), FuriganaSegment("押", "お"), FuriganaSegment("しで"), FuriganaSegment("決", "き"), FuriganaSegment("めた。")),
         registers = listOf("familier"),
         chapter = 5,
         fr = ArgotText("passer en force", "Imposer son avis ou sa décision en insistant, sans tenir compte des autres.", listOf("ゴリ押しで決めた。", "Il a imposé sa décision en force.")),
@@ -365,6 +452,8 @@ internal val argotWords: List<ArgotWord> = listOf(
     ArgotWord(
         word = "寝落ち",
         reading = "ねおち",
+        wordSegments = listOf(FuriganaSegment("寝落", "ねお"), FuriganaSegment("ち")),
+        exampleSegments = listOf(FuriganaSegment("通話中", "つうわちゅう"), FuriganaSegment("に"), FuriganaSegment("寝落", "ねお"), FuriganaSegment("ちした。")),
         registers = listOf("familier"),
         chapter = 5,
         fr = ArgotText("s'endormir en plein échange", "S'endormir au milieu d'une activité (travail, révision…).", listOf("通話中に寝落ちした。", "Je me suis endormi pendant l'appel.")),
@@ -373,6 +462,8 @@ internal val argotWords: List<ArgotWord> = listOf(
     ArgotWord(
         word = "ダル絡み",
         reading = "だるからみ",
+        wordSegments = listOf(FuriganaSegment("ダル"), FuriganaSegment("絡", "から"), FuriganaSegment("み")),
+        exampleSegments = listOf(FuriganaSegment("酔", "よ"), FuriganaSegment("っ"), FuriganaSegment("払", "ぱら"), FuriganaSegment("いにダル"), FuriganaSegment("絡", "から"), FuriganaSegment("みされた。")),
         registers = listOf("familier", "éviter au travail"),
         chapter = 5,
         fr = ArgotText("importuner, s'accrocher à quelqu'un", "Insister lourdement auprès de quelqu'un, surtout quand il est ivre ou ennuyé.", listOf("酔っ払いにダル絡みされた。", "Un ivrogne s'est accroché à moi.")),
@@ -381,6 +472,8 @@ internal val argotWords: List<ArgotWord> = listOf(
     ArgotWord(
         word = "パクる",
         reading = "ぱくる",
+        wordSegments = listOf(FuriganaSegment("パクる")),
+        exampleSegments = listOf(FuriganaSegment("アイデアをパクられた。")),
         registers = listOf("familier"),
         chapter = 6,
         fr = ArgotText("piquer, copier", "Prendre une idée, une chose ou un passage sans demander. Peut être une accusation sérieuse.", listOf("アイデアをパクられた。", "Quelqu'un m'a piqué mon idée.")),
@@ -389,6 +482,8 @@ internal val argotWords: List<ArgotWord> = listOf(
     ArgotWord(
         word = "サボる",
         reading = "さぼる",
+        wordSegments = listOf(FuriganaSegment("サボる")),
+        exampleSegments = listOf(FuriganaSegment("授業", "じゅぎょう"), FuriganaSegment("をサボった。")),
         registers = listOf("familier"),
         chapter = 6,
         fr = ArgotText("sécher, flemmarder", "De サボタージュ (sabotage). Ne pas aller à un cours ou au travail, ou ne rien faire alors qu'on devrait.", listOf("授業をサボった。", "J'ai séché le cours.")),
@@ -397,6 +492,8 @@ internal val argotWords: List<ArgotWord> = listOf(
     ArgotWord(
         word = "推し",
         reading = "おし",
+        wordSegments = listOf(FuriganaSegment("推", "お"), FuriganaSegment("し")),
+        exampleSegments = listOf(FuriganaSegment("私", "わたし"), FuriganaSegment("の"), FuriganaSegment("推", "お"), FuriganaSegment("しはこの"), FuriganaSegment("子", "こ"), FuriganaSegment("です。")),
         registers = listOf("familier"),
         chapter = 6,
         fr = ArgotText("chouchou, coup de cœur", "Personne (idole, acteur, personnage) qu'on soutient et qu'on suit avec ferveur. Issu du vocabulaire des fans.", listOf("私の推しはこの子です。", "Mon chouchou, c'est elle.")),
@@ -405,6 +502,8 @@ internal val argotWords: List<ArgotWord> = listOf(
     ArgotWord(
         word = "爆食",
         reading = "ばくしょく",
+        wordSegments = listOf(FuriganaSegment("爆食", "ばくしょく")),
+        exampleSegments = listOf(FuriganaSegment("昨日", "きのう"), FuriganaSegment("は"), FuriganaSegment("爆食", "ばくしょく"), FuriganaSegment("した。")),
         registers = listOf("familier"),
         chapter = 6,
         fr = ArgotText("manger énormément", "Manger beaucoup, souvent trop, sans se retenir.", listOf("昨日は爆食した。", "Hier, j'ai trop mangé.")),
@@ -413,6 +512,8 @@ internal val argotWords: List<ArgotWord> = listOf(
     ArgotWord(
         word = "ぼったくり",
         reading = "ぼったくり",
+        wordSegments = listOf(FuriganaSegment("ぼったくり")),
+        exampleSegments = listOf(FuriganaSegment("この"), FuriganaSegment("店", "みせ"), FuriganaSegment("はぼったくりだ。")),
         registers = listOf("familier"),
         chapter = 6,
         fr = ArgotText("arnaque, prix abusif", "Vente à un prix bien trop élevé.", listOf("この店はぼったくりだ。", "Ce magasin nous fait payer trop cher.")),
@@ -421,6 +522,8 @@ internal val argotWords: List<ArgotWord> = listOf(
     ArgotWord(
         word = "ぶっちゃけ",
         reading = "ぶっちゃけ",
+        wordSegments = listOf(FuriganaSegment("ぶっちゃけ")),
+        exampleSegments = listOf(FuriganaSegment("ぶっちゃけ、もう"), FuriganaSegment("無理", "むり"), FuriganaSegment("。")),
         registers = listOf("familier"),
         chapter = 6,
         fr = ArgotText("franchement, à vrai dire", "Avant de dire ce qu'on pense vraiment, sans détour.", listOf("ぶっちゃけ、もう無理。", "Franchement, je n'en peux plus.")),
@@ -429,6 +532,8 @@ internal val argotWords: List<ArgotWord> = listOf(
     ArgotWord(
         word = "っす",
         reading = "っす",
+        wordSegments = listOf(FuriganaSegment("っす")),
+        exampleSegments = listOf(FuriganaSegment("了解", "りょうかい"), FuriganaSegment("っす。")),
         registers = listOf("familier"),
         chapter = 6,
         fr = ArgotText("ouais, c'est noté", "Forme relâchée de です (口語の丁寧語). Ton décontracté, poli sans être formel.", listOf("了解っす。", "Ok, c'est noté.")),
@@ -454,6 +559,7 @@ internal val argotCopyFr = ArgotCopy(
     chapter = "Chapitre",
     intro = "Des mots familiers, qu'on entend dans la rue, à la télévision et dans les mangas. À employer entre amis, pas au travail ni avec des inconnus.",
     showReadings = "Afficher les lectures",
+    kanjiReading = "Lecture du kanji",
     hideReadings = "Masquer les lectures",
     seeDictionary = "Voir dans le dictionnaire",
     indexKicker = "Explorer",
@@ -470,6 +576,7 @@ internal val argotCopyEn = ArgotCopy(
     chapter = "Chapter",
     intro = "Casual words you hear on the street, on TV and in manga. Use them with friends, not at work or with strangers.",
     showReadings = "Show readings",
+    kanjiReading = "Kanji reading",
     hideReadings = "Hide readings",
     seeDictionary = "See in the dictionary",
     indexKicker = "Explore",
