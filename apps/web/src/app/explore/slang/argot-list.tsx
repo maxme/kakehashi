@@ -2,7 +2,7 @@
 
 import type { FuriganaSegment, Lang } from "@kakehashi/core";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { SaveToLists } from "@/components/save-to-lists";
 import { copy } from "./argot-data";
 
@@ -59,6 +59,36 @@ function Furigana({ segments, label }: { segments: FuriganaSegment[]; label: str
     ) : (
       <span key={i}>{s.text}</span>
     ),
+  );
+}
+
+/** A speaker: read the text aloud with the browser's Japanese voice. */
+function ListenButton({ text, label }: { text: string; label: string }) {
+  const [supported, setSupported] = useState(false);
+  useEffect(() => setSupported("speechSynthesis" in window), []);
+  if (!supported) return null;
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      title={label}
+      onClick={() => {
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = "ja-JP";
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(utterance);
+      }}
+      className="flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-full border border-line text-muted hover:text-accent"
+    >
+      <svg
+        aria-hidden
+        viewBox="0 0 24 24"
+        className="size-3.5 fill-none stroke-current stroke-2"
+        strokeLinejoin="round"
+      >
+        <path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" />
+      </svg>
+    </button>
   );
 }
 
@@ -128,6 +158,7 @@ export function ArgotList({ groups, lang }: { groups: ArgotGroup[]; lang: Lang }
                       ))}
                     </ul>
                     <div className="ml-auto flex shrink-0 items-center gap-1.5">
+                      <ListenButton text={it.reading} label={t.listenWord} />
                       <Link
                         href={it.dictionaryHref}
                         aria-label={t.seeDictionary}
@@ -144,6 +175,7 @@ export function ArgotList({ groups, lang }: { groups: ArgotGroup[]; lang: Lang }
                     <span lang="ja" className="font-serif-jp">
                       <Furigana segments={it.exampleSegments} label={t.kanjiReading} />
                     </span>
+                    <ListenButton text={it.example[0]} label={t.listenExample} />
                     <span className="text-muted">{it.example[1]}</span>
                   </p>
                 </div>
