@@ -51,15 +51,17 @@ function KanjiButton({ text, reading, label }: { text: string; reading: string; 
 
 /** Japanese text where each kanji group can show its reading (furigana) on click. */
 function Furigana({ segments, label }: { segments: FuriganaSegment[]; label: string }) {
-  // The segments of a sentence are fixed and never reorder, so their index is a stable key.
-  // biome-ignore lint/suspicious/noArrayIndexKey: static list
-  return segments.map((s, i) =>
-    s.reading ? (
-      <KanjiButton key={i} text={s.text} reading={s.reading} label={label} />
+  let offset = 0;
+  return segments.map((s) => {
+    // The offset of a segment in its sentence is unique and never changes, so it is a stable key.
+    const key = offset;
+    offset += s.text.length;
+    return s.reading ? (
+      <KanjiButton key={key} text={s.text} reading={s.reading} label={label} />
     ) : (
-      <span key={i}>{s.text}</span>
-    ),
-  );
+      <span key={key}>{s.text}</span>
+    );
+  });
 }
 
 /** A speaker: read the text aloud with the browser's Japanese voice. */
