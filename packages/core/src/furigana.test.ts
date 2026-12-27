@@ -25,6 +25,14 @@ describe("furiganaSegments", () => {
     expect(furiganaSegments("猫", "ネコ")).toEqual([{ text: "猫", reading: "ネコ" }]);
   });
 
+  it("does not give the kanji's reading to its okurigana (言い方 / いいかた: 言 is い)", () => {
+    expect(furiganaSegments("言い方", "いいかた")).toEqual([
+      { text: "言", reading: "い" },
+      { text: "い" },
+      { text: "方", reading: "かた" },
+    ]);
+  });
+
   it("gives up when the reading does not match the written word", () => {
     expect(furiganaSegments("食べる", "のむ")).toBeNull();
   });

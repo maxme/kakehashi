@@ -107,7 +107,9 @@ export function furiganaSegments(
       continue;
     }
     const kana = katakanaToHiragana(run);
-    const at = hira.indexOf(kana, pos);
+    // A kanji run still waiting for its reading needs at least one kana of it, so an okurigana
+    // that starts the same way (言い方 / いいかた: 言 is い, then okurigana い) is searched after it.
+    const at = hira.indexOf(kana, pending ? pos + 1 : pos);
     if (at < 0) return null;
     if (pending) {
       if (!resolve(at)) return null;
