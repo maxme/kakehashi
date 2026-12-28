@@ -39,28 +39,40 @@ import org.kakehashi.android.data.LocalStore
 import org.kakehashi.android.data.OfflineDictionary
 import org.kakehashi.android.data.ServerSettings
 
-/** The vocabulary index: the themes, each a page to read like a book. */
+/** The Explorer index: the themes, each a page to read like a book. */
 @Composable
-fun VocabularyScreen(lang: String, onOpenArgot: () -> Unit) {
+fun VocabularyScreen(lang: String, onOpenTheme: (String) -> Unit) {
     val t = if (lang == "fr") argotCopyFr else argotCopyEn
     val colors = MaterialTheme.colorScheme
-    Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text("語彙", fontFamily = MINCHO, fontSize = 32.sp, fontWeight = FontWeight.Bold, color = colors.primary)
-        Text(t.indexTitle, style = MaterialTheme.typography.headlineSmall)
-        Text(t.indexIntro, style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
-        Column(
-            Modifier.fillMaxWidth()
-                .clip(RoundedCornerShape(16.dp))
-                .border(1.dp, colors.outlineVariant, RoundedCornerShape(16.dp))
-                .background(colors.surface)
-                .clickable(onClick = onOpenArgot)
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
-        ) {
-            Text("俗語", fontFamily = MINCHO, fontSize = 26.sp, fontWeight = FontWeight.Bold, color = colors.primary)
-            Text(t.themeTitle, style = MaterialTheme.typography.titleMedium)
-            Text(t.themeDescription, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
-            Text(t.wordCount(argotWords.size), style = MaterialTheme.typography.labelSmall, color = colors.onSurfaceVariant)
+    LazyColumn(
+        Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        item {
+            Text("語彙", fontFamily = MINCHO, fontSize = 32.sp, fontWeight = FontWeight.Bold, color = colors.primary)
+            Text(t.indexTitle, style = MaterialTheme.typography.headlineSmall)
+            Text(t.indexIntro, style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
+        }
+        items(argotThemes, key = { it.slug }) { theme ->
+            Column(
+                Modifier.fillMaxWidth()
+                    .clip(RoundedCornerShape(16.dp))
+                    .border(1.dp, colors.outlineVariant, RoundedCornerShape(16.dp))
+                    .background(colors.surface)
+                    .clickable { onOpenTheme(theme.slug) }
+                    .padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                Text(theme.heading, fontFamily = MINCHO, fontSize = 26.sp, fontWeight = FontWeight.Bold, color = colors.primary)
+                Text(if (lang == "fr") theme.titleFr else theme.titleEn, style = MaterialTheme.typography.titleMedium)
+                Text(
+                    if (lang == "fr") theme.descriptionFr else theme.descriptionEn,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.onSurfaceVariant,
+                )
+                Text(t.wordCount(theme.words.size), style = MaterialTheme.typography.labelSmall, color = colors.onSurfaceVariant)
+            }
         }
     }
 }
@@ -79,7 +91,8 @@ private fun entryIdFor(dictionary: OfflineDictionary, word: String, reading: Str
 
 /** The argot list, one page of chapters at a time, as on the website. */
 @Composable
-fun ArgotScreen(
+fun ThemeScreen(
+    theme: ArgotTheme,
     dictionary: OfflineDictionary,
     store: LocalStore,
     api: KakehashiApi,
@@ -91,8 +104,8 @@ fun ArgotScreen(
     val t = if (lang == "fr") argotCopyFr else argotCopyEn
     var page by rememberSaveable { mutableStateOf(1) }
     var showReadings by rememberSaveable { mutableStateOf(true) }
-    val chapterIds = argotPages.getOrElse(page - 1) { argotPages.first() }
-    val pageWords = argotWords.withIndex().filter { it.value.chapter in chapterIds }
+    val chapterIds = theme.pages.getOrElse(page - 1) { theme.pages.first() }
+    val pageWords = theme.words.withIndex().filter { it.value.chapter in chapterIds }
     val entryIds by produceState<Map<Int, Int?>>(emptyMap(), page, lang) {
         value = withContext(Dispatchers.IO) {
             pageWords.associate { (i, w) -> i to entryIdFor(dictionary, w.word, w.reading, lang) }
@@ -111,7 +124,7 @@ fun ArgotScreen(
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
                 Text(
-                    t.kicker(argotWords.size),
+                    "${theme.heading} · ${t.wordCount(theme.words.size)}",
                     style = MaterialTheme.typography.labelMedium,
                     color = colors.onSurfaceVariant,
                     modifier = Modifier.weight(1f),
@@ -122,7 +135,7 @@ fun ArgotScreen(
             }
         }
         chapterIds.forEach { cid ->
-            val chapter = argotChapters.first { it.id == cid }
+            val chapter = theme.chapters.first { it.id == cid }
             item(key = "chapter-$cid") {
                 Column(Modifier.fillMaxWidth().padding(top = 16.dp, bottom = 4.dp)) {
                     Text(
@@ -161,7 +174,7 @@ fun ArgotScreen(
                 Modifier.fillMaxWidth().padding(top = 16.dp),
                 horizontalArrangement = Arrangement.Center,
             ) {
-                argotPages.indices.forEach { index ->
+                theme.pages.indices.forEach { index ->
                     val n = index + 1
                     TextButton(onClick = { page = n }) {
                         Text(

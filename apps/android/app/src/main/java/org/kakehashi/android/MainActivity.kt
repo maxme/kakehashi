@@ -48,7 +48,8 @@ import org.kakehashi.android.data.OfflineDatabase
 import org.kakehashi.android.data.OfflineDictionary
 import org.kakehashi.android.data.ServerSettings
 import org.kakehashi.android.ui.AccountScreen
-import org.kakehashi.android.ui.ArgotScreen
+import org.kakehashi.android.ui.ThemeScreen
+import org.kakehashi.android.ui.argotThemes
 import org.kakehashi.android.ui.CompareScreen
 import org.kakehashi.android.ui.HistoryScreen
 import org.kakehashi.android.ui.VocabularyScreen
@@ -95,7 +96,7 @@ class MainActivity : ComponentActivity() {
 private const val SEARCH = "search?q={q}"
 private const val WORD = "word/{id}"
 private const val VOCABULARY = "vocabulary"
-private const val ARGOT = "vocabulary/argot"
+private const val THEME = "vocabulary/{slug}"
 private const val HISTORY = "history"
 private const val LISTS = "lists"
 private const val LIST = "list/{id}"
@@ -113,7 +114,7 @@ private fun pageTitle(route: String): String? = when (route) {
     KANJI -> "Kanji"
     COMPARE -> "Comparaison"
     VOCABULARY -> "Explorer"
-    ARGOT -> "Argot"
+    THEME -> "Explorer"
     HISTORY -> "Historique"
     LISTS -> "Listes"
     LIST -> "Liste"
@@ -175,7 +176,7 @@ fun KakehashiApp(api: KakehashiApi, dictionary: OfflineDictionary, store: LocalS
                     title = pageTitle(route),
                     current = when (route) {
                         SEARCH -> BarPage.SEARCH
-                        VOCABULARY, ARGOT -> BarPage.VOCABULARY
+                        VOCABULARY, THEME -> BarPage.VOCABULARY
                         HISTORY -> BarPage.HISTORY
                         LISTS, LIST -> BarPage.LISTS
                         SETTINGS, LOGIN, LICENCES -> BarPage.SETTINGS
@@ -250,10 +251,12 @@ fun KakehashiApp(api: KakehashiApi, dictionary: OfflineDictionary, store: LocalS
                     )
                 }
                 composable(VOCABULARY) {
-                    VocabularyScreen(lang = glossLang, onOpenArgot = { navController.navigate(ARGOT) })
+                    VocabularyScreen(lang = glossLang, onOpenTheme = { slug -> navController.navigate("vocabulary/$slug") })
                 }
-                composable(ARGOT) {
-                    ArgotScreen(
+                composable(THEME) { entry ->
+                    val theme = argotThemes.firstOrNull { it.slug == entry.arguments?.getString("slug") }
+                    if (theme != null) ThemeScreen(
+                        theme = theme,
                         dictionary = dictionary,
                         store = store,
                         api = api,
