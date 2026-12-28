@@ -4,17 +4,17 @@ import type { FuriganaSegment, Lang } from "@kakehashi/core";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { SaveToLists } from "@/components/save-to-lists";
-import { copy } from "./argot-data";
+import { copy } from "../slang/argot-data";
 
 /** A word as shown on the page, with its text in the reader's language. */
-export type ArgotItem = {
+export type ThemeItem = {
   n: number;
   word: string;
   reading: string;
   registers: string[];
   meaning: string;
   note: string;
-  example: string[];
+  example: [string, string];
   /** The title and the example, each split so that every kanji group has its reading. */
   wordSegments: FuriganaSegment[];
   exampleSegments: FuriganaSegment[];
@@ -23,11 +23,11 @@ export type ArgotItem = {
   dictionaryHref: string;
 };
 
-export type ArgotGroup = {
+export type ThemeGroup = {
   id: number;
   title: string;
   intro: string;
-  items: ArgotItem[];
+  items: ThemeItem[];
 };
 
 /** One kanji group, whose reading is shown when it is clicked. */
@@ -109,7 +109,7 @@ function BookIcon() {
 }
 
 /** The word list by chapter. Readings can be hidden; each word links to its dictionary entry. */
-export function ArgotList({ groups, lang }: { groups: ArgotGroup[]; lang: Lang }) {
+export function ThemeList({ groups, lang }: { groups: ThemeGroup[]; lang: Lang }) {
   const [showReadings, setShowReadings] = useState(true);
   const t = copy[lang];
 

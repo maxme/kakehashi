@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { getLang } from "@/lib/lang";
-import { copy, words } from "./slang/argot-data";
+import { copy } from "./slang/argot-data";
+import { themes } from "./themes";
 
 export const metadata: Metadata = { title: "Explorer" };
 
-export default function VocabularyPage() {
+export default function ExplorePage() {
   return (
     <Suspense fallback={null}>
       <Index />
@@ -15,16 +16,8 @@ export default function VocabularyPage() {
 }
 
 async function Index() {
-  const t = copy[await getLang()];
-  const themes = [
-    {
-      href: "/explore/slang",
-      ja: "俗語",
-      title: t.themeTitle,
-      description: t.themeDescription,
-      count: words.length,
-    },
-  ];
+  const lang = await getLang();
+  const t = copy[lang];
   return (
     <article className="mx-auto max-w-3xl space-y-8">
       <header className="space-y-3 text-center">
@@ -36,17 +29,17 @@ async function Index() {
       </header>
       <ul className="grid gap-4 sm:grid-cols-2">
         {themes.map((th) => (
-          <li key={th.href}>
+          <li key={th.slug}>
             <Link
-              href={th.href}
+              href={`/explore/${th.slug}`}
               className="block h-full rounded-2xl border border-line bg-surface p-5 transition hover:border-accent"
             >
               <span lang="ja" className="font-serif-jp text-3xl font-bold text-accent">
-                {th.ja}
+                {th.heading}
               </span>
-              <span className="mt-2 block text-lg font-semibold">{th.title}</span>
-              <span className="mt-1 block text-sm text-muted">{th.description}</span>
-              <span className="mt-3 block text-xs text-muted">{t.wordCount(th.count)}</span>
+              <span className="mt-2 block text-lg font-semibold">{th.title[lang]}</span>
+              <span className="mt-1 block text-sm text-muted">{th.description[lang]}</span>
+              <span className="mt-3 block text-xs text-muted">{t.wordCount(th.words.length)}</span>
             </Link>
           </li>
         ))}
