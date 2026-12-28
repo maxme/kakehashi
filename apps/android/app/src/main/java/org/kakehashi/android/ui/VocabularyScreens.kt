@@ -91,7 +91,7 @@ private fun entryIdFor(dictionary: OfflineDictionary, word: String, reading: Str
 
 /** The argot list, one page of chapters at a time, as on the website. */
 @Composable
-fun ThemeScreen(
+internal fun ThemeScreen(
     theme: ArgotTheme,
     dictionary: OfflineDictionary,
     store: LocalStore,
