@@ -77,12 +77,12 @@ export const theme: Theme = {
       chapter: 1,
       fr: {
         meaning: "bain de forêt",
-        note: "Aller en forêt pour se détendre et s'imprégner de l'air et du calme des arbres. Il ne s'agit pas de randonner : le but est simplement d'être là.",
+        note: "Aller en forêt respirer l'air et le parfum des arbres, pour se faire du bien. Il ne s'agit pas de sport : on y va pour sa santé, sans se presser.",
         example: ["週末は森林浴に出かけます。", "Le week-end, je vais prendre un bain de forêt."],
       },
       en: {
         meaning: "forest bathing",
-        note: "Going into the woods to relax and soak up the air and the quiet of the trees. It isn't about hiking: the point is simply to be there.",
+        note: "Going into the woods to breathe in the air and the scent of the trees, for the good it does you. It isn't a workout: you go for your health, at an easy pace.",
         example: ["週末は森林浴に出かけます。", "On weekends I go forest bathing."],
       },
     },
@@ -137,7 +137,7 @@ export const theme: Theme = {
       chapter: 1,
       fr: {
         meaning: "tempête de pétales",
-        note: "Des pétales de cerisier qui tombent si nombreux, portés par le vent, qu'on dirait de la neige. Le mot associe 花 (fleur) et 吹雪 (tempête de neige).",
+        note: "Des pétales de cerisier qui tombent si nombreux, portés par le vent, qu'on dirait de la neige.",
         example: [
           "風が吹くと、花吹雪が舞った。",
           "Un coup de vent, et les pétales se sont mis à tourbillonner comme de la neige.",
@@ -145,7 +145,7 @@ export const theme: Theme = {
       },
       en: {
         meaning: "blizzard of petals",
-        note: "Cherry petals falling so thickly on the wind that they look like snow. The word joins 花 (flower) and 吹雪 (blizzard).",
+        note: "Cherry petals falling so thickly on the wind that they look like snow.",
         example: [
           "風が吹くと、花吹雪が舞った。",
           "When the wind blew, petals swirled through the air like snow.",
@@ -285,7 +285,7 @@ export const theme: Theme = {
       chapter: 2,
       fr: {
         meaning: "frustrant, qui n'avance pas",
-        note: "L'impatience qu'on ressent quand les choses n'avancent pas comme on le voudrait, ou que les mots ne viennent pas. Moins de colère que dans « frustrant », plus d'impuissance.",
+        note: "L'impatience et l'agacement qu'on ressent quand les choses n'avancent pas comme on le voudrait, ou que les mots ne viennent pas. « Frustrant » dit l'échec, もどかしい plutôt la lenteur.",
         example: [
           "言いたいことがうまく伝わらなくて、もどかしい。",
           "Je n'arrive pas à me faire comprendre, c'est frustrant.",
@@ -293,7 +293,7 @@ export const theme: Theme = {
       },
       en: {
         meaning: "frustratingly slow or out of reach",
-        note: "The impatience you feel when things won't move as you wish, or the words won't come. It has less anger than “frustrating” and more helplessness.",
+        note: "The impatience and irritation you feel when things won't move as you wish, or the words won't come. “Frustrating” suggests failure, もどかしい rather slowness.",
         example: [
           "言いたいことがうまく伝わらなくて、もどかしい。",
           "I can't quite get across what I mean, and it's frustrating.",
@@ -370,7 +370,7 @@ export const theme: Theme = {
       chapter: 2,
       fr: {
         meaning: "rassurant, qui donne du courage",
-        note: "Le sentiment d'être plus fort parce qu'on peut compter sur quelqu'un ou quelque chose. « Rassurant » enlève la peur, 心強い ajoute de la force.",
+        note: "Le sentiment d'être rassuré parce qu'on peut compter sur quelqu'un ou quelque chose. « Rassurant » est proche, mais 心強い contient aussi l'idée de force (強い).",
         example: [
           "あなたがいてくれると心強いです。",
           "Avec vous à mes côtés, je me sens plus fort.",
@@ -378,7 +378,7 @@ export const theme: Theme = {
       },
       en: {
         meaning: "reassuring, giving you strength",
-        note: "Feeling stronger because you have someone or something to rely on. “Reassuring” takes fear away, while 心強い adds strength.",
+        note: "Feeling reassured because you have someone or something to rely on. “Reassuring” comes close, but 心強い also carries the idea of strength (強い).",
         example: [
           "あなたがいてくれると心強いです。",
           "I feel so much more confident with you here.",
@@ -392,7 +392,7 @@ export const theme: Theme = {
       chapter: 3,
       fr: {
         meaning: "beauté simple et patinée",
-        note: "Le goût de ce qui est simple, imparfait et marqué par le temps. Il réunit deux notions, 侘び (la sobriété) et 寂び (la patine), que beaucoup de Japonais peinent eux-mêmes à définir.",
+        note: "Le goût de ce qui est simple, imparfait et marqué par le temps. Il réunit deux notions, 侘び (le calme et la simplicité) et 寂び (la patine), que beaucoup de Japonais peinent eux-mêmes à définir.",
         example: [
           "古い茶室に、侘び寂びを感じた。",
           "Dans ce vieux pavillon de thé, j'ai ressenti la beauté des choses simples et patinées.",
@@ -400,7 +400,7 @@ export const theme: Theme = {
       },
       en: {
         meaning: "beauty in simplicity and age",
-        note: "A taste for what is simple, imperfect and marked by time. It joins two notions, 侘び (austerity) and 寂び (patina), that many Japanese people find hard to define themselves.",
+        note: "A taste for what is simple, imperfect and marked by time. It joins two notions, 侘び (quiet simplicity) and 寂び (patina), that many Japanese people find hard to define themselves.",
         example: [
           "古い茶室に、侘び寂びを感じた。",
           "In the old tea room, I felt the quiet beauty of simple, weathered things.",
@@ -452,7 +452,7 @@ export const theme: Theme = {
       chapter: 3,
       fr: {
         meaning: "chic sans effort",
-        note: "Une élégance vive et décontractée, associée à la culture urbaine d'Edo. Elle vaut pour une tenue comme pour un geste : trop d'effort la fait disparaître.",
+        note: "Une élégance raffinée et décontractée. Elle vaut pour une tenue comme pour un geste : trop d'effort la fait disparaître.",
         example: [
           "粋な計らいに、みんなが笑顔になった。",
           "Cette délicate attention a fait sourire tout le monde.",
@@ -460,7 +460,7 @@ export const theme: Theme = {
       },
       en: {
         meaning: "effortless, understated style",
-        note: "A crisp, relaxed elegance associated with the city culture of Edo. It applies to a gesture as much as to clothes, and trying too hard ruins it.",
+        note: "A refined, relaxed elegance. It applies to a gesture as much as to clothes, and trying too hard ruins it.",
         example: [
           "粋な計らいに、みんなが笑顔になった。",
           "The thoughtful, stylish gesture made everyone smile.",
@@ -531,7 +531,7 @@ export const theme: Theme = {
       chapter: 4,
       fr: {
         meaning: "livres achetés, jamais lus",
-        note: "Le fait d'acheter des livres et de les laisser s'empiler sans les lire. C'est un jeu de mots sur 積む (empiler) et 読 (lire), dit le plus souvent avec humour.",
+        note: "Le fait d'acheter des livres et de les laisser s'empiler sans les lire. C'est un jeu de mots entre 積んでおく (laisser empilé) et des mots comme 音読 (lecture à voix haute), dit le plus souvent avec humour.",
         example: [
           "また本を買って、積ん読が増えた。",
           "J'ai encore acheté des livres, et ma pile à lire a grandi.",
@@ -539,7 +539,7 @@ export const theme: Theme = {
       },
       en: {
         meaning: "buying books and not reading them",
-        note: "Buying books and letting them pile up unread. It is a pun on 積む (to pile up) and 読 (to read), usually said with a smile.",
+        note: "Buying books and letting them pile up unread. It is a pun on 積んでおく (to leave piled up) and words like 音読 (reading aloud), usually said with a smile.",
         example: [
           "また本を買って、積ん読が増えた。",
           "I bought more books, and my unread pile has grown.",

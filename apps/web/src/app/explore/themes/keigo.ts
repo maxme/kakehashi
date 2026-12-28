@@ -201,12 +201,12 @@ export const theme: Theme = {
       chapter: 2,
       fr: {
         meaning: "dire, s'appeler",
-        note: "Humble, surtout pour se présenter à quelqu'un qu'on ne connaît pas. Verbe neutre : 言う (dire).",
+        note: "Humble, surtout pour se présenter à quelqu'un qu'on ne connaît pas. Verbe neutre : 言う (dire). Certaines grammaires le classent à part, comme 丁重語 (déférent envers l'interlocuteur).",
         example: ["はじめまして。田中と申します。", "Enchanté, je m'appelle Tanaka."],
       },
       en: {
         meaning: "to say, to be called",
-        note: "Humble, used above all to introduce yourself to someone new. Neutral verb: 言う (to say).",
+        note: "Humble, used above all to introduce yourself to someone new. Neutral verb: 言う (to say). Some grammars class it separately, as 丁重語 (courteous toward the listener).",
         example: ["はじめまして。田中と申します。", "Nice to meet you. My name is Tanaka."],
       },
     },
@@ -217,7 +217,7 @@ export const theme: Theme = {
       chapter: 2,
       fr: {
         meaning: "faire",
-        note: "Humble, pour ses propres actions face à un client ou un supérieur. Verbe neutre : する (faire).",
+        note: "Humble, pour ses propres actions face à un client ou un supérieur. Verbe neutre : する (faire). Certaines grammaires le classent à part, comme 丁重語 (déférent envers l'interlocuteur).",
         example: [
           "後ほど、こちらからご連絡いたします。",
           "Nous vous recontacterons un peu plus tard.",
@@ -225,7 +225,7 @@ export const theme: Theme = {
       },
       en: {
         meaning: "to do",
-        note: "Humble, for your own actions when speaking to a customer or a superior. Neutral verb: する (to do).",
+        note: "Humble, for your own actions when speaking to a customer or a superior. Neutral verb: する (to do). Some grammars class it separately, as 丁重語 (courteous toward the listener).",
         example: ["後ほど、こちらからご連絡いたします。", "We will contact you a little later."],
       },
     },
@@ -236,12 +236,12 @@ export const theme: Theme = {
       chapter: 2,
       fr: {
         meaning: "voir, lire",
-        note: "Humble, quand on regarde ou lit quelque chose qui vient de l'autre : sa lettre, son document. Verbes neutres : 見る (voir) et 読む (lire).",
+        note: "Humble, quand on regarde ou lit quelque chose qui vient de l'autre : sa lettre, son document. Verbe neutre : 見る (voir, regarder).",
         example: ["お手紙を拝見しました。", "J'ai bien lu votre lettre."],
       },
       en: {
         meaning: "to see, to read",
-        note: "Humble, when you look at or read something that belongs to the other person, such as their letter or document. Neutral verbs: 見る (to see) and 読む (to read).",
+        note: "Humble, when you look at or read something that belongs to the other person, such as their letter or document. Neutral verb: 見る (to see, to look at).",
         example: ["お手紙を拝見しました。", "I have read your letter."],
       },
     },
@@ -312,12 +312,12 @@ export const theme: Theme = {
       chapter: 2,
       fr: {
         meaning: "aller, venir",
-        note: "Humble, pour ses propres déplacements face à quelqu'un qu'on respecte. On l'entend aussi dans les annonces de gare, par politesse envers les voyageurs. Verbes neutres : 行く (aller) et 来る (venir).",
+        note: "Humble, pour ses propres déplacements face à quelqu'un qu'on respecte. On l'entend aussi dans les annonces de gare, par politesse envers les voyageurs : selon les grammaires, cet emploi est classé comme poli (丁寧語) ou déférent (丁重語). Verbes neutres : 行く (aller) et 来る (venir).",
         example: ["まもなく電車が参ります。", "Le train va entrer en gare."],
       },
       en: {
         meaning: "to go, to come",
-        note: "Humble, for your own movements when speaking to someone you look up to. Station announcements also use it, out of courtesy to passengers. Neutral verbs: 行く (to go) and 来る (to come).",
+        note: "Humble, for your own movements when speaking to someone you look up to. Station announcements also use it, out of courtesy to passengers; depending on the grammar, this use is classed as polite (丁寧語) or courteous (丁重語). Neutral verbs: 行く (to go) and 来る (to come).",
         example: ["まもなく電車が参ります。", "The train will be arriving shortly."],
       },
     },
@@ -328,12 +328,12 @@ export const theme: Theme = {
       chapter: 2,
       fr: {
         meaning: "être là",
-        note: "Humble, pour soi ou pour les siens, le plus souvent sous la forme おります. Verbe neutre : いる (être là).",
+        note: "Humble, pour soi ou pour les siens, le plus souvent sous la forme おります. Verbe neutre : いる (être là). Certaines grammaires le classent à part, comme 丁重語 (déférent envers l'interlocuteur).",
         example: ["午後は事務所におります。", "Cet après-midi, je serai au bureau."],
       },
       en: {
         meaning: "to be (somewhere)",
-        note: "Humble, for yourself or your own circle, mostly in the form おります. Neutral verb: いる (to be).",
+        note: "Humble, for yourself or your own circle, mostly in the form おります. Neutral verb: いる (to be). Some grammars class it separately, as 丁重語 (courteous toward the listener).",
         example: ["午後は事務所におります。", "I will be in the office this afternoon."],
       },
     },
@@ -366,7 +366,7 @@ export const theme: Theme = {
       chapter: 3,
       fr: {
         meaning: "excusez-moi, merci beaucoup",
-        note: "Humble, face à un client ou un inconnu, pour introduire une demande ou remercier. Plus soutenu que すみません.",
+        note: "Formule polie, face à un supérieur ou un client, pour introduire une demande, remercier ou s'excuser. Plus soutenu que すみません.",
         example: [
           "恐れ入りますが、もう一度お願いできますか。",
           "Excusez-moi, pourriez-vous répéter, s'il vous plaît ?",
@@ -374,7 +374,7 @@ export const theme: Theme = {
       },
       en: {
         meaning: "excuse me, thank you very much",
-        note: "Humble, said to a customer or a stranger to lead into a request or to give thanks. More formal than すみません.",
+        note: "A polite set phrase, said to a superior or a customer to lead into a request, give thanks or apologize. More formal than すみません.",
         example: [
           "恐れ入りますが、もう一度お願いできますか。",
           "I'm sorry to trouble you, but could you say that again?",
@@ -566,7 +566,7 @@ export const theme: Theme = {
       chapter: 4,
       fr: {
         meaning: "appel, téléphone",
-        note: "Poli, pour un appel reçu d'un client ou passé à un client. Mot neutre : 電話, d'origine chinoise mais précédé de お.",
+        note: "Poli, pour un appel reçu d'un client ou passé à un client. Mot neutre : 電話, précédé de お malgré sa lecture sino-japonaise.",
         example: ["本日はお電話ありがとうございます。", "Merci de votre appel."],
       },
       en: {

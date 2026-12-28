@@ -202,12 +202,12 @@ export const theme: Theme = {
       exampleReading: "げんかんにくつがいっそくある。",
       fr: {
         meaning: "pour les paires de chaussures et de chaussettes",
-        note: "On compte la paire, pas chaque chaussure. 一足 se lit いっそく, et 三足 se lit le plus souvent さんぞく.",
+        note: "On compte la paire, pas chaque chaussure. 一足 se lit いっそく, et 三足 さんぞく (さんそく s'entend aussi).",
         example: ["玄関に靴が一足ある。", "Il y a une paire de chaussures dans l'entrée."],
       },
       en: {
         meaning: "for pairs of shoes and socks",
-        note: "It counts the pair, not each shoe. 一足 is read いっそく, and 三足 is most often さんぞく.",
+        note: "It counts the pair, not each shoe. 一足 is read いっそく, and 三足 さんぞく (さんそく is heard too).",
         example: ["玄関に靴が一足ある。", "There is a pair of shoes in the entryway."],
       },
     },

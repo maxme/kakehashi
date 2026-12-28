@@ -134,7 +134,7 @@ export const theme: Theme = {
       chapter: 1,
       fr: {
         meaning: "horaires, tableau horaire",
-        note: "Le tableau des départs affiché en gare ou à l'arrêt de bus. Pour un emploi du temps scolaire, on dit 時間割.",
+        note: "Le tableau des heures de départ et d'arrivée, ou le livret qui les réunit. Pour un emploi du temps scolaire, on dit 時間割.",
         example: [
           "時刻表を見たら、次のバスは一時間後だった。",
           "J'ai regardé les horaires : le prochain bus était une heure plus tard.",
@@ -142,7 +142,7 @@ export const theme: Theme = {
       },
       en: {
         meaning: "timetable",
-        note: "The list of departures posted at a station or bus stop. A school timetable is 時間割 instead.",
+        note: "The table of departure and arrival times, or a booklet that collects them. A school timetable is 時間割 instead.",
         example: [
           "時刻表を見たら、次のバスは一時間後だった。",
           "I checked the timetable, and the next bus was an hour away.",

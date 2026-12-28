@@ -77,7 +77,7 @@ export const theme: Theme = {
       chapter: 1,
       fr: {
         meaning: "prendre une grande résolution",
-        note: "S'emploie avec する, quand on décide de changer quelque chose dans sa vie. Attention à la lecture : 発 se lit ici ほっ.",
+        note: "S'emploie avec する, quand on se jure de mener quelque chose à bien. Attention à la lecture : 発 se lit ici ほっ.",
         example: [
           "父は一念発起して、たばこをやめた。",
           "Mon père a pris son courage à deux mains et a arrêté de fumer.",
@@ -85,7 +85,7 @@ export const theme: Theme = {
       },
       en: {
         meaning: "making a firm resolution",
-        note: "Used with する when someone decides to change something in their life. Watch the reading: 発 is read ほっ here.",
+        note: "Used with する when someone vows to accomplish something. Watch the reading: 発 is read ほっ here.",
         example: [
           "父は一念発起して、たばこをやめた。",
           "My father made up his mind and quit smoking.",
@@ -461,7 +461,7 @@ export const theme: Theme = {
       chapter: 3,
       fr: {
         meaning: "sans détour",
-        note: "Aller droit au but, sans préambule. 単刀直入に prépare poliment une question directe, notamment au travail.",
+        note: "Aller droit au but, sans préambule. 単刀直入に sert souvent à annoncer une question directe.",
         example: [
           "単刀直入な質問で、少し驚いた。",
           "La question était si directe que j'en ai été un peu surpris.",
@@ -469,7 +469,7 @@ export const theme: Theme = {
       },
       en: {
         meaning: "straight to the point",
-        note: "Getting to the point with no preamble. 単刀直入に is a polite way to lead into a direct question, notably at work.",
+        note: "Getting to the point with no preamble. 単刀直入に is often used to announce a direct question.",
         example: [
           "単刀直入な質問で、少し驚いた。",
           "The question was so direct that it took me a little by surprise.",
@@ -716,7 +716,7 @@ export const theme: Theme = {
       chapter: 4,
       fr: {
         meaning: "profondément ému",
-        note: "Émotion immense devant un moment longtemps attendu. Registre soigné, fréquent dans les discours et les remerciements.",
+        note: "Émotion immense, souvent devant un moment longtemps attendu. Registre soigné, fréquent dans les discours et les remerciements.",
         example: [
           "娘の卒業式を迎え、感慨無量です。",
           "Voici venu le jour de la remise des diplômes de ma fille : je suis profondément ému.",
@@ -724,7 +724,7 @@ export const theme: Theme = {
       },
       en: {
         meaning: "deeply moved",
-        note: "Immense emotion at a long-awaited moment. Polished in tone, and common in speeches and words of thanks.",
+        note: "Immense emotion, often at a long-awaited moment. Polished in tone, and common in speeches and words of thanks.",
         example: [
           "娘の卒業式を迎え、感慨無量です。",
           "My daughter's graduation day has come, and I am deeply moved.",

@@ -86,7 +86,7 @@ export const theme: Theme = {
       chapter: 1,
       fr: {
         meaning: "être tout excité, impatient",
-        note: "L'excitation joyeuse avant quelque chose qu'on attend. Contrairement à ドキドキ, il n'y a pas d'inquiétude.",
+        note: "L'excitation joyeuse avant quelque chose qu'on attend. Contrairement à ドキドキ, il n'y a pas d'inquiétude dans l'usage actuel.",
         example: [
           "明日の旅行を考えると、ワクワクする。",
           "Je suis tout excité en pensant au voyage de demain.",
@@ -94,7 +94,7 @@ export const theme: Theme = {
       },
       en: {
         meaning: "excited, looking forward",
-        note: "Happy excitement about something to come. Unlike ドキドキ, there is no worry in it.",
+        note: "Happy excitement about something to come. Unlike ドキドキ, there is no worry in it in current usage.",
         example: [
           "明日の旅行を考えると、ワクワクする。",
           "I get excited just thinking about tomorrow's trip.",
@@ -257,12 +257,12 @@ export const theme: Theme = {
       chapter: 2,
       fr: {
         meaning: "ça brûle, ça pique",
-        note: "Une douleur vive en surface : coup de soleil, écorchure, ou bouche en feu après un plat épicé.",
+        note: "Une douleur légère mais cuisante, en surface : coup de soleil, écorchure, ou bouche en feu après un plat épicé.",
         example: ["日焼けした背中がひりひりする。", "Mon coup de soleil dans le dos me brûle."],
       },
       en: {
         meaning: "stinging, burning",
-        note: "A sharp pain on the surface: sunburn, a graze, or a mouth on fire after spicy food.",
+        note: "A mild, tingling pain on the surface: sunburn, a graze, or a mouth on fire after spicy food.",
         example: ["日焼けした背中がひりひりする。", "My sunburned back is stinging."],
       },
     },
@@ -477,7 +477,7 @@ export const theme: Theme = {
       chapter: 4,
       fr: {
         meaning: "moelleux et élastique",
-        note: "La texture du mochi : tendre, mais qui résiste sous la dent. C'est un compliment, pour des nouilles, du pain ou une peau rebondie.",
+        note: "Une texture tendre, mais qui résiste sous la dent. C'est un compliment, pour des nouilles, du pain ou une peau rebondie.",
         example: [
           "このうどんは麺がもちもちしている。",
           "Ces udon sont bien élastiques sous la dent.",
@@ -485,7 +485,7 @@ export const theme: Theme = {
       },
       en: {
         meaning: "soft and chewy",
-        note: "The texture of mochi: tender, with some bounce. It is a compliment, for noodles, bread or plump skin.",
+        note: "A tender texture with some bounce. It is a compliment, for noodles, bread or plump skin.",
         example: ["このうどんは麺がもちもちしている。", "These udon noodles are nice and chewy."],
       },
     },

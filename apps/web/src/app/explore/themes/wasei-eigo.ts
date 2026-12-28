@@ -75,7 +75,7 @@ export const theme: Theme = {
       },
       en: {
         meaning: "apartment building, condo",
-        note: "In English, a “mansion” is a huge, luxurious house. A Japanese マンション is an ordinary flat in a solid, modern building.",
+        note: "In English, a “mansion” is a huge, luxurious house. A Japanese マンション is an ordinary flat in a mid-rise or high-rise building.",
         example: [
           "駅前のマンションに住んでいます。",
           "I live in an apartment in front of the station.",
@@ -175,7 +175,7 @@ export const theme: Theme = {
       chapter: 1,
       fr: {
         meaning: "maison à soi",
-        note: "En anglais, « my home » veut dire « chez moi », même quand on est locataire. Le mot japonais parle d'un logement dont on est propriétaire, même celui de quelqu'un d'autre.",
+        note: "En anglais, « my home » veut dire « chez moi », même quand on est locataire. Le mot japonais parle le plus souvent d'un logement dont on est propriétaire, même celui de quelqu'un d'autre.",
         example: [
           "いつかマイホームを買いたいです。",
           "J'aimerais acheter ma propre maison un jour.",
@@ -183,7 +183,7 @@ export const theme: Theme = {
       },
       en: {
         meaning: "a home of one's own",
-        note: "In English, “my home” is simply where I live, rented or not. The Japanese word means a home that its occupant owns, even when it is someone else's.",
+        note: "In English, “my home” is simply where I live, rented or not. The Japanese word usually means a home that its occupant owns, even when it is someone else's.",
         example: ["いつかマイホームを買いたいです。", "I'd like to buy a home of my own someday."],
       },
     },
@@ -226,7 +226,7 @@ export const theme: Theme = {
       chapter: 2,
       fr: {
         meaning: "jeune vivant de petits boulots",
-        note: "Le mot n'existe pas en anglais. Il ne faut pas le confondre avec « freelancer », qui désigne un travailleur indépendant.",
+        note: "En anglais, on ne rencontre guère « freeter » que dans des textes sur le Japon. Il ne faut pas le confondre avec « freelancer », qui désigne un travailleur indépendant.",
         example: [
           "卒業してから、ずっとフリーターです。",
           "Depuis la fin de mes études, je vis de petits boulots.",
@@ -234,7 +234,7 @@ export const theme: Theme = {
       },
       en: {
         meaning: "young person living on part-time jobs",
-        note: "This word doesn't exist in English. Don't confuse it with “freelancer”, which means someone self-employed.",
+        note: "In English, “freeter” appears mostly in writing about Japan. Don't confuse it with “freelancer”, which means someone self-employed.",
         example: [
           "卒業してから、ずっとフリーターです。",
           "I've been getting by on part-time jobs ever since I graduated.",
@@ -364,7 +364,7 @@ export const theme: Theme = {
       },
       en: {
         meaning: "steering wheel, handlebars",
-        note: "In English, a “handle” is what you grab on a door or a suitcase. In Japanese, it is what you steer with, in a car or on a bicycle.",
+        note: "In English, a “handle” is what you grab on a door or a suitcase. In Japanese, it is most often what you steer with, in a car or on a bicycle.",
         example: ["ハンドルを右に切ってください。", "Turn the steering wheel to the right."],
       },
     },
@@ -393,16 +393,16 @@ export const theme: Theme = {
       exampleReading: "ペーパードライバーなので、うんてんはこわいです。",
       chapter: 3,
       fr: {
-        meaning: "titulaire du permis qui ne conduit pas",
-        note: "« Paper driver » ne veut rien dire pour un anglophone, et l'anglais n'a pas de mot courant pour cette idée. Il faut l'expliquer : on a le permis, mais on ne conduit jamais.",
+        meaning: "titulaire du permis qui ne conduit presque jamais",
+        note: "« Paper driver » ne veut rien dire pour un anglophone, et l'anglais n'a pas de mot courant pour cette idée. Il faut l'expliquer : on a le permis, mais on ne conduit presque jamais.",
         example: [
           "ペーパードライバーなので、運転は怖いです。",
           "J'ai le permis, mais je ne conduis jamais, alors prendre le volant me fait peur.",
         ],
       },
       en: {
-        meaning: "licensed driver who never drives",
-        note: "“Paper driver” means nothing to English speakers, and English has no everyday word for the idea. You have to explain it: someone with a licence who never actually drives.",
+        meaning: "licensed driver who hardly ever drives",
+        note: "“Paper driver” means nothing to English speakers, and English has no everyday word for the idea. You have to explain it: someone with a licence who hardly ever drives.",
         example: [
           "ペーパードライバーなので、運転は怖いです。",
           "I have a licence but never drive, so getting behind the wheel scares me.",
@@ -473,7 +473,7 @@ export const theme: Theme = {
       chapter: 3,
       fr: {
         meaning: "camping-car",
-        note: "Le français a formé le même faux anglais : « camping-car » n'est pas anglais non plus. Un anglophone dit « camper », « RV » ou « motorhome ».",
+        note: "« Camping-car » se dit en français, mais pas en anglais. Un anglophone dit « camper », « RV » ou « motorhome ».",
         example: [
           "夏休みにキャンピングカーを借りた。",
           "On a loué un camping-car pour les vacances d'été.",
@@ -522,7 +522,7 @@ export const theme: Theme = {
       },
       en: {
         meaning: "dress shirt",
-        note: "An English speaker would hear “Y shirt” and might imagine a cousin of the T-shirt. The Japanese word comes from “white shirt”, but the shirt can be any colour.",
+        note: "An English speaker would hear “Y shirt” and might imagine a cousin of the T-shirt. The Japanese word comes from “white shirt”, but the shirt can also be a pale colour.",
         example: ["ワイシャツにアイロンをかけた。", "I ironed my dress shirt."],
       },
     },

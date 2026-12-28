@@ -90,12 +90,12 @@ export const theme: Theme = {
       exampleReading: "おはようさん。きょうもさむいなあ。",
       fr: {
         meaning: "bonjour (le matin)",
-        note: "おはよう rendu plus chaleureux par さん. Se dit entre voisins ou collègues, plutôt chez les gens d'un certain âge.",
+        note: "Un おはよう plus chaleureux. Se dit entre voisins ou collègues, plutôt chez les gens d'un certain âge.",
         example: ["おはようさん。今日も寒いなあ。", "Bonjour ! Il fait encore froid, aujourd'hui."],
       },
       en: {
         meaning: "good morning",
-        note: "おはよう made friendlier with さん. Said between neighbors or coworkers, mostly by older speakers.",
+        note: "A friendlier おはよう. Said between neighbors or coworkers, mostly by older speakers.",
         example: ["おはようさん。今日も寒いなあ。", "Morning! Cold again today, isn't it?"],
       },
     },
@@ -122,12 +122,12 @@ export const theme: Theme = {
       exampleReading: "すんまへん、ちょっととおしてや。",
       fr: {
         meaning: "pardon, excusez-moi",
-        note: "Version locale de すみません. Elle sonne âgée ou théâtrale : au quotidien, on entend plus souvent すんません.",
+        note: "L'équivalent de すみません. Elle sonne âgée ou théâtrale : au quotidien, on entend plus souvent すんません.",
         example: ["すんまへん、ちょっと通してや。", "Pardon, laissez-moi passer."],
       },
       en: {
         meaning: "sorry, excuse me",
-        note: "The local version of すみません. It sounds old-fashioned or theatrical: in daily life, すんません is more common.",
+        note: "The counterpart of すみません. It sounds old-fashioned or theatrical: in daily life, すんません is more common.",
         example: ["すんまへん、ちょっと通してや。", "Excuse me, let me through."],
       },
     },
@@ -435,12 +435,12 @@ export const theme: Theme = {
       exampleReading: "あしたははよおきなあかん。",
       fr: {
         meaning: "il faut, je dois",
-        note: "L'équivalent de 〜なければならない ou 〜なきゃ. On retrouve あかん, « ça ne va pas » : ne pas le faire, ça n'irait pas.",
+        note: "L'équivalent de 〜なければならない ou 〜なきゃ.",
         example: ["明日は早よ起きなあかん。", "Demain, il faut que je me lève tôt."],
       },
       en: {
         meaning: "have to, must",
-        note: "The counterpart of 〜なければならない or 〜なきゃ. It contains あかん, “no good”: not doing it would be no good.",
+        note: "The counterpart of 〜なければならない or 〜なきゃ.",
         example: ["明日は早よ起きなあかん。", "I have to get up early tomorrow."],
       },
     },

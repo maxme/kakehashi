@@ -275,7 +275,7 @@ export const theme: Theme = {
       chapter: 2,
       fr: {
         meaning: "léger, peu gras",
-        note: "Un compliment, pas un reproche : le goût est simple et ne pèse pas. Le contraire est こってり, riche et gras.",
+        note: "Plutôt un compliment : le goût est simple et ne pèse pas. Le contraire est こってり, riche et gras.",
         example: [
           "今日はあっさりしたものが食べたい。",
           "Aujourd'hui, j'ai envie de quelque chose de léger.",
@@ -351,7 +351,7 @@ export const theme: Theme = {
       chapter: 3,
       fr: {
         meaning: "serviette humide pour les mains",
-        note: "Apportée en début de repas, chaude ou froide. Elle sert aux mains ; s'essuyer le visage avec est plutôt mal vu.",
+        note: "Apportée en début de repas, chaude ou froide. Elle sert surtout aux mains ; s'essuyer le visage avec peut être mal vu.",
         example: [
           "おしぼりで手を拭いてから食べます。",
           "Je m'essuie les mains avec la serviette avant de manger.",
@@ -359,7 +359,7 @@ export const theme: Theme = {
       },
       en: {
         meaning: "wet hand towel",
-        note: "Brought at the start of the meal, hot or cold. It is for your hands; wiping your face with it is rather frowned upon.",
+        note: "Brought at the start of the meal, hot or cold. It is mainly for your hands; wiping your face with it may be frowned upon.",
         example: [
           "おしぼりで手を拭いてから食べます。",
           "I wipe my hands with the wet towel before eating.",
@@ -373,7 +373,7 @@ export const theme: Theme = {
       chapter: 3,
       fr: {
         meaning: "eau fraîche",
-        note: "Mot propre au restaurant : un verre d'eau froide, en général gratuit. Dire お水 convient tout aussi bien.",
+        note: "Désigne l'eau froide à boire ; au restaurant, le verre est en général gratuit. Dire お水 convient tout aussi bien.",
         example: [
           "すみません、お冷やを二つください。",
           "Excusez-moi, deux verres d'eau, s'il vous plaît.",
@@ -381,7 +381,7 @@ export const theme: Theme = {
       },
       en: {
         meaning: "cold drinking water",
-        note: "A restaurant word for a glass of cold water, usually free. Saying お水 works just as well.",
+        note: "Means cold drinking water; in restaurants, a glass is usually free. Saying お水 works just as well.",
         example: ["すみません、お冷やを二つください。", "Excuse me, two glasses of water, please."],
       },
     },
