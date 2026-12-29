@@ -3,6 +3,7 @@ import { theme as counters } from "./counters";
 import { theme as greetings } from "./greetings";
 import { theme as kansaidialect } from "./kansai-dialect";
 import { theme as keigo } from "./keigo";
+import { theme as kokuji } from "./kokuji";
 import { theme as onomatopoeia } from "./onomatopoeia";
 import { theme as proverbs } from "./proverbs";
 import { theme as restaurant } from "./restaurant";
@@ -37,6 +38,7 @@ export const themes: readonly Theme[] = [
   untranslatable,
   counters,
   keigo,
+  kokuji,
 ];
 
 export function getTheme(slug: string): Theme | undefined {
