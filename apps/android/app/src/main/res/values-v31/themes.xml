@@ -1,8 +1,9 @@
 <resources>
-    <!-- Android 12 and later: the system splash screen shows the paper colour and no icon, then the app theme. -->
+    <!-- Android 12 and later: the system splash screen shows the paper colour and no icon. The app then keeps this
+         theme, whose window is the same paper colour. -->
     <style name="Theme.Kakehashi.Starting" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/splash_paper</item>
         <item name="android:windowSplashScreenBackground">@color/splash_paper</item>
         <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_icon_empty</item>
-        <item name="android:postSplashScreenTheme">@style/Theme.Kakehashi</item>
     </style>
 </resources>
