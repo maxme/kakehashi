@@ -46,7 +46,11 @@ android {
             if (stableKeystore != null) signingConfig = signingConfigs.getByName("stable")
         }
         release {
+            // Not debuggable, and compiled with the profiles of the libraries (ProfileInstaller). R8 stays off:
+            // its keep rules are not checked yet.
             isMinifyEnabled = false
+            // The same key as the debug APKs before: an update installs over the previous build, data kept.
+            if (stableKeystore != null) signingConfig = signingConfigs.getByName("stable")
         }
     }
 
@@ -75,6 +79,8 @@ dependencies {
     implementation("androidx.navigation:navigation-compose:2.8.5")
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3")
+    // Installs the Baseline Profiles of the libraries (Compose) when the app is installed: faster first launch.
+    implementation("androidx.profileinstaller:profileinstaller:1.4.1")
 
     androidTestImplementation(platform("androidx.compose:compose-bom:2024.12.01"))
     androidTestImplementation("androidx.compose.ui:ui-test-junit4")

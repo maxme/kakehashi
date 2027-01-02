@@ -2,7 +2,7 @@ name: Android
 
 # Builds the Android app when a branch named "android" or "android/*" is pushed. The job builds the
 # offline dictionary (dictionary.db, bundled in the APK) from the same data as the website, runs the
-# Android unit tests, builds the debug APK and publishes it as a prerelease tagged with the branch
+# Android unit tests, builds the release APK and publishes it as a prerelease tagged with the branch
 # and the run number. Nothing runs on pushes to other branches, on tags or on pull requests.
 on:
   push:
@@ -63,7 +63,7 @@ jobs:
         working-directory: apps/android
         run: ./gradlew --no-daemon testDebugUnitTest
       # The stable signing key (repository secrets), so that each APK installs over the previous one.
-      # Without the secret the APK is signed with the runner's own debug key, as before.
+      # Without the secret the release build refuses to run (see below): an APK with another key cannot update.
       - name: Restore the signing key
         env:
           KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
@@ -77,13 +77,19 @@ jobs:
           else
             echo "::warning::No stable signing key: the APK is signed with this runner's debug key and cannot update the previous build."
           fi
-      - name: Build the debug APK
+      - name: Build the release APK
         working-directory: apps/android
         env:
           KAKEHASHI_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           KAKEHASHI_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           KAKEHASHI_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-        run: ./gradlew --no-daemon assembleDebug
+        run: |
+          # A release APK without the stable key would be unsigned, or signed with another key: refuse it.
+          if [ -z "$KAKEHASHI_KEYSTORE" ]; then
+            echo "::error::No stable signing key (ANDROID_KEYSTORE_B64): the release APK cannot update the previous build."
+            exit 1
+          fi
+          ./gradlew --no-daemon assembleRelease
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -93,7 +99,7 @@ jobs:
           version="$(git rev-list --count HEAD)"
           tag="kakehashi-v${version}-${GITHUB_RUN_NUMBER}"
           apk="kakehashi-v${version}.apk"
-          cp apps/android/app/build/outputs/apk/debug/app-debug.apk "$apk"
+          cp apps/android/app/build/outputs/apk/release/app-release.apk "$apk"
           # The certificate fingerprint: an update installs only over an APK with the same one.
           fingerprint="$(python3 -I - "$apk" <<'PY'
           import hashlib, struct, sys
@@ -119,4 +125,4 @@ jobs:
           gh release create "$tag" "$apk" \
             --target "$GITHUB_SHA" --prerelease \
             --title "Kakehashi v${version} (Android, branche $GITHUB_REF_NAME, build $GITHUB_RUN_NUMBER)" \
-            --notes "Debug build of the native Android app from branch \`$GITHUB_REF_NAME\`, with the offline dictionary inside. Certificate SHA-256: \`$fingerprint\`. Install it with \"Install unknown apps\" enabled. The APK is about 80 MB and needs about 200 MB of free space on first launch."
+            --notes "Release build of the native Android app from branch \`$GITHUB_REF_NAME\`, with the offline dictionary inside. Certificate SHA-256: \`$fingerprint\`. Install it with \"Install unknown apps\" enabled. The APK is about 80 MB and needs about 200 MB of free space on first launch."
