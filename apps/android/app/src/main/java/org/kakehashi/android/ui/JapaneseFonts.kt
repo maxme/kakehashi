@@ -3,6 +3,7 @@ package org.kakehashi.android.ui
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontLoadingStrategy
 import org.kakehashi.android.R
 
 /**
@@ -16,9 +17,10 @@ import org.kakehashi.android.R
 internal class JapaneseFont(val key: String, val label: String, val family: FontFamily)
 
 internal val japaneseFonts: List<JapaneseFont> = listOf(
-    JapaneseFont("mincho", "Serif (Mincho)", FontFamily(Font(R.font.noto_serif_jp))),
-    JapaneseFont("gothic", "Sans-serif (Gothic)", FontFamily(Font(R.font.noto_sans_jp))),
-    JapaneseFont("maru", "Arrondie (Maru)", FontFamily(Font(R.font.zen_maru_gothic))),
+    // Async: the faces (3 MB or more each) load in the background instead of blocking the first frame; the phone's face shows until they are ready.
+    JapaneseFont("mincho", "Serif (Mincho)", FontFamily(Font(R.font.noto_serif_jp, loadingStrategy = FontLoadingStrategy.Async))),
+    JapaneseFont("gothic", "Sans-serif (Gothic)", FontFamily(Font(R.font.noto_sans_jp, loadingStrategy = FontLoadingStrategy.Async))),
+    JapaneseFont("maru", "Arrondie (Maru)", FontFamily(Font(R.font.zen_maru_gothic, loadingStrategy = FontLoadingStrategy.Async))),
     JapaneseFont("system", "Système", FontFamily.Default),
 )
 
