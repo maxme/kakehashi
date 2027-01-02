@@ -41,6 +41,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -217,6 +218,12 @@ fun SearchScreen(
     val examples = remember { SEARCH_EXAMPLES.groupBy { it.second }.values.map { it.random() }.shuffled().take(4) }
     var recent by remember { mutableStateOf<List<String>>(emptyList()) }
     var saved by remember { mutableStateOf<List<Headword>>(emptyList()) }
+    // The first frame shows the search field alone; the filters and the lists below follow on the next frame.
+    var ready by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        withFrameNanos { }
+        ready = true
+    }
     // The visitor's own searches and words are read again each time the query is cleared.
     LaunchedEffect(query.isBlank()) {
         if (query.isBlank()) {
@@ -265,7 +272,7 @@ fun SearchScreen(
             }),
         )
         val filters = parseFilterWords(query).second
-        Row(
+        if (ready) Row(
             Modifier.fillMaxWidth().padding(top = 8.dp).horizontalScroll(rememberScrollState()),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
@@ -303,7 +310,7 @@ fun SearchScreen(
         if (results.size > 1) SortMenu(sort) { scope.launch { viewModel.changeSort(it) } }
         }
         if (loading) CircularProgressIndicator(Modifier.padding(8.dp))
-        if (query.isBlank() && !loading) {
+        if (ready && query.isBlank() && !loading) {
             Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
                 if (recent.isNotEmpty()) {
                     SectionTitle("最近", "Recherches récentes")
