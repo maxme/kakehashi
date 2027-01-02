@@ -1,3 +1,7 @@
 <resources>
     <style name="Theme.Kakehashi" parent="android:Theme.Material.Light.NoActionBar" />
+    <!-- The theme of the launch: the paper colour, then the app theme. Before Android 12 the window shows the colour. -->
+    <style name="Theme.Kakehashi.Starting" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/splash_paper</item>
+    </style>
 </resources>

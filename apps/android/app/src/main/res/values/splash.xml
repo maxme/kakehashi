@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The paper of the app, light: the splash shows this colour, then the app starts on the same one. -->
+    <color name="splash_paper">#F5F3EE</color>
+</resources>
